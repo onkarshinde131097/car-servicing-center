@@ -49,7 +49,9 @@ last_name varchar(100),
 email varchar(100),
 password varchar(1024),
 mobile_no varchar(20),
-documents varchar(512)
+documents varchar(512),
+FOREIGN KEY (add_id) REFERENCES address(add_id)
+
 );
 -----------------------------------------------------worker_details-----------------------------------
 CREATE TABLE worker_details
