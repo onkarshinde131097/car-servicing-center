@@ -21,7 +21,8 @@ postal_code int(10)
 */
 
 router.post('/:admin_id', (request, response) => {
-    const {admin_id} = request.params
+   const addAddress = async() => {
+  const {admin_id} = request.params
     const{country, state, district, city,area,postal_code}=request.body
   
     const statement = `
@@ -30,13 +31,21 @@ router.post('/:admin_id', (request, response) => {
       values 
         ('${country}', '${state}', '${district}', '${city}','${area}','${postal_code}','${admin_id}')
     `
-    console.log(statement);
+
+    const connection = await db.openConnection2()
+
+    const [address] = await connection.query(statement)
+    for(let add of address) {
+      const [updateAdmin] = await connection.query(
+          `update admin_details a, address b, INNER JOIN a ON a.admin_id = b.admin_id set a.add_id = b.add_id `
+      )
+    }
+    connection.end()
+    response.send(utils.createResult(null, rows))
+
+    }
+    addAddress()
   
-    const connection = db.openConnection()
-    connection.query(statement, (error, result) => {
-      connection.end()
-      response.send(utils.createResult(error, result))
-    })
   })
 
 
