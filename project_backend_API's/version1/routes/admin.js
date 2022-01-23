@@ -27,8 +27,7 @@ router.post('/add', (request, response) => {
       values 
         ('${first_name}', '${last_name}', '${email}', '${password}','${mobile_no}')
     `
-    console.log(statement);
-  
+      
     const connection = db.openConnection()
     connection.query(statement, (error, result) => {
       connection.end()

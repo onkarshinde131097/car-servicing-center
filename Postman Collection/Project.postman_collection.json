@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "80dc234c-d73d-4d0d-9672-916b2acf17a3",
+		"_postman_id": "663fe5b7-11bd-438e-a277-f680191cf790",
 		"name": "Project",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -8,16 +8,134 @@
 		{
 			"name": "admin/add",
 			"request": {
-				"method": "GET",
-				"header": []
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": ""
+				}
 			},
 			"response": []
 		},
 		{
 			"name": "address",
 			"request": {
-				"method": "GET",
-				"header": []
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{URL}}",
+					"host": [
+						"{{URL}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Vehicle",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"company_name\" : \"Honda\", \r\n    \"model\" : \"Hornet 160R\", \r\n    \"chasis_no\" : \"ABC853956VGYU\", \r\n    \"engine_no\" : \"DHTUED89664RT67\", \r\n    \"battery_no\" : \"DFJAKE9859840WJDFASJAL30\", \r\n    \"rto_reg_no\" : 202022\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL}}/vehicle/add_vehicle/1",
+					"host": [
+						"{{URL}}"
+					],
+					"path": [
+						"vehicle",
+						"add_vehicle",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Customer",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"first_name\" : \"Nilesh\", \r\n    \"last_name\" : \"Pansare\", \r\n    \"email\" : \"nilesh@gmail.com\", \r\n    \"password\" : \"56995\", \r\n    \"mobile_no\" : \"9876543210\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL}}/customer/add_customer",
+					"host": [
+						"{{URL}}"
+					],
+					"path": [
+						"customer",
+						"add_customer"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Worker",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"first_name\" : \"ABC\", \r\n    \"last_name\" : \"XYZ\", \r\n    \"email\" : \"abc@gmail.com\", \r\n    \"password\" : \"ABC\", \r\n    \"mobile_no\" : \"9876535210\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL}}/worker/add_worker",
+					"host": [
+						"{{URL}}"
+					],
+					"path": [
+						"worker",
+						"add_worker"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Department",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"dept_id\" : 50,\r\n    \"dept_name\" : \"Washing\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL}}/department/add_department",
+					"host": [
+						"{{URL}}"
+					],
+					"path": [
+						"department",
+						"add_department"
+					]
+				}
 			},
 			"response": []
 		}

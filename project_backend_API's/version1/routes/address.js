@@ -21,9 +21,8 @@ postal_code int(10)
 */
 
 router.post('/:admin_id', (request, response) => {
-   const addAddress = async() => {
   const {admin_id} = request.params
-    const{country, state, district, city,area,postal_code}=request.body
+  const{country, state, district, city, area, postal_code}=request.body
   
     const statement = `
       insert into address
@@ -31,26 +30,50 @@ router.post('/:admin_id', (request, response) => {
       values 
         ('${country}', '${state}', '${district}', '${city}','${area}','${postal_code}','${admin_id}')
     `
+    const connection = db.openConnection()
+    connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
+    })
 
-    const connection = await db.openConnection2()
-
-    const [address] = await connection.query(statement)
-    for(let add of address) {
-      const [updateAdmin] = await connection.query(
-          `update admin_details a, address b, INNER JOIN a ON a.admin_id = b.admin_id set a.add_id = b.add_id `
-      )
-    }
-    connection.end()
-    response.send(utils.createResult(null, rows))
-
-    }
-    addAddress()
-  
   })
 
+  router.post('/:cutomer_id', (request, response) => {
+    const {customer_id} = request.params
+    const{country, state, district, city, area, postal_code}=request.body
+    
+      const statement = `
+        insert into address
+          (country, state, district, city,area,postal_code,customer_id)
+        values 
+          ('${country}', '${state}', '${district}', '${city}','${area}','${postal_code}','${customer_id}')
+      `
+      const connection = db.openConnection()
+      connection.query(statement, (error, result) => {
+        connection.end()
+        response.send(utils.createResult(error, result))
+      })
+  
+    })
 
-
-
-
-
+    router.post('/:worker_id', (request, response) => {
+      const {worker_id} = request.params
+      const{country, state, district, city, area, postal_code}=request.body
+      
+        const statement = `
+          insert into address
+            (country, state, district, city, area, postal_code, worker_id)
+          values 
+            ('${country}', '${state}', '${district}', '${city}','${area}','${postal_code}','${worker_id}')
+        `
+        const connection = db.openConnection()
+        connection.query(statement, (error, result) => {
+          connection.end()
+          response.send(utils.createResult(error, result))
+        })
+    
+      })
+    
+  
+  
 module.exports=router

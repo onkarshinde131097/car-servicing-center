@@ -7,8 +7,8 @@ CREATE TABLE vehicle_details
 (
 vehicle_id INT(100) primary key auto_increment,
 customer_id integer,
-worker_id integer,
 service_id integer,
+dept_id integer,
 company_name varchar(100),
 model varchar(100),
 milage_in int(100),
@@ -23,12 +23,11 @@ inspection_status VARCHAR(100),
 inspection_comment varchar(1024)
 );
 
-CREATE TABLE customer_deatils
+CREATE TABLE customer_details
 (
 customer_id integer primary key auto_increment,
+add_id integer,
 worker_id integer ,
-vehicle_id integer,
-add_id integer, 
 first_name varchar(100),
 last_name varchar(100),
 email varchar(100),
@@ -40,23 +39,24 @@ undertaken_status boolean
 CREATE TABLE admin_details
 (
 admin_id integer primary key auto_increment,
+add_id integer,
 worker_id integer,
 dept_id integer,
-add_id integer,
 profile_photo varchar(512),
 first_name varchar(100),
 last_name varchar(100),
 email varchar(100),
 password varchar(1024),
 mobile_no varchar(20),
-documents varchar(512)
+documents varchar(512),
+FOREIGN KEY (add_id) REFERENCES address(add_id)
 );
 
 CREATE TABLE worker_details
 (
 worker_id integer primary key auto_increment,
-dept_id integer,
 add_id integer,
+dept_id integer,
 profile_photo varchar(512),
 first_name varchar(100),
 last_name varchar(100),
@@ -77,14 +77,16 @@ state varchar(50),
 district varchar(50),
 city varchar(50),
 area varchar(100),
-postal_code int(10)
+postal_code int(10),
+FOREIGN KEY (admin_id) REFERENCES admin_details(admin_id),
+FOREIGN KEY (worker_id) REFERENCES worker_details(worker_id),
+FOREIGN KEY (customer_id) REFERENCES customer_details(customer_id),
+CONSTRAINT UC_Address UNIQUE (country, state, district, city, area, postal_code)
 );
 
 CREATE TABLE dept_details
 (
-dept_id integer primary key auto_increment,
-admin_id integer,
-worker_id integer,
+dept_id integer primary key unique,
 dept_name varchar(100)
 );
 
