@@ -20,11 +20,15 @@ const router = express.Router()
 // engine_no varchar(512),
 // battery_no varchar(512),
 // rto_reg_no int(100),
-// inspection_date DATE,
+// inspection_date DATE,    x
 // vehicle_pic VARCHAR(512),
-// inspection_status VARCHAR(100),
-// inspection_comment varchar(1024)
+// inspection_status VARCHAR(100),  x
+// inspection_comment varchar(1024)  x
 // );
+
+//Vehicle services : vehicle_service_id ,cust_id, vehicle_ID, date, milage_in, milage_out, inspection_status, inspection_comment
+
+//Servicing_Job_Details : vehicle_service_id, job_id (service_id) [washing, alignment, ...], cost
 
 router.post('/add_Vehicle/:customer_id', (request, response) => {
     const {customer_id} = request.params
