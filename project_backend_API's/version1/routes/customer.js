@@ -21,6 +21,7 @@ undertaken_status boolean
 );
 */
 
+//customer sign_up
 router.post('/add_customer', (request, response) => {
     const {first_name, last_name, email, password, mobile_no} = request.body
     const crypto_password = cryptojs.MD5(password)
@@ -30,6 +31,25 @@ router.post('/add_customer', (request, response) => {
     VALUES('${first_name}', '${last_name}', '${email}', '${crypto_password}', '${mobile_no}')`
 
     const connection = db.openConnection()
+    connection.query(statement, (error, result) => {
+        connection.end()
+        response.send(utils.createResult(error, result))
+    })
+})
+
+//customer sign_in
+router.post('/', (request, response) => {
+    const { email, password } = request.body
+    const crypto_password = cryptojs.MD5(password)
+    const connection = db.openConnection()
+    const statement = `
+    select * from 
+    customer_details
+    where
+    email = '${email}'
+    AND
+    password = '${crypto_password}'
+    `
     connection.query(statement, (error, result) => {
         connection.end()
         response.send(utils.createResult(error, result))
