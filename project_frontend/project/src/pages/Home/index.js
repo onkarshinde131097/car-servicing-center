@@ -1,10 +1,10 @@
 import { useNavigate } from 'react-router'
-import Navbar from './../../component/navbar';
+import Navbar from '../../component/Navbar/navbar';
 import Accordion from './../../component/accordion';
 import Cards from '../../component/cards/cards';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { DropdownButton,Dropdown,Container,Row,Col } from 'react-bootstrap'
-import SideNavbar from '../../component/sideNavbar';
+import SideNavbar from '../../component/Navbar/sideNavbar';
 import './index.css'
 
 const Home = () => {
@@ -26,8 +26,9 @@ const Home = () => {
     <div className='home'>
       <Container>
       <Navbar />
-      <DropdownButton
+      {/* <DropdownButton
       variant="btn btn-primary"
+      title="project-dropdown"
       id="input-group-dropdown-2"
       align="end"
       >
@@ -36,23 +37,29 @@ const Home = () => {
       <Dropdown.Item href="#">Something else here</Dropdown.Item>
       <Dropdown.Divider />
       <Dropdown.Item onClick={logoutUser} href="#">Log-out</Dropdown.Item>
-      </DropdownButton>
+      </DropdownButton> */}
         <Row md={12}>
-          <Col xs={3}><SideNavbar /></Col>
-          <Col xs={9}><Accordion /></Col>
-        </Row>
-        <Row md={12}>
-          <Col xs={3}></Col>
+          <Col xxl={2}><div className='karan'><SideNavbar /></div></Col>
+          <Col xs={10}>
+          <Row md={12}>
+          <Col xs={12}><Accordion /></Col>
+          </Row>
+          <Row md={12}>
+          <Col xs={1}></Col>
           <Col xs={3}><Cards /></Col>
           <Col xs={3}><Cards /></Col>
           <Col xs={3}><Cards /></Col>
-        </Row>
-        <br />
-        <Row md={12}>
-          <Col xs={3}></Col>
+          <Col xs={1}></Col>
+          </Row>
+          <br />
+          <Row md={12}>
+          <Col xs={1}></Col>
           <Col xs={3}><Cards /></Col>
           <Col xs={3}><Cards /></Col>
           <Col xs={3}><Cards /></Col>
+          <Col xs={1}></Col>
+          </Row>
+          </Col>
         </Row>
 
       </Container>

@@ -5,7 +5,7 @@ import { toast } from 'react-toastify'
 import axios from 'axios'
 import { useNavigate } from 'react-router'
 import { URL } from '../../config'
-import Navbar from './../../component/navbar';
+import Navbar from './../../component/Navbar/navbar';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 const Signin = () => {
