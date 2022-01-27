@@ -1,143 +1,321 @@
 {
 	"info": {
-		"_postman_id": "663fe5b7-11bd-438e-a277-f680191cf790",
+		"_postman_id": "c72e5d2d-f232-4944-a05c-b1b628578542",
 		"name": "Project",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
 		{
-			"name": "admin/add",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"url": {
-					"raw": ""
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "address",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"url": {
-					"raw": "{{URL}}",
-					"host": [
-						"{{URL}}"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Add Vehicle",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"company_name\" : \"Honda\", \r\n    \"model\" : \"Hornet 160R\", \r\n    \"chasis_no\" : \"ABC853956VGYU\", \r\n    \"engine_no\" : \"DHTUED89664RT67\", \r\n    \"battery_no\" : \"DFJAKE9859840WJDFASJAL30\", \r\n    \"rto_reg_no\" : 202022\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
+			"name": "ADMINISTRATOR",
+			"item": [
+				{
+					"name": "add admin",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"first_name\" : \"onkar\",\r\n    \"last_name\" : \"shinde\", \r\n    \"email\" : \"onkar@gmail.com\", \r\n    \"password\" : \"56505\",\r\n    \"mobile_no\" : \"9579493957\",\r\n    \"role\" : \"admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/admin/add",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"admin",
+								"add"
+							]
 						}
-					}
+					},
+					"response": []
 				},
-				"url": {
-					"raw": "{{URL}}/vehicle/add_vehicle/1",
-					"host": [
-						"{{URL}}"
-					],
-					"path": [
-						"vehicle",
-						"add_vehicle",
-						"1"
-					]
+				{
+					"name": "Add Worker",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"first_name\" : \"onkar\",\r\n    \"last_name\" : \"shinde\", \r\n    \"email\" : \"onkar@gmail.com\", \r\n    \"password\" : \"56505\",\r\n    \"mobile_no\" : \"9579493957\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/worker/addWorker",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"worker",
+								"addWorker"
+							]
+						}
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Add Customer",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"first_name\" : \"Nilesh\", \r\n    \"last_name\" : \"Pansare\", \r\n    \"email\" : \"nilesh@gmail.com\", \r\n    \"password\" : \"56995\", \r\n    \"mobile_no\" : \"9876543210\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
+			"name": "CUSTOMER",
+			"item": [
+				{
+					"name": "add customer address",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"country\" : \"India\", \r\n    \"state\" : \"Maharashtra\", \r\n    \"district\" : \"Sangli\", \r\n    \"city\" : \"Sangli\", \r\n    \"area\" : \"Kalanagr\", \r\n    \"postal_code\" : 416416\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/address/customer/4",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"address",
+								"customer",
+								"4"
+							]
 						}
-					}
+					},
+					"response": []
 				},
-				"url": {
-					"raw": "{{URL}}/customer/add_customer",
-					"host": [
-						"{{URL}}"
-					],
-					"path": [
-						"customer",
-						"add_customer"
-					]
+				{
+					"name": "Add Customer",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"first_name\" : \"Nilesh\", \r\n    \"last_name\" : \"Pansare\", \r\n    \"email\" : \"nilesh@gmail.com\", \r\n    \"password\" : \"56995\", \r\n    \"mobile_no\" : \"9876543210\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/customer/add_customer",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"customer",
+								"add_customer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "customer signup with address and details",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"first_name\" : \"onkar\", \r\n    \"last_name\" : \"shinde\", \r\n    \"email\" : \"onkar@gmail.com\", \r\n    \"password\" : \"56505\", \r\n    \"mobile_no\" : \"9579493957\",\r\n    \"country\" : \"India\", \r\n    \"state\" : \"Maharashtra\", \r\n    \"district\" : \"Sangli\", \r\n    \"city\" : \"Sangli\", \r\n    \"area\" : \"Kalanagr\", \r\n    \"postal_code\" : 416413\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/customer/add_customer",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"customer",
+								"add_customer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "customer signin by email,password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\" : \"onkar@gmail.com\",\r\n    \"password\" : \"56505\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Add Worker",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"first_name\" : \"ABC\", \r\n    \"last_name\" : \"XYZ\", \r\n    \"email\" : \"abc@gmail.com\", \r\n    \"password\" : \"ABC\", \r\n    \"mobile_no\" : \"9876535210\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
+			"name": "VEHICLE SERVICE",
+			"item": [
+				{
+					"name": "Add Vehicle",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"company_name\" : \"Honda\", \r\n    \"model\" : \"Hornet 160R\", \r\n    \"chasis_no\" : \"ABC853956VGYU\", \r\n    \"engine_no\" : \"DHTUED89664RT67\", \r\n    \"battery_no\" : \"DFJAKE9859840WJDFASJAL30\", \r\n    \"rto_reg_no\" : 202022\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/vehicle/add_vehicle/1",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"vehicle",
+								"add_vehicle",
+								"1"
+							]
 						}
-					}
+					},
+					"response": []
 				},
-				"url": {
-					"raw": "{{URL}}/worker/add_worker",
-					"host": [
-						"{{URL}}"
-					],
-					"path": [
-						"worker",
-						"add_worker"
-					]
+				{
+					"name": "vehicle inspection",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"customer_id\" : \"1\", \r\n    \"vehicle_id\" : \"1\", \r\n    \"inspection_date\" : \"2021/12/12\", \r\n    \"milage_in\" : 1111, \r\n    \"milage_out\" : 1211, \r\n    \"inspection_status\" : \"Washing\", \r\n    \"inspection_comment\" : \"vehicle is hammered a lot and showing that it requires too much service.\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/vehicle/inspection/2",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"vehicle",
+								"inspection",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "check vehicle status by customer_id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{URL}}/vehicle/vehicleStatus/1",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"vehicle",
+								"vehicleStatus",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update Vehicle Status by worker or admin",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"inspection_status\" : \"body shop\",\r\n    \"inspection_comment\" : \"Body works takes few houres to complete the work, Body is in good condition\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/vehicle/update-VehicleStatus/1",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"vehicle",
+								"update-VehicleStatus",
+								"1"
+							]
+						}
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Add Department",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"dept_id\" : 50,\r\n    \"dept_name\" : \"Washing\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
+			"name": "DEPARTMENTS",
+			"item": [
+				{
+					"name": "Add Department",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"dept_id\" : 50,\r\n    \"dept_name\" : \"Washing\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/department/add_department",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"department",
+								"add_department"
+							]
 						}
-					}
-				},
-				"url": {
-					"raw": "{{URL}}/department/add_department",
-					"host": [
-						"{{URL}}"
-					],
-					"path": [
-						"department",
-						"add_department"
-					]
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		}
 	],
 	"event": [

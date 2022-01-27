@@ -1,8 +1,8 @@
 const { request } = require('express')
 const express = require('express')
 const { route } = require('express/lib/application')
-const db = require('../db')
-const utils = require('../util')
+const db = require('../../db')
+const utils = require('../../util')
 
 const router = express.Router()
 
@@ -20,7 +20,7 @@ area varchar(100),
 postal_code int(10)
 */
 
-router.post('/:admin_id', (request, response) => {
+router.post('/admin/:admin_id', (request, response) => {
   const {admin_id} = request.params
   const{country, state, district, city, area, postal_code}=request.body
   
@@ -38,15 +38,15 @@ router.post('/:admin_id', (request, response) => {
 
   })
 
-  router.post('/:cutomer_id', (request, response) => {
+  router.post('/customer/:customer_id', (request, response) => {
     const {customer_id} = request.params
-    const{country, state, district, city, area, postal_code}=request.body
+    const {country, state, district, city, area, postal_code}=request.body
     
       const statement = `
         insert into address
           (country, state, district, city,area,postal_code,customer_id)
         values 
-          ('${country}', '${state}', '${district}', '${city}','${area}','${postal_code}','${customer_id}')
+          ('${country}', '${state}', '${district}', '${city}','${area}',${postal_code},${customer_id})
       `
       const connection = db.openConnection()
       connection.query(statement, (error, result) => {
@@ -56,7 +56,7 @@ router.post('/:admin_id', (request, response) => {
   
     })
 
-    router.post('/:worker_id', (request, response) => {
+    router.post('/worker/:worker_id', (request, response) => {
       const {worker_id} = request.params
       const{country, state, district, city, area, postal_code}=request.body
       
@@ -66,6 +66,7 @@ router.post('/:admin_id', (request, response) => {
           values 
             ('${country}', '${state}', '${district}', '${city}','${area}','${postal_code}','${worker_id}')
         `
+
         const connection = db.openConnection()
         connection.query(statement, (error, result) => {
           connection.end()

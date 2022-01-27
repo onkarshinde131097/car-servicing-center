@@ -19,6 +19,7 @@ CONSTRAINT vehicle_unique UNIQUE(chasis_no, engine_no)
 CREATE TABLE vehicle_inspection
 (
     vehicle_inspection_id integer primary key auto_increment,
+    staff_id integer,
     customer_id integer,
     vehicle_id integer,
     inspection_date date,
@@ -39,7 +40,7 @@ CREATE TABLE customer_details
 (
 customer_id integer primary key auto_increment,
 add_id integer,
-worker_id integer ,
+worker_id integer,
 first_name varchar(100),
 last_name varchar(100),
 email varchar(100),
