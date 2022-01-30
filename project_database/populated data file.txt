@@ -1,0 +1,259 @@
+*************** Address Table ******************
+
+INSERT INTO address values(default,"India","Maharashtra","Sangli","Sangli","Kalanagar, Bypass Road,Flat No. 01",416416,1);
+INSERT INTO address values(default,"India","Maharashtra","Aurangabad","Nagar","Kalanagar, ABC road, Nagar",410411,2);
+INSERT INTO address values(default,"India","Maharashtra","Sangli","Mhaisal","Mhaisal-Vijapur road",416415,3);
+INSERT INTO address values(default,"India","Maharashtra","Kolhapur","Jaysingpur","Khwaja Basti, Kolhapur Road, Kolhapur",411411,4);
+INSERT INTO address values(default,"India","Maharashtra","Kolhapur","Hatkanangale","Old Police Station, Kolhapur Road, Kolhapur",411409,5);
+INSERT INTO address values(default,"India","Karnatak","Vijapur","Aalmatti","S. P. Patil School,Vikas Nagar, Vijapur",425410,6);
+INSERT INTO address values(default,"India","Maharashtra","Kolhapur","Kagal","Karnatak-Kolhapur Border, NH-4 Highway, Kolhapur",411407,7);
+INSERT INTO address values(default,"India","Maharashtra","Sangli","Islampur","peth Naka, Peth-kolhapur Road, Kolhapur",411416,8);
+INSERT INTO address values(default,"India","Maharashtra","Karad","karad","Sunbeam College road, Karad",411411,9);
+INSERT INTO address values(default,"India","Maharashtra","Satara","Phaltan","Army Campus area, Gandhi chauk, Phaltan",408413,10);
+
+select * from address;
+
+******************* Administrator ****************************
+
+INSERT INTO administrator values(default,1,10,null,"Onkar","Shinde","onkar@gmail.com","098f6bcd4621d373cade4e832627b4f6","9579493957",null,"Admin");
+INSERT INTO administrator values(default,2,20,null,"Karan","Mohitakar","karan@gmail.com","098f6bcd4621d373cade4e832627b4f6","9498551214",null,"Admin");
+INSERT INTO administrator values(default,3,30,null,"Nilesh","Pansare","nilesh@gmail.com","098f6bcd4621d373cade4e832627b4f6","9794215234",null,"Admin");
+INSERT INTO administrator values(default,4,40,null,"Manasi","56466","manasi@gmail.com","098f6bcd4621d373cade4e832627b4f6","9966221455",null,"Admin");
+INSERT INTO administrator values(default,5,50,null,"Swara","Shinde","swara@gmail.com","098f6bcd4621d373cade4e832627b4f6","7845754542",null,"Admin");
+
+INSERT INTO administrator values(default,6,10,null,"Satish","Mali","satish@gmail.com","098f6bcd4621d373cade4e832627b4f6","7841451554",null,"Worker");
+INSERT INTO administrator values(default,7,20,null,"hetal","Kulkarni","hetal@gmail.com","098f6bcd4621d373cade4e832627b4f6","9575754542",null,"Worker");
+INSERT INTO administrator values(default,8,30,null,"Sandeep","Mahajan","sandeep@gmail.com","098f6bcd4621d373cade4e832627b4f6","9532875452",null,"Worker");
+INSERT INTO administrator values(default,9,40,null,"Mandar","sanglikar","mandar@gmail.com","098f6bcd4621d373cade4e832627b4f6","9715845454",null,"Worker");
+INSERT INTO administrator values(default,10,50,null,"Manisha","Bhosale","manisha@gmail.com","098f6bcd4621d373cade4e832627b4f6","7844554542",null,"Worker");
+
+select * from administrator;
+
+******************* Customer_details ****************************
+
+INSERT INTO customer_details values(default,1,"Mangesh","Mohite","mangesh@gmail.com","098f6bcd4621d373cade4e832627b4f6","9456485958",null);
+INSERT INTO customer_details values(default,2,"Mahesh","kale","mahesh@gmail.com","098f6bcd4621d373cade4e832627b4f6","9325455958",null);
+INSERT INTO customer_details values(default,3,"Sangram","Mane","sangram@gmail.com","098f6bcd4621d373cade4e832627b4f6","9333564859",null);
+INSERT INTO customer_details values(default,4,"Sakshi","Sangame","sakshi@gmail.com","098f6bcd4621d373cade4e832627b4f6","7384885958",null);
+INSERT INTO customer_details values(default,5,"Narayan","Suryavanshi","narayan@gmail.com","098f6bcd4621d373cade4e832627b4f6","9451458599",null);
+INSERT INTO customer_details values(default,6,"Maldiv","Kukade","maldiv@gmail.com","098f6bcd4621d373cade4e832627b4f6","9358568558",null);
+INSERT INTO customer_details values(default,7,"Narendra","Sonawane","narendra@gmail.com","098f6bcd4621d373cade4e832627b4f6","7200500266",null);
+INSERT INTO customer_details values(default,8,"Vyanktesh","Donage","vyanktesh@gmail.com","098f6bcd4621d373cade4e832627b4f6","9456425958",null);
+INSERT INTO customer_details values(default,9,"Lata","Bhosale","lata@gmail.com","098f6bcd4621d373cade4e832627b4f6","9578484800",null);
+INSERT INTO customer_details values(default,10,"Shivraj","Mangale","Shivraj@gmail.com","098f6bcd4621d373cade4e832627b4f6","9545303872",null);
+
+select * from customer_details;
+
+******************* Dept_details ****************************
+
+INSERT INTO dept_details values(10,"Car Pick-up");
+INSERT INTO dept_details values(20,"General Services");
+INSERT INTO dept_details values(30,"CarBody Cutting and Designing");
+INSERT INTO dept_details values(40,"Denting and Painting");
+INSERT INTO dept_details values(50,"Washing");
+INSERT INTO dept_details values(60,"Re-Furbishing");
+
+select * from dept_details;
+
+******************* services_details ****************************
+
+INSERT INTO service_details values(default,"Engine Oil",250);
+INSERT INTO service_details values(default,"Oil Filter",300);
+INSERT INTO service_details values(default,"Air Filter",200);
+INSERT INTO service_details values(default,"Fuel Filter",450);
+INSERT INTO service_details values(default,"Cabin or A/c Filter",180);
+INSERT INTO service_details values(default,"Spark Plug",195);
+INSERT INTO service_details values(default,"Brake Fluids",730);
+INSERT INTO service_details values(default,"Clutch Fluids",550);
+INSERT INTO service_details values(default,"Break Liners",270);
+INSERT INTO service_details values(default,"Brake Drums",1750);
+INSERT INTO service_details values(default,"Coolent Hoses",1350);
+INSERT INTO service_details values(default,"Charging System checkup",260);
+INSERT INTO service_details values(default,"Battery",15500);
+INSERT INTO service_details values(default,"Power Steering Fluid",1135);
+INSERT INTO service_details values(default,"Master Cylinder",12250);
+INSERT INTO service_details values(default,"Lubricants and other Components(Set)",1250);
+INSERT INTO service_details values(default,"Timing Belt",1280);
+INSERT INTO service_details values(default,"Timing Chain",4750);
+INSERT INTO service_details values(default,"Tyre(MICHLIN Brands)",8750);
+INSERT INTO service_details values(default,"Light Lamps",12500);
+INSERT INTO service_details values(default,"Wipers",1475);
+INSERT INTO service_details values(default,"Clutch Set",17250);
+INSERT INTO service_details values(default,"GearBox Set",55040);
+INSERT INTO service_details values(default,"PUC Check-ups",400);
+
+select * from service_details;
+
+******************* Vehicle_details ****************************
+
+INSERT INTO vehicle_details values(default,1,"HONDA","CITY","ADHKASG142565GH58D14","14515GDETFST","146835465354ASD","MH-14-EC-6226",null);
+INSERT INTO vehicle_details values(default,2,"HONDA","AMAZE","ADSHASD165463DSFG546","3513645SAD45","1463546SAD63468","MH-10-EB-1478",null);
+INSERT INTO vehicle_details values(default,3,"JEEP","UNIVERSE","AAASDJHASD366ASD54","1ASD368543ASD","1ASDF86343SAD","MH-AZ-09-1110",null);
+INSERT INTO vehicle_details values(default,4,"JEEP","THAR","ADHKASG142565GHAS43","14515GAS3D45TFST","146835543543354ASD","MH-WE-01-2525",null);
+INSERT INTO vehicle_details values(default,5,"MG","HECTOR","ADHKAASD43AS5D558D14","145ASD343AAS35D","1468ASD5554ASDD","MH-VC-04-1234",null);
+INSERT INTO vehicle_details values(default,6,"MG","CARNIVAL","ADSADF5475SDF65","145SADF3543SDF","1468354SDF574S5DD","MH-JG-05-0505",null);
+INSERT INTO vehicle_details values(default,7,"MARUTI-SUZUKI","800","ADHKSDF354SDF3514","14SADF4ASDF34","1468SDF434534SD","MH-AB-04-0111",null);
+INSERT INTO vehicle_details values(default,8,"MARUTI-SUZUKI","SX4","ADHKAASDF65433GFH58D14","14ASDF53FDAS35F4","14683ASD44D354ASD","MH-SD-03-1475",null);
+INSERT INTO vehicle_details values(default,9,"HYUNDAI","CRETA","ADHKAASD24FDS2F14","145ASDF5A45DSFST","14683563S4D5FSD","MH-AA-11-6666",null);
+INSERT INTO vehicle_details values(default,10,"TOYOTA","PAJERO","ADHKASG1SD345FAS3D336","145SDF4SDSSDFT","1SDSA3SD35F4ASD","MH-AA-11-007",null);
+
+SELECT * FROM vehicle_details;
+
+******************* Vehicle_inspection ****************************
+
+INSERT INTO vehicle_inspection values(default,1,1,10,'2018/01/01',14500,14580,"Re-Furbishing","Refurbishing takes time a lot cause rust is so deep in panel and other connecting areas");
+INSERT INTO vehicle_inspection values(default,1,2,9,'2019/05/15',18947,18961,"General Services","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning");
+INSERT INTO vehicle_inspection values(default,1,3,8,'2020/08/31',45040,45057,"General Services","Maintainance is in work, As per your requirement, our Team works on Doors and brackets");
+INSERT INTO vehicle_inspection values(default,1,4,7,'2020/07/16',278490,278499,"CarBody Cutting and Designing","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing");
+INSERT INTO vehicle_inspection values(default,1,5,6,'2019/12/21',247819,247829,"CarBody Cutting and Designing","Sir, We all know its going to be expensive but , trust we have to cut the parts and refurbish them, Otherwise decision is yours!");
+INSERT INTO vehicle_inspection values(default,1,6,5,'2018/08/14',748499,748512,"CarBody Cutting and Designing","Our team works on design When it done's, we will let you know!");
+INSERT INTO vehicle_inspection values(default,1,7,4,'2021/04/09',141745,141765,"Denting and Painting","2 dents found and again paint will increase expense");
+INSERT INTO vehicle_inspection values(default,1,8,3,'2018/01/01',231451,231465,"Denting and Painting","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust");
+INSERT INTO vehicle_inspection values(default,1,9,2,'2022/01/07',001239,001245,"Washing","All work is done now, and care is in Last stage of servicing");
+INSERT INTO vehicle_inspection values(default,1,10,1,'2021/07/12',111202,111215,"Washing","Transfer to the washing department");
+
+SELECT * FROM vehicle_inspection;
+
+
+******************* Servicing_Job_Details ****************************
+
+INSERT INTO servicing_job_details values(10,23,55040);
+INSERT INTO servicing_job_details values(10,22,17250);
+INSERT INTO servicing_job_details values(10,19,8750);
+INSERT INTO servicing_job_details values(10,20,12500);
+INSERT INTO servicing_job_details values(10,13,15500);
+INSERT INTO servicing_job_details values(10,6,195);
+
+INSERT INTO servicing_job_details values(9,13,15500);
+INSERT INTO servicing_job_details values(9,15,12250);
+INSERT INTO servicing_job_details values(9,12,260);
+INSERT INTO servicing_job_details values(9,8,550.00);
+INSERT INTO servicing_job_details values(9,23,55040);
+
+INSERT INTO servicing_job_details values(8,17,1280);
+INSERT INTO servicing_job_details values(8,18,4750);
+INSERT INTO servicing_job_details values(8,6,195);
+INSERT INTO servicing_job_details values(8,9,270);
+INSERT INTO servicing_job_details values(8,11,1350);
+
+INSERT INTO servicing_job_details values(7,20,12500);
+INSERT INTO servicing_job_details values(7,21,1475);
+INSERT INTO servicing_job_details values(7,24,400);
+INSERT INTO servicing_job_details values(7,19,8750);
+INSERT INTO servicing_job_details values(7,16,1250);
+
+INSERT INTO servicing_job_details values(6,2,300);
+INSERT INTO servicing_job_details values(6,5,180);
+INSERT INTO servicing_job_details values(6,10,1750);
+
+INSERT INTO servicing_job_details values(5,13,15500);
+INSERT INTO servicing_job_details values(5,21,1475);
+INSERT INTO servicing_job_details values(5,1,250);
+INSERT INTO servicing_job_details values(5,14,1135);
+
+INSERT INTO servicing_job_details values(4,4,450);
+INSERT INTO servicing_job_details values(4,3,200);
+INSERT INTO servicing_job_details values(4,22,17250);
+
+INSERT INTO servicing_job_details values(3,11,1350);
+INSERT INTO servicing_job_details values(3,10,1750);
+INSERT INTO servicing_job_details values(3,17,1280);
+
+INSERT INTO servicing_job_details values(2,1,250);
+
+INSERT INTO servicing_job_details values(1,24,400);
+INSERT INTO servicing_job_details values(1,1,250);
+
+select * from servicing_job_details;
+
+*************************************************************************************************************************
+
+join queries :
+
+select * from vehicle_details vd
+    -> inner join vehicle_inspection vi on vd.vehicle_id = vi.vehicle_id
+    -> inner join servicing_job_details sj on vi.vehicle_inspection_id = sj.vehicle_inspection_id
+    -> ;
+
+    -> ;
++------------+-------------+---------------+----------+------------------------+------------------+--------------------+---------------+-------------+-----------------------+----------+-------------+------------+-----------------+-----------+------------+-------------------------------+----------------------------------------------------------------------------------------------------------------------------------+-----------------------+------------+--------------+
+| vehicle_id | customer_id | company_name  | model    | chasis_no              | engine_no        | battery_no         | rto_reg_no    | vehicle_pic | vehicle_inspection_id | staff_id | customer_id | vehicle_id | inspection_date | milage_in | milage_out | inspection_status             | inspection_comment                                                                                                               | vehicle_inspection_id | service_id | service_cost |
++------------+-------------+---------------+----------+------------------------+------------------+--------------------+---------------+-------------+-----------------------+----------+-------------+------------+-----------------+-----------+------------+-------------------------------+----------------------------------------------------------------------------------------------------------------------------------+-----------------------+------------+--------------+
+|          1 |           1 | HONDA         | CITY     | ADHKASG142565GH58D14   | 14515GDETFST     | 146835465354ASD    | MH-14-EC-6226 | NULL        |                    10 |        1 |          10 |          1 | 2021-07-12      |    111202 |     111215 | Washing                       | Transfer to the washing department                                                                                               |                    10 |         23 |     55040.00 |
+|          1 |           1 | HONDA         | CITY     | ADHKASG142565GH58D14   | 14515GDETFST     | 146835465354ASD    | MH-14-EC-6226 | NULL        |                    10 |        1 |          10 |          1 | 2021-07-12      |    111202 |     111215 | Washing                       | Transfer to the washing department                                                                                               |                    10 |         22 |     17250.00 |
+|          1 |           1 | HONDA         | CITY     | ADHKASG142565GH58D14   | 14515GDETFST     | 146835465354ASD    | MH-14-EC-6226 | NULL        |                    10 |        1 |          10 |          1 | 2021-07-12      |    111202 |     111215 | Washing                       | Transfer to the washing department                                                                                               |                    10 |         19 |      8750.00 |
+|          1 |           1 | HONDA         | CITY     | ADHKASG142565GH58D14   | 14515GDETFST     | 146835465354ASD    | MH-14-EC-6226 | NULL        |                    10 |        1 |          10 |          1 | 2021-07-12      |    111202 |     111215 | Washing                       | Transfer to the washing department                                                                                               |                    10 |         20 |     12500.00 |
+|          1 |           1 | HONDA         | CITY     | ADHKASG142565GH58D14   | 14515GDETFST     | 146835465354ASD    | MH-14-EC-6226 | NULL        |                    10 |        1 |          10 |          1 | 2021-07-12      |    111202 |     111215 | Washing                       | Transfer to the washing department                                                                                               |                    10 |         13 |     15500.00 |
+|          1 |           1 | HONDA         | CITY     | ADHKASG142565GH58D14   | 14515GDETFST     | 146835465354ASD    | MH-14-EC-6226 | NULL        |                    10 |        1 |          10 |          1 | 2021-07-12      |    111202 |     111215 | Washing                       | Transfer to the washing department                                                                                               |                    10 |          6 |       195.00 |
+|          2 |           2 | HONDA         | AMAZE    | ADSHASD165463DSFG546   | 3513645SAD45     | 1463546SAD63468    | MH-10-EB-1478 | NULL        |                     9 |        1 |           9 |          2 | 2022-01-07      |      1239 |       1245 | Washing                       | All work is done now, and care is in Last stage of servicing                                                                     |                     9 |         13 |     15500.00 |
+|          2 |           2 | HONDA         | AMAZE    | ADSHASD165463DSFG546   | 3513645SAD45     | 1463546SAD63468    | MH-10-EB-1478 | NULL        |                     9 |        1 |           9 |          2 | 2022-01-07      |      1239 |       1245 | Washing                       | All work is done now, and care is in Last stage of servicing                                                                     |                     9 |         15 |     12250.00 |
+|          2 |           2 | HONDA         | AMAZE    | ADSHASD165463DSFG546   | 3513645SAD45     | 1463546SAD63468    | MH-10-EB-1478 | NULL        |                     9 |        1 |           9 |          2 | 2022-01-07      |      1239 |       1245 | Washing                       | All work is done now, and care is in Last stage of servicing                                                                     |                     9 |         12 |       260.00 |
+|          2 |           2 | HONDA         | AMAZE    | ADSHASD165463DSFG546   | 3513645SAD45     | 1463546SAD63468    | MH-10-EB-1478 | NULL        |                     9 |        1 |           9 |          2 | 2022-01-07      |      1239 |       1245 | Washing                       | All work is done now, and care is in Last stage of servicing                                                                     |                     9 |          8 |       550.00 |
+|          2 |           2 | HONDA         | AMAZE    | ADSHASD165463DSFG546   | 3513645SAD45     | 1463546SAD63468    | MH-10-EB-1478 | NULL        |                     9 |        1 |           9 |          2 | 2022-01-07      |      1239 |       1245 | Washing                       | All work is done now, and care is in Last stage of servicing                                                                     |                     9 |         23 |     55040.00 |
+|          3 |           3 | JEEP          | UNIVERSE | AAASDJHASD366ASD54     | 1ASD368543ASD    | 1ASDF86343SAD      | MH-AZ-09-1110 | NULL        |                     8 |        1 |           8 |          3 | 2018-01-01      |    231451 |     231465 | Denting and Painting          | Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust                      |                     8 |         17 |      1280.00 |
+|          3 |           3 | JEEP          | UNIVERSE | AAASDJHASD366ASD54     | 1ASD368543ASD    | 1ASDF86343SAD      | MH-AZ-09-1110 | NULL        |                     8 |        1 |           8 |          3 | 2018-01-01      |    231451 |     231465 | Denting and Painting          | Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust                      |                     8 |         18 |      4750.00 |
+|          3 |           3 | JEEP          | UNIVERSE | AAASDJHASD366ASD54     | 1ASD368543ASD    | 1ASDF86343SAD      | MH-AZ-09-1110 | NULL        |                     8 |        1 |           8 |          3 | 2018-01-01      |    231451 |     231465 | Denting and Painting          | Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust                      |                     8 |          6 |       195.00 |
+|          3 |           3 | JEEP          | UNIVERSE | AAASDJHASD366ASD54     | 1ASD368543ASD    | 1ASDF86343SAD      | MH-AZ-09-1110 | NULL        |                     8 |        1 |           8 |          3 | 2018-01-01      |    231451 |     231465 | Denting and Painting          | Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust                      |                     8 |          9 |       270.00 |
+|          3 |           3 | JEEP          | UNIVERSE | AAASDJHASD366ASD54     | 1ASD368543ASD    | 1ASDF86343SAD      | MH-AZ-09-1110 | NULL        |                     8 |        1 |           8 |          3 | 2018-01-01      |    231451 |     231465 | Denting and Painting          | Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust                      |                     8 |         11 |      1350.00 |
+|          4 |           4 | JEEP          | THAR     | ADHKASG142565GHAS43    | 14515GAS3D45TFST | 146835543543354ASD | MH-WE-01-2525 | NULL        |                     7 |        1 |           7 |          4 | 2021-04-09      |    141745 |     141765 | Denting and Painting          | 2 dents found and again paint will increase expense                                                                              |                     7 |         20 |     12500.00 |
+|          4 |           4 | JEEP          | THAR     | ADHKASG142565GHAS43    | 14515GAS3D45TFST | 146835543543354ASD | MH-WE-01-2525 | NULL        |                     7 |        1 |           7 |          4 | 2021-04-09      |    141745 |     141765 | Denting and Painting          | 2 dents found and again paint will increase expense                                                                              |                     7 |         21 |      1475.00 |
+|          4 |           4 | JEEP          | THAR     | ADHKASG142565GHAS43    | 14515GAS3D45TFST | 146835543543354ASD | MH-WE-01-2525 | NULL        |                     7 |        1 |           7 |          4 | 2021-04-09      |    141745 |     141765 | Denting and Painting          | 2 dents found and again paint will increase expense                                                                              |                     7 |         24 |       400.00 |
+|          4 |           4 | JEEP          | THAR     | ADHKASG142565GHAS43    | 14515GAS3D45TFST | 146835543543354ASD | MH-WE-01-2525 | NULL        |                     7 |        1 |           7 |          4 | 2021-04-09      |    141745 |     141765 | Denting and Painting          | 2 dents found and again paint will increase expense                                                                              |                     7 |         19 |      8750.00 |
+|          4 |           4 | JEEP          | THAR     | ADHKASG142565GHAS43    | 14515GAS3D45TFST | 146835543543354ASD | MH-WE-01-2525 | NULL        |                     7 |        1 |           7 |          4 | 2021-04-09      |    141745 |     141765 | Denting and Painting          | 2 dents found and again paint will increase expense                                                                              |                     7 |         16 |      1250.00 |
+|          5 |           5 | MG            | HECTOR   | ADHKAASD43AS5D558D14   | 145ASD343AAS35D  | 1468ASD5554ASDD    | MH-VC-04-1234 | NULL        |                     6 |        1 |           6 |          5 | 2018-08-14      |    748499 |     748512 | CarBody Cutting and Designing | Our team works on design When it done's, we will let you know!                                                                   |                     6 |          2 |       300.00 |
+|          5 |           5 | MG            | HECTOR   | ADHKAASD43AS5D558D14   | 145ASD343AAS35D  | 1468ASD5554ASDD    | MH-VC-04-1234 | NULL        |                     6 |        1 |           6 |          5 | 2018-08-14      |    748499 |     748512 | CarBody Cutting and Designing | Our team works on design When it done's, we will let you know!                                                                   |                     6 |          5 |       180.00 |
+|          5 |           5 | MG            | HECTOR   | ADHKAASD43AS5D558D14   | 145ASD343AAS35D  | 1468ASD5554ASDD    | MH-VC-04-1234 | NULL        |                     6 |        1 |           6 |          5 | 2018-08-14      |    748499 |     748512 | CarBody Cutting and Designing | Our team works on design When it done's, we will let you know!                                                                   |                     6 |         10 |      1750.00 |
+|          6 |           6 | MG            | CARNIVAL | ADSADF5475SDF65        | 145SADF3543SDF   | 1468354SDF574S5DD  | MH-JG-05-0505 | NULL        |                     5 |        1 |           5 |          6 | 2019-12-21      |    247819 |     247829 | CarBody Cutting and Designing | Sir, We all know its going to be expensive but , trust we have to cut the parts and refurbish them, Otherwise decision is yours! |                     5 |         13 |     15500.00 |
+|          6 |           6 | MG            | CARNIVAL | ADSADF5475SDF65        | 145SADF3543SDF   | 1468354SDF574S5DD  | MH-JG-05-0505 | NULL        |                     5 |        1 |           5 |          6 | 2019-12-21      |    247819 |     247829 | CarBody Cutting and Designing | Sir, We all know its going to be expensive but , trust we have to cut the parts and refurbish them, Otherwise decision is yours! |                     5 |         21 |      1475.00 |
+|          6 |           6 | MG            | CARNIVAL | ADSADF5475SDF65        | 145SADF3543SDF   | 1468354SDF574S5DD  | MH-JG-05-0505 | NULL        |                     5 |        1 |           5 |          6 | 2019-12-21      |    247819 |     247829 | CarBody Cutting and Designing | Sir, We all know its going to be expensive but , trust we have to cut the parts and refurbish them, Otherwise decision is yours! |                     5 |          1 |       250.00 |
+|          6 |           6 | MG            | CARNIVAL | ADSADF5475SDF65        | 145SADF3543SDF   | 1468354SDF574S5DD  | MH-JG-05-0505 | NULL        |                     5 |        1 |           5 |          6 | 2019-12-21      |    247819 |     247829 | CarBody Cutting and Designing | Sir, We all know its going to be expensive but , trust we have to cut the parts and refurbish them, Otherwise decision is yours! |                     5 |         14 |      1135.00 |
+|          7 |           7 | MARUTI-SUZUKI | 800      | ADHKSDF354SDF3514      | 14SADF4ASDF34    | 1468SDF434534SD    | MH-AB-04-0111 | NULL        |                     4 |        1 |           4 |          7 | 2020-07-16      |    278490 |     278499 | CarBody Cutting and Designing | You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing              |                     4 |          4 |       450.00 |
+|          7 |           7 | MARUTI-SUZUKI | 800      | ADHKSDF354SDF3514      | 14SADF4ASDF34    | 1468SDF434534SD    | MH-AB-04-0111 | NULL        |                     4 |        1 |           4 |          7 | 2020-07-16      |    278490 |     278499 | CarBody Cutting and Designing | You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing              |                     4 |          3 |       200.00 |
+|          7 |           7 | MARUTI-SUZUKI | 800      | ADHKSDF354SDF3514      | 14SADF4ASDF34    | 1468SDF434534SD    | MH-AB-04-0111 | NULL        |                     4 |        1 |           4 |          7 | 2020-07-16      |    278490 |     278499 | CarBody Cutting and Designing | You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing              |                     4 |         22 |     17250.00 |
+|          8 |           8 | MARUTI-SUZUKI | SX4      | ADHKAASDF65433GFH58D14 | 14ASDF53FDAS35F4 | 14683ASD44D354ASD  | MH-SD-03-1475 | NULL        |                     3 |        1 |           3 |          8 | 2020-08-31      |     45040 |      45057 | General Services              | Maintainance is in work, As per your requirement, our Team works on Doors and brackets                                           |                     3 |         11 |      1350.00 |
+|          8 |           8 | MARUTI-SUZUKI | SX4      | ADHKAASDF65433GFH58D14 | 14ASDF53FDAS35F4 | 14683ASD44D354ASD  | MH-SD-03-1475 | NULL        |                     3 |        1 |           3 |          8 | 2020-08-31      |     45040 |      45057 | General Services              | Maintainance is in work, As per your requirement, our Team works on Doors and brackets                                           |                     3 |         10 |      1750.00 |
+|          8 |           8 | MARUTI-SUZUKI | SX4      | ADHKAASDF65433GFH58D14 | 14ASDF53FDAS35F4 | 14683ASD44D354ASD  | MH-SD-03-1475 | NULL        |                     3 |        1 |           3 |          8 | 2020-08-31      |     45040 |      45057 | General Services              | Maintainance is in work, As per your requirement, our Team works on Doors and brackets                                           |                     3 |         17 |      1280.00 |
+|          9 |           9 | HYUNDAI       | CRETA    | ADHKAASD24FDS2F14      | 145ASDF5A45DSFST | 14683563S4D5FSD    | MH-AA-11-6666 | NULL        |                     2 |        1 |           2 |          9 | 2019-05-15      |     18947 |      18961 | General Services              | Your car is in good hands, Dont worry servicing is started with oil change and part cleaning                                     |                     2 |          1 |       250.00 |
+|         10 |          10 | TOYOTA        | PAJERO   | ADHKASG1SD345FAS3D336  | 145SDF4SDSSDFT   | 1SDSA3SD35F4ASD    | MH-AA-11-007  | NULL        |                     1 |        1 |           1 |         10 | 2018-01-01      |     14500 |      14580 | Re-Furbishing                 | Refurbishing takes time a lot cause rust is so deep in panel and other connecting areas                                          |                     1 |         24 |       400.00 |
+|         10 |          10 | TOYOTA        | PAJERO   | ADHKASG1SD345FAS3D336  | 145SDF4SDSSDFT   | 1SDSA3SD35F4ASD    | MH-AA-11-007  | NULL        |                     1 |        1 |           1 |         10 | 2018-01-01      |     14500 |      14580 | Re-Furbishing                 | Refurbishing takes time a lot cause rust is so deep in panel and other connecting areas                                          |                     1 |          1 |       250.00 |
++------------+-------------+---------------+----------+------------------------+------------------+--------------------+---------------+-------------+-----------------------+----------+-------------+------------+-----------------+-----------+------------+-------------------------------+----------------------------------------------------------------------------------------------------------------------------------+-----------------------+------------+--------------+
+37 rows in set (0.01 sec)
+
+
+
+select * from vehicle_details vd
+    -> inner join vehicle_inspection vi on vd.vehicle_id = vi.vehicle_id
+    -> inner join servicing_job_details sj on vi.vehicle_inspection_id = sj.vehicle_inspection_id
+    -> limit 1;
+
++------------+-------------+--------------+--------+-----------------------+----------------+-----------------+--------------+-------------+-----------------------+----------+-------------+------------+-----------------+-----------+------------+-------------------+-----------------------------------------------------------------------------------------+-----------------------+------------+--------------+
+| vehicle_id | customer_id | company_name | model  | chasis_no             | engine_no      | battery_no      | rto_reg_no   | vehicle_pic | vehicle_inspection_id | staff_id | customer_id | vehicle_id | inspection_date | milage_in | milage_out | inspection_status | inspection_comment                                                                      | vehicle_inspection_id | service_id | service_cost |
++------------+-------------+--------------+--------+-----------------------+----------------+-----------------+--------------+-------------+-----------------------+----------+-------------+------------+-----------------+-----------+------------+-------------------+-----------------------------------------------------------------------------------------+-----------------------+------------+--------------+
+|         10 |          10 | TOYOTA       | PAJERO | ADHKASG1SD345FAS3D336 | 145SDF4SDSSDFT | 1SDSA3SD35F4ASD | MH-AA-11-007 | NULL        |                     1 |        1 |           1 |         10 | 2018-01-01      |     14500 |      14580 | Re-Furbishing     | Refurbishing takes time a lot cause rust is so deep in panel and other connecting areas |                     1 |          1 |       250.00 |
++------------+-------------+--------------+--------+-----------------------+----------------+-----------------+--------------+-------------+-----------------------+----------+-------------+------------+-----------------+-----------+------------+-------------------+-----------------------------------------------------------------------------------------+-----------------------+------------+--------------+
+1 row in set (0.01 sec)
+
+select * from customer_details cd inner join address ad on cd.customer_id = ad.customer_id limit 1,1;
++-------------+--------+------------+-----------+------------------+----------------------------------+------------+-------------------+--------+---------+-------------+------------+-------+----------------------------+-------------+-------------+
+| customer_id | add_id | first_name | last_name | email            | password                         | mobile_no  | undertaken_status | add_id | country | state       | district   | city  | area                       | postal_code | customer_id |
++-------------+--------+------------+-----------+------------------+----------------------------------+------------+-------------------+--------+---------+-------------+------------+-------+----------------------------+-------------+-------------+
+|           2 |      2 | Mahesh     | kale      | mahesh@gmail.com | 098f6bcd4621d373cade4e832627b4f6 | 9325455958 |              NULL |      2 | India   | Maharashtra | Aurangabad | Nagar | Kalanagar, ABC road, Nagar |      410411 |           2 |
++-------------+--------+------------+-----------+------------------+----------------------------------+------------+-------------------+--------+---------+-------------+------------+-------+----------------------------+-------------+-------------+
+1 row in set (0.00 sec)
+
+select * from customer_details cd inner join address ad on cd.customer_id = ad.customer_id;
++-------------+--------+------------+-------------+---------------------+----------------------------------+------------+-------------------+--------+---------+-------------+------------+--------------+--------------------------------------------------+-------------+-------------+
+| customer_id | add_id | first_name | last_name   | email               | password                         | mobile_no  | undertaken_status | add_id | country | state       | district   | city         | area                                             | postal_code | customer_id |
++-------------+--------+------------+-------------+---------------------+----------------------------------+------------+-------------------+--------+---------+-------------+------------+--------------+--------------------------------------------------+-------------+-------------+
+|           1 |      1 | Mangesh    | Mohite      | mangesh@gmail.com   | 098f6bcd4621d373cade4e832627b4f6 | 9456485958 |              NULL |      1 | India   | Maharashtra | Sangli     | Sangli       | Kalanagar, Bypass Road,Flat No. 01               |      416416 |           1 |
+|           2 |      2 | Mahesh     | kale        | mahesh@gmail.com    | 098f6bcd4621d373cade4e832627b4f6 | 9325455958 |              NULL |      2 | India   | Maharashtra | Aurangabad | Nagar        | Kalanagar, ABC road, Nagar                       |      410411 |           2 |
+|           3 |      3 | Sangram    | Mane        | sangram@gmail.com   | 098f6bcd4621d373cade4e832627b4f6 | 9333564859 |              NULL |      3 | India   | Maharashtra | Sangli     | Mhaisal      | Mhaisal-Vijapur road                             |      416415 |           3 |
+|           4 |      4 | Sakshi     | Sangame     | sakshi@gmail.com    | 098f6bcd4621d373cade4e832627b4f6 | 7384885958 |              NULL |      4 | India   | Maharashtra | Kolhapur   | Jaysingpur   | Khwaja Basti, Kolhapur Road, Kolhapur            |      411411 |           4 |
+|           5 |      5 | Narayan    | Suryavanshi | narayan@gmail.com   | 098f6bcd4621d373cade4e832627b4f6 | 9451458599 |              NULL |      5 | India   | Maharashtra | Kolhapur   | Hatkanangale | Old Police Station, Kolhapur Road, Kolhapur      |      411409 |           5 |
+|           6 |      6 | Maldiv     | Kukade      | maldiv@gmail.com    | 098f6bcd4621d373cade4e832627b4f6 | 9358568558 |              NULL |      6 | India   | Karnatak    | Vijapur    | Aalmatti     | S. P. Patil School,Vikas Nagar, Vijapur          |      425410 |           6 |
+|           7 |      7 | Narendra   | Sonawane    | narendra@gmail.com  | 098f6bcd4621d373cade4e832627b4f6 | 7200500266 |              NULL |      7 | India   | Maharashtra | Kolhapur   | Kagal        | Karnatak-Kolhapur Border, NH-4 Highway, Kolhapur |      411407 |           7 |
+|           8 |      8 | Vyanktesh  | Donage      | vyanktesh@gmail.com | 098f6bcd4621d373cade4e832627b4f6 | 9456425958 |              NULL |      8 | India   | Maharashtra | Sangli     | Islampur     | peth Naka, Peth-kolhapur Road, Kolhapur          |      411416 |           8 |
+|           9 |      9 | Lata       | Bhosale     | lata@gmail.com      | 098f6bcd4621d373cade4e832627b4f6 | 9578484800 |              NULL |      9 | India   | Maharashtra | Karad      | karad        | Sunbeam College road, Karad                      |      411411 |           9 |
+|          10 |     10 | Shivraj    | Mangale     | Shivraj@gmail.com   | 098f6bcd4621d373cade4e832627b4f6 | 9545303872 |              NULL |     10 | India   | Maharashtra | Satara     | Phaltan      | Army Campus area, Gandhi chauk, Phaltan          |      408413 |          10 |
++-------------+--------+------------+-------------+---------------------+----------------------------------+------------+-------------------+--------+---------+-------------+------------+--------------+--------------------------------------------------+-------------+-------------+
+10 rows in set (0.01 sec)

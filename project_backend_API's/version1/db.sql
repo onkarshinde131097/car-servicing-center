@@ -11,7 +11,7 @@ model varchar(100),
 chasis_no varchar(100),
 engine_no varchar(100),
 battery_no varchar(100),
-rto_reg_no int(100),
+rto_reg_no varchar(100),
 vehicle_pic VARCHAR(512),
 CONSTRAINT vehicle_unique UNIQUE(chasis_no, engine_no)
 );
@@ -40,7 +40,6 @@ CREATE TABLE customer_details
 (
 customer_id integer primary key auto_increment,
 add_id integer,
-worker_id integer,
 first_name varchar(100),
 last_name varchar(100),
 email varchar(100),
