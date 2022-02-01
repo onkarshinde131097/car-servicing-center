@@ -101,16 +101,16 @@ SELECT * FROM vehicle_details;
 
 ******************* Vehicle_inspection ****************************
 
-INSERT INTO vehicle_inspection values(default,1,1,10,'2018/01/01',14500,14580,"Re-Furbishing","Refurbishing takes time a lot cause rust is so deep in panel and other connecting areas");
-INSERT INTO vehicle_inspection values(default,1,2,9,'2019/05/15',18947,18961,"General Services","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning");
-INSERT INTO vehicle_inspection values(default,1,3,8,'2020/08/31',45040,45057,"General Services","Maintainance is in work, As per your requirement, our Team works on Doors and brackets");
-INSERT INTO vehicle_inspection values(default,1,4,7,'2020/07/16',278490,278499,"CarBody Cutting and Designing","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing");
-INSERT INTO vehicle_inspection values(default,1,5,6,'2019/12/21',247819,247829,"CarBody Cutting and Designing","Sir, We all know its going to be expensive but , trust we have to cut the parts and refurbish them, Otherwise decision is yours!");
-INSERT INTO vehicle_inspection values(default,1,6,5,'2018/08/14',748499,748512,"CarBody Cutting and Designing","Our team works on design When it done's, we will let you know!");
-INSERT INTO vehicle_inspection values(default,1,7,4,'2021/04/09',141745,141765,"Denting and Painting","2 dents found and again paint will increase expense");
-INSERT INTO vehicle_inspection values(default,1,8,3,'2018/01/01',231451,231465,"Denting and Painting","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust");
-INSERT INTO vehicle_inspection values(default,1,9,2,'2022/01/07',001239,001245,"Washing","All work is done now, and care is in Last stage of servicing");
-INSERT INTO vehicle_inspection values(default,1,10,1,'2021/07/12',111202,111215,"Washing","Transfer to the washing department");
+INSERT INTO vehicle_inspection values(default,6,1,10,'2018/01/01',14500,14580,"Re-Furbishing","Refurbishing takes time a lot cause rust is so deep in panel and other connecting areas");
+INSERT INTO vehicle_inspection values(default,7,2,9,'2019/05/15',18947,18961,"General Services","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning");
+INSERT INTO vehicle_inspection values(default,8,3,8,'2020/08/31',45040,45057,"General Services","Maintainance is in work, As per your requirement, our Team works on Doors and brackets");
+INSERT INTO vehicle_inspection values(default,9,4,7,'2020/07/16',278490,278499,"CarBody Cutting and Designing","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing");
+INSERT INTO vehicle_inspection values(default,10,5,6,'2019/12/21',247819,247829,"CarBody Cutting and Designing","Sir, We all know its going to be expensive but , trust we have to cut the parts and refurbish them, Otherwise decision is yours!");
+INSERT INTO vehicle_inspection values(default,6,6,5,'2018/08/14',748499,748512,"CarBody Cutting and Designing","Our team works on design When it done's, we will let you know!");
+INSERT INTO vehicle_inspection values(default,7,7,4,'2021/04/09',141745,141765,"Denting and Painting","2 dents found and again paint will increase expense");
+INSERT INTO vehicle_inspection values(default,8,8,3,'2018/01/01',231451,231465,"Denting and Painting","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust");
+INSERT INTO vehicle_inspection values(default,9,9,2,'2022/01/07',001239,001245,"Washing","All work is done now, and care is in Last stage of servicing");
+INSERT INTO vehicle_inspection values(default,10,10,1,'2021/07/12',111202,111215,"Washing","Transfer to the washing department");
 
 SELECT * FROM vehicle_inspection;
 

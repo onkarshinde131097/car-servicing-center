@@ -1,11 +1,10 @@
 import React from 'react'
 import { useNavigate } from 'react-router'
-import Navbar from '../../component/Navbar/navbar';
-import Accordion from './../../component/accordion';
-import Cards from '../../component/cards/cards';
+import Accordion from './../../../component/accordion';
+import Cards from '../../../component/cards/cards';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { Container,Row,Col } from 'react-bootstrap'
-import SideNavbar from '../../component/Navbar/sideNavbar';
+import SideNavbar from '../../../component/Navbar/sideNavbar';
 import './index.css'
 
 const Home = () => {
@@ -26,7 +25,6 @@ const Home = () => {
   return (
     <div className='home'>
       <Container>
-      <Navbar />
       {/* <DropdownButton
       variant="btn btn-primary"
       title="project-dropdown"
@@ -40,7 +38,7 @@ const Home = () => {
       <Dropdown.Item onClick={logoutUser} href="#">Log-out</Dropdown.Item>
       </DropdownButton> */}
         <Row md={12}>
-          <Col xxl={2}><div><SideNavbar /></div></Col>
+          <Col xs={2}><div><SideNavbar /></div></Col>
           <Col xs={10}>
           <Row md={12}>
           <Col xs={12}><Accordion /></Col>

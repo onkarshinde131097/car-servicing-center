@@ -4,8 +4,7 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import axios from 'axios'
 import { useNavigate } from 'react-router'
-import { URL } from '../../config'
-import Navbar from './../../component/Navbar/navbar';
+import { URL } from '../../../config'
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 const Signup = () => {
@@ -66,9 +65,7 @@ const Signup = () => {
 
   return (
     <div>
-      <Navbar />
       <h1>Signup</h1>
-
       <div className="row">
         <div className="col"></div>
         <div className="col">

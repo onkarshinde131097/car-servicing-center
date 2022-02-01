@@ -1,10 +1,10 @@
 const express = require('express')
 const cors = require('cors')
-const adminRouter=require('./routes/administartion_panel/admin')
+const adminRouter=require('./routes/administartion_panel/admin/admin')
 const vehicleRouter = require('./routes/vehicle services/vehicle')
 const addressRouter=require('./routes/address/address')
 const customerRouter = require('./routes/customer/customer')
-const workerRouter = require('./routes/administartion_panel/worker')
+const workerRouter = require('./routes/administartion_panel/worker/worker')
 const departmentRouter = require('./routes/department/department')
 const app = express()
 

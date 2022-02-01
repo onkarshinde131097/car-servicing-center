@@ -5,9 +5,7 @@ import './index.css'
 import { toast } from 'react-toastify'
 import axios from 'axios'
 import { useNavigate } from 'react-router'
-import { URL } from '../../config'
-import Navbar from './../../component/Navbar/navbar';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import { URL } from '../../../config'
 
 const Signin = () => {
   const [email, setEmail] = useState('')
@@ -16,7 +14,7 @@ const Signin = () => {
   const navigate = useNavigate()
 
   const signinUser = () => {
-    if (email.length === 0) {
+    if(email.length === 0) {
       toast.warning('please enter email')
     } else if (password.length === 0) {
       toast.warning('please enter password')
@@ -27,21 +25,21 @@ const Signin = () => {
       }
 
       // url to make signin api call
-      const url = `${URL}/customer/`
+      const url = `${URL}/customer/customer`
 
       // make api call using axios
-      axios.post(url, body).then((response) => {
+      axios.post(url,body).then((response) => {
         // get the server result
         const result = response.data
         console.log(result)
-        if (result['status'] === 'success') {
+        if (result['status'] == 'success') {
           toast.success('Welcome to the application')
 
           // get the data sent by server
-          const { customer_id, first_name, last_name } = result['data']
+          const { staff_id, first_name, last_name } = result['data']
 
           // persist the logged in user's information for future use
-          sessionStorage['id'] = customer_id
+          sessionStorage['staff_id'] = staff_id
           sessionStorage['first_name'] = first_name
           sessionStorage['last_name'] = last_name
 
@@ -56,9 +54,7 @@ const Signin = () => {
 
   return (
     <div>
-      <Navbar />
-      <h1>Signin</h1>
-
+      <h1 className="title">Signin</h1>
       <div className="row">
         <div className="col"></div>
         <div className="col">

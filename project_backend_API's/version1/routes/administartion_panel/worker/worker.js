@@ -1,8 +1,8 @@
 const { request, response } = require('express')
 const express = require('express')
 const { route } = require('express/lib/application')
-const db = require('../../db')
-const utils = require('../../util')
+const db = require('../../../db')
+const utils = require('../../../util')
 const cryptojs = require('crypto-js')
 const router = express.Router()
 
