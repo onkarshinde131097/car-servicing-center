@@ -21,8 +21,8 @@ function cards() {
     <ListGroupItem>Vestibulum at eros</ListGroupItem>
   </ListGroup>
   <Card.Body>
-    <Card.Link href="#" className='btn btn-primary'>Card Link</Card.Link>
-    <Card.Link href="#" className='btn btn-primary'>Another Link</Card.Link>
+    <Card.Link href="#" className='btn btn-primary'>{Service.service_name}</Card.Link>
+    <Card.Link href="#" className='btn btn-primary'>{Service.service_price}</Card.Link>
   </Card.Body>
 </Card>
   </div>;
