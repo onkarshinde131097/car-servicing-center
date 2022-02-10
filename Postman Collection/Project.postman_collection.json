@@ -9,58 +9,263 @@
 			"name": "ADMINISTRATOR",
 			"item": [
 				{
-					"name": "add admin",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"first_name\" : \"onkar\",\r\n    \"last_name\" : \"shinde\", \r\n    \"email\" : \"onkar@gmail.com\", \r\n    \"password\" : \"56505\",\r\n    \"mobile_no\" : \"9579493957\",\r\n    \"role\" : \"admin\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
+					"name": "registration",
+					"item": [
+						{
+							"name": "add admin",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\" : \"onkar\",\r\n    \"last_name\" : \"shinde\", \r\n    \"email\" : \"onkar@gmail.com\", \r\n    \"password\" : \"56505\",\r\n    \"mobile_no\" : \"9579493957\",\r\n    \"role\" : \"admin\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/admin/add",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"add"
+									]
 								}
-							}
+							},
+							"response": []
 						},
-						"url": {
-							"raw": "{{URL}}/admin/add",
-							"host": [
-								"{{URL}}"
-							],
-							"path": [
-								"admin",
-								"add"
-							]
+						{
+							"name": "Add Worker",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\" : \"onkar\",\r\n    \"last_name\" : \"shinde\", \r\n    \"email\" : \"onkar@gmail.com\", \r\n    \"password\" : \"56505\",\r\n    \"mobile_no\" : \"9579493957\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/worker/addWorker",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"worker",
+										"addWorker"
+									]
+								}
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				},
 				{
-					"name": "Add Worker",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"first_name\" : \"onkar\",\r\n    \"last_name\" : \"shinde\", \r\n    \"email\" : \"onkar@gmail.com\", \r\n    \"password\" : \"56505\",\r\n    \"mobile_no\" : \"9579493957\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
+					"name": "Authirization",
+					"item": [
+						{
+							"name": "payment",
+							"item": [
+								{
+									"name": "get payment history",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{URL}}/admin/payment?chasis_no=ADHKASG142565GH58D14",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"payment"
+											],
+											"query": [
+												{
+													"key": "chasis_no",
+													"value": "ADHKASG142565GH58D14"
+												}
+											]
+										}
+									},
+									"response": []
 								}
-							}
+							]
 						},
-						"url": {
-							"raw": "{{URL}}/worker/addWorker",
-							"host": [
-								"{{URL}}"
-							],
-							"path": [
-								"worker",
-								"addWorker"
+						{
+							"name": "search",
+							"item": [
+								{
+									"name": "master search",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{URL}}/admin/master?chasis_no=ADHKASG142565GH58D14&service_name=set",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"master"
+											],
+											"query": [
+												{
+													"key": "chasis_no",
+													"value": "ADHKASG142565GH58D14"
+												},
+												{
+													"key": "service_name",
+													"value": "set"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "master search",
+											"originalRequest": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{URL}}/admin/master?chasis_no=ADHKASG142565GH58D14&service_name=GearBox Set",
+													"host": [
+														"{{URL}}"
+													],
+													"path": [
+														"admin",
+														"master"
+													],
+													"query": [
+														{
+															"key": "chasis_no",
+															"value": "ADHKASG142565GH58D14"
+														},
+														{
+															"key": "service_name",
+															"value": "GearBox Set"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "X-Powered-By",
+													"value": "Express"
+												},
+												{
+													"key": "Access-Control-Allow-Origin",
+													"value": "*"
+												},
+												{
+													"key": "Content-Type",
+													"value": "application/json; charset=utf-8"
+												},
+												{
+													"key": "Content-Length",
+													"value": "417"
+												},
+												{
+													"key": "ETag",
+													"value": "W/\"1a1-3YMYDIaHNfWEpq0hGUdV4OM+QRM\""
+												},
+												{
+													"key": "Date",
+													"value": "Fri, 04 Feb 2022 04:39:49 GMT"
+												},
+												{
+													"key": "Connection",
+													"value": "keep-alive"
+												},
+												{
+													"key": "Keep-Alive",
+													"value": "timeout=5"
+												}
+											],
+											"cookie": [],
+											"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"Staff_id\": 10,\n            \"First_name\": \"Manisha\",\n            \"Last_name\": \"Bhosale\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 10,\n            \"first_name\": \"Shivraj\",\n            \"last_name\": \"Mangale\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2021-07-11T18:30:00.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 23,\n            \"service_name\": \"GearBox Set\",\n            \"service_cost\": 55040\n        }\n    ]\n}"
+										},
+										{
+											"name": "master search",
+											"originalRequest": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{URL}}/admin/master?chasis_no=ADHKASG142565GH58D14&service_name=set",
+													"host": [
+														"{{URL}}"
+													],
+													"path": [
+														"admin",
+														"master"
+													],
+													"query": [
+														{
+															"key": "chasis_no",
+															"value": "ADHKASG142565GH58D14"
+														},
+														{
+															"key": "service_name",
+															"value": "set"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "X-Powered-By",
+													"value": "Express"
+												},
+												{
+													"key": "Access-Control-Allow-Origin",
+													"value": "*"
+												},
+												{
+													"key": "Content-Type",
+													"value": "application/json; charset=utf-8"
+												},
+												{
+													"key": "Content-Length",
+													"value": "804"
+												},
+												{
+													"key": "ETag",
+													"value": "W/\"324-Nshr9wmawLRxKRf8fuye38spG7s\""
+												},
+												{
+													"key": "Date",
+													"value": "Fri, 04 Feb 2022 04:42:28 GMT"
+												},
+												{
+													"key": "Connection",
+													"value": "keep-alive"
+												},
+												{
+													"key": "Keep-Alive",
+													"value": "timeout=5"
+												}
+											],
+											"cookie": [],
+											"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"Staff_id\": 10,\n            \"First_name\": \"Manisha\",\n            \"Last_name\": \"Bhosale\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 10,\n            \"first_name\": \"Shivraj\",\n            \"last_name\": \"Mangale\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2021-07-11T18:30:00.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 23,\n            \"service_name\": \"GearBox Set\",\n            \"service_cost\": 55040\n        },\n        {\n            \"Staff_id\": 10,\n            \"First_name\": \"Manisha\",\n            \"Last_name\": \"Bhosale\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 10,\n            \"first_name\": \"Shivraj\",\n            \"last_name\": \"Mangale\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2021-07-11T18:30:00.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 22,\n            \"service_name\": \"Clutch Set\",\n            \"service_cost\": 17250\n        }\n    ]\n}"
+										}
+									]
+								}
 							]
 						}
-					},
-					"response": []
+					]
 				}
 			]
 		},
@@ -156,7 +361,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"email\" : \"onkar@gmail.com\",\r\n    \"password\" : \"56505\"\r\n}",
+							"raw": "{\r\n    \"email\" : \"test\",\r\n    \"password\" : \"test\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -164,12 +369,13 @@
 							}
 						},
 						"url": {
-							"raw": "{{URL}}/",
+							"raw": "{{URL}}/customer/customer",
 							"host": [
 								"{{URL}}"
 							],
 							"path": [
-								""
+								"customer",
+								"customer"
 							]
 						}
 					},
@@ -181,107 +387,129 @@
 			"name": "VEHICLE SERVICE",
 			"item": [
 				{
-					"name": "Add Vehicle",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"company_name\" : \"Honda\", \r\n    \"model\" : \"Hornet 160R\", \r\n    \"chasis_no\" : \"ABC853956VGYU\", \r\n    \"engine_no\" : \"DHTUED89664RT67\", \r\n    \"battery_no\" : \"DFJAKE9859840WJDFASJAL30\", \r\n    \"rto_reg_no\" : 202022\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
+					"name": "registartion",
+					"item": [
+						{
+							"name": "Add Vehicle",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"company_name\" : \"Honda\", \r\n    \"model\" : \"Hornet 160R\", \r\n    \"chasis_no\" : \"ABC853956VGYU\", \r\n    \"engine_no\" : \"DHTUED89664RT67\", \r\n    \"battery_no\" : \"DFJAKE9859840WJDFASJAL30\", \r\n    \"rto_reg_no\" : 202022\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/add_vehicle/1",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"add_vehicle",
+										"1"
+									]
 								}
-							}
-						},
-						"url": {
-							"raw": "{{URL}}/vehicle/add_vehicle/1",
-							"host": [
-								"{{URL}}"
-							],
-							"path": [
-								"vehicle",
-								"add_vehicle",
-								"1"
-							]
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				},
 				{
-					"name": "vehicle inspection",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"customer_id\" : \"1\", \r\n    \"vehicle_id\" : \"1\", \r\n    \"inspection_date\" : \"2021/12/12\", \r\n    \"milage_in\" : 1111, \r\n    \"milage_out\" : 1211, \r\n    \"inspection_status\" : \"Washing\", \r\n    \"inspection_comment\" : \"vehicle is hammered a lot and showing that it requires too much service.\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
+					"name": "Inspection and Work_Status",
+					"item": [
+						{
+							"name": "vehicle inspection",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"customer_id\" : \"1\", \r\n    \"vehicle_id\" : \"1\", \r\n    \"inspection_date\" : \"2021/12/12\", \r\n    \"milage_in\" : 1111, \r\n    \"milage_out\" : 1211, \r\n    \"inspection_status\" : \"Washing\", \r\n    \"inspection_comment\" : \"vehicle is hammered a lot and showing that it requires too much service.\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/inspection/2",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"inspection",
+										"2"
+									]
 								}
-							}
+							},
+							"response": []
 						},
-						"url": {
-							"raw": "{{URL}}/vehicle/inspection/2",
-							"host": [
-								"{{URL}}"
-							],
-							"path": [
-								"vehicle",
-								"inspection",
-								"2"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "check vehicle status by customer_id",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{URL}}/vehicle/vehicleStatus/1",
-							"host": [
-								"{{URL}}"
-							],
-							"path": [
-								"vehicle",
-								"vehicleStatus",
-								"1"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "update Vehicle Status by worker or admin",
-					"request": {
-						"method": "PUT",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"inspection_status\" : \"body shop\",\r\n    \"inspection_comment\" : \"Body works takes few houres to complete the work, Body is in good condition\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
+						{
+							"name": "check vehicle status by customer_id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/vehicleStatus/1",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"vehicleStatus",
+										"1"
+									]
 								}
-							}
+							},
+							"response": []
 						},
-						"url": {
-							"raw": "{{URL}}/vehicle/update-VehicleStatus/1",
-							"host": [
-								"{{URL}}"
-							],
-							"path": [
-								"vehicle",
-								"update-VehicleStatus",
-								"1"
-							]
+						{
+							"name": "update Vehicle Status by worker or admin",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"inspection_status\" : \"body shop\",\r\n    \"inspection_comment\" : \"Body works takes few houres to complete the work, Body is in good condition\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/update-VehicleStatus/1",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"update-VehicleStatus",
+										"1"
+									]
+								}
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				}
 			]
 		},

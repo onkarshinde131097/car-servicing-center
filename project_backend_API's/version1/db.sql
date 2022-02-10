@@ -25,8 +25,8 @@ CREATE TABLE vehicle_inspection
     inspection_date date,
     milage_in integer,
     milage_out integer,
-    inspection_status varchar(200),
-    inspection_comment varchar(200)
+    inspection_status varchar(200), -- pull out and add in service table
+    inspection_comment varchar(200) -- pull out and add in service table
 );
 
 CREATE TABLE Servicing_Job_Details

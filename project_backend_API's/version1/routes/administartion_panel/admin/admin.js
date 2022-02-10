@@ -125,7 +125,7 @@ router.get('/master', (request, response) => {
       INNER JOIN service_details sd 
       on sd.service_id = sj.service_id
       where
-      ${where}
+      vd.chasis_no = "ADHKASG142565GH58D14"
       `
   // console.log(statement);
   const connection = db.openConnection()
@@ -171,29 +171,7 @@ router.get('/payment', (request, response) => {
   // sd.service_name,
 
   const statement = `
-      SELECT
-      cd.customer_id,
-      cd.first_name,
-      cd.last_name,
-      vd.company_name,
-      vd.model,
-      vd.chasis_no,
-      vd.rto_reg_no,
-      sum(sj.service_cost)
-      FROM administrator ad 
-      INNER JOIN vehicle_inspection vi
-      on ad.staff_id = vi.staff_id
-      INNER JOIN vehicle_details vd
-      on vd.vehicle_id = vi.vehicle_id
-      INNER JOIN dept_details dd 
-      on ad.dept_id = dd.dept_id
-      INNER JOIN customer_details cd
-      on cd.customer_id = vi.customer_id
-      INNER JOIN servicing_job_details sj 
-      on vi.vehicle_inspection_id = sj.vehicle_inspection_id
-      INNER JOIN service_details sd 
-      on sd.service_id = sj.service_id
-      where ${where}
+      
       `
   // console.log(statement);
   const connection = db.openConnection()

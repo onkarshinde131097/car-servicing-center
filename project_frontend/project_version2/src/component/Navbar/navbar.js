@@ -1,22 +1,33 @@
 import React from 'react';
 import { Navbar, NavDropdown, Nav, Container, Form, FormControl, Button } from 'react-bootstrap'
-import SideNavbar from './sideNavbar';
+
+const styles = {
+  
+  heading1 : {
+    fontFamily: 'Dancing Script',
+    fontSize : '2em',
+  },
+
+  heading2 : {
+    fontFamily: 'Tourney',
+  },
+}
 
 function navbar() {
   return <div>
-    <SideNavbar />
     <Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
     <Container>
-    <Navbar.Brand href="/home">VEHICLE SERVICING</Navbar.Brand>
+    <Navbar.Brand href="/home" style={styles.heading1}>Vehicle Servicing</Navbar.Brand>
     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
     <Navbar.Collapse id="responsive-navbar-nav">
         <Nav className="me-auto">
-        <NavDropdown title="Dropdown" id="collasible-nav-dropdown">
-            <NavDropdown.Item href="#action/3.1">HOME</NavDropdown.Item>
-            <NavDropdown.Item href="#action/3.2">PROFILE</NavDropdown.Item>
+        <NavDropdown title="ADMIN PANEL" id="collasible-nav-dropdown">
+            <NavDropdown.Item href="/home">HOME</NavDropdown.Item>
+            <NavDropdown.Item href="/admin">Admin Page</NavDropdown.Item>
             <NavDropdown.Item href="#action/3.3">WORK_DETAILS</NavDropdown.Item>
             <NavDropdown.Item href="#action/3.4">PAYMENT_STATUS</NavDropdown.Item>
             <NavDropdown.Item href="#action/3.5">MIS</NavDropdown.Item>
+            <NavDropdown.Item href="#action/3.6">1</NavDropdown.Item>
             <NavDropdown.Divider />
             <NavDropdown.Item href="#action/3.6">logout</NavDropdown.Item>
         </NavDropdown>

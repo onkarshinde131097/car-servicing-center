@@ -6,7 +6,10 @@ import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Navbar from './component/Navbar/navbar'
 import Home from './Pages/Home/index'
+import AdminHomePage from './Pages/Admin/adminHomePage'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import CollapsibleTable from './Assets/table/tableFormat'
+
 
 function App() {
   return (
@@ -17,6 +20,7 @@ function App() {
           <Route path="/signin" element={<Signin />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/home" element={<Home />} />
+          <Route path="/admin" element={<AdminHomePage />} />
         </Routes>
       </BrowserRouter>
       <ToastContainer theme="colored" />
