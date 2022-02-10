@@ -1,0 +1,21 @@
+#wholepage{
+    /* background-image: linear-gradient(180deg, rgb(0, 0, 0), rgb(133, 125, 125)); */
+    padding-bottom: -100px;
+    background-image: url("https://images.pexels.com/photos/7210062/pexels-photo-7210062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940");
+}
+
+#fontcolor{
+    color: aliceblue;
+    font-family: 'Dancing Script', cursive;
+}
+
+#fontcolorH1{
+    color: aliceblue;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-weight: bold;
+}
+
+#link{
+    color: blue;
+}

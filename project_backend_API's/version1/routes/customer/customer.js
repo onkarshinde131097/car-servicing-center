@@ -21,7 +21,6 @@ undertaken_status boolean
 */
 
 //customer sign_up
-
 router.post('/add_customer',(request, response) => {
     const { first_name, last_name, email, password, mobile_no } = request.body
     const crypto_password = cryptojs.MD5(password)
@@ -39,41 +38,8 @@ router.post('/add_customer',(request, response) => {
         response.send(utils.createResult(error, result))
     })
 })
-// router.post('/add_customer', (request, response) => {
-//     // async function is needed to use await inside it
-//     const signUp = async () => {
-//     const {first_name, last_name, email, password, mobile_no,country, state, district, city, area, postal_code} = request.body
-//     const crypto_password = cryptojs.MD5(password)
-//     const connection = await db.openConnection2()
-
-//     const statement = `
-//     INSERT INTO 
-//     customer_details (first_name, last_name, email, password, mobile_no)
-//     VALUES
-//     ('${first_name}', '${last_name}', '${email}', '${crypto_password}', '${mobile_no}')
-//     `
-
-//     const [customers] = await connection.query(statement)
-
-//         const [address] = await connection.query(
-//             `
-//             INSERT INTO address
-//             (country, state, district, city,area,postal_code)
-//             VALUES 
-//             ('${country}', '${state}', '${district}', '${city}','${area}',${postal_code})
-//             `
-//         )
-
-//         customers['address'] = address
-    
-//         connection.end()
-//         response.send(utils.createResult(null, address))
-//     }
-//     signUp()
-// })
 
 //customer sign_in
-
 router.post('/customer',(request, response) => {
     const { email, password } = request.body
     const crypto_password = cryptojs.MD5(password)

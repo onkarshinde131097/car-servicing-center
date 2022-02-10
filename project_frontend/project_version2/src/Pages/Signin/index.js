@@ -5,6 +5,7 @@ import { toast } from 'react-toastify'
 import axios from 'axios'
 import { useNavigate } from 'react-router'
 import { URL } from '../../config'
+import './index.css'
 
 const Signin = () => {
   const [email, setEmail] = useState('')
@@ -52,14 +53,14 @@ const Signin = () => {
   }
 
   return (
-    <div>
-      <h1 className="title">Signin</h1>
+    <div id='wholepage'>
+      <h1 id='fontcolorH1'>Signin</h1>
       <div className="row">
         <div className="col"></div>
         <div className="col">
           <div className="form">
             <div className="mb-3">
-              <label htmlFor="" className="label-control">
+              <label htmlFor="" className="label-control" id='fontcolor'>
                 Email address
               </label>
               <input
@@ -72,7 +73,7 @@ const Signin = () => {
             </div>
 
             <div className="mb-3">
-              <label htmlFor="" className="label-control">
+              <label htmlFor="" className="label-control"  id='fontcolor'>
                 Password
               </label>
               <input
@@ -88,7 +89,7 @@ const Signin = () => {
               <div>
                 No account yet? <Link to="/signup">Signup here</Link>
               </div>
-              <button onClick={signinUser} className="btn btn-primary">
+              <button onClick={signinUser} className="btn btn-primary"  id='fontcolor'>
                 Signin
               </button>
             </div>

@@ -24,13 +24,14 @@ const router = express.Router()
 // inspection_date date,
 // milage_in integer,
 // milage_out integer,
-// inspection_status varchar(200),
-// inspection_comment varchar(200)
+
 
 //************* SERVICING_JOB_DETAILS *****************
 // vehicle_inspection_id integer,
 // service_id integer,
 // service_cost float(10,2)
+// inspection_status varchar(200),
+// inspection_comment varchar(200)
 
 //REGISTRATION OF VEHICLE BY CUSTOMER
 

@@ -8,8 +8,7 @@ import Navbar from './component/Navbar/navbar'
 import Home from './Pages/Home/index'
 import AdminHomePage from './Pages/Admin/adminHomePage'
 import 'bootstrap/dist/css/bootstrap.min.css';
-import CollapsibleTable from './Assets/table/tableFormat'
-
+import MasterTable from './Pages/Admin/masterTable'
 
 function App() {
   return (
@@ -21,6 +20,7 @@ function App() {
           <Route path="/signup" element={<Signup />} />
           <Route path="/home" element={<Home />} />
           <Route path="/admin" element={<AdminHomePage />} />
+          <Route path="/admin/mastertable" element={<MasterTable />} />
         </Routes>
       </BrowserRouter>
       <ToastContainer theme="colored" />

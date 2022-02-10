@@ -6,6 +6,7 @@ import axios from 'axios'
 import { useNavigate } from 'react-router'
 import { URL } from '../../config'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import './index.css'
 
 const Signup = () => {
   const [first_name, setFirst_name] = useState('')
@@ -64,14 +65,14 @@ const Signup = () => {
   }
 
   return (
-    <div>
-      <h1>Signup</h1>
+    <div id='wholepage'>
+      <h1 id='fontcolorH1'>Signup</h1>
       <div className="row">
         <div className="col"></div>
         <div className="col">
           <div className="form">
             <div className="mb-3">
-              <label htmlFor="" className="label-control">
+              <label htmlFor="" className="label-control"  id='fontcolor'>
                 First Name
               </label>
               <input
@@ -84,7 +85,7 @@ const Signup = () => {
             </div>
 
             <div className="mb-3">
-              <label htmlFor="" className="label-control">
+              <label htmlFor="" className="label-control"  id='fontcolor'>
                 Last Name
               </label>
               <input
@@ -97,7 +98,7 @@ const Signup = () => {
             </div>
 
             <div className="mb-3">
-              <label htmlFor="" className="label-control">
+              <label htmlFor="" className="label-control"  id='fontcolor'>
                 Mobile No.
               </label>
               <input
@@ -110,7 +111,7 @@ const Signup = () => {
             </div>
 
             <div className="mb-3">
-              <label htmlFor="" className="label-control">
+              <label htmlFor="" className="label-control"  id='fontcolor'>
                 Email Address
               </label>
               <input
@@ -123,7 +124,7 @@ const Signup = () => {
             </div>
 
             <div className="mb-3">
-              <label htmlFor="" className="label-control">
+              <label htmlFor="" className="label-control"  id='fontcolor'>
                 Password
               </label>
               <input
@@ -136,7 +137,7 @@ const Signup = () => {
             </div>
 
             <div className="mb-3">
-              <label htmlFor="" className="label-control">
+              <label htmlFor="" className="label-control"  id='fontcolor'>
                 Confirm Password
               </label>
               <input
@@ -149,10 +150,10 @@ const Signup = () => {
             </div>
 
             <div className="mb-3">
-              <div>
-                Already have an account? <Link to="/signin">Signin here.</Link>
+              <div  id='fontcolor'>
+                Already have an account? <Link to="/signin"><span id='link'>Signin here</span></Link>
               </div>
-              <button onClick={signupUser} className="btn btn-primary">
+              <button onClick={signupUser} className="btn btn-primary"  id='fontcolor'>
                 Signup
               </button>
             </div>

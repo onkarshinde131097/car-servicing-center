@@ -21,13 +21,13 @@ role varchar(50)
 
 // ADMIN SIGNUP
 router.post('/add', (request, response) => {
-  const { first_name, last_name, email, password,mobile_no,role } = request.body
+  const { first_name, last_name, email, password,mobile_no } = request.body
 
   const statement = `
   insert into
   administrator(first_name, last_name, email, password,mobile_no,role )
   values 
-  ('${first_name}', '${last_name}', '${email}', '${password}','${mobile_no}','Admin')
+  ('${first_name}', '${last_name}', '${email}', '${password}','${mobile_no}', 'Admin')
   `
   
   const connection = db.openConnection()
@@ -124,8 +124,6 @@ router.get('/master', (request, response) => {
       on vi.vehicle_inspection_id = sj.vehicle_inspection_id
       INNER JOIN service_details sd 
       on sd.service_id = sj.service_id
-      where
-      vd.chasis_no = "ADHKASG142565GH58D14"
       `
   // console.log(statement);
   const connection = db.openConnection()
@@ -135,50 +133,5 @@ router.get('/master', (request, response) => {
   })
 })
 
-
-// PAYMENT PAGE
-router.get('/payment', (request, response) => {
-  const { chasis_no,service_name,customer_id,staff_id,model,company_name } = request.query
-
-  const conditions = []
-
-  if (chasis_no) {
-    conditions.push(` chasis_no like '%${chasis_no}%' `)
-  }
-
-  if (service_name) {
-    conditions.push(` service_name like '%${service_name}%' `)
-  }
-
-  if (customer_id) {
-    conditions.push(` customer_id = ${customer_id} `)
-  }
-
-  if (model) {
-    conditions.push(` model like '%${model}%' `)
-  }
-
-  if (company_name) {
-    conditions.push(` company_name like '%${company_name}%' `)
-  }
-
-  let where = ''
-  if (conditions.length > 0) {
-    where = ` ${conditions.join(' and ')} `
-  }
-
-  // sj.service_id,
-  // sd.service_name,
-
-  const statement = `
-      
-      `
-  // console.log(statement);
-  const connection = db.openConnection()
-  connection.query(statement, (error, blogs) => {
-    connection.end()
-    response.send(utils.createResult(error, blogs))
-  })
-})
 
 module.exports=router
