@@ -6,7 +6,30 @@ const addressRouter=require('./routes/address/address')
 const customerRouter = require('./routes/customer/customer')
 const workerRouter = require('./routes/administartion_panel/worker/worker')
 const departmentRouter = require('./routes/department/department')
+const multer = require('multer')
+
 const app = express()
+
+const fileStaorageEngine = multer.diskStorage({
+    destination : (req, file, cb) =>{
+        cb(null, './routes/images')
+    },
+    filename : (req,file,cb) =>{
+        cb(null, Date.now() + "--" + file.originalname)
+    },
+})
+
+const upload = multer({ storage : fileStaorageEngine})
+
+app.post("/single" ,upload.single("image"),(req,resp)=>{
+    console.log(req.file)
+    resp.send("file uploaded")
+})
+
+app.post("/multiple",upload.array("images", 4),(req,resp)=>{
+    console.log(req.files)
+    resp.send("Multiple selected file uploaded successfully")
+})
 
 // enable CORS (Cross Origin Resource Sharing)
 // needed for client to call the apis from different url

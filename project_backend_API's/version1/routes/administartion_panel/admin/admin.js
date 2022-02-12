@@ -124,6 +124,8 @@ router.get('/master', (request, response) => {
       on vi.vehicle_inspection_id = sj.vehicle_inspection_id
       INNER JOIN service_details sd 
       on sd.service_id = sj.service_id
+      where
+      ${where}
       `
   // console.log(statement);
   const connection = db.openConnection()

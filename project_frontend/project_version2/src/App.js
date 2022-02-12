@@ -14,7 +14,9 @@ function App() {
   return (
     <div className="container">
       <BrowserRouter>
+      <div className='backgroundImage'>
       <Navbar />
+      </div>
         <Routes>
           <Route path="/signin" element={<Signin />} />
           <Route path="/signup" element={<Signup />} />

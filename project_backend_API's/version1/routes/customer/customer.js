@@ -46,7 +46,15 @@ router.post('/customer',(request, response) => {
     const connection = db.openConnection()
 
     const statement = 
-    `select customer_id, first_name, last_name, email, password, mobile_no from customer_details where email = '${email}' and password = '${crypto_password}'`
+    `
+    select 
+    customer_id, first_name, last_name, email, password, mobile_no 
+    from customer_details 
+    where 
+    email = '${email}' 
+    and 
+    password = '${crypto_password}'
+    `
     
     connection.query(statement, (error, users) => {
         
@@ -63,5 +71,7 @@ router.post('/customer',(request, response) => {
         }
     })
 })
+
+
 
 module.exports=router

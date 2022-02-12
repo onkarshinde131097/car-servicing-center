@@ -2,7 +2,8 @@ import React from 'react';
 import { Carousel,Button } from 'react-bootstrap'
 
 function carousel() {
-  return <div>
+  return <div id='curousel#Home'>
+      <br />
       <Carousel>
         <Carousel.Item interval={2000}>
             <img
@@ -21,7 +22,7 @@ function carousel() {
             <img
             className="d-block w-100"
             // Pickup
-            src="https://images.pexels.com/photos/943930/pexels-photo-943930.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+            src="https://images.pexels.com/photos/8985456/pexels-photo-8985456.jpeg?auto=compress&cs=tinysrgb&dpr=3&h=750&w=1260"
             alt="Second slide"
             />
             <Carousel.Caption>
@@ -43,7 +44,7 @@ function carousel() {
         <Carousel.Item interval={2000}>
             <img
             className="d-block w-100"
-            src="https://images.pexels.com/photos/6026083/pexels-photo-6026083.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+            src="https://images.pexels.com/photos/6873079/pexels-photo-6873079.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
             alt="Third slide"
             />
             <Carousel.Caption>

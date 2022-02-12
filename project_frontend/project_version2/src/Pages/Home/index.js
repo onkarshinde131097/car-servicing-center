@@ -3,7 +3,7 @@ import Carousel from '../../component/carousel/home/carousel';
 import Tabs from '../../component/Tabs/tabs';
 
 function Home() {
-  return <div className="justify-content-md-center" id='first'>
+  return <div>
     <Carousel />
     <br />
     <pre>

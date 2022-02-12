@@ -1,0 +1,7 @@
+.backgroundImage{
+    background-image: url("./images/car.jpg");
+    background-size: contain;
+    background: repeat;
+    width: 200wh;
+    height: 100vh;
+}

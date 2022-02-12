@@ -13,7 +13,7 @@ CREATE TABLE vehicle_details
     battery_no varchar(100),
     rto_reg_no varchar(100),
     vehicle_pic VARCHAR(512),
-    CONSTRAINT vehicle_unique UNIQUE(chasis_no, engine_no)
+    CONSTRAINT vehicle_unique UNIQUE(chasis_no, engine_no) --ADD COLUMN VEHICLE DOCUMENTS
 );
 
 CREATE TABLE vehicle_inspection
@@ -45,7 +45,7 @@ CREATE TABLE customer_details
     email varchar(100),
     password varchar(1024),
     mobile_no varchar(20),
-    undertaken_status boolean
+    undertaken_status boolean -- ADD COLUMN PROFILE PICTURE
 );
 
 CREATE TABLE administrator(
@@ -87,40 +87,10 @@ CREATE TABLE service_details
     service_cost float(10,2)
 );
 
--- CREATE TABLE worker_details
--- (
--- worker_id integer primary key auto_increment,
--- add_id integer,
--- dept_id integer,
--- profile_photo varchar(512),
--- first_name varchar(100),
--- last_name varchar(100),
--- email varchar(100),
--- password varchar(1024),
--- mobile_no varchar(20),
--- documents varchar(512)
--- );
+CREATE TABLE pick_up_details
+(
+    vehicle_id integer,
+    pick_up_add_id integer,
+    drop_add_id integer
+);
 
--- CREATE TABLE vehicle_details
--- (
--- vehicle_id INT(100) primary key auto_increment,
--- customer_id integer,
--- service_id integer,
--- dept_id integer,
--- company_name varchar(100),
--- model varchar(100),
--- milage_in int(100),
--- milage_out int(100),
--- chasis_no varchar(512) unique,
--- engine_no varchar(512),
--- battery_no varchar(512),
--- rto_reg_no int(100),
--- inspection_date DATE,
--- vehicle_pic VARCHAR(512),
--- inspection_status VARCHAR(100),
--- inspection_comment varchar(1024)
--- );
-
--- Vehicle services : vehicle_service_id ,cust_id, vehicle_ID, date, milage_in, milage_out, inspection_status, inspection_comment
-
--- Servicing_Job_Details : vehicle_service_id, job_id (service_id) [washing, alignment, ...], cost
