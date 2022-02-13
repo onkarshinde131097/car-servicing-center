@@ -1,7 +1,7 @@
 *************** Address Table ******************
 
-INSERT INTO address values(default,"India","Maharashtra","Sangli","Sangli","Kalanagar, Bypass Road,Flat No. 01",416416,1);
-INSERT INTO address values(default,"India","Maharashtra","Aurangabad","Nagar","Kalanagar, ABC road, Nagar",410411,2);
+INSERT INTO address values(default,"India","Maharashtra","Sangli","Sangli","Kalanagar, Bypass Road",301,416416,default,2);
+INSERT INTO address values(default,"India","Maharashtra","Aurangabad","Nagar","Kalanagar, ABC road, Nagar",410411,2,null);
 INSERT INTO address values(default,"India","Maharashtra","Sangli","Mhaisal","Mhaisal-Vijapur road",416415,3);
 INSERT INTO address values(default,"India","Maharashtra","Kolhapur","Jaysingpur","Khwaja Basti, Kolhapur Road, Kolhapur",411411,4);
 INSERT INTO address values(default,"India","Maharashtra","Kolhapur","Hatkanangale","Old Police Station, Kolhapur Road, Kolhapur",411409,5);
@@ -15,8 +15,8 @@ select * from address;
 
 ******************* Administrator ****************************
 
-INSERT INTO administrator values(default,1,10,null,"Onkar","Shinde","onkar@gmail.com","098f6bcd4621d373cade4e832627b4f6","9579493957",null,"Admin");
-INSERT INTO administrator values(default,2,20,null,"Karan","Mohitakar","karan@gmail.com","098f6bcd4621d373cade4e832627b4f6","9498551214",null,"Admin");
+INSERT INTO administrator values(default,1,10,null,"Onkar","Shinde","onkar@gmail.com","098f6bcd4621d373cade4e832627b4f6","9579493957",null,"Admin",default);
+INSERT INTO administrator values(default,2,20,null,"Karan","Mohitakar","karan@gmail.com","098f6bcd4621d373cade4e832627b4f6","9498551214",null,"Worker",default);
 INSERT INTO administrator values(default,3,30,null,"Nilesh","Pansare","nilesh@gmail.com","098f6bcd4621d373cade4e832627b4f6","9794215234",null,"Admin");
 INSERT INTO administrator values(default,4,40,null,"Manasi","56466","manasi@gmail.com","098f6bcd4621d373cade4e832627b4f6","9966221455",null,"Admin");
 INSERT INTO administrator values(default,5,50,null,"Swara","Shinde","swara@gmail.com","098f6bcd4621d373cade4e832627b4f6","7845754542",null,"Admin");

@@ -77,7 +77,11 @@ CREATE TABLE address
     area varchar(100),
     house_no int(50),
     postal_code int(10),
-    CONSTRAINT address_unique UNIQUE (country, state, district, city, area, postal_code)
+    customer_id integer default null,
+    staff_id integer default null,
+    CONSTRAINT address_unique UNIQUE (country, state, district, city, area, postal_code, house_no, customer_id, staff_id),
+    foreign key (customer_id) references customer_details(customer_id),
+    foreign key (staff_id) references administrator(staff_id)
 );
 
 CREATE TABLE dept_details
@@ -99,13 +103,18 @@ CREATE TABLE pick_up_details
     vehicle_id integer,
     pick_up_add_id integer,
     drop_add_id integer,
-    createdTimestamp timestamp default CURRENT_TIMESTAMP
+    pick_up_status varchar(50), -- modified
+    drop_status varchar(50), -- modified
+    pick_up_date date, -- modified
+    dropTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
 CREATE TABLE inquiry_details
 (
     inquiry_id integer primary key auto_increment,
-    person_name varchar(100),
+    customer_id integer, -- modified
+    first_name varchar(50),
+    last_name varchar(50), -- modified
     inquiry_data varchar(1024),
     organisational_comment varchar(1024), 
     createdTimestamp timestamp default CURRENT_TIMESTAMP

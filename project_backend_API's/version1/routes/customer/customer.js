@@ -5,22 +5,7 @@ const cryptojs = require('crypto-js')
 
 const router = express.Router()
 
-/* 
-CREATE TABLE customer_details
-(
-customer_id integer primary key auto_increment,
-add_id integer,
-worker_id integer ,
-first_name varchar(100),
-last_name varchar(100),
-email varchar(100),
-password varchar(1024),
-mobile_no varchar(20),
-undertaken_status boolean
-);
-*/
-
-//customer sign_up
+//customer sign_up with validation
 router.post('/add_customer',(request, response) => {
     const { first_name, last_name, email, password, mobile_no } = request.body
     const crypto_password = cryptojs.MD5(password)
@@ -39,7 +24,7 @@ router.post('/add_customer',(request, response) => {
     })
 })
 
-//customer sign_in
+//customer sign_in with validation
 router.post('/customer',(request, response) => {
     const { email, password } = request.body
     const crypto_password = cryptojs.MD5(password)
@@ -55,7 +40,7 @@ router.post('/customer',(request, response) => {
     and 
     password = '${crypto_password}'
     `
-    
+
     connection.query(statement, (error, users) => {
         
         connection.end()
@@ -72,6 +57,76 @@ router.post('/customer',(request, response) => {
     })
 })
 
+//customer update details with validation
+router.put('/C_updatedetails/:customer_id',(request, response) => {
+  const { customer_id,first_name,last_name,mobile_no,email } = request.body
 
+  const connection = db.openConnection()
+  
+  const emailstatement = 
+  `
+  select * from customer_details where email = '${email}'
+  `
+  if(emailstatement == null)
+  {
+    const statement = 
+    `
+    update
+    customer_details
+    set
+    first_name = '${first_name}',
+    last_name = '${last_name}',
+    email = '${email}',
+    mobile_no = '${mobile_no}'
+    where
+    customer_id = ${customer_id}
+    `
 
+    connection.query(statement, (error, users) => {
+      connection.end()
+      response.send(utils.createResult(error,result))
+    })
+  }
+  else
+  {
+    response.send("This email address is already exist, Sorry Data fail to update")
+  }
+})
+
+//customer update password with validation 
+router.put('/C_updatepassword/:customer_id',(request, response) => {
+  const { customer_id,password } = request.body
+  const crypto_password = cryptojs.MD5(password)
+  const connection = db.openConnection()
+  
+  const oldPassword = 
+  `
+  select password from customer_details where password = '${crypto_password}'
+  `
+  if(oldPassword != crypto_password)
+  {
+    const statement = 
+    `
+    update
+    customer_details
+    set
+    password = '${crypto_password}'
+    where
+    customer_id = ${customer_id}
+    `
+    connection.query(statement, (error, users) => {
+      connection.end()
+      response.send(utils.createResult(error,result))
+    })
+  }
+  else
+  {
+    response.send("You are entering Old password again, please enter passowrd different than Old password")
+  }
+})
+
+//
+router.put('/C_updatepassword/:customer_id',(request, response) => {
+
+})
 module.exports=router

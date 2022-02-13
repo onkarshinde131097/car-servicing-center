@@ -4,40 +4,10 @@ const utils = require('../../util')
 
 const router = express.Router()
 
-//************* VEHICLE DETAILS *****************
-// vehicle_id INT(100) primary key auto_increment,
-// customer_id integer,
-// company_name varchar(100),
-// model varchar(100),
-// chasis_no varchar(100),
-// engine_no varchar(100),
-// battery_no varchar(100),
-// rto_reg_no int(100),
-// vehicle_pic VARCHAR(512),
-// CONSTRAINT vehicle_unique UNIQUE(chasis_no, engine_no)
-
-//************* VEHICLE_INSPECTION *****************
-// vehicle_inspection_id integer primary key auto_increment,
-// staff_id integer,
-// customer_id integer,
-// vehicle_id integer,
-// inspection_date date,
-// milage_in integer,
-// milage_out integer,
-
-
-//************* SERVICING_JOB_DETAILS *****************
-// vehicle_inspection_id integer,
-// service_id integer,
-// service_cost float(10,2)
-// inspection_status varchar(200),
-// inspection_comment varchar(200)
-
 //REGISTRATION OF VEHICLE BY CUSTOMER
-
-router.post('/add_Vehicle/:customer_id', (request, response) => {
-    const {customer_id} = request.params
-    const { company_name, model, chasis_no, engine_no, battery_no, rto_reg_no } = request.body
+router.post('/C_add_Vehicle', (request, response) => {
+  
+    const { customer_id,company_name, model, chasis_no, engine_no, battery_no, rto_reg_no } = request.body
 
     const statement = `
     INSERT INTO vehicle_details (company_name, model, chasis_no, engine_no, battery_no, rto_reg_no, customer_id)
@@ -51,8 +21,64 @@ router.post('/add_Vehicle/:customer_id', (request, response) => {
     })    
 })
 
-//VEHICLE INSPECTION BY WORKER
+// update vehicle details ( chasis_no required for operation)
+router.put("/C_update_vehicledetails",(request, response) => {
+    const { customer_id,chasis_no,company_name,model,engine_no,battery_no,rto_reg_no } = request.body
+    const connection = db.openConnection()
 
+    const statement =
+    `
+    update
+    vehicle_details
+    set
+    company_name = '${company_name}',
+    model = '${model}',
+    engine_no = '${engine_no}',
+    battery_no = '${battery_no}',
+    rto_reg_no = '${rto_reg_no}'
+    where
+    customer_id = ${customer_id}
+    and
+    chasis_no = '${chasis_no}'
+    `
+
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
+    })
+})
+
+// insert customer_requirements and vehicle_id in vehicle inspection
+router.post("/C_insert_inspectionrequirements",(response,request) => {
+    const { chasis_no, cust_req } = request.body
+
+    const connection = db.openConnection()
+
+    let V_Id = 
+    `select vehicle_id from vehicle_details where chasis_no = '${chasis_no}'` 
+    
+    if(V_Id != null)
+    {
+        const statement = 
+        `
+        insert into
+        vehicle_inspection(vehicle_id,cust_req)
+        values
+        (${vehicle_id},'${cust_req}')
+        `
+
+        connection.query(statement,(error,result) => {
+            connection.end()
+            response.send(utils.createResult(error,result))
+        })
+    }
+    else
+    {
+        response.send("Please check your entered chasis no, And try again...!!")
+    }
+})
+
+//VEHICLE INSPECTION BY WORKER
 router.post('/inspection/:staff_id', (request, response) => {
     const {staff_id} = request.params
     const { customer_id, vehicle_id, inspection_date, milage_in, milage_out, inspection_status,inspection_comment } = request.body
@@ -73,7 +99,6 @@ router.post('/inspection/:staff_id', (request, response) => {
 })
 
 //DETAILS OF INSPECTION VEHICLE
-
 router.get('/vehicleStatus/:customer_id',(request,response) => {
     const { customer_id } = request.params
 
@@ -96,7 +121,6 @@ router.get('/vehicleStatus/:customer_id',(request,response) => {
 })
 
 //UPDATE VEHICLE_INSPECTION_STATUS, VEHICLE_INSPECTION-COMMENT BY ADMIN OR WORKER
-
 router.put('/update-VehicleStatus/:vehicle_id',(request,response) => {
     const { vehicle_id } = request.params
     const { inspection_status, inspection_comment } = request.body
