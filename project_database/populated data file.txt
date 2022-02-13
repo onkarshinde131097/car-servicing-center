@@ -46,12 +46,12 @@ select * from customer_details;
 
 ******************* Dept_details ****************************
 
-INSERT INTO dept_details values(10,"Car Pick-up");
-INSERT INTO dept_details values(20,"General Services");
-INSERT INTO dept_details values(30,"CarBody Cutting and Designing");
-INSERT INTO dept_details values(40,"Denting and Painting");
-INSERT INTO dept_details values(50,"Washing");
-INSERT INTO dept_details values(60,"Re-Furbishing");
+INSERT INTO dept_details values(10,"Car Pick-up",default);
+INSERT INTO dept_details values(20,"General Services",default);
+INSERT INTO dept_details values(30,"CarBody Cutting and Designing",default);
+INSERT INTO dept_details values(40,"Denting and Painting",default);
+INSERT INTO dept_details values(50,"Washing",default);
+INSERT INTO dept_details values(60,"Re-Furbishing",default);
 
 select * from dept_details;
 
@@ -86,83 +86,92 @@ select * from service_details;
 
 ******************* Vehicle_details ****************************
 
-INSERT INTO vehicle_details values(default,1,"HONDA","CITY","ADHKASG142565GH58D14","14515GDETFST","146835465354ASD","MH-14-EC-6226",null);
-INSERT INTO vehicle_details values(default,2,"HONDA","AMAZE","ADSHASD165463DSFG546","3513645SAD45","1463546SAD63468","MH-10-EB-1478",null);
-INSERT INTO vehicle_details values(default,3,"JEEP","UNIVERSE","AAASDJHASD366ASD54","1ASD368543ASD","1ASDF86343SAD","MH-AZ-09-1110",null);
-INSERT INTO vehicle_details values(default,4,"JEEP","THAR","ADHKASG142565GHAS43","14515GAS3D45TFST","146835543543354ASD","MH-WE-01-2525",null);
-INSERT INTO vehicle_details values(default,5,"MG","HECTOR","ADHKAASD43AS5D558D14","145ASD343AAS35D","1468ASD5554ASDD","MH-VC-04-1234",null);
-INSERT INTO vehicle_details values(default,6,"MG","CARNIVAL","ADSADF5475SDF65","145SADF3543SDF","1468354SDF574S5DD","MH-JG-05-0505",null);
-INSERT INTO vehicle_details values(default,7,"MARUTI-SUZUKI","800","ADHKSDF354SDF3514","14SADF4ASDF34","1468SDF434534SD","MH-AB-04-0111",null);
-INSERT INTO vehicle_details values(default,8,"MARUTI-SUZUKI","SX4","ADHKAASDF65433GFH58D14","14ASDF53FDAS35F4","14683ASD44D354ASD","MH-SD-03-1475",null);
-INSERT INTO vehicle_details values(default,9,"HYUNDAI","CRETA","ADHKAASD24FDS2F14","145ASDF5A45DSFST","14683563S4D5FSD","MH-AA-11-6666",null);
-INSERT INTO vehicle_details values(default,10,"TOYOTA","PAJERO","ADHKASG1SD345FAS3D336","145SDF4SDSSDFT","1SDSA3SD35F4ASD","MH-AA-11-007",null);
+INSERT INTO vehicle_details values(default,1,"HONDA","CITY","ADHKASG142565GH58D14","14515GDETFST","146835465354ASD","MH-14-EC-6226",null,default);
+INSERT INTO vehicle_details values(default,2,"HONDA","AMAZE","ADSHASD165463DSFG546","3513645SAD45","1463546SAD63468","MH-10-EB-1478",null,default);
+INSERT INTO vehicle_details values(default,3,"JEEP","UNIVERSE","AAASDJHASD366ASD54","1ASD368543ASD","1ASDF86343SAD","MH-AZ-09-1110",null,default);
+INSERT INTO vehicle_details values(default,4,"JEEP","THAR","ADHKASG142565GHAS43","14515GAS3D45TFST","146835543543354ASD","MH-WE-01-2525",null,default);
+INSERT INTO vehicle_details values(default,5,"MG","HECTOR","ADHKAASD43AS5D558D14","145ASD343AAS35D","1468ASD5554ASDD","MH-VC-04-1234",null,default);
+INSERT INTO vehicle_details values(default,6,"MG","CARNIVAL","ADSADF5475SDF65","145SADF3543SDF","1468354SDF574S5DD","MH-JG-05-0505",null,default);
+INSERT INTO vehicle_details values(default,7,"MARUTI-SUZUKI","800","ADHKSDF354SDF3514","14SADF4ASDF34","1468SDF434534SD","MH-AB-04-0111",null,default);
+INSERT INTO vehicle_details values(default,8,"MARUTI-SUZUKI","SX4","ADHKAASDF65433GFH58D14","14ASDF53FDAS35F4","14683ASD44D354ASD","MH-SD-03-1475",null,default);
+INSERT INTO vehicle_details values(default,9,"HYUNDAI","CRETA","ADHKAASD24FDS2F14","145ASDF5A45DSFST","14683563S4D5FSD","MH-AA-11-6666",null,default);
+INSERT INTO vehicle_details values(default,10,"TOYOTA","PAJERO","ADHKASG1SD345FAS3D336","145SDF4SDSSDFT","1SDSA3SD35F4ASD","MH-AA-11-007",null,default);
 
 SELECT * FROM vehicle_details;
 
 ******************* Vehicle_inspection ****************************
 
-INSERT INTO vehicle_inspection values(default,6,1,10,'2018/01/01',14500,14580,"Re-Furbishing","Refurbishing takes time a lot cause rust is so deep in panel and other connecting areas");
-INSERT INTO vehicle_inspection values(default,7,2,9,'2019/05/15',18947,18961,"General Services","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning");
-INSERT INTO vehicle_inspection values(default,8,3,8,'2020/08/31',45040,45057,"General Services","Maintainance is in work, As per your requirement, our Team works on Doors and brackets");
-INSERT INTO vehicle_inspection values(default,9,4,7,'2020/07/16',278490,278499,"CarBody Cutting and Designing","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing");
-INSERT INTO vehicle_inspection values(default,10,5,6,'2019/12/21',247819,247829,"CarBody Cutting and Designing","Sir, We all know its going to be expensive but , trust we have to cut the parts and refurbish them, Otherwise decision is yours!");
-INSERT INTO vehicle_inspection values(default,6,6,5,'2018/08/14',748499,748512,"CarBody Cutting and Designing","Our team works on design When it done's, we will let you know!");
-INSERT INTO vehicle_inspection values(default,7,7,4,'2021/04/09',141745,141765,"Denting and Painting","2 dents found and again paint will increase expense");
-INSERT INTO vehicle_inspection values(default,8,8,3,'2018/01/01',231451,231465,"Denting and Painting","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust");
-INSERT INTO vehicle_inspection values(default,9,9,2,'2022/01/07',001239,001245,"Washing","All work is done now, and care is in Last stage of servicing");
-INSERT INTO vehicle_inspection values(default,10,10,1,'2021/07/12',111202,111215,"Washing","Transfer to the washing department");
+INSERT INTO vehicle_inspection values(default,1,1,"Due to last day incident, Fork lamps and some of front vehicle part is damaged too",'2018/01/01',14500,14580);
+
+INSERT INTO vehicle_inspection values(default,5,2,"Vehicle creates some noise and also having problem with carburator, Request you please check if we can improve milage?",'2019/05/15',18947,18961);
+
+INSERT INTO vehicle_inspection values(default,3,3,"SIr, please check the outer shape and give me some modification designs",'2020/08/31',45040,45057);
+
+INSERT INTO vehicle_inspection values(default,4,4,"full vehicle inspection",'2020/07/16',278490,278499);
+
+INSERT INTO vehicle_inspection values(default,2,5,"I claim insurence And Want to change gearBox and clutch set, Please note give me estimation of all cost",'2019/12/21',247819,247829);
+
+INSERT INTO vehicle_inspection values(default,5,6,"I have one old ford model - T i want furbish my car and want some new shine interface for my car, Also do some inspection because As i mentioned it was legacy car, Just tell me which services required how much cost it is?",'2018/08/14',748499,748512);
+
+INSERT INTO vehicle_inspection values(default,3,7,"My new car requires some routine check up I want my car back as soon as possible, I have new wheels my car related to this I required your service...",'2021/04/09',141745,141765);
+
+INSERT INTO vehicle_inspection values(default,6,8,"",'2018/01/01',231451,231465);
+
+INSERT INTO vehicle_inspection values(default,6,9,"",'2022/01/07',001239,001245);
+
+INSERT INTO vehicle_inspection values(default,1,10,"",'2021/07/12',111202,111215);
 
 SELECT * FROM vehicle_inspection;
 
 
 ******************* Servicing_Job_Details ****************************
 
-INSERT INTO servicing_job_details values(10,23,55040);
-INSERT INTO servicing_job_details values(10,22,17250);
-INSERT INTO servicing_job_details values(10,19,8750);
-INSERT INTO servicing_job_details values(10,20,12500);
-INSERT INTO servicing_job_details values(10,13,15500);
-INSERT INTO servicing_job_details values(10,6,195);
+INSERT INTO servicing_job_details values(10,23,5,"Re-Furbishing","Refurbishing takes time a lot cause rust is so deep in panel and other connecting areas",default);
+INSERT INTO servicing_job_details values(10,22,4,"General Services","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+INSERT INTO servicing_job_details values(10,19,4,"Washing","All work is done now, and care is in Last stage of servicing",default);
+INSERT INTO servicing_job_details values(10,20,3,"Denting and Painting","2 dents found and again paint will increase expense",default);
+INSERT INTO servicing_job_details values(10,13,1,"Denting and Painting","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust",default);
+INSERT INTO servicing_job_details values(10,6,1,"CarBody Cutting and Designing","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing",default);
 
-INSERT INTO servicing_job_details values(9,13,15500);
-INSERT INTO servicing_job_details values(9,15,12250);
-INSERT INTO servicing_job_details values(9,12,260);
-INSERT INTO servicing_job_details values(9,8,550.00);
-INSERT INTO servicing_job_details values(9,23,55040);
+INSERT INTO servicing_job_details values(9,13,1,"General Services","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+INSERT INTO servicing_job_details values(9,15,5,"Denting and Painting","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust",default);
+INSERT INTO servicing_job_details values(9,12,4,"Maintanence","Transfer to the washing department",default);
+INSERT INTO servicing_job_details values(9,8,4,"Washing","All work is done now, and care is in Last stage of servicing",default);
+INSERT INTO servicing_job_details values(9,23,1,"Re-Furbishing","Refurbishing takes time a lot cause rust is so deep in panel and other connecting areas",default);
 
-INSERT INTO servicing_job_details values(8,17,1280);
-INSERT INTO servicing_job_details values(8,18,4750);
-INSERT INTO servicing_job_details values(8,6,195);
-INSERT INTO servicing_job_details values(8,9,270);
-INSERT INTO servicing_job_details values(8,11,1350);
+INSERT INTO servicing_job_details values(8,17,3,"CarBody Cutting and Designing","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing",default);
+INSERT INTO servicing_job_details values(8,18,3,"Denting and Painting","2 dents found and again paint will increase expense",default);
+INSERT INTO servicing_job_details values(8,6,2,"General Services","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+INSERT INTO servicing_job_details values(8,9,2,"Washing","Transfer to the washing department",default);
+INSERT INTO servicing_job_details values(8,11,5,"CarBody Cutting and Designing","Our team works on design When it done's, we will let you know!",default);
 
-INSERT INTO servicing_job_details values(7,20,12500);
-INSERT INTO servicing_job_details values(7,21,1475);
-INSERT INTO servicing_job_details values(7,24,400);
-INSERT INTO servicing_job_details values(7,19,8750);
-INSERT INTO servicing_job_details values(7,16,1250);
+INSERT INTO servicing_job_details values(7,20,5,"General Services","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+INSERT INTO servicing_job_details values(7,21,2,"General Services","Maintainance is in work, As per your requirement, our Team works on Doors and brackets",default);
+INSERT INTO servicing_job_details values(7,24,3,"Washing","All work is done now, and care is in Last stage of servicing",default);
+INSERT INTO servicing_job_details values(7,19,3,"Denting and Painting","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust",default);
+INSERT INTO servicing_job_details values(7,16,4,"Washing","All work is done now, and care is in Last stage of servicing",default);
 
-INSERT INTO servicing_job_details values(6,2,300);
-INSERT INTO servicing_job_details values(6,5,180);
-INSERT INTO servicing_job_details values(6,10,1750);
+INSERT INTO servicing_job_details values(6,2,1,"CarBody Cutting and Designing","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing",default);
+INSERT INTO servicing_job_details values(6,5,1,"Washing","Transfer to the washing department",default);
+INSERT INTO servicing_job_details values(6,10,2,"General Services","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
 
-INSERT INTO servicing_job_details values(5,13,15500);
-INSERT INTO servicing_job_details values(5,21,1475);
-INSERT INTO servicing_job_details values(5,1,250);
-INSERT INTO servicing_job_details values(5,14,1135);
+INSERT INTO servicing_job_details values(5,13,5,"Denting and Painting","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust",default);
+INSERT INTO servicing_job_details values(5,21,3,"CarBody Cutting and Designing","Our team works on design When it done's, we will let you know!",default);
+INSERT INTO servicing_job_details values(5,1,5,"Washing","Transfer to the washing department",default);
+INSERT INTO servicing_job_details values(5,14,4,"General Services","Maintainance is in work, As per your requirement, our Team works on Doors and brackets",default);
 
-INSERT INTO servicing_job_details values(4,4,450);
-INSERT INTO servicing_job_details values(4,3,200);
-INSERT INTO servicing_job_details values(4,22,17250);
+INSERT INTO servicing_job_details values(4,4,4,"CarBody Cutting and Designing","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing",default);
+INSERT INTO servicing_job_details values(4,3,2,"Washing","Transfer to the washing department",default);
+INSERT INTO servicing_job_details values(4,22,1,"General Services","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
 
-INSERT INTO servicing_job_details values(3,11,1350);
-INSERT INTO servicing_job_details values(3,10,1750);
-INSERT INTO servicing_job_details values(3,17,1280);
+INSERT INTO servicing_job_details values(3,11,1,"CarBody Cutting and Designing","Our team works on design When it done's, we will let you know!",default);
+INSERT INTO servicing_job_details values(3,10,3,"General Services","Maintainance is in work, As per your requirement, our Team works on Doors and brackets",default);
+INSERT INTO servicing_job_details values(3,17,5,"CarBody Cutting and Designing","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing",default);
 
-INSERT INTO servicing_job_details values(2,1,250);
+INSERT INTO servicing_job_details values(2,1,2,"Washing","Transfer to the washing department",default);
 
-INSERT INTO servicing_job_details values(1,24,400);
-INSERT INTO servicing_job_details values(1,1,250);
+INSERT INTO servicing_job_details values(1,24,2,"General Services","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+INSERT INTO servicing_job_details values(1,1,5,"Washing","Transfer to the washing department",default);
 
 select * from servicing_job_details;
 

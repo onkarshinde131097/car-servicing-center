@@ -3,3 +3,11 @@
     font-family: 'Dancing Script', cursive;
     font-display: flex;
 }
+
+#marquee{
+    padding: 20px;
+}
+
+#end{
+    padding-bottom: 490px;
+}

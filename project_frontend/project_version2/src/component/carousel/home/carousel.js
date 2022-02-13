@@ -1,9 +1,9 @@
 import React from 'react'; 
-import { Carousel,Button } from 'react-bootstrap'
+import { Carousel,Button,Container } from 'react-bootstrap'
 
 function carousel() {
   return <div id='curousel#Home'>
-      <br />
+      <Container>
       <Carousel>
         <Carousel.Item interval={2000}>
             <img
@@ -86,6 +86,7 @@ function carousel() {
             </Carousel.Caption>
         </Carousel.Item>
         </Carousel>
+        </Container>
   </div>;
 }
 

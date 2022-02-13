@@ -1,12 +1,9 @@
 import React from 'react';
 import SideNav, { NavItem, NavIcon, NavText } from '@trendmicro/react-sidenav';
-import { Link, Route, Router } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 // Be sure to include styles at some point, probably during your bootstraping
 import '@trendmicro/react-sidenav/dist/react-sidenav.css';
-// import Fab from '@mui/material/Fab';
-// import AddIcon from '@mui/icons-material/Add';
 import Box from '@mui/material/Box';
-//import { AccessAlarm, ThreeDRotation } from '@mui/icons-material';
 import SvgIcon from '@mui/material/SvgIcon';
 import BarChartIcon from '@mui/icons-material/BarChart';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
@@ -24,7 +21,7 @@ function demoNav() {
 
   return (
   <SideNav
-    onSelect={(HomeIcon) => {
+    onSelect={(selected) => {
         
     }}
     id='sidenav'

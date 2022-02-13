@@ -36,12 +36,15 @@ const Signin = () => {
           toast.success('Welcome to the application')
 
           // get the data sent by server
-          const { staff_id, first_name, last_name } = result['data']
+          const { customer_id,email,mobile_no,first_name,last_name,role } = result['data']
 
           // persist the logged in user's information for future use
-          sessionStorage['staff_id'] = staff_id
+          sessionStorage['customer_id'] = customer_id
+          sessionStorage['email'] = email
+          sessionStorage['mobile_no'] = mobile_no
           sessionStorage['first_name'] = first_name
           sessionStorage['last_name'] = last_name
+          sessionStorage['role'] = role
 
           // navigate to home component
           navigate('/home')
@@ -86,8 +89,8 @@ const Signin = () => {
             </div>
 
             <div className="mb-3">
-              <div>
-                No account yet? <Link to="/signup">Signup here</Link>
+              <div id='fontcolor'>
+                No account yet? <Link to="/signup" id='link'>Signup here</Link>
               </div>
               <button onClick={signinUser} className="btn btn-primary"  id='fontcolor'>
                 Signin
@@ -95,7 +98,7 @@ const Signin = () => {
             </div>
           </div>
         </div>
-        <div className="col"></div>
+        <div className="col" id='end'></div>
       </div>
     </div>
   )

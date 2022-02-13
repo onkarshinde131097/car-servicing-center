@@ -153,7 +153,7 @@ const Signup = () => {
               <div  id='fontcolor'>
                 Already have an account? <Link to="/signin"><span id='link'>Signin here</span></Link>
               </div>
-              <button onClick={signupUser} className="btn btn-primary"  id='fontcolor'>
+              <button onClick={signupUser} className="btn btn-warning"  id='fontcolor'>
                 Signup
               </button>
             </div>

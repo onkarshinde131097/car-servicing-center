@@ -19,7 +19,7 @@ CREATE TABLE vehicle_details
 CREATE TABLE vehicle_inspection
 (
     vehicle_inspection_id integer primary key auto_increment,
-    staff_id integer,
+    staff_id integer, -- add dept_id instead staff_id
     customer_id integer,
     vehicle_id integer,
     inspection_date date,

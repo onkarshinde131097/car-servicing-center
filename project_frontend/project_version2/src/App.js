@@ -9,6 +9,7 @@ import Home from './Pages/Home/index'
 import AdminHomePage from './Pages/Admin/adminHomePage'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import MasterTable from './Pages/Admin/masterTable'
+import AdminSignin from './Pages/Admin/Signin/index';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
       </div>
         <Routes>
           <Route path="/signin" element={<Signin />} />
+          <Route path="/adminsignin" element={<AdminSignin />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/home" element={<Home />} />
           <Route path="/admin" element={<AdminHomePage />} />
