@@ -70,7 +70,10 @@ CREATE TABLE address
     district varchar(50),
     city varchar(50),
     area varchar(100),
+    house_no  int(10),
     postal_code int(10),
+    customer_id integer,
+    staff_id integer,
     CONSTRAINT address_unique UNIQUE (country, state, district, city, area, postal_code)
 );
 
