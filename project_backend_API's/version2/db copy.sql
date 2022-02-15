@@ -1,0 +1,121 @@
+create database project_version2;
+
+use project_version2;
+
+CREATE TABLE vehicle_details
+(
+    vehicle_id INT(100) primary key auto_increment,
+    customer_id integer,
+    company_name varchar(100),
+    model varchar(100),
+    chasis_no varchar(100),
+    engine_no varchar(100),
+    battery_no varchar(100),
+    rto_reg_no varchar(100),
+    vehicle_pic VARCHAR(512),
+    createdTimestamp timestamp default CURRENT_TIMESTAMP,
+    CONSTRAINT vehicle_unique UNIQUE(chasis_no, engine_no)
+);
+
+CREATE TABLE vehicle_inspection
+(
+    vehicle_inspection_id integer primary key auto_increment,
+    dept_id integer, -- add dept_id instead staff_id
+    vehicle_id integer,
+    cust_req varchar(1024),
+    inspection_date date,
+    milage_in integer,
+    milage_out integer
+);
+
+CREATE TABLE Servicing_Job_Details
+(
+    vehicle_inspection_id integer,
+    service_id integer,
+    staff_id integer,
+    inspection_status varchar(200), 
+    inspection_comment varchar(200),
+    createdTimestamp timestamp default CURRENT_TIMESTAMP
+);
+
+CREATE TABLE customer_details
+(
+    customer_id integer primary key auto_increment,
+    add_id integer,
+    first_name varchar(100),
+    last_name varchar(100),
+    email varchar(100),
+    password varchar(1024),
+    mobile_no varchar(20),
+    undertaken_status boolean,
+    profile_photo varchar(512),
+    createdTimestamp timestamp default CURRENT_TIMESTAMP
+);
+
+CREATE TABLE administrator(
+    staff_id integer primary key auto_increment,
+    add_id integer,
+    dept_id integer,
+    profile_photo varchar(512),
+    first_name varchar(100),
+    last_name varchar(100),
+    email varchar(100),
+    password varchar(1024),
+    mobile_no varchar(20),
+    documents varchar(512),
+    role varchar(50),
+    createdTimestamp timestamp default CURRENT_TIMESTAMP
+);
+
+CREATE TABLE address
+(
+    add_id integer primary key auto_increment,
+    country varchar(50),
+    state varchar(50),
+    district varchar(50),
+    city varchar(50),
+    area varchar(100),
+    house_no int(50),
+    postal_code int(10),
+    customer_id integer default null,
+    staff_id integer default null,
+    CONSTRAINT address_unique UNIQUE (country, state, district, city, area, postal_code, house_no, customer_id, staff_id),
+    foreign key (customer_id) references customer_details(customer_id),
+    foreign key (staff_id) references administrator(staff_id)
+);
+
+CREATE TABLE dept_details
+(
+    dept_id integer primary key unique,
+    dept_name varchar(100),
+    createdTimestamp timestamp default CURRENT_TIMESTAMP
+);
+
+CREATE TABLE service_details
+(
+    service_id integer primary key auto_increment,
+    service_name varchar(512),
+    service_cost float(10,2)
+);
+
+CREATE TABLE pick_up_details
+(
+    vehicle_id integer,
+    pick_up_add_id integer,
+    drop_add_id integer,
+    pick_up_status varchar(50), -- modified
+    drop_status varchar(50), -- modified
+    pick_up_date date, -- modified
+    dropTimestamp timestamp default CURRENT_TIMESTAMP
+);
+
+CREATE TABLE inquiry_details
+(
+    inquiry_id integer primary key auto_increment,
+    customer_id integer, -- modified
+    first_name varchar(50),
+    last_name varchar(50), -- modified
+    inquiry_data varchar(1024),
+    organisational_comment varchar(1024), 
+    createdTimestamp timestamp default CURRENT_TIMESTAMP
+);

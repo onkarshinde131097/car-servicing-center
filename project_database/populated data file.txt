@@ -46,12 +46,12 @@ select * from customer_details;
 
 ******************* Dept_details ****************************
 
-INSERT INTO dept_details values(10,"Car Pick-up",default);
-INSERT INTO dept_details values(20,"General Services",default);
-INSERT INTO dept_details values(30,"CarBody Cutting and Designing",default);
-INSERT INTO dept_details values(40,"Denting and Painting",default);
-INSERT INTO dept_details values(50,"Washing",default);
-INSERT INTO dept_details values(60,"Re-Furbishing",default);
+INSERT INTO dept_details values(10,"Car Pick-up");
+INSERT INTO dept_details values(20,"General Services");
+INSERT INTO dept_details values(30,"CarBody Cutting and Designing");
+INSERT INTO dept_details values(40,"Denting and Painting");
+INSERT INTO dept_details values(50,"Washing");
+INSERT INTO dept_details values(60,"Re-Furbishing");
 
 select * from dept_details;
 
