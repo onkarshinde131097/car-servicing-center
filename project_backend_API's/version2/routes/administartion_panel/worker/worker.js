@@ -6,23 +6,8 @@ const utils = require('../../../util')
 const cryptojs = require('crypto-js')
 const router = express.Router()
 
-/*
--- ADMINISTRATOR --
-staff_id integer primary key auto_increment,
-add_id integer,
-dept_id integer,
-profile_photo varchar(512),
-first_name varchar(100),
-last_name varchar(100),
-email varchar(100),
-password varchar(1024),
-mobile_no varchar(20),
-documents varchar(512),
-role varchar(50)
-*/ 
-
 //WORKER SIGNUP (ADMIN IS AUTHORISED)
-router.post('/addWorker', (request, response) => {
+router.post('/W_signup', (request, response) => {
     const { first_name, last_name, email, password,mobile_no } = request.body
   
     const statement = `
@@ -40,7 +25,7 @@ router.post('/addWorker', (request, response) => {
   })
   
   //WORKER SIGNIN
-  router.post('/', (request, response) => {
+  router.post('/W_signin', (request, response) => {
     const { email, password } = request.body
     const crypto_password = cryptojs.MD5(password)
 
@@ -65,9 +50,9 @@ router.post('/addWorker', (request, response) => {
 
 
 //Update Worker Details
-router.put('/:staff_id', (request, response) => {
-  const {  first_name,last_name, mobile_no } = request.body
-  const { staff_id } = request.params
+router.put('/W_updatedetails', (request, response) => {
+  const {  first_name,last_name, mobile_no, staff_id } = request.body
+  const connection = db.openConnection()
 
   const statement = `
     update administrator
@@ -81,7 +66,6 @@ router.put('/:staff_id', (request, response) => {
     role = 'worker'
   `
 
-  const connection = db.openConnection()
   connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))
@@ -90,15 +74,16 @@ router.put('/:staff_id', (request, response) => {
 
 
 //Delete Worker
-router.delete('/:staff_id', (request, response) => {
-  const { staff_id } = request.params
-
-  const statement = `
-    delete from administrator
-    where
-    staff_id = ${staff_id} 
-   and 
-    role = 'Worker'
+router.delete('/W_delete', (request, response) => {
+  const { staff_id } = request.body
+  const statement = 
+  `
+  delete from 
+  administrator
+  where
+  staff_id = ${staff_id} 
+  and 
+  role = 'Worker'
   `
 
   const connection = db.openConnection()
@@ -109,21 +94,17 @@ router.delete('/:staff_id', (request, response) => {
 })
 
 //view all workers
-router.get('/', (request, response) => {
-  // const { id } = request.params
- 
-   const statement = `
-     select 
-     staff_id,
-     first_name,
-     last_name,
-     email,
-     mobile_no
-     from administrator
-     where 
-     role = 'worker'
-   `
- 
+router.get('/W_getlist', (request, response) => {
+
+   const statement = 
+    `
+    select 
+    *
+    from administrator
+    where
+    role = 'worker'
+    `
+  
    const connection = db.openConnection()
    connection.query(statement, (error, result) => {
      connection.end()
@@ -131,25 +112,44 @@ router.get('/', (request, response) => {
    })
  })
 
-//view perticular customer
-router.get('/:staff_id', (request, response) => {
+//view perticular Worker
+router.get('/W_getdetails', (request, response) => {
   const { staff_id } = request.params
 
-  const statement = `
+  const statement = 
+    `
     select 
-    first_name,
-    last_name,
-    email,
-    mobile_no,
+    *
     from administrator
     where 
     staff_id = ${staff_id}
     and 
     role = 'worker'
-
-  `
+    `
 
   const connection = db.openConnection()
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+// Update Salary of Worker
+router.put('/W_updatedetails', (request, response) => {
+  const { salary } = request.body
+  const connection = db.openConnection()
+
+  const statement = `
+    update 
+    administrator
+    set 
+    salary = ${salary}
+    where
+    staff_id = ${staff_id}
+    and 
+    role = 'worker'
+  `
+
   connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))

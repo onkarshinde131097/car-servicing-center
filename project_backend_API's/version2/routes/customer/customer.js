@@ -5,23 +5,8 @@ const cryptojs = require('crypto-js')
 
 const router = express.Router()
 
-/* 
-CREATE TABLE customer_details
-(
-customer_id integer primary key auto_increment,
-add_id integer,
-worker_id integer ,
-first_name varchar(100),
-last_name varchar(100),
-email varchar(100),
-password varchar(1024),
-mobile_no varchar(20),
-undertaken_status boolean
-);
-*/
-
 //customer sign_up
-router.post('/add_customer',(request, response) => {
+router.post('/C_signup',(request, response) => {
     const { first_name, last_name, email, password, mobile_no } = request.body
     const crypto_password = cryptojs.MD5(password)
     
@@ -40,7 +25,7 @@ router.post('/add_customer',(request, response) => {
 })
 
 //customer sign_in
-router.post('/customer',(request, response) => {
+router.post('/C_signin',(request, response) => {
     const { email, password } = request.body
     const crypto_password = cryptojs.MD5(password)
     const connection = db.openConnection()
@@ -66,63 +51,56 @@ router.post('/customer',(request, response) => {
 
 
 //view all customers
-router.get('/', (request, response) => {
-  // const { id } = request.params
- 
-   const statement = `
-     select 
-     customer_id,
-     first_name,
-     last_name,
-     email,
-     mobile_no,
-     undertaken_status
-     from customer_details
-   `
- 
-   const connection = db.openConnection()
-   connection.query(statement, (error, result) => {
-     connection.end()
-     response.send(utils.createResult(error, result))
-   })
- })
+router.get('/C_getlist', (request, response) => {
+  const connection = db.openConnection()
+
+  const statement = `
+    select 
+    *
+    from 
+    customer_details
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
  
  
  //view perticular customer
- router.get('/:customer_id', (request, response) => {
-   const { customer_id } = request.params
- 
-   const statement = `
-     select 
-     first_name,
-     last_name,
-     email,
-     mobile_no,
-     undertaken_status
-     from customer_details
-     where 
-     customer_id = ${customer_id}
-   `
- 
-   const connection = db.openConnection()
-   connection.query(statement, (error, result) => {
-     connection.end()
-     response.send(utils.createResult(error, result))
-   })
- })
+router.get('/C_getdetails', (request, response) => {
+  const { customer_id } = request.body
+
+  const statement = `
+    select 
+    *
+    from 
+    customer_details
+    where 
+    customer_id = ${customer_id}
+  `
+
+  const connection = db.openConnection()
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
 
 
  //Delete Customer
-router.delete('/:customer_id', (request, response) => {
-  const { customer_id } = request.params
+router.delete('/C_delete', (request, response) => {
+  const { customer_id } = request.body
+  const connection = db.openConnection()
 
   const statement = `
-    delete from customer_details
+    delete from 
+    customer_details
     where
     customer_id = ${customer_id} 
   `
 
-  const connection = db.openConnection()
   connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))

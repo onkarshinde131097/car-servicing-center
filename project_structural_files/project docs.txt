@@ -1,0 +1,17 @@
+" VEHICLE SERVICE CENTER "
+# Introduction :
+
+	More than two - third of automotive customers indicate that service convenience is a determining in selecting a brand or purchasing from a specific Service Provider. Consequently, Customers Service and Service management is of vital relevance to ensure ongoing Customer loyalty and retention and ultimately, Providers Profitability.
+	Online Platform for Vehicle Service Center's enables efficient Service order Processing and billing designed for any gives number of Requests per day. It includes Service requests and Mapping, Optimization of Workers, Services and Parts as well as their deployment and Detatchment. User friendly interfaces provides ease of use and the integration technology ensure a seamless and smooth business process, Including, Service and Package Catalogs, Vehicles history files, Feedback Systems, etc. Service monitoring and analysis increases the Visibility in overall fixed Problems and helps increases service Capacity utilization, efficiency, decreased Maintenance cost and Helps to Increase Life of vehicle. 
+	Recreation Vehicle service technician inspect, test, service and replace every system installed in a recreation Vehicle with the exception of the dry.
+	The Vehicle Service Provider Provides a range of Testing and Enforcement Services with aim of improving the Roadworthiness Standards of Vehicles Ensuring the Compliance of Operators and Drivers.
+	
+# Abstract :
+	
+	This System "Vehicle Service Center" allows providing Huge number of vehicle services to Different vehicle's of Different Customer's from Different Location's. The real power of this project lies not in concern with only services but also in the creation of tighter relationships with customers and delivering of a high level of service and support, which turn improves organization sales and its goodwill. As the number of customers and size of operations increases, the organization which is already works on different floor can increases the admins and workers in service areas to allow workers to be more responsive to the customer-needs.
+ 
+# This project contains Below Summary :
+> Customer and Vehicle registration.
+> Required Service's and Checkout's.
+> Service charges and Billing.
+> Feedback System.  

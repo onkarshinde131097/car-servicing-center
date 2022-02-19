@@ -4,17 +4,16 @@ use project_version2;
 
 CREATE TABLE vehicle_details
 (
-    vehicle_id INT(100) primary key auto_increment,
-    customer_id integer,
+    vehicle_id int(100) primary key identity,
+    customer_id int(10),
     company_name varchar(100),
     model varchar(100),
-    chasis_no varchar(100),
-    engine_no varchar(100),
+    chasis_no varchar(100) unique,
+    engine_no varchar(100) unique,
     battery_no varchar(100),
     rto_reg_no varchar(100),
-    vehicle_pic VARCHAR(512),
+    vehicle_pic varchar(512),
     createdTimestamp timestamp default CURRENT_TIMESTAMP,
-    CONSTRAINT vehicle_unique UNIQUE(chasis_no, engine_no)
 );
 
 CREATE TABLE vehicle_inspection
@@ -62,6 +61,7 @@ CREATE TABLE administrator(
     email varchar(100),
     password varchar(1024),
     mobile_no varchar(20),
+    salary float(15,2),
     documents varchar(512),
     role varchar(50),
     createdTimestamp timestamp default CURRENT_TIMESTAMP
@@ -79,7 +79,8 @@ CREATE TABLE address
     postal_code int(10),
     customer_id integer default null,
     staff_id integer default null,
-    CONSTRAINT address_unique UNIQUE (country, state, district, city, area, postal_code, house_no, customer_id, staff_id),
+    CONSTRAINT address_customer_unique UNIQUE (country, state, district, city, area, postal_code, house_no, customer_id),
+    CONSTRAINT address_admin_unique UNIQUE (country, state, district, city, area, postal_code, house_no, staff_id),
     foreign key (customer_id) references customer_details(customer_id),
     foreign key (staff_id) references administrator(staff_id)
 );
@@ -119,3 +120,37 @@ CREATE TABLE inquiry_details
     organisational_comment varchar(1024), 
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
+
+CREATE TABLE feedback_details
+(
+    feedback_id integer primary key auto_increment,
+    customer_id integer,
+    first_name varchar(50),
+    last_name varchar(50), 
+    feedback_data varchar(512),
+    rating varchar(10),
+    staff_id integer, 
+    createdTimestamp timestamp default CURRENT_TIMESTAMP,
+    foreign key (customer_id) references customer_details(customer_id),
+    foreign key (staff_id) references administrator(staff_id)
+);
+
+CREATE TABLE complaint_details
+(
+    complaint_id integer primary key auto_increment,
+    customer_id integer,
+    first_name varchar(50),
+    last_name varchar(50), 
+    complaint_data varchar(512),
+    organizational varchar(512),
+    staff_id integer, 
+    createdTimestamp timestamp default CURRENT_TIMESTAMP,
+    foreign key (customer_id) references customer_details(customer_id),
+    foreign key (staff_id) references administrator(staff_id)
+);
+
+CREATE TABLE payment_details
+(
+    invoice_no integer primary key auto_increment,
+    vehicle_id integer;
+)

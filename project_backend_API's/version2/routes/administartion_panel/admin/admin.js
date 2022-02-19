@@ -4,23 +4,8 @@ const utils = require('../../../util')
 
 const router = express.Router()
 
-/*
--- ADMINISTRATOR --
-staff_id integer primary key auto_increment,
-add_id integer,
-dept_id integer,
-profile_photo varchar(512),
-first_name varchar(100),
-last_name varchar(100),
-email varchar(100),
-password varchar(1024),
-mobile_no varchar(20),
-documents varchar(512),
-role varchar(50)
-*/ 
-
 // ADMIN SIGNUP
-router.post('/add', (request, response) => {
+router.post('/A_signup', (request, response) => {
   const { first_name, last_name, email, password,mobile_no } = request.body
 
   const statement = `
@@ -38,7 +23,7 @@ router.post('/add', (request, response) => {
 })
 
 // ADMIN SIGNIN
-router.post('/', (request, response) => {
+router.post('/A_signin', (request, response) => {
   const { email, password } = request.body
   const crypto_password = cryptojs.MD5(password)
 
@@ -93,7 +78,8 @@ router.get('/master', (request, response) => {
     where = ` ${conditions.join(' and ')} `
   }
 
-  const statement = `
+  const statement = 
+      `
       SELECT
       ad.Staff_id,
       ad.First_name,
@@ -125,6 +111,7 @@ router.get('/master', (request, response) => {
       INNER JOIN service_details sd 
       on sd.service_id = sj.service_id
       `
+
   // console.log(statement);
   const connection = db.openConnection()
   connection.query(statement, (error, blogs) => {
@@ -134,9 +121,9 @@ router.get('/master', (request, response) => {
 })
 
 //Update Admin Details
-router.put('/:staff_id', (request, response) => {
-  const {  first_name,last_name, mobile_no } = request.body
-  const { staff_id } = request.params
+router.put('/A_updatedetails', (request, response) => {
+  const {  staff_id ,first_name, last_name, mobile_no } = request.body
+  const connection = db.openConnection()
 
   const statement = `
     update administrator
@@ -149,8 +136,7 @@ router.put('/:staff_id', (request, response) => {
     and 
     role = 'admin'
   `
-
-  const connection = db.openConnection()
+  
   connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))
@@ -159,8 +145,9 @@ router.put('/:staff_id', (request, response) => {
 
 
 //Delete Admin
-router.delete('/:staff_id', (request, response) => {
-  const { staff_id } = request.params
+router.delete('/A_delete', (request, response) => {
+  const { staff_id } = request.body
+  const connection = db.openConnection()
 
   const statement = `
     delete from administrator
@@ -169,13 +156,11 @@ router.delete('/:staff_id', (request, response) => {
    and 
     role = 'Admin '
   `
-
-  const connection = db.openConnection()
+  
   connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))
   })
 })
-
 
 module.exports=router
