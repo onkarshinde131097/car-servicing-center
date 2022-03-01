@@ -5,19 +5,59 @@ const db = require('../../db')
 const utils = require('../../util')
 
 const router = express.Router()
-
-/*CREATE TABLE dept_details
-(
-dept_id integer primary key unique,
-dept_name varchar(100)
-);*/
-
-router.post('/add_department', (request, response) => {
+// Add Department Details 
+router.post('/A_adddepartment', (request, response) => {
     const{ dept_id, dept_name } = request.body
 
-    const statement = `
-    INSERT INTO dept_details(dept_id, dept_name) VALUES(${dept_id}, '${dept_name}')`
+    const statement = 
+    `
+    INSERT INTO 
+    dept_details(dept_id, dept_name) 
+    VALUES
+    (${dept_id}, '${dept_name}')
+    `
 
+    const connection = db.openConnection()
+
+    connection.query(statement, (error, result) => {
+        connection.end()
+        response.send(utils.createResult(error, result))
+    })
+})
+
+// Update Department Details
+router.put('/A_udepartmentdetails', (request, response) => {
+    const{ dept_id, dept_name } = request.body
+
+    const statement = 
+    `
+    update 
+    dept_details
+    set
+    dept_name = '${dept_name}'
+    where
+    dept_id = ${dept_id}
+    `
+    const connection = db.openConnection()
+
+    connection.query(statement, (error, result) => {
+        connection.end()
+        response.send(utils.createResult(error, result))
+    })
+})
+
+// Delete Department Details
+router.post('/A_deletedepartmentdetails', (request, response) => {
+    const{ dept_id } = request.body
+
+    const statement = 
+    `
+    delete
+    from
+    dept_details
+    where
+    dept_id = ${dept_id}
+    `
     const connection = db.openConnection()
 
     connection.query(statement, (error, result) => {

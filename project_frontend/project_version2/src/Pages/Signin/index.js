@@ -36,7 +36,7 @@ const Signin = () => {
           toast.success('Welcome to the application')
 
           // get the data sent by server
-          const { customer_id,email,mobile_no,first_name,last_name,role } = result['data']
+          const { customer_id,email,mobile_no,first_name,last_name } = result['data']
 
           // persist the logged in user's information for future use
           sessionStorage['customer_id'] = customer_id
@@ -44,7 +44,6 @@ const Signin = () => {
           sessionStorage['mobile_no'] = mobile_no
           sessionStorage['first_name'] = first_name
           sessionStorage['last_name'] = last_name
-          sessionStorage['role'] = role
 
           // navigate to home component
           navigate('/home')

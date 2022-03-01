@@ -1,7 +1,9 @@
+import { ForkLeft } from '@mui/icons-material';
 import React from 'react';
 import { Navbar, NavDropdown, Nav, Container, Form, FormControl, Button } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 import DemoNav from './../SideNavbar/sidenavbar';
+import './navbar.css'
 
 
 const styles = {
@@ -24,10 +26,9 @@ function navbar() {
     <Navbar.Brand href="/home" style={styles.heading1}>
       Vehicle Servicing
     </Navbar.Brand>
-    {/* <DemoNav /> */}
     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
     <Navbar.Collapse>
-        <Nav className="me-auto">
+        <Nav className="me">
         <NavDropdown title="Administration" id="collasible-nav-dropdown">
             <NavDropdown.Item href="/home">Home</NavDropdown.Item>
             <NavDropdown.Item href="/adminsignin">admin login</NavDropdown.Item>
@@ -50,10 +51,13 @@ function navbar() {
             <NavDropdown.Item href="#action/3.4">Customers reviews</NavDropdown.Item>
         </NavDropdown>
         </Nav>
-        Project Started
         <Nav>
-        <Nav.Link><Link to='/signin' className='btn btn-outline-success'>Login</Link></Nav.Link>
-        <Nav.Link eventKey={2}><Link to="/signup" className='btn btn-outline-warning'>Register</Link></Nav.Link>
+        <Nav.Link>
+          <Link to='/signin' className='btn btn-outline-success'>Login</Link>
+        </Nav.Link>
+        <Nav.Link eventKey={2}>
+          <Link to="/signup" className='btn btn-outline-warning'>Register</Link>
+        </Nav.Link>
         </Nav>
         <Form className="d-flex" id='form'>
         <FormControl
@@ -66,7 +70,7 @@ function navbar() {
         </Form>
     </Navbar.Collapse>
     </Container>
-    <DemoNav/>
+      <DemoNav />
     </Navbar>
   </div>;
 }

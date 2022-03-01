@@ -4,7 +4,7 @@ const utils = require('../../util')
 
 const router = express.Router()
 
-//REGISTRATION OF VEHICLE BY CUSTOMER
+// REGISTRATION OF VEHICLE BY CUSTOMER
 router.post('/C_add_Vehicle', (request, response) => {
   
     const { customer_id,company_name, model, chasis_no, engine_no, battery_no, rto_reg_no } = request.body
@@ -78,7 +78,7 @@ router.post("/C_insert_inspectionrequirements",(response,request) => {
     }
 })
 
-//VEHICLE INSPECTION BY WORKER
+// VEHICLE INSPECTION BY WORKER
 router.post('/inspection/:staff_id', (request, response) => {
     const {staff_id} = request.params
     const { customer_id, vehicle_id, inspection_date, milage_in, milage_out, inspection_status,inspection_comment } = request.body
@@ -98,7 +98,7 @@ router.post('/inspection/:staff_id', (request, response) => {
     })    
 })
 
-//DETAILS OF INSPECTION VEHICLE
+// DETAILS OF INSPECTION VEHICLE
 router.get('/vehicleStatus/:customer_id',(request,response) => {
     const { customer_id } = request.params
 
@@ -120,7 +120,7 @@ router.get('/vehicleStatus/:customer_id',(request,response) => {
     })  
 })
 
-//UPDATE VEHICLE_INSPECTION_STATUS, VEHICLE_INSPECTION-COMMENT BY ADMIN OR WORKER
+// UPDATE VEHICLE_INSPECTION_STATUS, VEHICLE_INSPECTION-COMMENT BY ADMIN OR WORKER
 router.put('/update-VehicleStatus/:vehicle_id',(request,response) => {
     const { vehicle_id } = request.params
     const { inspection_status, inspection_comment } = request.body
@@ -142,4 +142,5 @@ router.put('/update-VehicleStatus/:vehicle_id',(request,response) => {
         response.send(utils.createResult(error, result))
     })  
 })
+
 module.exports = router

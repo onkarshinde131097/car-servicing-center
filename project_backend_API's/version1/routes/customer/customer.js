@@ -6,7 +6,7 @@ const cryptojs = require('crypto-js')
 const router = express.Router()
 
 //customer sign_up with validation
-router.post('/add_customer',(request, response) => {
+router.post('/C_addcustomer',(request, response) => {
     const { first_name, last_name, email, password, mobile_no } = request.body
     const crypto_password = cryptojs.MD5(password)
     
@@ -25,7 +25,7 @@ router.post('/add_customer',(request, response) => {
 })
 
 //customer sign_in with validation
-router.post('/customer',(request, response) => {
+router.post('/C_signincustomer',(request, response) => {
     const { email, password } = request.body
     const crypto_password = cryptojs.MD5(password)
     const connection = db.openConnection()
@@ -125,8 +125,60 @@ router.put('/C_updatepassword/:customer_id',(request, response) => {
   }
 })
 
-//
-router.put('/C_updatepassword/:customer_id',(request, response) => {
+//view all customers
+router.get('/C_getlist', (request, response) => {
+  const connection = db.openConnection()
 
+  const statement = `
+    select 
+    *
+    from 
+    customer_details
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
 })
+
+//view perticular customer
+router.get('/C_getdetails', (request, response) => {
+  const { customer_id } = request.body
+
+  const statement = `
+    select 
+    *
+    from 
+    customer_details
+    where 
+    customer_id = ${customer_id}
+  `
+
+  const connection = db.openConnection()
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+//Delete Customer
+router.delete('/C_delete', (request, response) => {
+  const { customer_id } = request.body
+  const connection = db.openConnection()
+
+  const statement = `
+    delete from 
+    customer_details
+    where
+    customer_id = ${customer_id} 
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+
 module.exports=router

@@ -3,7 +3,7 @@ import SideNav, { NavItem, NavIcon, NavText } from '@trendmicro/react-sidenav';
 import { Link } from 'react-router-dom'
 // Be sure to include styles at some point, probably during your bootstraping
 import '@trendmicro/react-sidenav/dist/react-sidenav.css';
-import Box from '@mui/material/Box';
+// import Box from '@mui/material/Box';
 import SvgIcon from '@mui/material/SvgIcon';
 import BarChartIcon from '@mui/icons-material/BarChart';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
@@ -21,6 +21,7 @@ function demoNav() {
 
   return (
   <SideNav
+    collapseOnSelect Collapse expand='lg' bg="dark" variant="dark"
     onSelect={(selected) => {
         
     }}

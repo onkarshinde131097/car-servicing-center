@@ -6,6 +6,7 @@ const addressRouter=require('./routes/address/address')
 const customerRouter = require('./routes/customer/customer')
 const workerRouter = require('./routes/administartion_panel/worker/worker')
 const departmentRouter = require('./routes/department/department')
+const inquiryRouter = require('./routes/Inquiry_Details/inquiry')
 const multer = require('multer')
 
 const app = express()
@@ -50,6 +51,8 @@ app.use('/customer', customerRouter)
 app.use('/worker', workerRouter )
 
 app.use('/department', departmentRouter)
+
+app.use('/inquiry',inquiryRouter)
 
 app.listen(4000, () => {
     console.log(`server started on port 4000`)

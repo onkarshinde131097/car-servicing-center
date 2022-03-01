@@ -10,14 +10,14 @@ import AdminHomePage from './Pages/Admin/adminHomePage'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import MasterTable from './Pages/Admin/masterTable'
 import AdminSignin from './Pages/Admin/Signin/index';
+import Address from './Pages/Address/address';
+import './App.css'
 
 function App() {
   return (
     <div className="container">
       <BrowserRouter>
-      <div className='backgroundImage'>
       <Navbar />
-      </div>
         <Routes>
           <Route path="/signin" element={<Signin />} />
           <Route path="/adminsignin" element={<AdminSignin />} />
@@ -25,6 +25,7 @@ function App() {
           <Route path="/home" element={<Home />} />
           <Route path="/admin" element={<AdminHomePage />} />
           <Route path="/admin/mastertable" element={<MasterTable />} />
+          <Route path="/address" element={<Address />} />
         </Routes>
       </BrowserRouter>
       <ToastContainer theme="colored" />

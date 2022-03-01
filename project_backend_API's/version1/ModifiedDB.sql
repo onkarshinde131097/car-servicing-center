@@ -1,39 +1,38 @@
-create database project_version2;
+create database project_v2;
 
-use project_version2;
+use project_v2;
 
 CREATE TABLE vehicle_details
 (
-    vehicle_id INT(100) primary key auto_increment,
-    customer_id integer,
+    vehicle_id int(100) primary key auto_increment,
+    customer_id int(10),
     company_name varchar(100),
     model varchar(100),
-    chasis_no varchar(100),
-    engine_no varchar(100),
+    chasis_no varchar(100) unique,
+    engine_no varchar(100) unique,
     battery_no varchar(100),
     rto_reg_no varchar(100),
-    vehicle_pic VARCHAR(512),
-    createdTimestamp timestamp default CURRENT_TIMESTAMP,
-    CONSTRAINT vehicle_unique UNIQUE(chasis_no, engine_no)
+    vehicle_pic varchar(512),
+    createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
 CREATE TABLE vehicle_inspection
 (
     vehicle_inspection_id integer primary key auto_increment,
-    dept_id integer, -- add dept_id instead staff_id
     vehicle_id integer,
-    cust_req varchar(1024),
-    inspection_date date,
     milage_in integer,
-    milage_out integer
+    milage_out integer,
+    cust_req varchar(1024),
+    cust_reqTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
 CREATE TABLE Servicing_Job_Details
 (
     vehicle_inspection_id integer,
     service_id integer,
+    dept_id integer, -- add dept_id instead staff_id
     staff_id integer,
-    inspection_status varchar(200), 
+    work_status varchar(50), 
     inspection_comment varchar(200),
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
@@ -54,7 +53,6 @@ CREATE TABLE customer_details
 
 CREATE TABLE administrator(
     staff_id integer primary key auto_increment,
-    add_id integer,
     dept_id integer,
     profile_photo varchar(512),
     first_name varchar(100),
@@ -62,12 +60,20 @@ CREATE TABLE administrator(
     email varchar(100),
     password varchar(1024),
     mobile_no varchar(20),
+    country varchar(50),
+    state varchar(50),
+    district varchar(50),
+    city varchar(50),
+    area varchar(100),
+    house_no int(50),
+    postal_code int(10),
+    salary float(15,2),
     documents varchar(512),
     role varchar(50),
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
-CREATE TABLE address
+CREATE TABLE customer_address
 (
     add_id integer primary key auto_increment,
     country varchar(50),
@@ -78,10 +84,9 @@ CREATE TABLE address
     house_no int(50),
     postal_code int(10),
     customer_id integer default null,
-    staff_id integer default null,
-    CONSTRAINT address_unique UNIQUE (country, state, district, city, area, postal_code, house_no, customer_id, staff_id),
-    foreign key (customer_id) references customer_details(customer_id),
-    foreign key (staff_id) references administrator(staff_id)
+    status varchar(20) default 'profile',
+    CONSTRAINT address_customer_unique UNIQUE (country, state, district, city, area, postal_code, house_no, customer_id,status),
+    foreign key (customer_id) references customer_details(customer_id)
 );
 
 CREATE TABLE dept_details
@@ -106,7 +111,7 @@ CREATE TABLE pick_up_details
     pick_up_status varchar(50), -- modified
     drop_status varchar(50), -- modified
     pick_up_date date, -- modified
-    dropTimestamp timestamp default CURRENT_TIMESTAMP
+    createdOnTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
 CREATE TABLE inquiry_details
@@ -119,3 +124,41 @@ CREATE TABLE inquiry_details
     organisational_comment varchar(1024), 
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
+
+CREATE TABLE feedback_details
+(
+    feedback_id integer primary key auto_increment,
+    customer_id integer,
+    first_name varchar(50),
+    last_name varchar(50), 
+    feedback_data varchar(512),
+    rating int(5),   -- changed to integer
+    dept_id integer,    -- changed to dept_id
+    createdTimestamp timestamp default CURRENT_TIMESTAMP,
+    foreign key (customer_id) references customer_details(customer_id),
+    foreign key (dept_id) references dept_details(dept_id)
+);
+
+CREATE TABLE complaint_details
+(
+    complaint_id integer primary key auto_increment,
+    customer_id integer,
+    first_name varchar(50),
+    last_name varchar(50), 
+    complaint_data varchar(512),
+    organizational varchar(512),
+    staff_id integer, 
+    createdTimestamp timestamp default CURRENT_TIMESTAMP,
+    foreign key (customer_id) references customer_details(customer_id),
+    foreign key (staff_id) references administrator(staff_id)
+);
+
+CREATE TABLE payment_details
+(
+    invoice_no integer primary key auto_increment,
+    vehicle_id integer,
+    customer_id integer
+);
+
+-- vehicle_id = ( select vehicle_id from pick_up_details order by createdOnTimestamp limit 1)
+-- | customer_id | customer_details | vehicle_details | service_id | service_name | service_cost |

@@ -1,5 +1,7 @@
 #wholepage{
-    background-image: linear-gradient(180deg, rgb(0, 0, 0), rgb(133, 125, 125));
+    background-image: url('https://images.pexels.com/photos/4618514/pexels-photo-4618514.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940');
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
 #fontcolor{

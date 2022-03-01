@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router'
 import { URL } from '../../config'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css'
+import CustomizedTimeline from './../../component/timeline/timelineMap';
 
 const Signup = () => {
   const [first_name, setFirst_name] = useState('')
@@ -56,7 +57,7 @@ const Signup = () => {
           toast.success('Successfully signed up new user')
 
           // navigate to the signin page
-          navigate('/signin')
+          navigate('/address')
         } else {
           toast.error(result['error'])
         }
@@ -66,11 +67,13 @@ const Signup = () => {
 
   return (
     <div id='wholepage'>
-      <h1 id='fontcolorH1'>Signup</h1>
       <div className="row">
-        <div className="col"></div>
+        <div className="col" id='timeline'>
+          <CustomizedTimeline Signup = {{ fontSize : '1000' }}/>
+        </div>
         <div className="col">
-          <div className="form">
+          <div className="form" id='form'>
+          <h1 id='fontcolorH1'>Signup</h1>
             <div className="mb-3">
               <label htmlFor="" className="label-control"  id='fontcolor'>
                 First Name
@@ -159,7 +162,6 @@ const Signup = () => {
             </div>
           </div>
         </div>
-        <div className="col"></div>
       </div>
     </div>
   )
