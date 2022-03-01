@@ -8,12 +8,13 @@ const cryptojs = require('crypto-js')
 // ADMIN SIGNUP
 router.post('/A_signup', (request, response) => {
   const { first_name, last_name, email, password,mobile_no,dept_id,salary } = request.body
+  const crypto_password = cryptojs.MD5(password)
 
   const statement = `
   insert into
   administrator(first_name, last_name, email, password,mobile_no,role,dept_id,salary )
   values 
-  ('${first_name}', '${last_name}', '${email}', '${password}','${mobile_no}', 'Admin','${dept_id}','${salary}')
+  ('${first_name}', '${last_name}', '${email}', '${crypto_password}','${mobile_no}', 'Admin','${dept_id}','${salary}')
   `
   
   const connection = db.openConnection()
@@ -30,7 +31,7 @@ router.post('/A_signin', (request, response) => {
   const crypto_password = cryptojs.MD5(password)
 
   const statement = `
-  select staff_id,dept_id,first_name,last_name,email,password,mobile_no,role from 
+  select staff_id,dept_id,first_name,last_name,email,mobile_no,role,salary from 
   administrator
   where
   email = '${email}'
@@ -158,7 +159,7 @@ router.put('/A_updatedetails', (request, response) => {
 
 // p_done
 // Delete Admin
-router.delete('/A_delete', (request, response) => {
+router.delete('/A_deleteadmin', (request, response) => {
   const { staff_id } = request.body
   const connection = db.openConnection()
 
@@ -321,6 +322,100 @@ router.get('/A_dropcheckstatus', (request, response) => {
   })
 })
 
+// P_done
+//Delete Worker
+router.delete('/A_workerdelete', (request, response) => {
+  const { staff_id } = request.body
+  const statement = 
+  `
+  delete from 
+  administrator
+  where
+  staff_id = ${staff_id} 
+  and 
+  role = 'Worker'
+  `
+  console.log(statement)
+  const connection = db.openConnection()
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+//view all workers
+router.get('/A_getallworkers', (request, response) => {
+
+  const statement = 
+   `
+   select 
+   *
+   from administrator
+   where
+   role = 'worker'
+   `
+ 
+  const connection = db.openConnection()
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+//view perticular Worker
+router.get('/A_perticularworker', (request, response) => {
+  const { staff_id } = request.body
+
+  const statement = 
+    `
+    select 
+    *
+    from administrator
+    where 
+    staff_id = ${staff_id}
+    and 
+    role = 'worker'
+    `
+
+  const connection = db.openConnection()
+  connection.query(statement, (error, result) => {
+    if (error) {
+      response.send(utils.createResult(error))
+    } else if (result.length == 0) {
+      // there is no user matching the criteria
+      response.send(utils.createResult('user not found'))
+    } else {
+      const user = result[0]
+      response.send(utils.createResult(null, user))
+    }
+  })
+})
+
+// P_done
+// Update Salary of Worker
+router.put('/A_uworkersalary', (request, response) => {
+  const { salary,staff_id } = request.body
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+    update 
+    administrator
+    set 
+    salary = ${salary}
+    where
+    staff_id = ${staff_id}
+    and 
+    role = 'worker'
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
 
 //Inspection Status
 //Check Inspection Status Of All

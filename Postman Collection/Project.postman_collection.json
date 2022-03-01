@@ -9,16 +9,16 @@
 			"name": "ADMINISTRATOR",
 			"item": [
 				{
-					"name": "registration",
+					"name": "Admin",
 					"item": [
 						{
-							"name": "add admin",
+							"name": "A_signup",
 							"request": {
 								"method": "POST",
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\r\n    \"first_name\" : \"onkar\",\r\n    \"last_name\" : \"shinde\", \r\n    \"email\" : \"onkar@gmail.com\", \r\n    \"password\" : \"56505\",\r\n    \"mobile_no\" : \"9579493957\",\r\n    \"role\" : \"admin\"\r\n}",
+									"raw": "{\r\n    \"first_name\" : \"Test\", \r\n    \"last_name\" : \"Test\", \r\n    \"email\" : \"Test@gmail.com\", \r\n    \"password\" : \"test\",\r\n    \"mobile_no\" : \"1234567890\",\r\n    \"dept_id\" : 20,\r\n    \"salary\" : 75000\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -26,26 +26,92 @@
 									}
 								},
 								"url": {
-									"raw": "{{URL}}/admin/add",
+									"raw": "{{URL}}/admin/A_signup",
 									"host": [
 										"{{URL}}"
 									],
 									"path": [
 										"admin",
-										"add"
+										"A_signup"
 									]
 								}
 							},
-							"response": []
+							"response": [
+								{
+									"name": "A_signup",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"first_name\" : \"Test\", \r\n    \"last_name\" : \"Test\", \r\n    \"email\" : \"Test@gmail.com\", \r\n    \"password\" : \"test\",\r\n    \"mobile_no\" : \"1234567890\",\r\n    \"dept_id\" : 20,\r\n    \"salary\" : 75000\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/admin/A_signup",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_signup"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "156"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"9c-6cvAUicOzQO51r9kHnGziZ/xaIY\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 08:33:44 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 12,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"\",\n        \"protocol41\": true,\n        \"changedRows\": 0\n    }\n}"
+								}
+							]
 						},
 						{
-							"name": "Add Worker",
+							"name": "A_signin",
 							"request": {
 								"method": "POST",
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\r\n    \"first_name\" : \"onkar\",\r\n    \"last_name\" : \"shinde\", \r\n    \"email\" : \"onkar@gmail.com\", \r\n    \"password\" : \"56505\",\r\n    \"mobile_no\" : \"9579493957\"\r\n}",
+									"raw": "{\r\n    \"email\" : \"Test@gmail.com\", \r\n    \"password\" : \"test\"\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -53,62 +119,174 @@
 									}
 								},
 								"url": {
-									"raw": "{{URL}}/worker/addWorker",
+									"raw": "{{URL}}/admin/A_signin",
 									"host": [
 										"{{URL}}"
 									],
 									"path": [
-										"worker",
-										"addWorker"
+										"admin",
+										"A_signin"
 									]
 								}
 							},
-							"response": []
-						}
-					]
-				},
-				{
-					"name": "Authirization",
-					"item": [
-						{
-							"name": "payment",
-							"item": [
+							"response": [
 								{
-									"name": "get payment history",
-									"request": {
-										"method": "GET",
+									"name": "A_signin",
+									"originalRequest": {
+										"method": "POST",
 										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"email\" : \"Test@gmail.com\", \r\n    \"password\" : \"test\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
 										"url": {
-											"raw": "{{URL}}/admin/payment?chasis_no=ADHKASG142565GH58D14",
+											"raw": "{{URL}}/admin/A_signin",
 											"host": [
 												"{{URL}}"
 											],
 											"path": [
 												"admin",
-												"payment"
-											],
-											"query": [
-												{
-													"key": "chasis_no",
-													"value": "ADHKASG142565GH58D14"
-												}
+												"A_signin"
 											]
 										}
 									},
-									"response": []
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "206"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"ce-so1hkbB+XgE4jK84TySRI52e9OI\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 08:33:51 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"staff_id\": 11,\n        \"dept_id\": 10,\n        \"first_name\": \"Test\",\n        \"last_name\": \"Test\",\n        \"email\": \"Test@gmail.com\",\n        \"password\": \"098f6bcd4621d373cade4e832627b4f6\",\n        \"mobile_no\": \"1234567890\",\n        \"role\": \"Admin\"\n    }\n}"
 								}
 							]
 						},
 						{
-							"name": "search",
-							"item": [
+							"name": "Master_Search",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{URL}}/admin/master?chasis_no=ADHKASG142565GH58D14&service_name=PUC Check-ups",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"master"
+									],
+									"query": [
+										{
+											"key": "chasis_no",
+											"value": "ADHKASG142565GH58D14"
+										},
+										{
+											"key": "service_name",
+											"value": "PUC Check-ups"
+										}
+									]
+								}
+							},
+							"response": [
 								{
-									"name": "master search",
-									"request": {
+									"name": "master search w/o where",
+									"originalRequest": {
 										"method": "GET",
 										"header": [],
 										"url": {
-											"raw": "{{URL}}/admin/master?chasis_no=ADHKASG142565GH58D14&service_name=set",
+											"raw": "{{URL}}/admin/master",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"master"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "15148"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"3b2c-xoEoNVGf2yQRAHFK4tPHhQgmFTc\""
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 28 Feb 2022 22:00:03 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Re-Furbishing\",\n            \"service_id\": 23,\n            \"service_name\": \"GearBox Set\",\n            \"service_cost\": 55040\n        },\n        {\n            \"Staff_id\": 6,\n            \"staff_first\": \"Satish\",\n            \"staff_last\": \"Mali\",\n            \"dept_name\": \"Car Pick-up\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 22,\n            \"service_name\": \"Clutch Set\",\n            \"service_cost\": 17250\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 19,\n            \"service_name\": \"Tyre(MICHLIN Brands)\",\n            \"service_cost\": 8750\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 20,\n            \"service_name\": \"Light Lamps\",\n            \"service_cost\": 12500\n        },\n        {\n            \"Staff_id\": 7,\n            \"staff_first\": \"hetal\",\n            \"staff_last\": \"Kulkarni\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 13,\n            \"service_name\": \"Battery\",\n            \"service_cost\": 15500\n        },\n        {\n            \"Staff_id\": 8,\n            \"staff_first\": \"Sandeep\",\n            \"staff_last\": \"Mahajan\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 6,\n            \"service_name\": \"Spark Plug\",\n            \"service_cost\": 195\n        },\n        {\n            \"Staff_id\": 9,\n            \"staff_first\": \"Mandar\",\n            \"staff_last\": \"sanglikar\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 9,\n            \"cust_first\": \"Lata\",\n            \"cust_last\": \"Bhosale\",\n            \"company_name\": \"HYUNDAI\",\n            \"model\": \"CRETA\",\n            \"chasis_no\": \"ADHKAASD24FDS2F14\",\n            \"rto_reg_no\": \"MH-AA-11-6666\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 13,\n            \"service_name\": \"Battery\",\n            \"service_cost\": 15500\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 9,\n            \"cust_first\": \"Lata\",\n            \"cust_last\": \"Bhosale\",\n            \"company_name\": \"HYUNDAI\",\n            \"model\": \"CRETA\",\n            \"chasis_no\": \"ADHKAASD24FDS2F14\",\n            \"rto_reg_no\": \"MH-AA-11-6666\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 15,\n            \"service_name\": \"Master Cylinder\",\n            \"service_cost\": 12250\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 9,\n            \"cust_first\": \"Lata\",\n            \"cust_last\": \"Bhosale\",\n            \"company_name\": \"HYUNDAI\",\n            \"model\": \"CRETA\",\n            \"chasis_no\": \"ADHKAASD24FDS2F14\",\n            \"rto_reg_no\": \"MH-AA-11-6666\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Maintanence\",\n            \"service_id\": 12,\n            \"service_name\": \"Charging System checkup\",\n            \"service_cost\": 260\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 9,\n            \"cust_first\": \"Lata\",\n            \"cust_last\": \"Bhosale\",\n            \"company_name\": \"HYUNDAI\",\n            \"model\": \"CRETA\",\n            \"chasis_no\": \"ADHKAASD24FDS2F14\",\n            \"rto_reg_no\": \"MH-AA-11-6666\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 8,\n            \"service_name\": \"Clutch Fluids\",\n            \"service_cost\": 550\n        },\n        {\n            \"Staff_id\": 10,\n            \"staff_first\": \"Manisha\",\n            \"staff_last\": \"Bhosale\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 9,\n            \"cust_first\": \"Lata\",\n            \"cust_last\": \"Bhosale\",\n            \"company_name\": \"HYUNDAI\",\n            \"model\": \"CRETA\",\n            \"chasis_no\": \"ADHKAASD24FDS2F14\",\n            \"rto_reg_no\": \"MH-AA-11-6666\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Re-Furbishing\",\n            \"service_id\": 23,\n            \"service_name\": \"GearBox Set\",\n            \"service_cost\": 55040\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 8,\n            \"cust_first\": \"Vyanktesh\",\n            \"cust_last\": \"Donage\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"SX4\",\n            \"chasis_no\": \"ADHKAASDF65433GFH58D14\",\n            \"rto_reg_no\": \"MH-SD-03-1475\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 17,\n            \"service_name\": \"Timing Belt\",\n            \"service_cost\": 1280\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 8,\n            \"cust_first\": \"Vyanktesh\",\n            \"cust_last\": \"Donage\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"SX4\",\n            \"chasis_no\": \"ADHKAASDF65433GFH58D14\",\n            \"rto_reg_no\": \"MH-SD-03-1475\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 18,\n            \"service_name\": \"Timing Chain\",\n            \"service_cost\": 4750\n        },\n        {\n            \"Staff_id\": 7,\n            \"staff_first\": \"hetal\",\n            \"staff_last\": \"Kulkarni\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 8,\n            \"cust_first\": \"Vyanktesh\",\n            \"cust_last\": \"Donage\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"SX4\",\n            \"chasis_no\": \"ADHKAASDF65433GFH58D14\",\n            \"rto_reg_no\": \"MH-SD-03-1475\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 6,\n            \"service_name\": \"Spark Plug\",\n            \"service_cost\": 195\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 8,\n            \"cust_first\": \"Vyanktesh\",\n            \"cust_last\": \"Donage\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"SX4\",\n            \"chasis_no\": \"ADHKAASDF65433GFH58D14\",\n            \"rto_reg_no\": \"MH-SD-03-1475\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 9,\n            \"service_name\": \"Break Liners\",\n            \"service_cost\": 270\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 8,\n            \"cust_first\": \"Vyanktesh\",\n            \"cust_last\": \"Donage\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"SX4\",\n            \"chasis_no\": \"ADHKAASDF65433GFH58D14\",\n            \"rto_reg_no\": \"MH-SD-03-1475\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 11,\n            \"service_name\": \"Coolent Hoses\",\n            \"service_cost\": 1350\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 7,\n            \"cust_first\": \"Narendra\",\n            \"cust_last\": \"Sonawane\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"800\",\n            \"chasis_no\": \"ADHKSDF354SDF3514\",\n            \"rto_reg_no\": \"MH-AB-04-0111\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 20,\n            \"service_name\": \"Light Lamps\",\n            \"service_cost\": 12500\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 7,\n            \"cust_first\": \"Narendra\",\n            \"cust_last\": \"Sonawane\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"800\",\n            \"chasis_no\": \"ADHKSDF354SDF3514\",\n            \"rto_reg_no\": \"MH-AB-04-0111\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 21,\n            \"service_name\": \"Wipers\",\n            \"service_cost\": 1475\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 7,\n            \"cust_first\": \"Narendra\",\n            \"cust_last\": \"Sonawane\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"800\",\n            \"chasis_no\": \"ADHKSDF354SDF3514\",\n            \"rto_reg_no\": \"MH-AB-04-0111\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 24,\n            \"service_name\": \"PUC Check-ups\",\n            \"service_cost\": 400\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 7,\n            \"cust_first\": \"Narendra\",\n            \"cust_last\": \"Sonawane\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"800\",\n            \"chasis_no\": \"ADHKSDF354SDF3514\",\n            \"rto_reg_no\": \"MH-AB-04-0111\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 19,\n            \"service_name\": \"Tyre(MICHLIN Brands)\",\n            \"service_cost\": 8750\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 7,\n            \"cust_first\": \"Narendra\",\n            \"cust_last\": \"Sonawane\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"800\",\n            \"chasis_no\": \"ADHKSDF354SDF3514\",\n            \"rto_reg_no\": \"MH-AB-04-0111\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 16,\n            \"service_name\": \"Lubricants and other Components(Set)\",\n            \"service_cost\": 1250\n        },\n        {\n            \"Staff_id\": 8,\n            \"staff_first\": \"Sandeep\",\n            \"staff_last\": \"Mahajan\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 6,\n            \"cust_first\": \"Maldiv\",\n            \"cust_last\": \"Kukade\",\n            \"company_name\": \"MG\",\n            \"model\": \"CARNIVAL\",\n            \"chasis_no\": \"ADSADF5475SDF65\",\n            \"rto_reg_no\": \"MH-JG-05-0505\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 2,\n            \"service_name\": \"Oil Filter\",\n            \"service_cost\": 300\n        },\n        {\n            \"Staff_id\": 7,\n            \"staff_first\": \"hetal\",\n            \"staff_last\": \"Kulkarni\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 6,\n            \"cust_first\": \"Maldiv\",\n            \"cust_last\": \"Kukade\",\n            \"company_name\": \"MG\",\n            \"model\": \"CARNIVAL\",\n            \"chasis_no\": \"ADSADF5475SDF65\",\n            \"rto_reg_no\": \"MH-JG-05-0505\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 5,\n            \"service_name\": \"Cabin or A/c Filter\",\n            \"service_cost\": 180\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 6,\n            \"cust_first\": \"Maldiv\",\n            \"cust_last\": \"Kukade\",\n            \"company_name\": \"MG\",\n            \"model\": \"CARNIVAL\",\n            \"chasis_no\": \"ADSADF5475SDF65\",\n            \"rto_reg_no\": \"MH-JG-05-0505\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 10,\n            \"service_name\": \"Brake Drums\",\n            \"service_cost\": 1750\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 5,\n            \"cust_first\": \"Narayan\",\n            \"cust_last\": \"Suryavanshi\",\n            \"company_name\": \"MG\",\n            \"model\": \"HECTOR\",\n            \"chasis_no\": \"ADHKAASD43AS5D558D14\",\n            \"rto_reg_no\": \"MH-VC-04-1234\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 13,\n            \"service_name\": \"Battery\",\n            \"service_cost\": 15500\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 5,\n            \"cust_first\": \"Narayan\",\n            \"cust_last\": \"Suryavanshi\",\n            \"company_name\": \"MG\",\n            \"model\": \"HECTOR\",\n            \"chasis_no\": \"ADHKAASD43AS5D558D14\",\n            \"rto_reg_no\": \"MH-VC-04-1234\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 21,\n            \"service_name\": \"Wipers\",\n            \"service_cost\": 1475\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 5,\n            \"cust_first\": \"Narayan\",\n            \"cust_last\": \"Suryavanshi\",\n            \"company_name\": \"MG\",\n            \"model\": \"HECTOR\",\n            \"chasis_no\": \"ADHKAASD43AS5D558D14\",\n            \"rto_reg_no\": \"MH-VC-04-1234\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 1,\n            \"service_name\": \"Engine Oil\",\n            \"service_cost\": 250\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 5,\n            \"cust_first\": \"Narayan\",\n            \"cust_last\": \"Suryavanshi\",\n            \"company_name\": \"MG\",\n            \"model\": \"HECTOR\",\n            \"chasis_no\": \"ADHKAASD43AS5D558D14\",\n            \"rto_reg_no\": \"MH-VC-04-1234\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 14,\n            \"service_name\": \"Power Steering Fluid\",\n            \"service_cost\": 1135\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 4,\n            \"cust_first\": \"Sakshi\",\n            \"cust_last\": \"Sangame\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"THAR\",\n            \"chasis_no\": \"ADHKASG142565GHAS43\",\n            \"rto_reg_no\": \"MH-WE-01-2525\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 4,\n            \"service_name\": \"Fuel Filter\",\n            \"service_cost\": 450\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 4,\n            \"cust_first\": \"Sakshi\",\n            \"cust_last\": \"Sangame\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"THAR\",\n            \"chasis_no\": \"ADHKASG142565GHAS43\",\n            \"rto_reg_no\": \"MH-WE-01-2525\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 3,\n            \"service_name\": \"Air Filter\",\n            \"service_cost\": 200\n        },\n        {\n            \"Staff_id\": 10,\n            \"staff_first\": \"Manisha\",\n            \"staff_last\": \"Bhosale\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 4,\n            \"cust_first\": \"Sakshi\",\n            \"cust_last\": \"Sangame\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"THAR\",\n            \"chasis_no\": \"ADHKASG142565GHAS43\",\n            \"rto_reg_no\": \"MH-WE-01-2525\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 22,\n            \"service_name\": \"Clutch Set\",\n            \"service_cost\": 17250\n        },\n        {\n            \"Staff_id\": 9,\n            \"staff_first\": \"Mandar\",\n            \"staff_last\": \"sanglikar\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 3,\n            \"cust_first\": \"Sangram\",\n            \"cust_last\": \"Mane\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"UNIVERSE\",\n            \"chasis_no\": \"AAASDJHASD366ASD54\",\n            \"rto_reg_no\": \"MH-AZ-09-1110\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 11,\n            \"service_name\": \"Coolent Hoses\",\n            \"service_cost\": 1350\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 3,\n            \"cust_first\": \"Sangram\",\n            \"cust_last\": \"Mane\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"UNIVERSE\",\n            \"chasis_no\": \"AAASDJHASD366ASD54\",\n            \"rto_reg_no\": \"MH-AZ-09-1110\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 10,\n            \"service_name\": \"Brake Drums\",\n            \"service_cost\": 1750\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 3,\n            \"cust_first\": \"Sangram\",\n            \"cust_last\": \"Mane\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"UNIVERSE\",\n            \"chasis_no\": \"AAASDJHASD366ASD54\",\n            \"rto_reg_no\": \"MH-AZ-09-1110\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 17,\n            \"service_name\": \"Timing Belt\",\n            \"service_cost\": 1280\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 2,\n            \"cust_first\": \"Mahesh\",\n            \"cust_last\": \"kale\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"AMAZE\",\n            \"chasis_no\": \"ADSHASD165463DSFG546\",\n            \"rto_reg_no\": \"MH-10-EB-1478\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 1,\n            \"service_name\": \"Engine Oil\",\n            \"service_cost\": 250\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 1,\n            \"cust_first\": \"Mangesh\",\n            \"cust_last\": \"Mohite\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 24,\n            \"service_name\": \"PUC Check-ups\",\n            \"service_cost\": 400\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 1,\n            \"cust_first\": \"Mangesh\",\n            \"cust_last\": \"Mohite\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 1,\n            \"service_name\": \"Engine Oil\",\n            \"service_cost\": 250\n        }\n    ]\n}"
+								},
+								{
+									"name": "where use in master search",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{URL}}/admin/master?chasis_no=ADHKASG142565GH58D14&service_name=PUC Check-ups",
 											"host": [
 												"{{URL}}"
 											],
@@ -123,145 +301,1258 @@
 												},
 												{
 													"key": "service_name",
-													"value": "set"
+													"value": "PUC Check-ups"
 												}
 											]
 										}
 									},
-									"response": [
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
 										{
-											"name": "master search",
-											"originalRequest": {
-												"method": "GET",
-												"header": [],
-												"url": {
-													"raw": "{{URL}}/admin/master?chasis_no=ADHKASG142565GH58D14&service_name=GearBox Set",
-													"host": [
-														"{{URL}}"
-													],
-													"path": [
-														"admin",
-														"master"
-													],
-													"query": [
-														{
-															"key": "chasis_no",
-															"value": "ADHKASG142565GH58D14"
-														},
-														{
-															"key": "service_name",
-															"value": "GearBox Set"
-														}
-													]
-												}
-											},
-											"status": "OK",
-											"code": 200,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "X-Powered-By",
-													"value": "Express"
-												},
-												{
-													"key": "Access-Control-Allow-Origin",
-													"value": "*"
-												},
-												{
-													"key": "Content-Type",
-													"value": "application/json; charset=utf-8"
-												},
-												{
-													"key": "Content-Length",
-													"value": "417"
-												},
-												{
-													"key": "ETag",
-													"value": "W/\"1a1-3YMYDIaHNfWEpq0hGUdV4OM+QRM\""
-												},
-												{
-													"key": "Date",
-													"value": "Fri, 04 Feb 2022 04:39:49 GMT"
-												},
-												{
-													"key": "Connection",
-													"value": "keep-alive"
-												},
-												{
-													"key": "Keep-Alive",
-													"value": "timeout=5"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"Staff_id\": 10,\n            \"First_name\": \"Manisha\",\n            \"Last_name\": \"Bhosale\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 10,\n            \"first_name\": \"Shivraj\",\n            \"last_name\": \"Mangale\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2021-07-11T18:30:00.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 23,\n            \"service_name\": \"GearBox Set\",\n            \"service_cost\": 55040\n        }\n    ]\n}"
+											"key": "X-Powered-By",
+											"value": "Express"
 										},
 										{
-											"name": "master search",
-											"originalRequest": {
-												"method": "GET",
-												"header": [],
-												"url": {
-													"raw": "{{URL}}/admin/master?chasis_no=ADHKASG142565GH58D14&service_name=set",
-													"host": [
-														"{{URL}}"
-													],
-													"path": [
-														"admin",
-														"master"
-													],
-													"query": [
-														{
-															"key": "chasis_no",
-															"value": "ADHKASG142565GH58D14"
-														},
-														{
-															"key": "service_name",
-															"value": "set"
-														}
-													]
-												}
-											},
-											"status": "OK",
-											"code": 200,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "X-Powered-By",
-													"value": "Express"
-												},
-												{
-													"key": "Access-Control-Allow-Origin",
-													"value": "*"
-												},
-												{
-													"key": "Content-Type",
-													"value": "application/json; charset=utf-8"
-												},
-												{
-													"key": "Content-Length",
-													"value": "804"
-												},
-												{
-													"key": "ETag",
-													"value": "W/\"324-Nshr9wmawLRxKRf8fuye38spG7s\""
-												},
-												{
-													"key": "Date",
-													"value": "Fri, 04 Feb 2022 04:42:28 GMT"
-												},
-												{
-													"key": "Connection",
-													"value": "keep-alive"
-												},
-												{
-													"key": "Keep-Alive",
-													"value": "timeout=5"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"Staff_id\": 10,\n            \"First_name\": \"Manisha\",\n            \"Last_name\": \"Bhosale\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 10,\n            \"first_name\": \"Shivraj\",\n            \"last_name\": \"Mangale\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2021-07-11T18:30:00.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 23,\n            \"service_name\": \"GearBox Set\",\n            \"service_cost\": 55040\n        },\n        {\n            \"Staff_id\": 10,\n            \"First_name\": \"Manisha\",\n            \"Last_name\": \"Bhosale\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 10,\n            \"first_name\": \"Shivraj\",\n            \"last_name\": \"Mangale\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2021-07-11T18:30:00.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 22,\n            \"service_name\": \"Clutch Set\",\n            \"service_cost\": 17250\n        }\n    ]\n}"
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "434"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"1b2-vXdc1h6Kb34KxjGTgDnYQR5E8CA\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 08:32:26 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
 										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 1,\n            \"cust_first\": \"Mangesh\",\n            \"cust_last\": \"Mohite\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 24,\n            \"service_name\": \"PUC Check-ups\",\n            \"service_cost\": 400\n        }\n    ]\n}"
+								}
+							]
+						},
+						{
+							"name": "A_updatedetails",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"staff_id\" : \"11\",\r\n    \"first_name\" : \"Test\", \r\n    \"last_name\" : \"Test\", \r\n    \"mobile_no\" : \"1234567891\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/admin/A_updatedetails",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"A_updatedetails"
 									]
+								}
+							},
+							"response": [
+								{
+									"name": "A_updatedetails",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"staff_id\" : \"11\",\r\n    \"first_name\" : \"Test\", \r\n    \"last_name\" : \"Test\", \r\n    \"mobile_no\" : \"1234567891\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/admin/A_updatedetails",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_updatedetails"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "196"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"c4-RXgXVPY37uv2eSV4lRLoINi0AE4\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 08:38:56 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"(Rows matched: 1  Changed: 1  Warnings: 0\",\n        \"protocol41\": true,\n        \"changedRows\": 1\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "A_deleteadmin",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"staff_id\" : \"12\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/admin/A_deleteadmin",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"A_deleteadmin"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "A_deleteadmin",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"staff_id\" : \"12\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/admin/A_deleteadmin",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_deleteadmin"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "155"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"9b-ij2lfg15htNKWbrudFQUFeN6hCE\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 08:42:10 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"\",\n        \"protocol41\": true,\n        \"changedRows\": 0\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "A_adminaddress",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"staff_id\" : \"1\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/admin/A_adminaddress",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"A_adminaddress"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "A_adminaddress",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"staff_id\" : \"1\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/admin/A_adminaddress",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_adminaddress"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "232"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"e8-qd6v3JM37Nm2T19PW4Ber49g/Sw\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 08:55:16 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"staff_id\": 1,\n            \"first_name\": \"Onkar\",\n            \"last_name\": \"Shinde\",\n            \"country\": \"India\",\n            \"state\": \"goa\",\n            \"district\": \"goa\",\n            \"city\": \"panaji\",\n            \"area\": \"old town church, st. peters, Panaji\",\n            \"postal_code\": 414013,\n            \"house_no\": 408\n        }\n    ]\n}"
+								}
+							]
+						},
+						{
+							"name": "A_uaddress",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"country\": \"India\",\r\n    \"state\": \"goa\",\r\n    \"district\": \"goa\",\r\n    \"city\": \"panaji\",\r\n    \"area\": \"old town church, st. peters, Panaji\",\r\n    \"postal_code\": 414013,\r\n    \"house_no\": 410,\r\n    \"staff_id\" : \"1\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/admin/A_uaddress",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"A_uaddress"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "A_uaddress",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"country\": \"India\",\r\n    \"state\": \"goa\",\r\n    \"district\": \"goa\",\r\n    \"city\": \"panaji\",\r\n    \"area\": \"old town church, st. peters, Panaji\",\r\n    \"postal_code\": 414013,\r\n    \"house_no\": 410,\r\n    \"staff_id\" : \"1\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/admin/A_uaddress",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_uaddress"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "196"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"c4-RXgXVPY37uv2eSV4lRLoINi0AE4\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 08:57:18 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"(Rows matched: 1  Changed: 1  Warnings: 0\",\n        \"protocol41\": true,\n        \"changedRows\": 1\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "A_pickupcheckstatus",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"vehicle_id\": \"1\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/admin/A_pickupcheckstatus",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"A_pickupcheckstatus"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "A_pickupcheckstatus",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"vehicle_id\": \"1\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/admin/A_pickupcheckstatus",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_pickupcheckstatus"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "210"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"d2-QBKGAhNn2tURItAn+O5gZ0hczjM\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 09:59:22 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"first_name\": \"Mangesh\",\n        \"last_name\": \"Mohite\",\n        \"rto_reg_no\": \"MH-14-EC-6226\",\n        \"company_name\": \"HONDA\",\n        \"model\": \"CITY\",\n        \"pick_up_status\": \"complete\",\n        \"pick_up_date\": \"2018-01-01T18:30:00.000Z\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "A_dropcheckstatus",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"vehicle_id\" : \"1\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/admin/A_dropcheckstatus",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"A_dropcheckstatus"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "A_dropcheckstatus",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"vehicle_id\" : \"1\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/admin/A_dropcheckstatus",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_dropcheckstatus"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "202"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"ca-onlSPQA7ZVzwGghAaAeWGHS8AF4\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 10:05:13 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"first_name\": \"Mahesh\",\n        \"last_name\": \"kale\",\n        \"rto_reg_no\": \"MH-10-EB-1478\",\n        \"company_name\": \"HONDA\",\n        \"model\": \"AMAZE\",\n        \"drop_status\": \"complete\",\n        \"drop_date\": \"2019-05-29T18:30:00.000Z\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "A_workerdelete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"staff_id\" : 14\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/admin/A_workerdelete",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"A_workerdelete"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "A_delete",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"staff_id\" : 14\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/admin/A_workerdelete",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_workerdelete"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "155"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"9b-ij2lfg15htNKWbrudFQUFeN6hCE\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 21:13:01 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"\",\n        \"protocol41\": true,\n        \"changedRows\": 0\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "A_getallworkers",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{URL}}/admin/A_getallworkers",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"A_getallworkers"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "A_getallworkers",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{URL}}/admin/A_getallworkers",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_getallworkers"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "4441"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"1159-nIftm+sOGikbBw5pDNMMOt61CIk\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 21:20:36 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"staff_id\": 2,\n            \"dept_id\": 20,\n            \"profile_photo\": null,\n            \"first_name\": \"Karan\",\n            \"last_name\": \"Mohitakar\",\n            \"email\": \"karan@gmail.com\",\n            \"password\": \"098f6bcd4621d373cade4e832627b4f6\",\n            \"mobile_no\": \"9498551214\",\n            \"country\": \"India\",\n            \"state\": \"goa\",\n            \"district\": \"goa\",\n            \"city\": \"vasco\",\n            \"area\": \"near SBI bank, backside of vasco police station, Vasco\",\n            \"house_no\": 109,\n            \"postal_code\": 414018,\n            \"salary\": 32000,\n            \"documents\": null,\n            \"role\": \"Worker\",\n            \"createdTimestamp\": \"2022-02-28T11:52:48.000Z\"\n        },\n        {\n            \"staff_id\": 3,\n            \"dept_id\": 30,\n            \"profile_photo\": null,\n            \"first_name\": \"Nilesh\",\n            \"last_name\": \"Pansare\",\n            \"email\": \"nilesh@gmail.com\",\n            \"password\": \"098f6bcd4621d373cade4e832627b4f6\",\n            \"mobile_no\": \"9794215234\",\n            \"country\": \"India\",\n            \"state\": \"Maharashtra\",\n            \"district\": \"Mumbai\",\n            \"city\": \"Navi Mumbai\",\n            \"area\": \"Chatrapati Shivaji Maharaj chauk, Mumbai\",\n            \"house_no\": 2,\n            \"postal_code\": 400407,\n            \"salary\": 37800,\n            \"documents\": null,\n            \"role\": \"Worker\",\n            \"createdTimestamp\": \"2022-02-28T11:52:48.000Z\"\n        },\n        {\n            \"staff_id\": 4,\n            \"dept_id\": 40,\n            \"profile_photo\": null,\n            \"first_name\": \"Manasi\",\n            \"last_name\": \"Patil\",\n            \"email\": \"manasi@gmail.com\",\n            \"password\": \"098f6bcd4621d373cade4e832627b4f6\",\n            \"mobile_no\": \"9966221455\",\n            \"country\": \"India\",\n            \"state\": \"Maharashtra\",\n            \"district\": \"Kolhapur\",\n            \"city\": \"Shiye\",\n            \"area\": \"Shiye fata, Shiye MIDC, Phaltan\",\n            \"house_no\": 1001,\n            \"postal_code\": 411402,\n            \"salary\": 34980,\n            \"documents\": null,\n            \"role\": \"Worker\",\n            \"createdTimestamp\": \"2022-02-28T11:52:48.000Z\"\n        },\n        {\n            \"staff_id\": 5,\n            \"dept_id\": 50,\n            \"profile_photo\": null,\n            \"first_name\": \"Swara\",\n            \"last_name\": \"Shinde\",\n            \"email\": \"swara@gmail.com\",\n            \"password\": \"098f6bcd4621d373cade4e832627b4f6\",\n            \"mobile_no\": \"7845754542\",\n            \"country\": \"India\",\n            \"state\": \"Maharashtra\",\n            \"district\": \"Karad\",\n            \"city\": \"Karad\",\n            \"area\": \"Near Hyundai Showroom, Gandhi chauk, Karad\",\n            \"house_no\": 1102,\n            \"postal_code\": 417413,\n            \"salary\": 45000,\n            \"documents\": null,\n            \"role\": \"Worker\",\n            \"createdTimestamp\": \"2022-02-28T11:52:48.000Z\"\n        },\n        {\n            \"staff_id\": 6,\n            \"dept_id\": 10,\n            \"profile_photo\": null,\n            \"first_name\": \"Satish\",\n            \"last_name\": \"Mali\",\n            \"email\": \"satish@gmail.com\",\n            \"password\": \"098f6bcd4621d373cade4e832627b4f6\",\n            \"mobile_no\": \"7841451554\",\n            \"country\": \"India\",\n            \"state\": \"Maharashtra\",\n            \"district\": \"Satara\",\n            \"city\": \"Satara\",\n            \"area\": \"Army Campus area, Bapuji Salunkhe chauk, Lane No. 09, Satara\",\n            \"house_no\": 502,\n            \"postal_code\": 412410,\n            \"salary\": 70400,\n            \"documents\": null,\n            \"role\": \"Worker\",\n            \"createdTimestamp\": \"2022-02-28T11:52:48.000Z\"\n        },\n        {\n            \"staff_id\": 7,\n            \"dept_id\": 20,\n            \"profile_photo\": null,\n            \"first_name\": \"hetal\",\n            \"last_name\": \"Kulkarni\",\n            \"email\": \"hetal@gmail.com\",\n            \"password\": \"098f6bcd4621d373cade4e832627b4f6\",\n            \"mobile_no\": \"9575754542\",\n            \"country\": \"India\",\n            \"state\": \"Maharashtra\",\n            \"district\": \"Vashi\",\n            \"city\": \"Vashi\",\n            \"area\": \"Arnold Mall, PNG chauk, Vashi\",\n            \"house_no\": 546,\n            \"postal_code\": 407413,\n            \"salary\": 14500,\n            \"documents\": null,\n            \"role\": \"Worker\",\n            \"createdTimestamp\": \"2022-02-28T11:52:48.000Z\"\n        },\n        {\n            \"staff_id\": 8,\n            \"dept_id\": 30,\n            \"profile_photo\": null,\n            \"first_name\": \"Sandeep\",\n            \"last_name\": \"Mahajan\",\n            \"email\": \"sandeep@gmail.com\",\n            \"password\": \"098f6bcd4621d373cade4e832627b4f6\",\n            \"mobile_no\": \"9532875452\",\n            \"country\": \"India\",\n            \"state\": \"Maharashtra\",\n            \"district\": \"Satara\",\n            \"city\": \"Phaltan\",\n            \"area\": \"Army Campus area, Gandhi chauk, Phaltan\",\n            \"house_no\": 841,\n            \"postal_code\": 408413,\n            \"salary\": 25460,\n            \"documents\": null,\n            \"role\": \"Worker\",\n            \"createdTimestamp\": \"2022-02-28T11:52:48.000Z\"\n        },\n        {\n            \"staff_id\": 9,\n            \"dept_id\": 40,\n            \"profile_photo\": null,\n            \"first_name\": \"Mandar\",\n            \"last_name\": \"sanglikar\",\n            \"email\": \"mandar@gmail.com\",\n            \"password\": \"098f6bcd4621d373cade4e832627b4f6\",\n            \"mobile_no\": \"9715845454\",\n            \"country\": \"India\",\n            \"state\": \"Maharashtra\",\n            \"district\": \"Satara\",\n            \"city\": \"Phaltan\",\n            \"area\": \"Army Campus area, Gandhi chauk, Phaltan\",\n            \"house_no\": 23,\n            \"postal_code\": 408413,\n            \"salary\": 34800,\n            \"documents\": null,\n            \"role\": \"Worker\",\n            \"createdTimestamp\": \"2022-02-28T11:52:48.000Z\"\n        },\n        {\n            \"staff_id\": 10,\n            \"dept_id\": 50,\n            \"profile_photo\": null,\n            \"first_name\": \"Manisha\",\n            \"last_name\": \"Bhosale\",\n            \"email\": \"manisha@gmail.com\",\n            \"password\": \"098f6bcd4621d373cade4e832627b4f6\",\n            \"mobile_no\": \"7844554542\",\n            \"country\": \"India\",\n            \"state\": \"Maharashtra\",\n            \"district\": \"Satara\",\n            \"city\": \"Phaltan\",\n            \"area\": \"Army Campus area, Gandhi chauk, Phaltan\",\n            \"house_no\": 1478,\n            \"postal_code\": 408413,\n            \"salary\": 20540,\n            \"documents\": null,\n            \"role\": \"Worker\",\n            \"createdTimestamp\": \"2022-02-28T11:52:48.000Z\"\n        },\n        {\n            \"staff_id\": 13,\n            \"dept_id\": 10,\n            \"profile_photo\": null,\n            \"first_name\": \"wtest\",\n            \"last_name\": \"wtest\",\n            \"email\": \"wtest@gmail.com\",\n            \"password\": \"9b92b1d0fa5c259e9a5eb4a1872d8725\",\n            \"mobile_no\": \"0987654321\",\n            \"country\": null,\n            \"state\": null,\n            \"district\": null,\n            \"city\": null,\n            \"area\": null,\n            \"house_no\": null,\n            \"postal_code\": null,\n            \"salary\": 14780,\n            \"documents\": null,\n            \"role\": \"Worker\",\n            \"createdTimestamp\": \"2022-03-01T20:53:31.000Z\"\n        }\n    ]\n}"
+								}
+							]
+						},
+						{
+							"name": "A_perticularworker",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"staff_id\" : 13\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/admin/A_perticularworker",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"A_perticularworker"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "A_perticularworker",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"staff_id\" : 13\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/admin/A_perticularworker",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_perticularworker"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "412"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"19c-amlPNokfzwLc7WhK8Gb2mjMusx8\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 21:24:18 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"staff_id\": 13,\n        \"dept_id\": 10,\n        \"profile_photo\": null,\n        \"first_name\": \"wtest\",\n        \"last_name\": \"wtest\",\n        \"email\": \"wtest@gmail.com\",\n        \"password\": \"9b92b1d0fa5c259e9a5eb4a1872d8725\",\n        \"mobile_no\": \"0987654321\",\n        \"country\": null,\n        \"state\": null,\n        \"district\": null,\n        \"city\": null,\n        \"area\": null,\n        \"house_no\": null,\n        \"postal_code\": null,\n        \"salary\": 14780,\n        \"documents\": null,\n        \"role\": \"Worker\",\n        \"createdTimestamp\": \"2022-03-01T20:53:31.000Z\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "A_uworkersalary",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"staff_id\" : 13,\r\n    \"salary\" : 15000\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/admin/A_uworkersalary",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"A_uworkersalary"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "A_uworkersalary",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"staff_id\" : 13,\r\n    \"salary\" : 15000\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/admin/A_uworkersalary",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_uworkersalary"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "196"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"c4-RXgXVPY37uv2eSV4lRLoINi0AE4\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 21:32:18 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"(Rows matched: 1  Changed: 1  Warnings: 0\",\n        \"protocol41\": true,\n        \"changedRows\": 1\n    }\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Worker",
+					"item": [
+						{
+							"name": "W_signup",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\" : \"wtest\", \r\n    \"last_name\" : \"wtest\", \r\n    \"email\" : \"wtest@gmail.com\", \r\n    \"password\" : \"wtest\",\r\n    \"mobile_no\" : \"1234567890\",\r\n    \"dept_id\" : \"10\",\r\n    \"salary\" : 14780\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/worker/W_signup",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"worker",
+										"W_signup"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "W_signup",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"first_name\" : \"wtest\", \r\n    \"last_name\" : \"wtest\", \r\n    \"email\" : \"wtest@gmail.com\", \r\n    \"password\" : \"wtest\",\r\n    \"mobile_no\" : \"1234567890\",\r\n    \"dept_id\" : \"10\",\r\n    \"salary\" : 14780\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/worker/W_signup",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"worker",
+												"W_signup"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "156"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"9c-PFBzsUEGcQbJUQiEhMWsukPohhU\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 20:53:31 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 13,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"\",\n        \"protocol41\": true,\n        \"changedRows\": 0\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "W_signin",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\" : \"wtest@gmail.com\",\r\n    \"password\" : \"wtest\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/worker/W_signin",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"worker",
+										"W_signin"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "W_signin",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"email\" : \"wtest@gmail.com\",\r\n    \"password\" : \"wtest\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/worker/W_signin",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"worker",
+												"W_signin"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "179"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"b3-pL+qB44IbzvZ2OtTNpjBq8eZpp8\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 20:59:22 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"staff_id\": 13,\n        \"dept_id\": 10,\n        \"first_name\": \"wtest\",\n        \"last_name\": \"wtest\",\n        \"email\": \"wtest@gmail.com\",\n        \"mobile_no\": \"1234567890\",\n        \"role\": \"Worker\",\n        \"salary\": 14780\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "W_updatedetails",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"wtest\",\r\n    \"last_name\": \"wtest\",\r\n    \"mobile_no\": \"0987654321\",\r\n    \"staff_id\" : 13\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/worker/W_updatedetails",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"worker",
+										"W_updatedetails"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "W_updatedetails",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"first_name\": \"wtest\",\r\n    \"last_name\": \"wtest\",\r\n    \"mobile_no\": \"0987654321\",\r\n    \"staff_id\" : 13\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/worker/W_updatedetails",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"worker",
+												"W_updatedetails"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "196"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"c4-RXgXVPY37uv2eSV4lRLoINi0AE4\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 01 Mar 2022 21:03:37 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"(Rows matched: 1  Changed: 1  Warnings: 0\",\n        \"protocol41\": true,\n        \"changedRows\": 1\n    }\n}"
 								}
 							]
 						}
@@ -271,117 +1562,7 @@
 		},
 		{
 			"name": "CUSTOMER",
-			"item": [
-				{
-					"name": "add customer address",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"country\" : \"India\", \r\n    \"state\" : \"Maharashtra\", \r\n    \"district\" : \"Sangli\", \r\n    \"city\" : \"Sangli\", \r\n    \"area\" : \"Kalanagr\", \r\n    \"postal_code\" : 416416\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{URL}}/address/customer/4",
-							"host": [
-								"{{URL}}"
-							],
-							"path": [
-								"address",
-								"customer",
-								"4"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Add Customer",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"first_name\" : \"Nilesh\", \r\n    \"last_name\" : \"Pansare\", \r\n    \"email\" : \"nilesh@gmail.com\", \r\n    \"password\" : \"56995\", \r\n    \"mobile_no\" : \"9876543210\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{URL}}/customer/add_customer",
-							"host": [
-								"{{URL}}"
-							],
-							"path": [
-								"customer",
-								"add_customer"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "customer signup with address and details",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"first_name\" : \"onkar\", \r\n    \"last_name\" : \"shinde\", \r\n    \"email\" : \"onkar@gmail.com\", \r\n    \"password\" : \"56505\", \r\n    \"mobile_no\" : \"9579493957\",\r\n    \"country\" : \"India\", \r\n    \"state\" : \"Maharashtra\", \r\n    \"district\" : \"Sangli\", \r\n    \"city\" : \"Sangli\", \r\n    \"area\" : \"Kalanagr\", \r\n    \"postal_code\" : 416413\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{URL}}/customer/add_customer",
-							"host": [
-								"{{URL}}"
-							],
-							"path": [
-								"customer",
-								"add_customer"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "customer signin by email,password",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"email\" : \"test\",\r\n    \"password\" : \"test\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{URL}}/customer/customer",
-							"host": [
-								"{{URL}}"
-							],
-							"path": [
-								"customer",
-								"customer"
-							]
-						}
-					},
-					"response": []
-				}
-			]
+			"item": []
 		},
 		{
 			"name": "VEHICLE SERVICE",
@@ -538,6 +1719,42 @@
 							"path": [
 								"department",
 								"add_department"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "multer",
+			"item": [
+				{
+					"name": "image upload",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "images",
+									"type": "file",
+									"src": [
+										"/C:/Users/ASUS/Desktop/onkar/youtube storage/brian design/react-website-v1/public/favicon.ico",
+										"/C:/Users/ASUS/Desktop/onkar/youtube storage/brian design/react-website-v1/public/logo192.png",
+										"/C:/Users/ASUS/Desktop/onkar/youtube storage/brian design/react-website-v1/public/logo512.png"
+									]
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/multiple",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"multiple"
 							]
 						}
 					},
