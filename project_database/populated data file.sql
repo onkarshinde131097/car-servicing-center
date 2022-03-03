@@ -55,6 +55,14 @@ INSERT INTO customer_address  VALUES(default,"India","Maharashtra","ratnagiri","
 INSERT INTO customer_address  VALUES(default,"India","Maharashtra","ratnagiri","ratnagiri","Campus area, kokani chauk, ratnagiri",242,400413,10,"pick_up");
 INSERT INTO customer_address  VALUES(default,"India","Maharashtra","ratnagiri","ratnagiri","Campus area, kokani chauk, ratnagiri",242,400413,10,"drop");
 
+INSERT INTO customer_address  VALUES(default,"India","Maharashtra","Aurangabad","Aurangabad","Nandanvan Colony, Cantonment Road, Mumbai-Pune Highway",325,431001,11,default);
+INSERT INTO customer_address  VALUES(default,"India","Maharashtra","Aurangabad","Aurangabad","Nandanvan Colony, Cantonment Road, Mumbai-Pune Highway",325,431001,11,"pick_up");
+INSERT INTO customer_address  VALUES(default,"India","Maharashtra","Aurangabad","Aurangabad","Nandanvan Colony, Cantonment Road, Mumbai-Pune Highway",325,431001,11,"drop");
+
+INSERT INTO customer_address  VALUES(default,"India","Maharashtra","Aurangabad","Kannad","Gulmand Chowk, Paithan Gate",201,431005,12,default);
+INSERT INTO customer_address  VALUES(default,"India","Maharashtra","Aurangabad","Kannad","Gulmand Chowk, Paithan Gate",201,431005,12,"pick_up");
+INSERT INTO customer_address  VALUES(default,"India","Maharashtra","Aurangabad","Kannad","Gulmand Chowk, Paithan Gate",201,431005,12,"drop");
+
 SELECT * FROM customer_address ORDER BY add_id;
 
 INSERT INTO customer_address  VALUES(default,"India","goa","goa","panaji","old town church, st. peters, Panaji",408,414013,3,default,default);
@@ -98,6 +106,8 @@ INSERT INTO customer_details VALUES(default,"Narendra","Sonawane","narendra@gmai
 INSERT INTO customer_details VALUES(default,"Vyanktesh","Donage","vyanktesh@gmail.com","098f6bcd4621d373cade4e832627b4f6","9456425958",null,null,default);
 INSERT INTO customer_details VALUES(default,"Lata","Bhosale","lata@gmail.com","098f6bcd4621d373cade4e832627b4f6","9578484800",null,null,default);
 INSERT INTO customer_details VALUES(default,"Shivraj","Mangale","Shivraj@gmail.com","098f6bcd4621d373cade4e832627b4f6","9545303872",null,null,default);
+INSERT INTO customer_details VALUES(default,"Shubham","Pansare","shubham@gmail.com","098f6bcd4621d373cade4e832627b4f6","9530453287",null,null,default);
+INSERT INTO customer_details VALUES(default,"Chaitanya","Pansare","chaitanya@gmail.com","098f6bcd4621d373cade4e832627b4f6","9535048732",null,null,default);
 
 SELECT * FROM customer_details;
 
@@ -153,6 +163,8 @@ INSERT INTO vehicle_details VALUES(default,7,"MARUTI-SUZUKI","800","ADHKSDF354SD
 INSERT INTO vehicle_details VALUES(default,8,"MARUTI-SUZUKI","SX4","ADHKAASDF65433GFH58D14","14ASDF53FDAS35F4","14683ASD44D354ASD","MH-SD-03-1475",null,default);
 INSERT INTO vehicle_details VALUES(default,9,"HYUNDAI","CRETA","ADHKAASD24FDS2F14","145ASDF5A45DSFST","14683563S4D5FSD","MH-AA-11-6666",null,default);
 INSERT INTO vehicle_details VALUES(default,10,"TOYOTA","PAJERO","ADHKASG1SD345FAS3D336","145SDF4SDSSDFT","1SDSA3SD35F4ASD","MH-AA-11-007",null,default);
+INSERT INTO vehicle_details VALUES(default,11,"MAHINDRA","XUV 500","ADHKALP1ED367FTU3D924","145PRV4SVUICGT","1SDQU5ZU08F2RULF","MH-RU-20-4141",null,default);
+INSERT INTO vehicle_details VALUES(default,12,"KIA","SELTOS","BHKMWSP1ED810YTD3D341","145ZMR4AXMYCIC","1SDQU6MK73H1RUVN","MH-CC-14-8055",null,default);
 
 SELECT * FROM vehicle_details;
 
