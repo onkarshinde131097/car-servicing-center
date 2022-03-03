@@ -86,6 +86,7 @@ CREATE TABLE customer_address
     customer_id integer,
     status varchar(20) default 'profile',
     CONSTRAINT address_customer_unique UNIQUE (country, state, district, city, area, postal_code, house_no, customer_id,status),
+    CONSTRAINT status_unique UNIQUE (customer_id,status), 
     foreign key (customer_id) references customer_details(customer_id)
 );
 
@@ -119,7 +120,7 @@ CREATE TABLE inquiry_details
     inquiry_id integer primary key auto_increment,
     customer_id integer,
     inquiry_data varchar(1024),
-    organisational_comment varchar(1024), 
+    organisational_comment varchar(1024) default 'wait for reply', 
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
@@ -164,6 +165,26 @@ CREATE TABLE servicing_job_details
     foreign key (inspection_details_id) references inspection_details(inspection_details_id),
     foreign key (service_id) references service_details(service_id)
 );
+
+CREATE view star_dept 
+AS 
+SELECT fd.dept_id AS Department_Id, 
+dd.dept_name AS Department_Name,
+AVG(fd.rating) AS Ratings, 
+COUNT(fd.rating) AS VOTES, 
+(AVG(fd.rating) * COUNT(fd.rating)) AS Score 
+FROM 
+feedback_details fd 
+INNER JOIN dept_details dd 
+ON fd.dept_id = dd.dept_id 
+GROUP BY fd.dept_id 
+ORDER BY Score DESC 
+LIMIT 1;
+
+SELECT * FROM star_dept;
+
+-- ###################################################################################################################
+-- ###################################################################################################################
 
 -- vehicle_id = ( select vehicle_id from pick_up_details order by createdOnTimestamp limit 1)
 -- | customer_id | customer_details | vehicle_details | service_id | service_name | service_cost |

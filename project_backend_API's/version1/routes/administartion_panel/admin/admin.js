@@ -95,6 +95,7 @@ router.get('/master', (request, response) => {
       ad.Staff_id,
       ad.First_name staff_first,
       ad.Last_name staff_last,
+      dd.dept_id,
       dd.dept_name,
       cd.customer_id,
       cd.first_name cust_first,
@@ -103,22 +104,24 @@ router.get('/master', (request, response) => {
       vd.model,
       vd.chasis_no,
       vd.rto_reg_no,
-      sj.createdTimestamp inspection_date,
-      sj.inspection_status,
+      Id.createdTimestamp inspection_date,
+      Id.dept_work_status,
       sd.service_id,
       sd.service_name,
       sd.service_cost
       FROM vehicle_inspection vi 
       INNER JOIN vehicle_details vd
       on vd.vehicle_id = vi.vehicle_id
-      INNER JOIN servicing_job_details sj 
-      on vi.vehicle_inspection_id = sj.vehicle_inspection_id
+      INNER JOIN inspection_details Id 
+      on vi.vehicle_inspection_id = Id.vehicle_inspection_id
+      INNER JOIN servicing_job_details sjd
+      on Id.inspection_details_id = sjd.inspection_details_id
       INNER JOIN administrator ad
-      on ad.staff_id = sj.staff_id
+      on ad.staff_id = Id.staff_id
       INNER JOIN dept_details dd 
       on ad.dept_id = dd.dept_id
       INNER JOIN service_details sd 
-      on sd.service_id = sj.service_id
+      on sd.service_id = sjd.service_id
       INNER JOIN customer_details cd
       on cd.customer_id = vd.customer_id
       where
@@ -417,8 +420,9 @@ router.put('/A_uworkersalary', (request, response) => {
   })
 })
 
-//Inspection Status
-//Check Inspection Status Of All
+
+// Inspection Status
+// Check Inspection Status Of All
 router.get('/A_inspectionstatus', (request, response) => {
   const connection = db.openConnection()
   const statement = 

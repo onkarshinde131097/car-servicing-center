@@ -5,36 +5,46 @@ const utils = require('../../util')
 const router = express.Router()
 
 // Staff add profile address 
-router.post('/S_addaddress', (request, response) => {
-  // async function is needed to use await inside it
-  const address = async () => {
-  const {staff_id, country, state, district, city, area, postal_code} = request.body
-  const connection = await db.openConnection2()
+// router.post('/S_addaddress', (request, response) => {
+//   // async function is needed to use await inside it
+//   const address = async () => {
+//   const {staff_id, country, state, district, city, area, postal_code} = request.body
+//   const connection = await db.openConnection2()
 
-  const statement = 
-  `
-  INSERT INTO 
-  address( staff_id, country, state, district, city, area, postal_code)
-  VALUES
-  (${staff_id},'${country}','${state}','${district}','${city}','${area}',${postal_code})
-  `
+//   const statement = 
+//   `
+//   update
+//   administrator
+//   set
+//   country = '${country}', 
+//   state = '${state}', 
+//   district = '${district}', 
+//   city = '${city}', 
+//   area = '${area}', 
+//   postal_code = ${postal_code}
+//   where
+//   staff_id = ${staff_id}
+//   and
+//   role = 
+//   `
+//   `
 
-  const [address] = await connection.query(statement)
+//   const [address] = await connection.query(statement)
 
-    const [admin] = await connection.query(
-      `
-      update administrator set add_id = 
-      (select add_id from address where staff_id = ${staff_id}) where staff_id = ${staff_id}
-      `
-    )
+//     const [admin] = await connection.query(
+//       `
+//       update administrator set add_id = 
+//       (select add_id from address where staff_id = ${staff_id}) where staff_id = ${staff_id}
+//       `
+//     )
 
-    customers['admin'] = address
+//     customers['admin'] = address
 
-    connection.end()
-    response.send(utils.createResult(null, admin))
-  }
-  address()
-})
+//     connection.end()
+//     response.send(utils.createResult(null, admin))
+//   }
+//   address()
+// })
 
 // customer add profile address 
 router.post('/C_addprofileaddress', (request, response) => {
