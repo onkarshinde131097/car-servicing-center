@@ -180,5 +180,22 @@ router.delete('/C_delete', (request, response) => {
   })
 })
 
+//Delete Vehicle by vehicle_id 
+router.delete('/C_deleteVehicle', (request, response) => {
+  const { vehicle_id } = request.body
+  const connection = db.openConnection()
+
+  const statement = `
+    delete from 
+    vehicle_details
+    where
+    vehicle_id = ${vehicle_id}
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
 
 module.exports=router

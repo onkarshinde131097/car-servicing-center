@@ -48,47 +48,40 @@ router.put("/C_update_vehicledetails",(request, response) => {
     })
 })
 
-// insert customer_requirements and vehicle_id in vehicle inspection
-router.post("/C_insert_inspectionrequirements",(response,request) => {
-    const { chasis_no, cust_req } = request.body
-
+// insert customer_requirements and vehicle_id in vehicle inspection  
+router.post("/C_insertinspectionrequirements",(request,response) => {
+    const { vehicle_id,cust_req } = request.body
     const connection = db.openConnection()
-
-    let V_Id = 
-    `select vehicle_id from vehicle_details where chasis_no = '${chasis_no}'` 
+    console.log(vehicle_id);
+    console.log(cust_req);
+    const statement = 
+    `
+    insert into
+    vehicle_inspection(vehicle_id,cust_req)
+    values
+    (${vehicle_id},'${cust_req}')
+    `
     
-    if(V_Id != null)
-    {
-        const statement = 
-        `
-        insert into
-        vehicle_inspection(vehicle_id,cust_req)
-        values
-        (${vehicle_id},'${cust_req}')
-        `
-
-        connection.query(statement,(error,result) => {
-            connection.end()
-            response.send(utils.createResult(error,result))
-        })
-    }
-    else
-    {
-        response.send("Please check your entered chasis no, And try again...!!")
-    }
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
+    })
 })
 
+
 // VEHICLE INSPECTION BY WORKER
-router.post('/inspection/:staff_id', (request, response) => {
-    const {staff_id} = request.params
-    const { customer_id, vehicle_id, inspection_date, milage_in, milage_out, inspection_status,inspection_comment } = request.body
+router.put('/inspection', (request, response) => {
+    const {vehicle_id,milage_in, milage_out} = request.body
 
     const statement = 
     `
-    INSERT INTO 
-    vehicle_inspection(staff_id,customer_id, vehicle_id, inspection_date, milage_in, milage_out, inspection_status, inspection_comment)
-    VALUES 
-    ('${staff_id}','${customer_id}', '${vehicle_id}', '${inspection_date}', ${milage_in}, ${milage_out}, '${inspection_status}', '${inspection_comment}')
+    update
+    vehicle_inspection
+    set
+    milage_in = '${milage_in}',
+    milage_out = '${milage_out}'
+    where
+    vehicle_id = ${vehicle_id}
     `
 
     const connection = db.openConnection()
@@ -99,18 +92,33 @@ router.post('/inspection/:staff_id', (request, response) => {
 })
 
 // DETAILS OF INSPECTION VEHICLE
-router.get('/vehicleStatus/:customer_id',(request,response) => {
-    const { customer_id } = request.params
+router.get('/vehicleStatus',(request,response) => {
+    const { customer_id } = request.body
 
     const statement =
     `
     select
-    vi.customer_id, vi.vehicle_inspection_id, vi.staff_id, vi.vehicle_id, vi.inspection_date, vi.milage_in, vi.milage_out, vi.inspection_status, vi.inspection_comment,vd.company_name, vd.model, vd.chasis_no, vd.engine_no, vd.battery_no, vd.rto_reg_no
+    vd.customer_id,
+    vi.vehicle_inspection_id,
+    id.staff_id, 
+    vi.vehicle_id, 
+    vi.milage_in, 
+    vi.milage_out,
+    id.dept_work_status, 
+    id.inspection_comment,
+    vd.company_name,
+    vd.model, 
+    vd.chasis_no, 
+    vd.engine_no, 
+    vd.battery_no, 
+    vd.rto_reg_no
     from
     vehicle_inspection vi inner join vehicle_details vd 
     on vi.vehicle_id = vd.vehicle_id
+    inner join inspection_details id 
+    on id.vehicle_inspection_id = vi.vehicle_inspection_id
     where
-    vi.customer_id = ${customer_id}
+    vd.customer_id = ${customer_id}
     `
 
     const connection = db.openConnection()
@@ -120,20 +128,20 @@ router.get('/vehicleStatus/:customer_id',(request,response) => {
     })  
 })
 
+
 // UPDATE VEHICLE_INSPECTION_STATUS, VEHICLE_INSPECTION-COMMENT BY ADMIN OR WORKER
-router.put('/update-VehicleStatus/:vehicle_id',(request,response) => {
-    const { vehicle_id } = request.params
-    const { inspection_status, inspection_comment } = request.body
+router.put('/update-VehicleStatus',(request,response) => {
+    const { inspection_details_id, dept_work_status, inspection_comment } = request.body
 
     const statement = 
     `
     update
-    vehicle_inspection
+    inspection_details
     set
-    inspection_status = '${inspection_status}',
+    dept_work_status = '${dept_work_status}',
     inspection_comment = '${inspection_comment}'
     where
-    vehicle_id = ${vehicle_id}
+    inspection_details_id = ${inspection_details_id}
     `
 
     const connection = db.openConnection()
