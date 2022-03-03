@@ -1,10 +1,10 @@
-const { request, response } = require('express')
 const express = require('express')
-const { route } = require('express/lib/application')
 const db = require('../../db')
 const utils = require('../../util')
 
 const router = express.Router()
+
+// P_done
 // Add Department Details 
 router.post('/A_adddepartment', (request, response) => {
     const{ dept_id, dept_name } = request.body
@@ -25,6 +25,7 @@ router.post('/A_adddepartment', (request, response) => {
     })
 })
 
+// P_done
 // Update Department Details
 router.put('/A_udepartmentdetails', (request, response) => {
     const{ dept_id, dept_name } = request.body
@@ -46,6 +47,7 @@ router.put('/A_udepartmentdetails', (request, response) => {
     })
 })
 
+// P_done
 // Delete Department Details
 router.post('/A_deletedepartmentdetails', (request, response) => {
     const{ dept_id } = request.body

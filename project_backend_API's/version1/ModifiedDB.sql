@@ -12,7 +12,7 @@ CREATE TABLE vehicle_details
     engine_no varchar(100) unique,
     battery_no varchar(100),
     rto_reg_no varchar(100),
-    vehicle_pic varchar(512),
+    vehicle_pic varchar(512) default 'no_image',
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
@@ -35,6 +35,7 @@ CREATE TABLE inspection_details
     staff_id integer,
     dept_work_status varchar(50) default 'pending', 
     inspection_comment varchar(200),
+    vehicle_inspection_pic varchar(512) default 'no_image',
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
@@ -47,14 +48,14 @@ CREATE TABLE customer_details
     password varchar(1024),
     mobile_no varchar(20),
     undertaken_status boolean default false,  -- modified
-    profile_photo varchar(512),
+    profile_photo varchar(512) default 'no_image',
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
 CREATE TABLE administrator(
     staff_id integer primary key auto_increment,
     dept_id integer,
-    profile_photo varchar(512),
+    profile_photo varchar(512) default 'no_image',
     first_name varchar(100),
     last_name varchar(100),
     email varchar(100),
@@ -68,7 +69,7 @@ CREATE TABLE administrator(
     house_no int(50),
     postal_code int(10),
     salary float(15,2),
-    documents varchar(512),
+    documents varchar(512) default 'no_documents',
     role varchar(50),
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );

@@ -420,6 +420,7 @@ router.put('/A_uworkersalary', (request, response) => {
   })
 })
 
+// pending or Intigrated
 
 // Inspection Status
 // Check Inspection Status Of All

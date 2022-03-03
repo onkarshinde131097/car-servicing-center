@@ -203,7 +203,7 @@
 								"method": "GET",
 								"header": [],
 								"url": {
-									"raw": "{{URL}}/admin/master?chasis_no=ADHKASG142565GH58D14&service_name=PUC Check-ups",
+									"raw": "{{URL}}/admin/master?chasis_no=ADHKASG1SD345FAS3D336&service_name=PUC Check-ups",
 									"host": [
 										"{{URL}}"
 									],
@@ -214,7 +214,7 @@
 									"query": [
 										{
 											"key": "chasis_no",
-											"value": "ADHKASG142565GH58D14"
+											"value": "ADHKASG1SD345FAS3D336"
 										},
 										{
 											"key": "service_name",
@@ -225,7 +225,7 @@
 							},
 							"response": [
 								{
-									"name": "master search w/o where",
+									"name": "Master_Search",
 									"originalRequest": {
 										"method": "GET",
 										"header": [],
@@ -237,71 +237,17 @@
 											"path": [
 												"admin",
 												"master"
-											]
-										}
-									},
-									"status": "OK",
-									"code": 200,
-									"_postman_previewlanguage": "json",
-									"header": [
-										{
-											"key": "X-Powered-By",
-											"value": "Express"
-										},
-										{
-											"key": "Access-Control-Allow-Origin",
-											"value": "*"
-										},
-										{
-											"key": "Content-Type",
-											"value": "application/json; charset=utf-8"
-										},
-										{
-											"key": "Content-Length",
-											"value": "15148"
-										},
-										{
-											"key": "ETag",
-											"value": "W/\"3b2c-xoEoNVGf2yQRAHFK4tPHhQgmFTc\""
-										},
-										{
-											"key": "Date",
-											"value": "Mon, 28 Feb 2022 22:00:03 GMT"
-										},
-										{
-											"key": "Connection",
-											"value": "keep-alive"
-										},
-										{
-											"key": "Keep-Alive",
-											"value": "timeout=5"
-										}
-									],
-									"cookie": [],
-									"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Re-Furbishing\",\n            \"service_id\": 23,\n            \"service_name\": \"GearBox Set\",\n            \"service_cost\": 55040\n        },\n        {\n            \"Staff_id\": 6,\n            \"staff_first\": \"Satish\",\n            \"staff_last\": \"Mali\",\n            \"dept_name\": \"Car Pick-up\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 22,\n            \"service_name\": \"Clutch Set\",\n            \"service_cost\": 17250\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 19,\n            \"service_name\": \"Tyre(MICHLIN Brands)\",\n            \"service_cost\": 8750\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 20,\n            \"service_name\": \"Light Lamps\",\n            \"service_cost\": 12500\n        },\n        {\n            \"Staff_id\": 7,\n            \"staff_first\": \"hetal\",\n            \"staff_last\": \"Kulkarni\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 13,\n            \"service_name\": \"Battery\",\n            \"service_cost\": 15500\n        },\n        {\n            \"Staff_id\": 8,\n            \"staff_first\": \"Sandeep\",\n            \"staff_last\": \"Mahajan\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 6,\n            \"service_name\": \"Spark Plug\",\n            \"service_cost\": 195\n        },\n        {\n            \"Staff_id\": 9,\n            \"staff_first\": \"Mandar\",\n            \"staff_last\": \"sanglikar\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 9,\n            \"cust_first\": \"Lata\",\n            \"cust_last\": \"Bhosale\",\n            \"company_name\": \"HYUNDAI\",\n            \"model\": \"CRETA\",\n            \"chasis_no\": \"ADHKAASD24FDS2F14\",\n            \"rto_reg_no\": \"MH-AA-11-6666\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 13,\n            \"service_name\": \"Battery\",\n            \"service_cost\": 15500\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 9,\n            \"cust_first\": \"Lata\",\n            \"cust_last\": \"Bhosale\",\n            \"company_name\": \"HYUNDAI\",\n            \"model\": \"CRETA\",\n            \"chasis_no\": \"ADHKAASD24FDS2F14\",\n            \"rto_reg_no\": \"MH-AA-11-6666\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 15,\n            \"service_name\": \"Master Cylinder\",\n            \"service_cost\": 12250\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 9,\n            \"cust_first\": \"Lata\",\n            \"cust_last\": \"Bhosale\",\n            \"company_name\": \"HYUNDAI\",\n            \"model\": \"CRETA\",\n            \"chasis_no\": \"ADHKAASD24FDS2F14\",\n            \"rto_reg_no\": \"MH-AA-11-6666\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Maintanence\",\n            \"service_id\": 12,\n            \"service_name\": \"Charging System checkup\",\n            \"service_cost\": 260\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 9,\n            \"cust_first\": \"Lata\",\n            \"cust_last\": \"Bhosale\",\n            \"company_name\": \"HYUNDAI\",\n            \"model\": \"CRETA\",\n            \"chasis_no\": \"ADHKAASD24FDS2F14\",\n            \"rto_reg_no\": \"MH-AA-11-6666\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 8,\n            \"service_name\": \"Clutch Fluids\",\n            \"service_cost\": 550\n        },\n        {\n            \"Staff_id\": 10,\n            \"staff_first\": \"Manisha\",\n            \"staff_last\": \"Bhosale\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 9,\n            \"cust_first\": \"Lata\",\n            \"cust_last\": \"Bhosale\",\n            \"company_name\": \"HYUNDAI\",\n            \"model\": \"CRETA\",\n            \"chasis_no\": \"ADHKAASD24FDS2F14\",\n            \"rto_reg_no\": \"MH-AA-11-6666\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Re-Furbishing\",\n            \"service_id\": 23,\n            \"service_name\": \"GearBox Set\",\n            \"service_cost\": 55040\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 8,\n            \"cust_first\": \"Vyanktesh\",\n            \"cust_last\": \"Donage\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"SX4\",\n            \"chasis_no\": \"ADHKAASDF65433GFH58D14\",\n            \"rto_reg_no\": \"MH-SD-03-1475\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 17,\n            \"service_name\": \"Timing Belt\",\n            \"service_cost\": 1280\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 8,\n            \"cust_first\": \"Vyanktesh\",\n            \"cust_last\": \"Donage\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"SX4\",\n            \"chasis_no\": \"ADHKAASDF65433GFH58D14\",\n            \"rto_reg_no\": \"MH-SD-03-1475\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 18,\n            \"service_name\": \"Timing Chain\",\n            \"service_cost\": 4750\n        },\n        {\n            \"Staff_id\": 7,\n            \"staff_first\": \"hetal\",\n            \"staff_last\": \"Kulkarni\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 8,\n            \"cust_first\": \"Vyanktesh\",\n            \"cust_last\": \"Donage\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"SX4\",\n            \"chasis_no\": \"ADHKAASDF65433GFH58D14\",\n            \"rto_reg_no\": \"MH-SD-03-1475\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 6,\n            \"service_name\": \"Spark Plug\",\n            \"service_cost\": 195\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 8,\n            \"cust_first\": \"Vyanktesh\",\n            \"cust_last\": \"Donage\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"SX4\",\n            \"chasis_no\": \"ADHKAASDF65433GFH58D14\",\n            \"rto_reg_no\": \"MH-SD-03-1475\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 9,\n            \"service_name\": \"Break Liners\",\n            \"service_cost\": 270\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 8,\n            \"cust_first\": \"Vyanktesh\",\n            \"cust_last\": \"Donage\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"SX4\",\n            \"chasis_no\": \"ADHKAASDF65433GFH58D14\",\n            \"rto_reg_no\": \"MH-SD-03-1475\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 11,\n            \"service_name\": \"Coolent Hoses\",\n            \"service_cost\": 1350\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 7,\n            \"cust_first\": \"Narendra\",\n            \"cust_last\": \"Sonawane\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"800\",\n            \"chasis_no\": \"ADHKSDF354SDF3514\",\n            \"rto_reg_no\": \"MH-AB-04-0111\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 20,\n            \"service_name\": \"Light Lamps\",\n            \"service_cost\": 12500\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 7,\n            \"cust_first\": \"Narendra\",\n            \"cust_last\": \"Sonawane\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"800\",\n            \"chasis_no\": \"ADHKSDF354SDF3514\",\n            \"rto_reg_no\": \"MH-AB-04-0111\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 21,\n            \"service_name\": \"Wipers\",\n            \"service_cost\": 1475\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 7,\n            \"cust_first\": \"Narendra\",\n            \"cust_last\": \"Sonawane\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"800\",\n            \"chasis_no\": \"ADHKSDF354SDF3514\",\n            \"rto_reg_no\": \"MH-AB-04-0111\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 24,\n            \"service_name\": \"PUC Check-ups\",\n            \"service_cost\": 400\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 7,\n            \"cust_first\": \"Narendra\",\n            \"cust_last\": \"Sonawane\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"800\",\n            \"chasis_no\": \"ADHKSDF354SDF3514\",\n            \"rto_reg_no\": \"MH-AB-04-0111\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 19,\n            \"service_name\": \"Tyre(MICHLIN Brands)\",\n            \"service_cost\": 8750\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 7,\n            \"cust_first\": \"Narendra\",\n            \"cust_last\": \"Sonawane\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"800\",\n            \"chasis_no\": \"ADHKSDF354SDF3514\",\n            \"rto_reg_no\": \"MH-AB-04-0111\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 16,\n            \"service_name\": \"Lubricants and other Components(Set)\",\n            \"service_cost\": 1250\n        },\n        {\n            \"Staff_id\": 8,\n            \"staff_first\": \"Sandeep\",\n            \"staff_last\": \"Mahajan\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 6,\n            \"cust_first\": \"Maldiv\",\n            \"cust_last\": \"Kukade\",\n            \"company_name\": \"MG\",\n            \"model\": \"CARNIVAL\",\n            \"chasis_no\": \"ADSADF5475SDF65\",\n            \"rto_reg_no\": \"MH-JG-05-0505\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 2,\n            \"service_name\": \"Oil Filter\",\n            \"service_cost\": 300\n        },\n        {\n            \"Staff_id\": 7,\n            \"staff_first\": \"hetal\",\n            \"staff_last\": \"Kulkarni\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 6,\n            \"cust_first\": \"Maldiv\",\n            \"cust_last\": \"Kukade\",\n            \"company_name\": \"MG\",\n            \"model\": \"CARNIVAL\",\n            \"chasis_no\": \"ADSADF5475SDF65\",\n            \"rto_reg_no\": \"MH-JG-05-0505\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 5,\n            \"service_name\": \"Cabin or A/c Filter\",\n            \"service_cost\": 180\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 6,\n            \"cust_first\": \"Maldiv\",\n            \"cust_last\": \"Kukade\",\n            \"company_name\": \"MG\",\n            \"model\": \"CARNIVAL\",\n            \"chasis_no\": \"ADSADF5475SDF65\",\n            \"rto_reg_no\": \"MH-JG-05-0505\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 10,\n            \"service_name\": \"Brake Drums\",\n            \"service_cost\": 1750\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 5,\n            \"cust_first\": \"Narayan\",\n            \"cust_last\": \"Suryavanshi\",\n            \"company_name\": \"MG\",\n            \"model\": \"HECTOR\",\n            \"chasis_no\": \"ADHKAASD43AS5D558D14\",\n            \"rto_reg_no\": \"MH-VC-04-1234\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Denting and Painting\",\n            \"service_id\": 13,\n            \"service_name\": \"Battery\",\n            \"service_cost\": 15500\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 5,\n            \"cust_first\": \"Narayan\",\n            \"cust_last\": \"Suryavanshi\",\n            \"company_name\": \"MG\",\n            \"model\": \"HECTOR\",\n            \"chasis_no\": \"ADHKAASD43AS5D558D14\",\n            \"rto_reg_no\": \"MH-VC-04-1234\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 21,\n            \"service_name\": \"Wipers\",\n            \"service_cost\": 1475\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 5,\n            \"cust_first\": \"Narayan\",\n            \"cust_last\": \"Suryavanshi\",\n            \"company_name\": \"MG\",\n            \"model\": \"HECTOR\",\n            \"chasis_no\": \"ADHKAASD43AS5D558D14\",\n            \"rto_reg_no\": \"MH-VC-04-1234\",\n            \"inspection_date\": \"2022-02-28T12:11:56.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 1,\n            \"service_name\": \"Engine Oil\",\n            \"service_cost\": 250\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 5,\n            \"cust_first\": \"Narayan\",\n            \"cust_last\": \"Suryavanshi\",\n            \"company_name\": \"MG\",\n            \"model\": \"HECTOR\",\n            \"chasis_no\": \"ADHKAASD43AS5D558D14\",\n            \"rto_reg_no\": \"MH-VC-04-1234\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 14,\n            \"service_name\": \"Power Steering Fluid\",\n            \"service_cost\": 1135\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 4,\n            \"cust_first\": \"Sakshi\",\n            \"cust_last\": \"Sangame\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"THAR\",\n            \"chasis_no\": \"ADHKASG142565GHAS43\",\n            \"rto_reg_no\": \"MH-WE-01-2525\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 4,\n            \"service_name\": \"Fuel Filter\",\n            \"service_cost\": 450\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 4,\n            \"cust_first\": \"Sakshi\",\n            \"cust_last\": \"Sangame\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"THAR\",\n            \"chasis_no\": \"ADHKASG142565GHAS43\",\n            \"rto_reg_no\": \"MH-WE-01-2525\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 3,\n            \"service_name\": \"Air Filter\",\n            \"service_cost\": 200\n        },\n        {\n            \"Staff_id\": 10,\n            \"staff_first\": \"Manisha\",\n            \"staff_last\": \"Bhosale\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 4,\n            \"cust_first\": \"Sakshi\",\n            \"cust_last\": \"Sangame\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"THAR\",\n            \"chasis_no\": \"ADHKASG142565GHAS43\",\n            \"rto_reg_no\": \"MH-WE-01-2525\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 22,\n            \"service_name\": \"Clutch Set\",\n            \"service_cost\": 17250\n        },\n        {\n            \"Staff_id\": 9,\n            \"staff_first\": \"Mandar\",\n            \"staff_last\": \"sanglikar\",\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 3,\n            \"cust_first\": \"Sangram\",\n            \"cust_last\": \"Mane\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"UNIVERSE\",\n            \"chasis_no\": \"AAASDJHASD366ASD54\",\n            \"rto_reg_no\": \"MH-AZ-09-1110\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 11,\n            \"service_name\": \"Coolent Hoses\",\n            \"service_cost\": 1350\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 3,\n            \"cust_first\": \"Sangram\",\n            \"cust_last\": \"Mane\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"UNIVERSE\",\n            \"chasis_no\": \"AAASDJHASD366ASD54\",\n            \"rto_reg_no\": \"MH-AZ-09-1110\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 10,\n            \"service_name\": \"Brake Drums\",\n            \"service_cost\": 1750\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 3,\n            \"cust_first\": \"Sangram\",\n            \"cust_last\": \"Mane\",\n            \"company_name\": \"JEEP\",\n            \"model\": \"UNIVERSE\",\n            \"chasis_no\": \"AAASDJHASD366ASD54\",\n            \"rto_reg_no\": \"MH-AZ-09-1110\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"CarBody Cutting and Designing\",\n            \"service_id\": 17,\n            \"service_name\": \"Timing Belt\",\n            \"service_cost\": 1280\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 2,\n            \"cust_first\": \"Mahesh\",\n            \"cust_last\": \"kale\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"AMAZE\",\n            \"chasis_no\": \"ADSHASD165463DSFG546\",\n            \"rto_reg_no\": \"MH-10-EB-1478\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 1,\n            \"service_name\": \"Engine Oil\",\n            \"service_cost\": 250\n        },\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 1,\n            \"cust_first\": \"Mangesh\",\n            \"cust_last\": \"Mohite\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 24,\n            \"service_name\": \"PUC Check-ups\",\n            \"service_cost\": 400\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 1,\n            \"cust_first\": \"Mangesh\",\n            \"cust_last\": \"Mohite\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"Washing\",\n            \"service_id\": 1,\n            \"service_name\": \"Engine Oil\",\n            \"service_cost\": 250\n        }\n    ]\n}"
-								},
-								{
-									"name": "where use in master search",
-									"originalRequest": {
-										"method": "GET",
-										"header": [],
-										"url": {
-											"raw": "{{URL}}/admin/master?chasis_no=ADHKASG142565GH58D14&service_name=PUC Check-ups",
-											"host": [
-												"{{URL}}"
-											],
-											"path": [
-												"admin",
-												"master"
 											],
 											"query": [
 												{
 													"key": "chasis_no",
-													"value": "ADHKASG142565GH58D14"
+													"value": "ADHKASG1SD345FAS3D336",
+													"disabled": true
 												},
 												{
 													"key": "service_name",
-													"value": "PUC Check-ups"
+													"value": "PUC Check-ups",
+													"disabled": true
 												}
 											]
 										}
@@ -324,15 +270,15 @@
 										},
 										{
 											"key": "Content-Length",
-											"value": "434"
+											"value": "5399"
 										},
 										{
 											"key": "ETag",
-											"value": "W/\"1b2-vXdc1h6Kb34KxjGTgDnYQR5E8CA\""
+											"value": "W/\"1517-YsixRiX/G/TAGVqqPlzICrIlXbQ\""
 										},
 										{
 											"key": "Date",
-											"value": "Tue, 01 Mar 2022 08:32:26 GMT"
+											"value": "Thu, 03 Mar 2022 10:29:55 GMT"
 										},
 										{
 											"key": "Connection",
@@ -343,8 +289,12 @@
 											"value": "timeout=5"
 										}
 									],
-									"cookie": [],
-									"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"Staff_id\": 2,\n            \"staff_first\": \"Karan\",\n            \"staff_last\": \"Mohitakar\",\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 1,\n            \"cust_first\": \"Mangesh\",\n            \"cust_last\": \"Mohite\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"rto_reg_no\": \"MH-14-EC-6226\",\n            \"inspection_date\": \"2022-02-28T12:11:57.000Z\",\n            \"inspection_status\": \"General Services\",\n            \"service_id\": 24,\n            \"service_name\": \"PUC Check-ups\",\n            \"service_cost\": 400\n        }\n    ]\n}"
+									"cookie": [
+										{
+											"expires": "Invalid Date"
+										}
+									],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_id\": 50,\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"completed\",\n            \"service_id\": 23,\n            \"service_name\": \"GearBox Set\",\n            \"service_cost\": 55040\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_id\": 50,\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"completed\",\n            \"service_id\": 2,\n            \"service_name\": \"Oil Filter\",\n            \"service_cost\": 300\n        },\n        {\n            \"Staff_id\": 5,\n            \"staff_first\": \"Swara\",\n            \"staff_last\": \"Shinde\",\n            \"dept_id\": 50,\n            \"dept_name\": \"Washing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"completed\",\n            \"service_id\": 3,\n            \"service_name\": \"Air Filter\",\n            \"service_cost\": 200\n        },\n        {\n            \"Staff_id\": 6,\n            \"staff_first\": \"Satish\",\n            \"staff_last\": \"Mali\",\n            \"dept_id\": 10,\n            \"dept_name\": \"Car Pick-up\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"completed\",\n            \"service_id\": 10,\n            \"service_name\": \"Brake Drums\",\n            \"service_cost\": 1750\n        },\n        {\n            \"Staff_id\": 6,\n            \"staff_first\": \"Satish\",\n            \"staff_last\": \"Mali\",\n            \"dept_id\": 10,\n            \"dept_name\": \"Car Pick-up\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"completed\",\n            \"service_id\": 14,\n            \"service_name\": \"Power Steering Fluid\",\n            \"service_cost\": 1135\n        },\n        {\n            \"Staff_id\": 6,\n            \"staff_first\": \"Satish\",\n            \"staff_last\": \"Mali\",\n            \"dept_id\": 10,\n            \"dept_name\": \"Car Pick-up\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"completed\",\n            \"service_id\": 15,\n            \"service_name\": \"Master Cylinder\",\n            \"service_cost\": 12250\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_id\": 40,\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"completed\",\n            \"service_id\": 18,\n            \"service_name\": \"Timing Chain\",\n            \"service_cost\": 4750\n        },\n        {\n            \"Staff_id\": 4,\n            \"staff_first\": \"Manasi\",\n            \"staff_last\": \"Patil\",\n            \"dept_id\": 40,\n            \"dept_name\": \"Denting and Painting\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"completed\",\n            \"service_id\": 24,\n            \"service_name\": \"PUC Check-ups\",\n            \"service_cost\": 400\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_id\": 30,\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"pending\",\n            \"service_id\": 5,\n            \"service_name\": \"Cabin or A/c Filter\",\n            \"service_cost\": 180\n        },\n        {\n            \"Staff_id\": 3,\n            \"staff_first\": \"Nilesh\",\n            \"staff_last\": \"Pansare\",\n            \"dept_id\": 30,\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"pending\",\n            \"service_id\": 7,\n            \"service_name\": \"Brake Fluids\",\n            \"service_cost\": 730\n        },\n        {\n            \"Staff_id\": 7,\n            \"staff_first\": \"hetal\",\n            \"staff_last\": \"Kulkarni\",\n            \"dept_id\": 20,\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"pending\",\n            \"service_id\": 8,\n            \"service_name\": \"Clutch Fluids\",\n            \"service_cost\": 550\n        },\n        {\n            \"Staff_id\": 7,\n            \"staff_first\": \"hetal\",\n            \"staff_last\": \"Kulkarni\",\n            \"dept_id\": 20,\n            \"dept_name\": \"General Services\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"pending\",\n            \"service_id\": 12,\n            \"service_name\": \"Charging System checkup\",\n            \"service_cost\": 260\n        },\n        {\n            \"Staff_id\": 8,\n            \"staff_first\": \"Sandeep\",\n            \"staff_last\": \"Mahajan\",\n            \"dept_id\": 30,\n            \"dept_name\": \"CarBody Cutting and Designing\",\n            \"customer_id\": 10,\n            \"cust_first\": \"Shivraj\",\n            \"cust_last\": \"Mangale\",\n            \"company_name\": \"TOYOTA\",\n            \"model\": \"PAJERO\",\n            \"chasis_no\": \"ADHKASG1SD345FAS3D336\",\n            \"rto_reg_no\": \"MH-AA-11-007\",\n            \"inspection_date\": \"2022-03-02T21:13:15.000Z\",\n            \"dept_work_status\": \"pending\",\n            \"service_id\": 3,\n            \"service_name\": \"Air Filter\",\n            \"service_cost\": 200\n        }\n    ]\n}"
 								}
 							]
 						},
@@ -1271,6 +1221,296 @@
 									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"(Rows matched: 1  Changed: 1  Warnings: 0\",\n        \"protocol41\": true,\n        \"changedRows\": 1\n    }\n}"
 								}
 							]
+						},
+						{
+							"name": "A_vehicleinspectionondept",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"dept_id\" : \"20\", \r\n    \"vehicle_id\" : \"1\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/admin/A_vehicleinspectionondept",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"admin",
+										"A_vehicleinspectionondept"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "A_vehicleinspectionondept",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"dept_id\" : \"20\", \r\n    \"vehicle_id\" : \"1\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/admin/A_vehicleinspectionondept",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"admin",
+												"A_vehicleinspectionondept"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "156"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"9c-RjWFuWQsMYepfGr2p8XtDnNLRtM\""
+										},
+										{
+											"key": "Date",
+											"value": "Wed, 02 Mar 2022 10:55:00 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 34,\n        \"warningCount\": 0,\n        \"message\": \"\",\n        \"protocol41\": true,\n        \"changedRows\": 0\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "V_vehicleinspectionstatus",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"customer_id\" : 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/V_vehicleinspectionstatus",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"V_vehicleinspectionstatus"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "V_vehicleinspectionstatus",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"customer_id\" : 1\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/vehicle/V_vehiclestatus",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"vehicle",
+												"V_vehiclestatus"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "803"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"323-Ck6Jn2yKy0zK3v5OmHdDbsHsW4A\""
+										},
+										{
+											"key": "Date",
+											"value": "Thu, 03 Mar 2022 12:27:42 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [
+										{
+											"expires": "Invalid Date"
+										}
+									],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"customer_id\": 1,\n            \"vehicle_inspection_id\": 1,\n            \"staff_id\": 2,\n            \"vehicle_id\": 1,\n            \"milage_in\": 54400,\n            \"milage_out\": 54421,\n            \"dept_work_status\": \"completed\",\n            \"inspection_comment\": \"Your car is in good hands, Dont worry servicing is started with oil change and part cleaning\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"engine_no\": \"14515GDETFST\",\n            \"battery_no\": \"146835465354ASD\",\n            \"rto_reg_no\": \"MH-14-EC-6226\"\n        },\n        {\n            \"customer_id\": 1,\n            \"vehicle_inspection_id\": 1,\n            \"staff_id\": 5,\n            \"vehicle_id\": 1,\n            \"milage_in\": 54400,\n            \"milage_out\": 54421,\n            \"dept_work_status\": \"completed\",\n            \"inspection_comment\": \"Transfer to the washing department\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"engine_no\": \"14515GDETFST\",\n            \"battery_no\": \"146835465354ASD\",\n            \"rto_reg_no\": \"MH-14-EC-6226\"\n        }\n    ]\n}"
+								}
+							]
+						},
+						{
+							"name": "V_uvehiclestatus",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"inspection_details_id\": 37,\r\n    \"dept_work_status\": \"pending\",\r\n    \"inspection_comment\": \"Again come to the washing dept\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/V_uvehiclestatus",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"V_uvehiclestatus"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "V_uvehiclestatus",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"inspection_details_id\": 37,\r\n    \"dept_work_status\": \"pending\",\r\n    \"inspection_comment\": \"Again come to the washing dept\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/vehicle/V_uvehiclestatus",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"vehicle",
+												"V_uvehiclestatus"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "196"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"c4-RXgXVPY37uv2eSV4lRLoINi0AE4\""
+										},
+										{
+											"key": "Date",
+											"value": "Thu, 03 Mar 2022 12:35:45 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [
+										{
+											"expires": "Invalid Date"
+										}
+									],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"(Rows matched: 1  Changed: 1  Warnings: 0\",\n        \"protocol41\": true,\n        \"changedRows\": 1\n    }\n}"
+								}
+							]
 						}
 					]
 				},
@@ -1555,6 +1795,102 @@
 									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"(Rows matched: 1  Changed: 1  Warnings: 0\",\n        \"protocol41\": true,\n        \"changedRows\": 1\n    }\n}"
 								}
 							]
+						},
+						{
+							"name": "V_vehicleinspectionstatusbydept",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"staff_id\" : 12\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/V_vehicleinspectionstatusbydept",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"V_vehicleinspectionstatusbydept"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "V_vehicleinspectionstatusbydept",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"staff_id\" : 12\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/vehicle/V_vehicleinspectionstatusbydept",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"vehicle",
+												"V_vehicleinspectionstatusbydept"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1141"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"475-3awC2un2JccOauF52PZ3F8hZRQ4\""
+										},
+										{
+											"key": "Date",
+											"value": "Thu, 03 Mar 2022 21:38:08 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"customer_id\": 7,\n            \"vehicle_inspection_id\": 7,\n            \"staff_id\": 12,\n            \"vehicle_id\": 7,\n            \"milage_in\": 141745,\n            \"milage_out\": 141765,\n            \"dept_work_status\": \"pending\",\n            \"inspection_comment\": \"All work is done now, and care is in Last stage of servicing\",\n            \"company_name\": \"MARUTI-SUZUKI\",\n            \"model\": \"800\",\n            \"chasis_no\": \"ADHKSDF354SDF3514\",\n            \"engine_no\": \"14SADF4ASDF34\",\n            \"battery_no\": \"1468SDF434534SD\",\n            \"rto_reg_no\": \"MH-AB-04-0111\"\n        },\n        {\n            \"customer_id\": 5,\n            \"vehicle_inspection_id\": 5,\n            \"staff_id\": 12,\n            \"vehicle_id\": 5,\n            \"milage_in\": 247819,\n            \"milage_out\": 247829,\n            \"dept_work_status\": \"completed\",\n            \"inspection_comment\": \"Transfer to the washing department\",\n            \"company_name\": \"MG\",\n            \"model\": \"HECTOR\",\n            \"chasis_no\": \"ADHKAASD43AS5D558D14\",\n            \"engine_no\": \"145ASD343AAS35D\",\n            \"battery_no\": \"1468ASD5554ASDD\",\n            \"rto_reg_no\": \"MH-VC-04-1234\"\n        },\n        {\n            \"customer_id\": 1,\n            \"vehicle_inspection_id\": 1,\n            \"staff_id\": 12,\n            \"vehicle_id\": 1,\n            \"milage_in\": 54400,\n            \"milage_out\": 54421,\n            \"dept_work_status\": \"completed\",\n            \"inspection_comment\": \"Transfer to the washing department\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"engine_no\": \"14515GDETFST\",\n            \"battery_no\": \"146835465354ASD\",\n            \"rto_reg_no\": \"MH-14-EC-6226\"\n        }\n    ]\n}"
+								}
+							]
 						}
 					]
 				}
@@ -1565,169 +1901,7 @@
 			"item": []
 		},
 		{
-			"name": "VEHICLE SERVICE",
-			"item": [
-				{
-					"name": "registartion",
-					"item": [
-						{
-							"name": "Add Vehicle",
-							"request": {
-								"method": "POST",
-								"header": [],
-								"body": {
-									"mode": "raw",
-									"raw": "{\r\n    \"company_name\" : \"Honda\", \r\n    \"model\" : \"Hornet 160R\", \r\n    \"chasis_no\" : \"ABC853956VGYU\", \r\n    \"engine_no\" : \"DHTUED89664RT67\", \r\n    \"battery_no\" : \"DFJAKE9859840WJDFASJAL30\", \r\n    \"rto_reg_no\" : 202022\r\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "{{URL}}/vehicle/add_vehicle/1",
-									"host": [
-										"{{URL}}"
-									],
-									"path": [
-										"vehicle",
-										"add_vehicle",
-										"1"
-									]
-								}
-							},
-							"response": []
-						}
-					]
-				},
-				{
-					"name": "Inspection and Work_Status",
-					"item": [
-						{
-							"name": "vehicle inspection",
-							"request": {
-								"method": "POST",
-								"header": [],
-								"body": {
-									"mode": "raw",
-									"raw": "{\r\n    \"customer_id\" : \"1\", \r\n    \"vehicle_id\" : \"1\", \r\n    \"inspection_date\" : \"2021/12/12\", \r\n    \"milage_in\" : 1111, \r\n    \"milage_out\" : 1211, \r\n    \"inspection_status\" : \"Washing\", \r\n    \"inspection_comment\" : \"vehicle is hammered a lot and showing that it requires too much service.\"\r\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "{{URL}}/vehicle/inspection/2",
-									"host": [
-										"{{URL}}"
-									],
-									"path": [
-										"vehicle",
-										"inspection",
-										"2"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "check vehicle status by customer_id",
-							"protocolProfileBehavior": {
-								"disableBodyPruning": true
-							},
-							"request": {
-								"method": "GET",
-								"header": [],
-								"body": {
-									"mode": "raw",
-									"raw": "",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "{{URL}}/vehicle/vehicleStatus/1",
-									"host": [
-										"{{URL}}"
-									],
-									"path": [
-										"vehicle",
-										"vehicleStatus",
-										"1"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "update Vehicle Status by worker or admin",
-							"request": {
-								"method": "PUT",
-								"header": [],
-								"body": {
-									"mode": "raw",
-									"raw": "{\r\n    \"inspection_status\" : \"body shop\",\r\n    \"inspection_comment\" : \"Body works takes few houres to complete the work, Body is in good condition\"\r\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "{{URL}}/vehicle/update-VehicleStatus/1",
-									"host": [
-										"{{URL}}"
-									],
-									"path": [
-										"vehicle",
-										"update-VehicleStatus",
-										"1"
-									]
-								}
-							},
-							"response": []
-						}
-					]
-				}
-			]
-		},
-		{
-			"name": "DEPARTMENTS",
-			"item": [
-				{
-					"name": "Add Department",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"dept_id\" : 50,\r\n    \"dept_name\" : \"Washing\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{URL}}/department/add_department",
-							"host": [
-								"{{URL}}"
-							],
-							"path": [
-								"department",
-								"add_department"
-							]
-						}
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "multer",
+			"name": "MULTER",
 			"item": [
 				{
 					"name": "image upload",
@@ -1759,6 +1933,913 @@
 						}
 					},
 					"response": []
+				}
+			]
+		},
+		{
+			"name": "VEHICLE SERVICE",
+			"item": [
+				{
+					"name": "registartion",
+					"item": [
+						{
+							"name": "V_caddvehicle",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"company_name\" : \"Honda\", \r\n    \"model\" : \"Amaze\", \r\n    \"chasis_no\" : \"ADHKASG142565GH58D14\", \r\n    \"engine_no\" : \"DBAPJK1354FGH234\", \r\n    \"battery_no\" : \"AHDSS1234JKLGDJSAK34\", \r\n    \"rto_reg_no\" :  \"MH-10-BG-340\",\r\n    \"customer_id\" : 11\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/V_caddvehicle",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"V_caddvehicle"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "V_caddvehicle",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"company_name\" : \"Honda\", \r\n    \"model\" : \"Amaze\", \r\n    \"chasis_no\" : \"ADHKASG142565GH58D14\", \r\n    \"engine_no\" : \"DBAPJK1354FGH234\", \r\n    \"battery_no\" : \"AHDSS1234JKLGDJSAK34\", \r\n    \"rto_reg_no\" :  \"MH-10-BG-340\",\r\n    \"customer_id\" : 11\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/vehicle/V_caddvehicle",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"vehicle",
+												"V_caddvehicle"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "432"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"1b0-L1oGeWkosIEHRJkEESBEdBgeKZ4\""
+										},
+										{
+											"key": "Date",
+											"value": "Thu, 03 Mar 2022 21:53:17 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"error\",\n    \"error\": {\n        \"code\": \"ER_DUP_ENTRY\",\n        \"errno\": 1062,\n        \"sqlMessage\": \"Duplicate entry 'ADHKASG142565GH58D14' for key 'vehicle_details.chasis_no'\",\n        \"sqlState\": \"23000\",\n        \"index\": 0,\n        \"sql\": \"\\n    INSERT INTO vehicle_details (company_name, model, chasis_no, engine_no, battery_no, rto_reg_no, customer_id)\\n    VALUES ('Honda', 'Amaze', 'ADHKASG142565GH58D14', 'DBAPJK1354FGH234', 'AHDSS1234JKLGDJSAK34', 'MH-10-BG-340', \\n    '11')\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "V_cuvehicledetails",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"customer_id\": 10,\r\n    \"chasis_no\": \"ADHKASG142565GH58D14\",\r\n    \"company_name\": \"TOYOTA\",\r\n    \"model\": \"PAJERO\",\r\n    \"engine_no\": \"DHTUED89664RT77\",\r\n    \"battery_no\": \"DFJAKE9859840WJDFAFGAL3\",\r\n    \"rto_reg_no\": \"MH-12-AC-1918\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/V_cuvehicledetails",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"V_cuvehicledetails"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "V_cuvehicledetails",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"customer_id\": 10,\r\n    \"chasis_no\": \"ADHKASG142565GH58D14\",\r\n    \"company_name\": \"TOYOTA\",\r\n    \"model\": \"PAJERO\",\r\n    \"engine_no\": \"DHTUED89664RT77\",\r\n    \"battery_no\": \"DFJAKE9859840WJDFAFGAL3\",\r\n    \"rto_reg_no\": \"MH-12-AC-1918\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/vehicle/V_cuvehicledetails",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"vehicle",
+												"V_cuvehicledetails"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "196"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"c4-gTUjt4qRTr0NwHJt1jWIXnEvHqw\""
+										},
+										{
+											"key": "Date",
+											"value": "Thu, 03 Mar 2022 21:57:51 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [
+										{
+											"expires": "Invalid Date"
+										}
+									],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 0,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"(Rows matched: 0  Changed: 0  Warnings: 0\",\n        \"protocol41\": true,\n        \"changedRows\": 0\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "V_cdeletevehicle",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"vehicle_id\": 15,\r\n    \"customer_id\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/V_cdeletevehicle",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"V_cdeletevehicle"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Delete Vehicle",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"vehicle_id\": 15,\r\n    \"customer_id\": 1\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/vehicle/V_cdeletevehicle",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"vehicle",
+												"V_cdeletevehicle"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "html",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "text/html; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "35"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"23-GAt0BSQirhKvDR7RjAVUN4QcsCs\""
+										},
+										{
+											"key": "Date",
+											"value": "Thu, 03 Mar 2022 22:37:42 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [
+										{
+											"expires": "Invalid Date"
+										}
+									],
+									"body": "You have no such vehicle in list..."
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Inspection and Work_Status",
+					"item": [
+						{
+							"name": "V_waddinspectiondetails",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"vehicle_id\" : 13,\r\n    \"milage_in\" : 21068, \r\n    \"milage_out\" : 21104\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/V_waddinspectiondetails",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"V_waddinspectiondetails"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "V_waddinspectiondetails",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"vehicle_id\" : 13,\r\n    \"milage_in\" : 21068, \r\n    \"milage_out\" : 21104\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/vehicle/V_waddinspectiondetails",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"vehicle",
+												"V_waddinspectiondetails"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "197"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"c5-AalnmSV55xN2MSQ6AzB1zrc6uhg\""
+										},
+										{
+											"key": "Date",
+											"value": "Thu, 03 Mar 2022 22:53:23 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [
+										{
+											"expires": "Invalid Date"
+										}
+									],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 34,\n        \"warningCount\": 0,\n        \"message\": \"(Rows matched: 1  Changed: 1  Warnings: 0\",\n        \"protocol41\": true,\n        \"changedRows\": 1\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "V_vehicleinspectionstatus",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"customer_id\" : 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/V_vehicleinspectionstatus",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"V_vehicleinspectionstatus"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "V_vehicleinspectionstatus",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"customer_id\" : 1\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/vehicle/V_vehicleinspectionstatus",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"vehicle",
+												"V_vehicleinspectionstatus"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "805"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"325-1NIzqRS1oXKI9ufA1EyGH+FGp5o\""
+										},
+										{
+											"key": "Date",
+											"value": "Thu, 03 Mar 2022 22:51:27 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [
+										{
+											"expires": "Invalid Date"
+										}
+									],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": [\n        {\n            \"customer_id\": 1,\n            \"vehicle_inspection_id\": 1,\n            \"staff_id\": 13,\n            \"vehicle_id\": 1,\n            \"milage_in\": 54400,\n            \"milage_out\": 54421,\n            \"dept_work_status\": \"completed\",\n            \"inspection_comment\": \"Your car is in good hands, Dont worry servicing is started with oil change and part cleaning\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"engine_no\": \"14515GDETFST\",\n            \"battery_no\": \"146835465354ASD\",\n            \"rto_reg_no\": \"MH-14-EC-6226\"\n        },\n        {\n            \"customer_id\": 1,\n            \"vehicle_inspection_id\": 1,\n            \"staff_id\": 12,\n            \"vehicle_id\": 1,\n            \"milage_in\": 54400,\n            \"milage_out\": 54421,\n            \"dept_work_status\": \"completed\",\n            \"inspection_comment\": \"Transfer to the washing department\",\n            \"company_name\": \"HONDA\",\n            \"model\": \"CITY\",\n            \"chasis_no\": \"ADHKASG142565GH58D14\",\n            \"engine_no\": \"14515GDETFST\",\n            \"battery_no\": \"146835465354ASD\",\n            \"rto_reg_no\": \"MH-14-EC-6226\"\n        }\n    ]\n}"
+								}
+							]
+						},
+						{
+							"name": "V_uvehiclestatusandcomment",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"inspection_details_id\" : 40,\r\n    \"dept_work_status\" : \"completed\",\r\n    \"inspection_comment\" : \"all work done\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/V_uvehiclestatusandcomment",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"V_uvehiclestatusandcomment"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "V_uvehiclestatusandcomment",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"inspection_details_id\" : 40,\r\n    \"dept_work_status\" : \"completed\",\r\n    \"inspection_comment\" : \"all work done\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{URL}}/vehicle/V_uvehiclestatusandcomment",
+											"host": [
+												"{{URL}}"
+											],
+											"path": [
+												"vehicle",
+												"V_uvehiclestatusandcomment"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "196"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"c4-gTUjt4qRTr0NwHJt1jWIXnEvHqw\""
+										},
+										{
+											"key": "Date",
+											"value": "Thu, 03 Mar 2022 22:41:43 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [
+										{
+											"expires": "Invalid Date"
+										}
+									],
+									"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 0,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"(Rows matched: 0  Changed: 0  Warnings: 0\",\n        \"protocol41\": true,\n        \"changedRows\": 0\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "V_cinsertinspectionrequirements",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"vehicle_id\" : 1,\r\n    \"cust_req\" : \"Advanced Colour Techniques\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/vehicle/C_insertinspectionrequirements",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"vehicle",
+										"C_insertinspectionrequirements"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "DEPARTMENTS",
+			"item": [
+				{
+					"name": "A_adddepartment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"dept_id\" : 80,\r\n    \"dept_name\" : \"Car Accessories\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/department/A_adddepartment",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"department",
+								"A_adddepartment"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "A_adddepartment",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"dept_id\" : 80,\r\n    \"dept_name\" : \"Car Accessories\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/department/A_adddepartment",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"department",
+										"A_adddepartment"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "155"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"9b-ij2lfg15htNKWbrudFQUFeN6hCE\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 02 Mar 2022 13:07:59 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"\",\n        \"protocol41\": true,\n        \"changedRows\": 0\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "A_deletedepartmentdetails",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"dept_id\" : \"80\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/department/A_deletedepartmentdetails",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"department",
+								"A_deletedepartmentdetails"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "A_deletedepartmentdetails",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"dept_id\" : \"70\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/department/A_deletedepartmentdetails",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"department",
+										"A_deletedepartmentdetails"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "155"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"9b-ij2lfg15htNKWbrudFQUFeN6hCE\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 02 Mar 2022 13:08:50 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"\",\n        \"protocol41\": true,\n        \"changedRows\": 0\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "A_udepartmentdetails",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"dept_id\" : \"50\",\r\n    \"dept_name\" : \"Washing\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/department/A_udepartmentdetails",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"department",
+								"A_udepartmentdetails"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "A_udepartmentdetails",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"dept_id\" : \"50\",\r\n    \"dept_name\" : \"Washing\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{URL}}/department/A_udepartmentdetails",
+									"host": [
+										"{{URL}}"
+									],
+									"path": [
+										"department",
+										"A_udepartmentdetails"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "196"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"c4-RXgXVPY37uv2eSV4lRLoINi0AE4\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 02 Mar 2022 13:10:27 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"fieldCount\": 0,\n        \"affectedRows\": 1,\n        \"insertId\": 0,\n        \"serverStatus\": 2,\n        \"warningCount\": 0,\n        \"message\": \"(Rows matched: 1  Changed: 1  Warnings: 0\",\n        \"protocol41\": true,\n        \"changedRows\": 1\n    }\n}"
+						}
+					]
 				}
 			]
 		}

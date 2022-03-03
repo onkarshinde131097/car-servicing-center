@@ -1,0 +1,254 @@
+const express = require('express')
+const { NULL } = require('mysql/lib/protocol/constants/types')
+const db = require('../../db')
+const utils = require('../../util')
+
+const router = express.Router()
+
+// P_done
+// REGISTRATION OF VEHICLE BY CUSTOMER
+router.post('/V_caddvehicle', (request, response) => {
+  
+    const { customer_id,company_name, model, chasis_no, engine_no, battery_no, rto_reg_no } = request.body
+
+    const statement = `
+    INSERT INTO vehicle_details (company_name, model, chasis_no, engine_no, battery_no, rto_reg_no, customer_id)
+    VALUES ('${company_name}', '${model}', '${chasis_no}', '${engine_no}', '${battery_no}', '${rto_reg_no}', 
+    '${customer_id}')`
+
+    const connection = db.openConnection()
+    connection.query(statement, (error, result) => {
+        connection.end()
+        response.send(utils.createResult(error, result))
+    })    
+})
+
+// P_done
+// update vehicle details ( chasis_no required for operation)
+router.put("/V_cuvehicledetails",(request, response) => {
+    const { customer_id,chasis_no,company_name,model,engine_no,battery_no,rto_reg_no } = request.body
+    const connection = db.openConnection()
+
+    const statement =
+    `
+    update
+    vehicle_details
+    set
+    company_name = '${company_name}',
+    model = '${model}',
+    engine_no = '${engine_no}',
+    battery_no = '${battery_no}',
+    rto_reg_no = '${rto_reg_no}'
+    where
+    customer_id = ${customer_id}
+    and
+    chasis_no = '${chasis_no}'
+    `
+
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
+    })
+})
+
+//P_done
+// mansi
+// insert customer_requirements and vehicle_id in vehicle inspection  
+router.post("/V_cinsertinspectionrequirements",(request,response) => {
+    const { vehicle_id,cust_req } = request.body
+    const connection = db.openConnection()
+    
+    const statement = 
+    `
+    insert into
+    vehicle_inspection(vehicle_id,cust_req)
+    values
+    (${vehicle_id},'${cust_req}')
+    `
+    
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
+    })
+})
+
+// P_done
+// mansi
+// VEHICLE INSPECTION BY WORKER
+router.put('/V_waddinspectiondetails', (request, response) => {
+    const {vehicle_id,milage_in, milage_out} = request.body
+
+    const statement = 
+    `
+    update
+    vehicle_inspection
+    set
+    milage_in = '${milage_in}',
+    milage_out = '${milage_out}'
+    where
+    vehicle_id = ${vehicle_id}
+    `
+
+    const connection = db.openConnection()
+    connection.query(statement, (error, result) => {
+        connection.end()
+        response.send(utils.createResult(error, result))
+    })    
+})
+
+// P_done
+// mansi
+// DETAILS OF INSPECTION VEHICLE for admin
+router.get('/V_vehicleinspectionstatus',(request,response) => {
+    const { customer_id } = request.body
+
+    const statement =
+    `
+    select
+    vd.customer_id,
+    vi.vehicle_inspection_id,
+    id.staff_id, 
+    vi.vehicle_id, 
+    vi.milage_in, 
+    vi.milage_out,
+    id.dept_work_status, 
+    id.inspection_comment,
+    vd.company_name,
+    vd.model, 
+    vd.chasis_no, 
+    vd.engine_no, 
+    vd.battery_no, 
+    vd.rto_reg_no
+    from
+    vehicle_inspection vi inner join vehicle_details vd 
+    on vi.vehicle_id = vd.vehicle_id
+    inner join inspection_details id 
+    on id.vehicle_inspection_id = vi.vehicle_inspection_id
+    where
+    vd.customer_id = ${customer_id}
+    `
+
+    const connection = db.openConnection()
+    connection.query(statement, (error, result) => {
+        connection.end()
+        response.send(utils.createResult(error, result))
+    })  
+})
+
+// onkar > pending error occured
+// DETAILS OF INSPECTION VEHICLE for worker
+router.get('/V_vehicleinspectionstatusbydept',(request,response) => {
+    const { staff_id } = request.body
+    const connection = db.openConnection()
+
+    const checkstatement =
+    `
+    select * from
+    inspection_details
+    where
+    staff_id = ${staff_id}
+    `
+    
+    if(checkstatement)
+    {
+        const statement =
+        `
+        select
+        vd.customer_id,
+        vi.vehicle_inspection_id,
+        id.staff_id, 
+        vi.vehicle_id, 
+        vi.milage_in, 
+        vi.milage_out,
+        id.dept_work_status, 
+        id.inspection_comment,
+        vd.company_name,
+        vd.model, 
+        vd.chasis_no, 
+        vd.engine_no, 
+        vd.battery_no, 
+        vd.rto_reg_no
+        from
+        vehicle_inspection vi inner join vehicle_details vd 
+        on vi.vehicle_id = vd.vehicle_id
+        inner join inspection_details id 
+        on id.vehicle_inspection_id = vi.vehicle_inspection_id
+        inner join administrator ad
+        on ad.staff_id = id.staff_id
+        where
+        id.staff_id = ${staff_id}
+        `
+
+        connection.query(statement, (error, result) => {
+            console.log(result.inspection_details_id != 0);
+            connection.end()
+            response.send(utils.createResult(error,result))
+        })  
+    }
+    else
+    {
+        connection.end()
+        response.send("So sad...No any work scheduled yet..")
+    } 
+})
+
+// P_done
+// mansi
+// UPDATE VEHICLE_INSPECTION_STATUS, VEHICLE_INSPECTION-COMMENT BY ADMIN OR WORKER
+router.put('/V_uvehiclestatusandcomment',(request,response) => {
+    const { inspection_details_id,dept_work_status, inspection_comment } = request.body
+
+    const statement = 
+    `
+    update
+    inspection_details
+    set
+    dept_work_status = '${dept_work_status}',
+    inspection_comment = '${inspection_comment}'
+    where
+    inspection_details_id = ${inspection_details_id}
+    `
+
+    const connection = db.openConnection()
+    connection.query(statement, (error, result) => {
+        connection.end()
+        response.send(utils.createResult(error, result))
+    })  
+})
+
+// P_done
+// mansi
+// Delete Vehicle by vehicle_id validate customer_id
+router.delete('/V_cdeletevehicle', (request, response) => {
+    const { vehicle_id,customer_id } = request.body
+    const connection = db.openConnection()
+
+    const checkchasisexist = `select chasis_no from vehicle_details where vehicle_id = ${vehicle_id} and customer_id = ${customer_id}`
+
+    connection.query(checkchasisexist, (error, chasis_no) => {
+        if(error)
+        {
+            connection.end()
+            response.send(utils.createResult(error))
+        }
+        else if(chasis_no.length == 0)
+        {
+            const statement = `
+            delete from 
+            vehicle_details
+            where
+            vehicle_id = ${vehicle_id}
+            `
+            connection.query(statement, (error, result) => {
+                connection.end()
+                response.send(utils.createResult(error, result))
+            })
+        }
+        connection.end()
+        response.send("You have no such vehicle in list...")
+    })
+})
+  
+
+module.exports = router
+
