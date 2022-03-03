@@ -477,19 +477,18 @@ router.get('/inspection-status/:rto_reg_no', (request, response) => {
 })
 
 //Vehicle and Dept Mapping
-// Update Dept Id in Vehicle Inspection
-router.post('/vehicle-inspection/update/:dept_id', (request, response) => {
+// Insert Dept Id in servicing_job_details by admin
+router.post('/A_vehicleinspectionondept', (request, response) => {
   const { dept_id, vehicle_id } = request.body
 
   //update vehicle_inspection SET dept_id = 30 where vehicle_inspection_id = 11;
   const statement = 
-  ` 
-  UPDATE 
-  vehicle_inspection 
-  SET 
-  dept_id = '${dept_id}' 
-  WHERE 
-  vehicle_id = '${vehicle_id}'
+  `
+  insert into 
+  servicing_job_details
+    (vehicle_inspection_id,dept_id)
+  values
+    ((select vehicle_inspection_id from vehicle_inspection where vehicle_id = ${vehicle_id}),${dept_id})
   `
 
   const connection = db.openConnection()

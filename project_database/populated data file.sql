@@ -1,0 +1,436 @@
+-- *************** customer_address  Table ****************** done 
+
+INSERT INTO customer_address  values(default,"India","Maharashtra","Sangli","Sangli","Kalanagar, Bypass Road",301,416416,1,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Sangli","Sangli","Kalanagar, Bypass Road",301,416416,1,"pick_up");
+INSERT INTO customer_address  values(default,"India","Maharashtra","Sangli","Sangli","Kalanagar, Bypass Road",301,416416,1,"drop");
+
+INSERT INTO customer_address  values(default,"India","Maharashtra","Aurangabad","Nagar","Kalanagar, ABC road, Nagar",32,410411,2,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Aurangabad","Nagar","Kalanagar, ABC road, Nagar",32,410411,2,"pick_up");
+INSERT INTO customer_address  values(default,"India","Maharashtra","Aurangabad","Nagar","Kalanagar, ABC road, Nagar",32,410411,2,"drop");
+
+INSERT INTO customer_address  values(default,"India","Maharashtra","Sangli","Mhaisal","Mhaisal-Vijapur road",74,416415,3,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Sangli","Mhaisal","Mhaisal-Vijapur road",74,416415,3,"pick_up");
+INSERT INTO customer_address  values(default,"India","Maharashtra","Sangli","Mhaisal","Mhaisal-Vijapur road",74,416415,3,"drop");
+
+INSERT INTO customer_address  values(default,"India","Maharashtra","Kolhapur","Jaysingpur","Khwaja Basti, Kolhapur Road, Kolhapur",420,411411,4,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Kolhapur","Jaysingpur","Khwaja Basti, Kolhapur Road, Kolhapur",420,411411,4,"pick_up");
+INSERT INTO customer_address  values(default,"India","Maharashtra","Kolhapur","Jaysingpur","Khwaja Basti, Kolhapur Road, Kolhapur",420,411411,4,"drop");
+
+INSERT INTO customer_address  values(default,"India","Maharashtra","Kolhapur","Hatkanangale","Old Police Station, Kolhapur Road, Kolhapur",007,411409,5,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Kolhapur","Hatkanangale","Old Police Station, Kolhapur Road, Kolhapur",007,411409,5,"pick_up");
+INSERT INTO customer_address  values(default,"India","Maharashtra","Kolhapur","Hatkanangale","Old Police Station, Kolhapur Road, Kolhapur",007,411409,5,"drop");
+
+INSERT INTO customer_address  values(default,"India","Karnatak","Vijapur","Aalmatti","S. P. Patil School,Vikas Nagar, Vijapur",104,425410,6,default);
+INSERT INTO customer_address  values(default,"India","Karnatak","Vijapur","Aalmatti","S. P. Patil School,Vikas Nagar, Vijapur",104,425410,6,"pick_up");
+INSERT INTO customer_address  values(default,"India","Karnatak","Vijapur","Aalmatti","S. P. Patil School,Vikas Nagar, Vijapur",104,425410,6,"drop");
+
+INSERT INTO customer_address  values(default,"India","Maharashtra","Karad","karad","Sunbeam College road, Karad",107,411411,7,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Karad","karad","Sunbeam College road, Karad",107,411411,7,"pick_up");
+INSERT INTO customer_address  values(default,"India","Maharashtra","Karad","karad","Sunbeam College road, Karad",107,411411,7,"drop");
+
+INSERT INTO customer_address  values(default,"India","Maharashtra","Kolhapur","Kagal","Karnatak-Kolhapur Border, NH-4 Highway, Kolhapur",401,411407,8,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Kolhapur","Kagal","Karnatak-Kolhapur Border, NH-4 Highway, Kolhapur",401,411407,8,"pick_up");
+INSERT INTO customer_address  values(default,"India","Maharashtra","Kolhapur","Kagal","Karnatak-Kolhapur Border, NH-4 Highway, Kolhapur",401,411407,8,"drop");
+
+INSERT INTO customer_address  values(default,"India","Maharashtra","Sangli","Islampur","peth Naka, Peth-kolhapur Road, Kolhapur",100,411416,9,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Sangli","Islampur","peth Naka, Peth-kolhapur Road, Kolhapur",100,411416,9,"pick_up");
+INSERT INTO customer_address  values(default,"India","Maharashtra","Sangli","Islampr","peth Naka, Peth-kolhapur Road, Kolhapur",100,411416,9,"drop");
+
+INSERT INTO customer_address  values(default,"India","Maharashtra","ratnagiri","ratnagiri","Campus area, kokani chauk, ratnagiri",242,400413,10,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","ratnagiri","ratnagiri","Campus area, kokani chauk, ratnagiri",242,400413,10,"pick_up");
+INSERT INTO customer_address  values(default,"India","Maharashtra","ratnagiri","ratnagiri","Campus area, kokani chauk, ratnagiri",242,400413,10,"drop");
+
+select * from customer_address order by add_id;
+
+INSERT INTO customer_address  values(default,"India","goa","goa","panaji","old town church, st. peters, Panaji",408,414013,3,default,default);
+INSERT INTO customer_address  values(default,"India","goa","goa","vasco","near SBI bank, backside of vasco police station, Vasco",109,414018,4,default,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Mumbai","Navi Mumbai","Chatrapati Shivaji Maharaj chauk, Mumbai",002,400407,5,default,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Kolhapur","Shiye","Shiye fata, Shiye MIDC, Phaltan",1001,411402,6,default,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Karad","Karad","Near Hyundai Showroom, Gandhi chauk, Karad",1102,417413,8,default,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Satara","Satara","Army Campus area, Bapuji Salunkhe chauk, Lane No. 09, Satara",502,412410,9,default,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Vashi","Vashi","Arnold Mall, PNG chauk, Vashi",546,407413,10,default,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Satara","Phaltan","Army Campus area, Gandhi chauk, Phaltan",841,408413,7,default,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Satara","Phaltan","Army Campus area, Gandhi chauk, Phaltan",0023,408413,7,default,default);
+INSERT INTO customer_address  values(default,"India","Maharashtra","Satara","Phaltan","Army Campus area, Gandhi chauk, Phaltan",1478,408413,7,default,default);
+
+select * from customer_address order by add_id;
+
+-- ******************* Administrator **************************** done
+
+INSERT INTO administrator values(default,10,null,"Onkar","Shinde","onkar@gmail.com","098f6bcd4621d373cade4e832627b4f6","9579493957","India","goa","goa","panaji","old town church, st. peters, Panaji",408,414013,150000,null,"Admin",default);
+INSERT INTO administrator values(default,20,null,"Karan","Mohitakar","karan@gmail.com","098f6bcd4621d373cade4e832627b4f6","9498551214","India","goa","goa","vasco","near SBI bank, backside of vasco police station, Vasco",109,414018,32000,null,"Worker",default);
+INSERT INTO administrator values(default,30,null,"Nilesh","Pansare","nilesh@gmail.com","098f6bcd4621d373cade4e832627b4f6","9794215234","India","Maharashtra","Mumbai","Navi Mumbai","Chatrapati Shivaji Maharaj chauk, Mumbai",002,400407,37800,null,"Worker",default);
+INSERT INTO administrator values(default,40,null,"Manasi","Patil","manasi@gmail.com","098f6bcd4621d373cade4e832627b4f6","9966221455","India","Maharashtra","Kolhapur","Shiye","Shiye fata, Shiye MIDC, Phaltan",1001,411402,34980,null,"Worker",default);
+INSERT INTO administrator values(default,50,null,"Swara","Shinde","swara@gmail.com","098f6bcd4621d373cade4e832627b4f6","7845754542","India","Maharashtra","Karad","Karad","Near Hyundai Showroom, Gandhi chauk, Karad",1102,417413,45000,null,"Worker",default);
+
+INSERT INTO administrator values(default,10,null,"Satish","Mali","satish@gmail.com","098f6bcd4621d373cade4e832627b4f6","7841451554","India","Maharashtra","Satara","Satara","Army Campus area, Bapuji Salunkhe chauk, Lane No. 09, Satara",502,412410,70400,null,"Worker",default);
+INSERT INTO administrator values(default,20,null,"hetal","Kulkarni","hetal@gmail.com","098f6bcd4621d373cade4e832627b4f6","9575754542","India","Maharashtra","Vashi","Vashi","Arnold Mall, PNG chauk, Vashi",546,407413,14500,null,"Worker",default);
+INSERT INTO administrator values(default,30,null,"Sandeep","Mahajan","sandeep@gmail.com","098f6bcd4621d373cade4e832627b4f6","9532875452","India","Maharashtra","Satara","Phaltan","Army Campus area, Gandhi chauk, Phaltan",841,408413,25460,null,"Worker",default);
+INSERT INTO administrator values(default,40,null,"Mandar","sanglikar","mandar@gmail.com","098f6bcd4621d373cade4e832627b4f6","9715845454","India","Maharashtra","Satara","Phaltan","Army Campus area, Gandhi chauk, Phaltan",0023,408413,34800,null,"Worker",default);
+INSERT INTO administrator values(default,50,null,"Manisha","Bhosale","manisha@gmail.com","098f6bcd4621d373cade4e832627b4f6","7844554542","India","Maharashtra","Satara","Phaltan","Army Campus area, Gandhi chauk, Phaltan",1478,408413,20540,null,"Worker",default);
+
+select * from administrator;
+
+-- ******************* Customer_details **************************** done
+
+INSERT INTO customer_details values(default,"Mangesh","Mohite","mangesh@gmail.com","098f6bcd4621d373cade4e832627b4f6","9456485958",null,null,default);
+INSERT INTO customer_details values(default,"Mahesh","kale","mahesh@gmail.com","098f6bcd4621d373cade4e832627b4f6","9325455958",null,null,default);
+INSERT INTO customer_details values(default,"Sangram","Mane","sangram@gmail.com","098f6bcd4621d373cade4e832627b4f6","9333564859",null,null,default);
+INSERT INTO customer_details values(default,"Sakshi","Sangame","sakshi@gmail.com","098f6bcd4621d373cade4e832627b4f6","7384885958",null,null,default);
+INSERT INTO customer_details values(default,"Narayan","Suryavanshi","narayan@gmail.com","098f6bcd4621d373cade4e832627b4f6","9451458599",null,null,default);
+INSERT INTO customer_details values(default,"Maldiv","Kukade","maldiv@gmail.com","098f6bcd4621d373cade4e832627b4f6","9358568558",null,null,default);
+INSERT INTO customer_details values(default,"Narendra","Sonawane","narendra@gmail.com","098f6bcd4621d373cade4e832627b4f6","7200500266",null,null,default);
+INSERT INTO customer_details values(default,"Vyanktesh","Donage","vyanktesh@gmail.com","098f6bcd4621d373cade4e832627b4f6","9456425958",null,null,default);
+INSERT INTO customer_details values(default,"Lata","Bhosale","lata@gmail.com","098f6bcd4621d373cade4e832627b4f6","9578484800",null,null,default);
+INSERT INTO customer_details values(default,"Shivraj","Mangale","Shivraj@gmail.com","098f6bcd4621d373cade4e832627b4f6","9545303872",null,null,default);
+
+select * from customer_details;
+
+-- ******************* Dept_details **************************** done
+
+INSERT INTO dept_details values(10,"Car Pick-up",default);
+INSERT INTO dept_details values(20,"General Services",default);
+INSERT INTO dept_details values(30,"CarBody Cutting and Designing",default);
+INSERT INTO dept_details values(40,"Denting and Painting",default);
+INSERT INTO dept_details values(50,"Washing",default);
+INSERT INTO dept_details values(60,"Re-Furbishing",default);
+
+select * from dept_details;
+ 
+-- ******************* service_details **************************** done
+
+INSERT INTO service_details values(default,"Engine Oil",250);
+INSERT INTO service_details values(default,"Oil Filter",300);
+INSERT INTO service_details values(default,"Air Filter",200);
+INSERT INTO service_details values(default,"Fuel Filter",450);
+INSERT INTO service_details values(default,"Cabin or A/c Filter",180);
+INSERT INTO service_details values(default,"Spark Plug",195);
+INSERT INTO service_details values(default,"Brake Fluids",730);
+INSERT INTO service_details values(default,"Clutch Fluids",550);
+INSERT INTO service_details values(default,"Break Liners",270);
+INSERT INTO service_details values(default,"Brake Drums",1750);
+INSERT INTO service_details values(default,"Coolent Hoses",1350);
+INSERT INTO service_details values(default,"Charging System checkup",260);
+INSERT INTO service_details values(default,"Battery",15500);
+INSERT INTO service_details values(default,"Power Steering Fluid",1135);
+INSERT INTO service_details values(default,"Master Cylinder",12250);
+INSERT INTO service_details values(default,"Lubricants and other Components(Set)",1250);
+INSERT INTO service_details values(default,"Timing Belt",1280);
+INSERT INTO service_details values(default,"Timing Chain",4750);
+INSERT INTO service_details values(default,"Tyre(MICHLIN Brands)",8750);
+INSERT INTO service_details values(default,"Light Lamps",12500);
+INSERT INTO service_details values(default,"Wipers",1475);
+INSERT INTO service_details values(default,"Clutch Set",17250);
+INSERT INTO service_details values(default,"GearBox Set",55040);
+INSERT INTO service_details values(default,"PUC Check-ups",400);
+
+select * from service_details;
+
+-- ******************* Vehicle_details **************************** done
+
+INSERT INTO vehicle_details values(default,1,"HONDA","CITY","ADHKASG142565GH58D14","14515GDETFST","146835465354ASD","MH-14-EC-6226",null,default);
+INSERT INTO vehicle_details values(default,2,"HONDA","AMAZE","ADSHASD165463DSFG546","3513645SAD45","1463546SAD63468","MH-10-EB-1478",null,default);
+INSERT INTO vehicle_details values(default,3,"JEEP","UNIVERSE","AAASDJHASD366ASD54","1ASD368543ASD","1ASDF86343SAD","MH-AZ-09-1110",null,default);
+INSERT INTO vehicle_details values(default,4,"JEEP","THAR","ADHKASG142565GHAS43","14515GAS3D45TFST","146835543543354ASD","MH-WE-01-2525",null,default);
+INSERT INTO vehicle_details values(default,5,"MG","HECTOR","ADHKAASD43AS5D558D14","145ASD343AAS35D","1468ASD5554ASDD","MH-VC-04-1234",null,default);
+INSERT INTO vehicle_details values(default,6,"MG","CARNIVAL","ADSADF5475SDF65","145SADF3543SDF","1468354SDF574S5DD","MH-JG-05-0505",null,default);
+INSERT INTO vehicle_details values(default,7,"MARUTI-SUZUKI","800","ADHKSDF354SDF3514","14SADF4ASDF34","1468SDF434534SD","MH-AB-04-0111",null,default);
+INSERT INTO vehicle_details values(default,8,"MARUTI-SUZUKI","SX4","ADHKAASDF65433GFH58D14","14ASDF53FDAS35F4","14683ASD44D354ASD","MH-SD-03-1475",null,default);
+INSERT INTO vehicle_details values(default,9,"HYUNDAI","CRETA","ADHKAASD24FDS2F14","145ASDF5A45DSFST","14683563S4D5FSD","MH-AA-11-6666",null,default);
+INSERT INTO vehicle_details values(default,10,"TOYOTA","PAJERO","ADHKASG1SD345FAS3D336","145SDF4SDSSDFT","1SDSA3SD35F4ASD","MH-AA-11-007",null,default);
+
+SELECT * FROM vehicle_details;
+
+-- ******************* Vehicle_inspection **************************** done
+
+INSERT INTO vehicle_inspection values(default,1,54400,54421,"Due to last day incident, Fork lamps and some of front vehicle part is damaged too",'completed','2018/01/01');
+
+INSERT INTO vehicle_inspection values(default,2,18947,18961,"Vehicle creates some noise and also having problem with carburator, Request you please check if we can improve milage?",'completed','2019/05/15');
+
+INSERT INTO vehicle_inspection values(default,3,45040,45057,"SIr, please check the outer shape and give me some modification designs",'completed','2020/08/31');
+
+INSERT INTO vehicle_inspection values(default,4,278490,278499,"full vehicle inspection",'completed','2020/07/16');
+
+INSERT INTO vehicle_inspection values(default,5,247819,247829,"I claim insurence And Want to change gearBox and clutch set, Please note give me estimation of all cost",'completed','2019/12/21');
+
+INSERT INTO vehicle_inspection values(default,6,748499,748512,"I have one old ford model - T, I want furbish my car and want some new shine interface for my car, Also do some inspection because As i mentioned it was legacy car, Just tell me which services required how much cost it is?",'completed','2018/08/14');
+
+INSERT INTO vehicle_inspection values(default,7,141745,141765,"My new car requires some routine check up I want my car back as soon as possible, I have new wheels my car related to this I required your service...",default,default);
+
+INSERT INTO vehicle_inspection values(default,8,231451,231465,"Engine Alteration wanted for my sport car, Plaese send me mail on onkar@gmail.com dont forget to attach some pictures of your previous work and estimational invoice..",default,'2018/01/01');
+
+INSERT INTO vehicle_inspection values(default,9,101239,101245,"Denting and painting..",default,default);
+
+INSERT INTO vehicle_inspection values(default,10,12001,12012,"Bonnet touch up",default,default);
+
+INSERT INTO vehicle_inspection values(default,11,9004,9025,"Car Wheels and other engine components",default,default);
+
+INSERT INTO vehicle_inspection values(default,12,74515,74578,"Supreme touch-up",'completed','2021/12/09');
+
+INSERT INTO vehicle_inspection values(default,13,14758,14783,"Advanced Colour Techniques",default,default);
+
+SELECT * FROM vehicle_inspection;
+
+
+-- ******************* inspection_details **************************** done
+
+INSERT INTO inspection_details values(default,10,60,5,"completed","Refurbishing takes time a lot cause rust is so deep in panel and other connecting areas",default);
+INSERT INTO inspection_details values(default,10,20,6,"completed","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+INSERT INTO inspection_details values(default,10,50,4,"completed","All work is done now, and care is in Last stage of servicing",default);
+INSERT INTO inspection_details values(default,10,40,3,"pending","2 dents found and again paint will increase expense",default);
+INSERT INTO inspection_details values(default,10,40,7,"pending","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust",default);
+INSERT INTO inspection_details values(default,10,30,8,"pending","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing",default);
+
+INSERT INTO inspection_details values(default,9,20,9,"completed","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+INSERT INTO inspection_details values(default,9,40,5,"completed","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust",default);
+INSERT INTO inspection_details values(default,9,20,4,"completed","Transfer to the washing department",default);
+INSERT INTO inspection_details values(default,9,50,4,"pending","All work is done now, and care is in Last stage of servicing",default);
+INSERT INTO inspection_details values(default,9,60,10,"pending","Refurbishing takes time a lot cause rust is so deep in panel and other connecting areas",default);
+
+INSERT INTO inspection_details values(default,8,30,3,"completed","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing",default);
+INSERT INTO inspection_details values(default,8,40,3,"completed","2 dents found and again paint will increase expense",default);
+INSERT INTO inspection_details values(default,8,20,7,"completed","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+INSERT INTO inspection_details values(default,8,50,2,"completed","Transfer to the washing department",default);
+INSERT INTO inspection_details values(default,8,30,5,"completed","Our team works on design When it done's, we will let you know!",default);
+
+INSERT INTO inspection_details values(default,7,20,5,"completed","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+INSERT INTO inspection_details values(default,7,20,2,"pending","Maintainance is in work, As per your requirement, our Team works on Doors and brackets",default);
+INSERT INTO inspection_details values(default,7,50,3,"pending","All work is done now, and care is in Last stage of servicing",default);
+INSERT INTO inspection_details values(default,7,40,3,"pending","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust",default);
+INSERT INTO inspection_details values(default,7,50,4,"pending","All work is done now, and care is in Last stage of servicing",default);
+
+INSERT INTO inspection_details values(default,6,30,8,"completed","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing",default);
+INSERT INTO inspection_details values(default,6,50,7,"completed","Transfer to the washing department",default);
+INSERT INTO inspection_details values(default,6,20,2,"completed","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+
+INSERT INTO inspection_details values(default,5,40,5,"completed","Denting requires and some parts are in rust condition we have to polish and paint them to prevent from rust",default);
+INSERT INTO inspection_details values(default,5,30,3,"completed","Our team works on design When it done's, we will let you know!",default);
+INSERT INTO inspection_details values(default,5,50,5,"completed","Transfer to the washing department",default);
+INSERT INTO inspection_details values(default,5,20,4,"completed","Maintainance is in work, As per your requirement, our Team works on Doors and brackets",default);
+
+INSERT INTO inspection_details values(default,4,30,4,"completed","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing",default);
+INSERT INTO inspection_details values(default,4,50,2,"completed","Transfer to the washing department",default);
+INSERT INTO inspection_details values(default,4,20,10,"completed","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+
+INSERT INTO inspection_details values(default,3,30,9,"completed","Our team works on design When it done's, we will let you know!",default);
+INSERT INTO inspection_details values(default,3,20,3,"completed","Maintainance is in work, As per your requirement, our Team works on Doors and brackets",default);
+INSERT INTO inspection_details values(default,3,30,5,"completed","You dont believe, Car looks awesome and You will get it after 2 days more work, we are just work on touch Finishing",default);
+
+INSERT INTO inspection_details values(default,2,50,2,"completed","Transfer to the washing department",default);
+
+INSERT INTO inspection_details values(default,1,20,2,"completed","Your car is in good hands, Dont worry servicing is started with oil change and part cleaning",default);
+INSERT INTO inspection_details values(default,1,50,5,"completed","Transfer to the washing department",default);
+
+select * from inspection_details;
+
+-- ****************************** complaint_details ********************************** done
+
+INSERT INTO complaint_details VALUES(default,3,"fork lamps are not Serviced well !! it is flickering too much","Sorry ! we will inspect your vehicle once again!! don't worry",2,default);
+
+INSERT INTO complaint_details VALUES(default,4,"Still it have Noise","we did complete service !!! your carburator needs a replacement",3,default);
+
+INSERT INTO complaint_details VALUES(default,5,"Bonnet is not closing properly","it needs to penetrate oil",4,default);
+
+INSERT INTO complaint_details VALUES(default,9,"Some parts are not working properly","We will check it soon !! place service",5,default);
+
+INSERT INTO complaint_details VALUES(default,10,"Insurence and Costing is mismatched","We will estimate your bill again!! Dont worry",6,default);
+
+select * from complaint_details;
+
+-- ****************************** inquiry_details ********************************** done
+
+INSERT INTO inquiry_details VALUES(default,3,"Due to last day incident, Fork lamps and some of front vehicle part is damaged too","Check our Service Manual",default);
+
+INSERT INTO inquiry_details VALUES(default,4,"Vehicle creates some noise and also having problem with carburator, Request you please check if we can improve milage?","Need carburator to get clean",default);
+
+INSERT INTO inquiry_details VALUES(default,5,"Bonnet touch up","Service Available",default);
+
+INSERT INTO inquiry_details VALUES(default,7,"Sir, please check the outer shape and give me some modification designs","You need to checkout our services",default);
+
+INSERT INTO inquiry_details VALUES(default,9,"full vehicle inspection","Service Available",default);
+
+INSERT INTO inquiry_details VALUES(default,10,"I claim insurence And Want to change gearBox and clutch set, Please note give me estimation of all cost","We working On it !! wait",default);
+
+INSERT INTO inquiry_details VALUES(default,1,"I have one old ford model - T, I want furbish my car and want some new shine interface for my car, Also do some inspection because As i mentioned it was legacy car, Just tell me which services required how much cost it is?","Cost will go upto 8000 But you can check our website for any amazing discount",default);
+
+INSERT INTO inquiry_details VALUES(default,2,"My new car requires some routine check up I want my car back as soon as possible, I have new wheels my car related to this I required your service...","We will service your car !! you need to Drop as soon as possible",default);
+
+INSERT INTO inquiry_details VALUES(default,1,"Engine Alteration wanted for my sport car, Plaese send me mail on Vyanktesh@gmail.com dont forget to attach some pictures of your previous work and estimational invoice..","We will report you soon",default);
+
+INSERT INTO inquiry_details VALUES(default,6,"Denting and painting.."," Service Available",default);
+
+select * from inquiry_details;
+
+-- ****************************** pick_up_details ********************************** done
+
+INSERT INTO pick_up_details VALUES(1,2,3,"complete","complete","2018-01-02","2018-01-12");
+INSERT INTO pick_up_details VALUES(2,5,6,"complete","complete","2019-05-16","2019-05-30");
+INSERT INTO pick_up_details VALUES(3,8,9,"complete","complete","2020-09-01","2020-09-15");
+INSERT INTO pick_up_details VALUES(4,11,12,"complete","complete","2020-07-18","2020-08-02");
+INSERT INTO pick_up_details VALUES(5,14,15,"complete","complete","2019-12-22","2020-01-05");
+INSERT INTO pick_up_details VALUES(6,17,18,"complete","complete","2018-08-16","2018-08-30");
+INSERT INTO pick_up_details VALUES(7,20,21,"complete","incomplete","2022-02-15",default);
+INSERT INTO pick_up_details VALUES(8,23,24,"complete","complete","2018-01-04","2018-01-14");
+INSERT INTO pick_up_details VALUES(9,26,27,"complete","incomplete","2022-02-19",default);
+INSERT INTO pick_up_details VALUES(10,29,30,"complete","incomplete","2022-02-20",default);
+
+select * from pick_up_details order by vehicle_id;
+
+-- ****************************** feedback_details ********************************** done
+
+INSERT INTO feedback_details VALUES(default,1,"Awesome Work Guys","5",30,default);
+INSERT INTO feedback_details VALUES(default,1,"Thank You So much For you Help",4,20,default);
+INSERT INTO feedback_details VALUES(default,1,"Team is Awesome",3,10,default);
+INSERT INTO feedback_details VALUES(default,1,"Nice work",3,50,default);
+
+INSERT INTO feedback_details VALUES(default,2,"Pick-up team is lazy, Worst experience with both pick-up & drop team",1,10,default);
+INSERT INTO feedback_details VALUES(default,2,"Ya, Somehow I satisfied with you guyz..",3,20,default);
+INSERT INTO feedback_details VALUES(default,2,"humm, They are ok means not bad",3,30,default);
+INSERT INTO feedback_details VALUES(default,2,"Ya, I totally satisfied with those guys, They painted my car and made me Jalous on them, great guys keep it up..",5,40,default);
+INSERT INTO feedback_details VALUES(default,2,"Foam Wash, That man was funny, But sharp in his work",5,50,default);
+
+
+INSERT INTO feedback_details VALUES(default,3,"Quick response",4,10,default);
+INSERT INTO feedback_details VALUES(default,3,"Magical Experience",5,20,default);
+INSERT INTO feedback_details VALUES(default,3,"Design was heavy, I am not serviced with them but, In future I will connect with you to design my car promise..",5,30,default);
+INSERT INTO feedback_details VALUES(default,3,"General work",4,50,default);
+
+INSERT INTO feedback_details VALUES(default,4,"Beautiful work",4,30,default);
+INSERT INTO feedback_details VALUES(default,4,"I have my own Washer in my house, I think washing team want to go through some more training, They need to traine more, sorry guys",2,50,default);
+
+INSERT INTO feedback_details VALUES(default,5,"Some work is pending guys I am not satisfied with your work",2,30,default);
+INSERT INTO feedback_details VALUES(default,5,"Headlights are still not working properly...",1,20,default);
+
+INSERT INTO feedback_details VALUES(default,6,"Totally Satisfied",5,30,default);
+INSERT INTO feedback_details VALUES(default,6,"I will come Again to deal with you",5,60,default);
+
+INSERT INTO feedback_details VALUES(default,7,"Good",4,30,default);
+INSERT INTO feedback_details VALUES(default,7,"Great",4,10,default);
+INSERT INTO feedback_details VALUES(default,7,"Awesome, Team work is Appreciable",4,50,default);
+
+INSERT INTO feedback_details VALUES(default,8,"First Class work",3,50,default);
+INSERT INTO feedback_details VALUES(default,8,"Nice experience",5,20,default);
+INSERT INTO feedback_details VALUES(default,8,"Great work, Massive Results",5,10,default);
+
+INSERT INTO feedback_details VALUES(default,9,"Fantastic Team-Work, Totally Satisfied",5,50,default);
+INSERT INTO feedback_details VALUES(default,9,"Fantastic Work, Totally Satisfied",5,30,default);
+
+INSERT INTO feedback_details VALUES(default,10,"They Furbished my car and I just said wooowwww, Thank you so much guys...",5,60,default);
+INSERT INTO feedback_details VALUES(default,10,"You cut my heart from middle, And made it more beautiful....Thanx...",5,30,default);
+
+select * from feedback_details;
+
+-- ****************************** service_job_details ********************************** done
+
+
+INSERT INTO Servicing_Job_Details VALUES(1,23);
+INSERT INTO Servicing_Job_Details VALUES(1,2);
+INSERT INTO Servicing_Job_Details VALUES(1,3);
+INSERT INTO Servicing_Job_Details VALUES(2,10);
+INSERT INTO Servicing_Job_Details VALUES(2,14);
+INSERT INTO Servicing_Job_Details VALUES(2,15);
+INSERT INTO Servicing_Job_Details VALUES(3,18);
+INSERT INTO Servicing_Job_Details VALUES(3,24);
+INSERT INTO Servicing_Job_Details VALUES(4,5);
+INSERT INTO Servicing_Job_Details VALUES(4,7);
+INSERT INTO Servicing_Job_Details VALUES(5,8);
+INSERT INTO Servicing_Job_Details VALUES(5,12);
+INSERT INTO Servicing_Job_Details VALUES(6,3);
+
+INSERT INTO Servicing_Job_Details VALUES(7,12);
+INSERT INTO Servicing_Job_Details VALUES(7,24);
+INSERT INTO Servicing_Job_Details VALUES(7,20);
+INSERT INTO Servicing_Job_Details VALUES(8,17);
+INSERT INTO Servicing_Job_Details VALUES(8,15);
+INSERT INTO Servicing_Job_Details VALUES(9,12);
+INSERT INTO Servicing_Job_Details VALUES(10,10);
+INSERT INTO Servicing_Job_Details VALUES(11,5);
+INSERT INTO Servicing_Job_Details VALUES(11,22);
+
+INSERT INTO Servicing_Job_Details VALUES(12,1);
+INSERT INTO Servicing_Job_Details VALUES(12,7);
+INSERT INTO Servicing_Job_Details VALUES(13,3);
+INSERT INTO Servicing_Job_Details VALUES(14,9);
+INSERT INTO Servicing_Job_Details VALUES(14,10);
+INSERT INTO Servicing_Job_Details VALUES(14,12);
+INSERT INTO Servicing_Job_Details VALUES(15,18);
+INSERT INTO Servicing_Job_Details VALUES(15,19);
+INSERT INTO Servicing_Job_Details VALUES(16,24);
+
+INSERT INTO Servicing_Job_Details VALUES(17,1);
+INSERT INTO Servicing_Job_Details VALUES(17,1);
+INSERT INTO Servicing_Job_Details VALUES(18,3);
+INSERT INTO Servicing_Job_Details VALUES(18,3);
+INSERT INTO Servicing_Job_Details VALUES(19,8);
+INSERT INTO Servicing_Job_Details VALUES(19,8);
+INSERT INTO Servicing_Job_Details VALUES(19,8);
+INSERT INTO Servicing_Job_Details VALUES(19,8);
+INSERT INTO Servicing_Job_Details VALUES(20,16);
+INSERT INTO Servicing_Job_Details VALUES(20,16);
+INSERT INTO Servicing_Job_Details VALUES(21,18);
+
+INSERT INTO Servicing_Job_Details VALUES(22,3);
+INSERT INTO Servicing_Job_Details VALUES(22,5);
+INSERT INTO Servicing_Job_Details VALUES(22,8);
+INSERT INTO Servicing_Job_Details VALUES(23,11);
+INSERT INTO Servicing_Job_Details VALUES(23,17);
+INSERT INTO Servicing_Job_Details VALUES(24,15);
+
+INSERT INTO Servicing_Job_Details VALUES(25,16);
+INSERT INTO Servicing_Job_Details VALUES(26,12);
+INSERT INTO Servicing_Job_Details VALUES(27,22);
+INSERT INTO Servicing_Job_Details VALUES(28,21);
+INSERT INTO Servicing_Job_Details VALUES(29,20);
+INSERT INTO Servicing_Job_Details VALUES(29,15);
+INSERT INTO Servicing_Job_Details VALUES(29,14);
+
+INSERT INTO Servicing_Job_Details VALUES(30,16);
+INSERT INTO Servicing_Job_Details VALUES(30,12);
+INSERT INTO Servicing_Job_Details VALUES(31,12);
+INSERT INTO Servicing_Job_Details VALUES(31,1);
+INSERT INTO Servicing_Job_Details VALUES(32,9);
+INSERT INTO Servicing_Job_Details VALUES(32,5);
+INSERT INTO Servicing_Job_Details VALUES(32,24);
+
+INSERT INTO Servicing_Job_Details VALUES(33,20);
+INSERT INTO Servicing_Job_Details VALUES(33,15);
+INSERT INTO Servicing_Job_Details VALUES(33,19);
+INSERT INTO Servicing_Job_Details VALUES(34,2);
+INSERT INTO Servicing_Job_Details VALUES(34,1);
+INSERT INTO Servicing_Job_Details VALUES(35,16);
+INSERT INTO Servicing_Job_Details VALUES(35,23);
+
+INSERT INTO Servicing_Job_Details VALUES(36,23);
+INSERT INTO Servicing_Job_Details VALUES(36,24);
+INSERT INTO Servicing_Job_Details VALUES(36,15);
+
+INSERT INTO Servicing_Job_Details VALUES(37,18);
+INSERT INTO Servicing_Job_Details VALUES(37,14);
+INSERT INTO Servicing_Job_Details VALUES(37,11);
+INSERT INTO Servicing_Job_Details VALUES(37,10);
+INSERT INTO Servicing_Job_Details VALUES(37,9);
+INSERT INTO Servicing_Job_Details VALUES(37,15);
+
+
+select * from Servicing_Job_Details order by inspection_details_id;
+
+-- ****************************** # star_dept ********************************** view done
+
+create view star_dept 
+as 
+SELECT fd.dept_id as Department_Id, 
+dd.dept_name as Department_Name,
+AVG(fd.rating) AS Ratings, 
+COUNT(fd.rating) as VOTES, 
+(AVG(fd.rating) * COUNT(fd.rating)) AS Score 
+from 
+feedback_details fd 
+INNER JOIN dept_details dd 
+on fd.dept_id = dd.dept_id 
+group by fd.dept_id 
+order by Score desc 
+limit 1;
+
+select * from star_dept;
+
+-- ****************************** End ********************************** 

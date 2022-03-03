@@ -143,6 +143,7 @@ Technology : NodeJs (Javascript Engine),
 ```bash
     - Vehicle Details
         - Update Vehicle Details > completed
+        - Update Vehicle Details > pending > mansi
         - AddNew Vehicle Details > completed
     
     - Vehicle Inspection

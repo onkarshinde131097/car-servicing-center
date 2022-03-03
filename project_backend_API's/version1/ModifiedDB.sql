@@ -23,16 +23,17 @@ CREATE TABLE vehicle_inspection
     milage_in integer,
     milage_out integer,
     cust_req varchar(1024),
+    final_work_status varchar(50) default 'pending',
     cust_reqTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
-CREATE TABLE Servicing_Job_Details
+CREATE TABLE inspection_details
 (
+    inspection_details_id integer primary key auto_increment,
     vehicle_inspection_id integer,
-    service_id integer,
     dept_id integer, -- add dept_id instead staff_id
     staff_id integer,
-    work_status varchar(50), 
+    dept_work_status varchar(50) default 'pending', 
     inspection_comment varchar(200),
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
@@ -40,13 +41,12 @@ CREATE TABLE Servicing_Job_Details
 CREATE TABLE customer_details
 (
     customer_id integer primary key auto_increment,
-    add_id integer,
     first_name varchar(100),
     last_name varchar(100),
     email varchar(100),
     password varchar(1024),
     mobile_no varchar(20),
-    undertaken_status boolean,
+    undertaken_status boolean default false,  -- modified
     profile_photo varchar(512),
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
@@ -83,7 +83,7 @@ CREATE TABLE customer_address
     area varchar(100),
     house_no int(50),
     postal_code int(10),
-    customer_id integer default null,
+    customer_id integer,
     status varchar(20) default 'profile',
     CONSTRAINT address_customer_unique UNIQUE (country, state, district, city, area, postal_code, house_no, customer_id,status),
     foreign key (customer_id) references customer_details(customer_id)
@@ -109,7 +109,7 @@ CREATE TABLE pick_up_details
     pick_up_add_id integer,
     drop_add_id integer,
     pick_up_status varchar(50), -- modified
-    drop_status varchar(50), -- modified
+    drop_status varchar(50) default 'pending', -- modified
     pick_up_date date, -- modified
     createdOnTimestamp timestamp default CURRENT_TIMESTAMP
 );
@@ -117,9 +117,7 @@ CREATE TABLE pick_up_details
 CREATE TABLE inquiry_details
 (
     inquiry_id integer primary key auto_increment,
-    customer_id integer, -- modified
-    first_name varchar(50),
-    last_name varchar(50), -- modified
+    customer_id integer,
     inquiry_data varchar(1024),
     organisational_comment varchar(1024), 
     createdTimestamp timestamp default CURRENT_TIMESTAMP
@@ -128,12 +126,10 @@ CREATE TABLE inquiry_details
 CREATE TABLE feedback_details
 (
     feedback_id integer primary key auto_increment,
-    customer_id integer,
-    first_name varchar(50),
-    last_name varchar(50), 
+    customer_id integer, 
     feedback_data varchar(512),
-    rating int(5),   -- changed to integer
-    dept_id integer,    -- changed to dept_id
+    rating int(5),
+    dept_id integer,
     createdTimestamp timestamp default CURRENT_TIMESTAMP,
     foreign key (customer_id) references customer_details(customer_id),
     foreign key (dept_id) references dept_details(dept_id)
@@ -142,9 +138,7 @@ CREATE TABLE feedback_details
 CREATE TABLE complaint_details
 (
     complaint_id integer primary key auto_increment,
-    customer_id integer,
-    first_name varchar(50),
-    last_name varchar(50), 
+    customer_id integer, 
     complaint_data varchar(512),
     organizational varchar(512),
     staff_id integer, 
@@ -157,7 +151,18 @@ CREATE TABLE payment_details
 (
     invoice_no integer primary key auto_increment,
     vehicle_id integer,
-    customer_id integer
+    customer_id integer,
+    status varchar(20) default 'unpaid',
+    foreign key (vehicle_id) references vehicle_details(vehicle_id),
+    foreign key (customer_id) references customer_details(customer_id)
+);
+
+CREATE TABLE servicing_job_details
+(
+    inspection_details_id integer,
+    service_id integer,
+    foreign key (inspection_details_id) references inspection_details(inspection_details_id),
+    foreign key (service_id) references service_details(service_id)
 );
 
 -- vehicle_id = ( select vehicle_id from pick_up_details order by createdOnTimestamp limit 1)
