@@ -13,7 +13,7 @@ const app = express()
 
 const fileStaorageEngine = multer.diskStorage({
     destination : (req, file, cb) =>{
-        cb(null, './routes/images')
+        cb(null, './images')
     },
     filename : (req,file,cb) =>{
         cb(null, Date.now() + "--" + file.originalname)

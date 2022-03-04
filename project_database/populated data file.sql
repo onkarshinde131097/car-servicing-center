@@ -1,4 +1,4 @@
-USE DATABASE project_v2;
+USE project_v2;
 
 SHOW TABLES;
 
@@ -9,14 +9,13 @@ SELECT * FROM dept_details;
 SELECT * FROM service_details;
 SELECT * FROM vehicle_details;
 SELECT * FROM vehicle_inspection;
-SELECT * FROM inspection_details;
+SELECT * FROM inspection_details; 
 SELECT * FROM complaint_details;
 SELECT * FROM inquiry_details;
 SELECT * FROM pick_up_details ORDER BY vehicle_id;
 SELECT * FROM Servicing_Job_Details ORDER BY inspection_details_id;
 SELECT * FROM feedback_details;
 SELECT * FROM star_dept;
-
 SELECT * FROM payment_details;
 
 DESC customer_address;

@@ -135,10 +135,11 @@ router.get('/V_vehicleinspectionstatus',(request,response) => {
     })  
 })
 
-// onkar > pending error occured
-// DETAILS OF INSPECTION VEHICLE for worker
-router.get('/V_vehicleinspectionstatusbydept',(request,response) => {
-    const { staff_id } = request.body
+// P_done
+// onkar 
+// DETAILS OF COMPLETED INSPECTION VEHICLE for worker
+router.get('/V_inspectionstatuscompleted',(request,response) => {
+    const { staff_id,dept_id } = request.body
     const connection = db.openConnection()
 
     const checkstatement =
@@ -147,55 +148,119 @@ router.get('/V_vehicleinspectionstatusbydept',(request,response) => {
     inspection_details
     where
     staff_id = ${staff_id}
+    and
+    dept_id = ${dept_id}
     `
-    
-    if(checkstatement)
-    {
-        const statement =
-        `
-        select
-        vd.customer_id,
-        vi.vehicle_inspection_id,
-        id.staff_id, 
-        vi.vehicle_id, 
-        vi.milage_in, 
-        vi.milage_out,
-        id.dept_work_status, 
-        id.inspection_comment,
-        vd.company_name,
-        vd.model, 
-        vd.chasis_no, 
-        vd.engine_no, 
-        vd.battery_no, 
-        vd.rto_reg_no
-        from
-        vehicle_inspection vi inner join vehicle_details vd 
-        on vi.vehicle_id = vd.vehicle_id
-        inner join inspection_details id 
-        on id.vehicle_inspection_id = vi.vehicle_inspection_id
-        inner join administrator ad
-        on ad.staff_id = id.staff_id
-        where
-        id.staff_id = ${staff_id}
-        `
-
-        connection.query(statement, (error, result) => {
-            console.log(result.inspection_details_id != 0);
+    connection.query(checkstatement, (error, result) => {
+        if(result.length != 0)
+        {
+            const statement =
+            `
+            select
+            vd.customer_id,
+            vi.vehicle_inspection_id,
+            id.staff_id, 
+            vi.vehicle_id, 
+            vi.milage_in, 
+            vi.milage_out,
+            id.dept_work_status, 
+            id.inspection_comment,
+            vd.company_name,
+            vd.model, 
+            vd.chasis_no, 
+            vd.engine_no, 
+            vd.battery_no, 
+            vd.rto_reg_no
+            from
+            vehicle_inspection vi inner join vehicle_details vd 
+            on vi.vehicle_id = vd.vehicle_id
+            inner join inspection_details id 
+            on id.vehicle_inspection_id = vi.vehicle_inspection_id
+            inner join administrator ad
+            on ad.staff_id = id.staff_id
+            where
+            id.staff_id = ${staff_id}
+            and
+            id.dept_work_status = 'completed'
+            `
+            connection.query(statement, (error, result) => {
+                connection.end()
+                response.send(utils.createResult(error,result))
+            })
+        }
+        else
+        {
             connection.end()
-            response.send(utils.createResult(error,result))
-        })  
-    }
-    else
-    {
-        connection.end()
-        response.send("So sad...No any work scheduled yet..")
-    } 
+            response.send("So sad...No any work scheduled yet..")
+        } 
+    })
+})
+
+// P_done
+// onkar 
+// DETAILS OF COMPLETED INSPECTION VEHICLE for worker
+router.get('/V_inspectionstatuspending',(request,response) => {
+    const { staff_id,dept_id } = request.body
+    const connection = db.openConnection()
+
+    const checkstatement =
+    `
+    select * from
+    inspection_details
+    where
+    staff_id = ${staff_id}
+    and
+    dept_id = ${dept_id}
+    `
+    connection.query(checkstatement, (error, result) => {
+        if(result.length != 0)
+        {
+            const statement =
+            `
+            select
+            vd.customer_id,
+            vi.vehicle_inspection_id,
+            id.staff_id, 
+            vi.vehicle_id, 
+            vi.milage_in, 
+            vi.milage_out,
+            id.dept_work_status, 
+            id.inspection_comment,
+            vd.company_name,
+            vd.model, 
+            vd.chasis_no, 
+            vd.engine_no, 
+            vd.battery_no, 
+            vd.rto_reg_no
+            from
+            vehicle_inspection vi inner join vehicle_details vd 
+            on vi.vehicle_id = vd.vehicle_id
+            inner join inspection_details id 
+            on id.vehicle_inspection_id = vi.vehicle_inspection_id
+            inner join administrator ad
+            on ad.staff_id = id.staff_id
+            where
+            id.staff_id = ${staff_id}
+            and
+            id.dept_work_status = 'pending'
+            `
+            connection.query(statement, (error, result) => {
+                connection.end()
+                response.send(utils.createResult(error,result))
+            })
+        }
+        else
+        {
+            connection.end()
+            response.send("So sad...No any work scheduled yet..")
+        } 
+    })
 })
 
 // P_done
 // mansi
 // UPDATE VEHICLE_INSPECTION_STATUS, VEHICLE_INSPECTION-COMMENT BY ADMIN OR WORKER
-router.put('/V_uvehiclestatusandcomment',(request,response) => {
+router.put('/V_uinspectionstatusandcomment',(request,response) => {
     const { inspection_details_id,dept_work_status, inspection_comment } = request.body
 
     const statement = 
@@ -249,6 +314,36 @@ router.delete('/V_cdeletevehicle', (request, response) => {
     })
 })
   
+// P_done
+// status view for pickup and drop -- modified completed
+router.get('/V_pickupdropstatus', (request, response) => {
+    const connection = db.openConnection()
+  
+    const statement = 
+    `
+    SELECT 
+    cd.customer_id,
+    cd.first_name cust_fname, 
+    cd.last_name cust_lname, 
+    vd.vehicle_id,
+    vd.rto_reg_no, 
+    vd.company_name,
+    vd.model, 
+    pd.pick_up_status, 
+    pd.drop_status 
+    FROM 
+    vehicle_details vd 
+    INNER JOIN customer_details cd 
+    ON vd.customer_id = cd.customer_id 
+    INNER JOIN pick_up_details pd 
+    ON vd.vehicle_id = pd.vehicle_id
+    `
+  
+    connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
+    })
+})
 
 module.exports = router
 

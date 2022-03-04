@@ -4,7 +4,7 @@ const utils = require('../../../util')
 const router = express.Router()
 const cryptojs = require('crypto-js')
 
-// p_done
+// P_done
 // ADMIN SIGNUP
 router.post('/A_signup', (request, response) => {
   const { first_name, last_name, email, password,mobile_no,dept_id,salary } = request.body
@@ -24,7 +24,7 @@ router.post('/A_signup', (request, response) => {
   })
 })
 
-// p_done
+// P_done
 // ADMIN SIGNIN
 router.post('/A_signin', (request, response) => {
   const { email, password } = request.body
@@ -53,7 +53,7 @@ router.post('/A_signin', (request, response) => {
   })
 })
 
-// p_done
+// P_done
 // MASTER SEARCH
 router.get('/master', (request, response) => {
   const { chasis_no,service_name,customer_id,staff_id,model,company_name } = request.query
@@ -136,7 +136,7 @@ router.get('/master', (request, response) => {
   })
 })
 
-// p_done
+// P_done
 // Update Admin Details
 router.put('/A_updatedetails', (request, response) => {
   const {  staff_id ,first_name, last_name, mobile_no } = request.body
@@ -160,7 +160,7 @@ router.put('/A_updatedetails', (request, response) => {
   })
 })
 
-// p_done
+// P_done
 // Delete Admin
 router.delete('/A_deleteadmin', (request, response) => {
   const { staff_id } = request.body
@@ -180,7 +180,7 @@ router.delete('/A_deleteadmin', (request, response) => {
   })
 })
 
-// p_done
+// P_done
 // Get single admin-address ----> by Nilesh >> change required
 router.get('/A_adminaddress',(request, response) => {
   const { staff_id } = request.body
@@ -213,8 +213,8 @@ router.get('/A_adminaddress',(request, response) => {
   })
 })
 
-// p_done
-//Update address of Admin
+// P_done
+// Update address of Admin
 router.put('/A_uaddress', (request, response) => {
   const { country, state, district, city, area, house_no, postal_code, staff_id } = request.body
 
@@ -240,8 +240,8 @@ router.put('/A_uaddress', (request, response) => {
   })
 })
 
-// p_done
-//Check pickup Details Status
+// P_done
+// Check pickup Details Status
 router.get('/A_pickupcheckstatus', (request, response) => {
   const { vehicle_id } = request.body
 
@@ -283,7 +283,7 @@ router.get('/A_pickupcheckstatus', (request, response) => {
   })
 })
 
-// p_done
+// P_done
 //Check drop Details status
 router.get('/A_dropcheckstatus', (request, response) => {
   const { vehicle_id } = request.body
@@ -347,7 +347,7 @@ router.delete('/A_workerdelete', (request, response) => {
 })
 
 // P_done
-//view all workers
+// view all workers
 router.get('/A_getallworkers', (request, response) => {
 
   const statement = 
@@ -367,7 +367,7 @@ router.get('/A_getallworkers', (request, response) => {
 })
 
 // P_done
-//view perticular Worker
+// view perticular Worker
 router.get('/A_perticularworker', (request, response) => {
   const { staff_id } = request.body
 
@@ -420,11 +420,11 @@ router.put('/A_uworkersalary', (request, response) => {
   })
 })
 
-// pending or Intigrated
-
-// Inspection Status
+// P_done
+// onkar > modified
+// nilesh
 // Check Inspection Status Of All
-router.get('/A_inspectionstatus', (request, response) => {
+router.get('/V_inspectionstatus', (request, response) => {
   const connection = db.openConnection()
   const statement = 
   `
@@ -451,80 +451,79 @@ router.get('/A_inspectionstatus', (request, response) => {
   })
 })
 
-//Check Inspection Status Of Particular >> update required
-router.get('/inspection-status/:rto_reg_no', (request, response) => {
-  const { rto_reg_no } = request.body
-
-  const statement = 
-  `
-  SELECT 
-  vi.vehicle_inspection_id, 
-  vd.rto_reg_no, 
-  vd.company_name, 
-  vd.model, 
-  vi.cust_req, 
-  vi.inspection_date, 
-  d.dept_name 
-  FROM vehicle_inspection vi 
-  INNER JOIN vehicle_details vd 
-  ON vi.vehicle_id = vd.vehicle_id 
-  INNER JOIN dept_details d 
-  ON vi.dept_id = d.dept_id
-  WHERE 
-  vd.rto_reg_no = '${rto_reg_no}'
-  `
-
+// P_done
+// onkar > modified
+// nilesh
+// Check Inspection Status Of Particular >> update required
+router.get('/V_vehicleinspectionfinalworkstatus', (request, response) => {
+  const { vehicle_id } = request.body
   const connection = db.openConnection()
-  connection.query(statement, (error, result) => {
-    connection.end()
-    response.send(utils.createResult(error, result))
+
+  const check = `select * from vehicle_details where vehicle_id = '${vehicle_id}'`
+
+  connection.query(check, (error, result) => {
+    if(error)
+    {
+      connection.end()
+      response.send(utils.createResult(error))
+    }
+    else
+    {
+      if(result.length != 0)
+      {
+        const statement = 
+        `
+        SELECT
+        cd.customer_id,
+        cd.first_name cust_fname,
+        cd.last_name cust_lname,
+        vi.vehicle_id,
+        vi.milage_in,
+        vi.milage_out,
+        vi.final_work_status,
+        vi.cust_reqTimestamp request_date
+        FROM vehicle_inspection vi 
+        INNER JOIN vehicle_details vd 
+        ON vi.vehicle_id = vd.vehicle_id
+        INNER JOIN customer_details cd
+        on cd.customer_id = vd.customer_id
+        WHERE 
+        vd.vehicle_id = '${vehicle_id}'
+        `
+  
+        connection.query(statement, (error, result) => {
+          connection.end()
+          const data = result[0]
+          response.send(utils.createResult(error, data))
+        })
+      }
+      else
+      {
+        connection.end()
+        response.send('Invalid request...vehcile inspection details not found...Please check Again...something is wrong!')
+      }
+    }
+    
   })
 })
 
-//Vehicle and Dept Mapping
+// P_done
+// Vehicle and Dept Mapping
 // Insert Dept Id in servicing_job_details by admin
-router.post('/A_vehicleinspectionondept', (request, response) => {
+router.post('/A_uvehicleinspectiondept', (request, response) => {
   const { dept_id, vehicle_id } = request.body
 
   //update vehicle_inspection SET dept_id = 30 where vehicle_inspection_id = 11;
   const statement = 
   `
   insert into 
-  servicing_job_details
+  inspection_details
     (vehicle_inspection_id,dept_id)
   values
     ((select vehicle_inspection_id from vehicle_inspection where vehicle_id = ${vehicle_id}),${dept_id})
   `
 
   const connection = db.openConnection()
-  connection.query(statement, (error, result) => {
-    connection.end()
-    response.send(utils.createResult(error, result))
-  })
-})
-
-// status view for pickup and drop
-router.get('/pickup-drop-status', (request, response) => {
-  const connection = db.openConnection()
-
-  const statement = 
-  `
-  SELECT 
-  vd.rto_reg_no, 
-  cd.first_name, 
-  cd.last_name, 
-  vd.company_name,
-  vd.model, 
-  pd.pick_up_status, 
-  pd.drop_status 
-  FROM 
-  vehicle_details vd 
-  INNER JOIN customer_details cd 
-  ON vd.customer_id = cd.customer_id 
-  INNER JOIN pick_up_details pd 
-  ON vd.vehicle_id = pd.vehicle_id
-  `
-
   connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))

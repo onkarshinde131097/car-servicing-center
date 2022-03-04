@@ -56,7 +56,7 @@ router.post('/W_signup', (request, response) => {
 })
 
 // P_done
-//Update Worker Details
+// Update Worker Details
 router.put('/W_updatedetails', (request, response) => {
   const {  first_name,last_name, mobile_no, staff_id } = request.body
   const connection = db.openConnection()
@@ -81,8 +81,9 @@ router.put('/W_updatedetails', (request, response) => {
 })
 
 // karan
-//Delete Profile Photo
-router.delete('/W_deleteProfile/:staff_id',(request, response) => {
+// Delete Profile Photo 
+// On-hold
+router.delete('/W_deleteprofilepic',(request, response) => {
   const {staff_id} = request.params
    
   const connection = db.openConnection()
@@ -105,86 +106,122 @@ router.delete('/W_deleteProfile/:staff_id',(request, response) => {
   }
 })
 
-//View Particular Vehicle
-router.get('/W_vehicle/:id', (request, response) => {
-    const{id} = request.body
+// P_done
+// onkar > modified
+// View Particular Vehicle Departmental Inspectional work Status (status : pending)
+router.get('/W_vinspectionstatuspendperticular', (request, response) => {
+    const { vehicle_id } = request.body
+    const connection = db.openConnection()
     const statement = 
     `
     select 
     ad.dept_id,
     dd.dept_name,
-    v.chasis_no ,
-    sd.inspection_status,
-    sd.inspection_comment,
+    vd.chasis_no,
+    id.dept_work_status,
+    id.inspection_comment,
     vi.vehicle_id,
-    v.model,
-    c.first_name,
-    c.last_name 
+    vd.model,
+    cd.first_name,
+    cd.last_name 
     from 
-    servicing_job_details sd 
-    INNER JOIN 
-    administrator ad 
-    ON 
-    sd.staff_id = ad.staff_id 
-    INNER JOIN  
-    vehicle_inspection vi 
-    ON 
-    vi.vehicle_inspection_id = sd.vehicle_inspection_id 
-    INNER JOIN 
-    vehicle_details v 
-    ON 
-    v.vehicle_id = vi.vehicle_id 
-    join customer_details c 
-    ON 
-    c.customer_id = v.customer_id 
-    INNER JOIN    
-    dept_details dd 
-    where 
-    v.vehicle_id='${id}'
-     
+    inspection_details id 
+    INNER JOIN administrator ad 
+    ON id.staff_id = ad.staff_id 
+    INNER JOIN vehicle_inspection vi 
+    ON vi.vehicle_inspection_id = id.vehicle_inspection_id 
+    INNER JOIN vehicle_details vd 
+    ON vd.vehicle_id = vi.vehicle_id 
+    inner join customer_details cd 
+    ON cd.customer_id = vd.customer_id 
+    INNER JOIN dept_details dd
+    on id.dept_id = dd.dept_id 
+    where
+    vd.vehicle_id = ${vehicle_id}
+    and
+    id.dept_work_status = 'pending'
     `
-    
-     const connection = db.openConnection()
-     connection.query(statement, (error, result) => {
-        connection.end()
-        response.send(utils.createResult(error, result))
+    console.log(statement)
+    connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
     })
+
 })
 
+// P_done
+// onkar > modified
+// View Particular Vehicle Departmental Inspectional work Status (status : completed)
+router.get('/W_vinspectionstatuscompperticular', (request, response) => {
+  const { vehicle_id } = request.body
+  const connection = db.openConnection()
+  const statement = 
+  `
+  select 
+  ad.dept_id,
+  dd.dept_name,
+  vd.chasis_no,
+  id.dept_work_status,
+  id.inspection_comment,
+  vi.vehicle_id,
+  vd.model,
+  cd.first_name,
+  cd.last_name 
+  from 
+  inspection_details id 
+  INNER JOIN administrator ad 
+  ON id.staff_id = ad.staff_id 
+  INNER JOIN vehicle_inspection vi 
+  ON vi.vehicle_inspection_id = id.vehicle_inspection_id 
+  INNER JOIN vehicle_details vd 
+  ON vd.vehicle_id = vi.vehicle_id 
+  inner join customer_details cd 
+  ON cd.customer_id = vd.customer_id 
+  INNER JOIN dept_details dd
+  on id.dept_id = dd.dept_id 
+  where
+  vd.vehicle_id = ${vehicle_id}
+  and
+  id.dept_work_status = 'completed'
+  `
+  console.log(statement)
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+// onkar > modified
 // View Dept Assigned Work Details
-router.get('/W_viewDeptWork', (request, response) => {
+router.get('/W_viewalldeptworklist', (request, response) => {
     
   const statement = 
   `
   select 
   ad.dept_id,
   dd.dept_name,
-  v.chasis_no ,
-  sd.inspection_status,
-  sd.inspection_comment,
+  id.dept_work_status,
+  id.inspection_comment,
   vi.vehicle_id,
-  v.model,
-  c.first_name,
-  c.last_name 
+  vd.chasis_no,
+  vd.model,
+  cd.first_name cust_fname,
+  cd.last_name cust_lname 
   from 
-  servicing_job_details sd 
-  INNER JOIN 
-  administrator ad 
-  ON 
-  sd.staff_id = ad.staff_id 
-  INNER JOIN  
-  vehicle_inspection vi 
-  ON 
-  vi.vehicle_inspection_id = sd.vehicle_inspection_id 
-  INNER JOIN 
-  vehicle_details v 
-  ON 
-  v.vehicle_id = vi.vehicle_id 
-  join customer_details c 
-  ON 
-  c.customer_id = v.customer_id 
-  INNER JOIN    
-  dept_details dd      
+  inspection_details id 
+  INNER JOIN administrator ad 
+  ON id.staff_id = ad.staff_id 
+  INNER JOIN vehicle_inspection vi 
+  ON vi.vehicle_inspection_id = id.vehicle_inspection_id 
+  INNER JOIN vehicle_details vd
+  ON vd.vehicle_id = vi.vehicle_id 
+  INNER JOIN customer_details cd
+  ON cd.customer_id = vd.customer_id 
+  INNER JOIN dept_details dd
+  on id.dept_id = dd.dept_id
+  order by 
+  id.dept_id  
   `
   const connection = db.openConnection()
     connection.query(statement, (error, result) => {
@@ -193,58 +230,10 @@ router.get('/W_viewDeptWork', (request, response) => {
   })
 })
 
-//  Update Inspection Date, Milage in & Out
-router.put('/W_uInspectionData/:id', (request, response) => {
-  const{id} = request.params
-  const {inspec_date,milagein,milageout} = request.body
-  const connection = db.openConnection()
-    const statement = 
-  `
-  update 
-  vehicle_inspection 
-  set 
-  inspection_date = '${inspec_date}' ,
-  milage_in = '${milagein}',
-  milage_out = '${milageout}' 
-  where vehicle_inspection_id = '${id}'
-  `
-    connection.query(statement, (error, result) => {
-    connection.end()
-    response.send(utils.createResult(error, result))
-  })    
-})
-
-
-// Update Inspection status, Inspection comment
-router.put('/W_uInspectionStatus&Comment/:id', (request, response) => {
-  const{id} = request.params
-  const {inspec_status,inspec_comment} = request.body
-  const connection = db.openConnection()
-    const statement = 
-  `
-  update 
-  servicing_job_details sd 
-  INNER JOIN  
-  vehicle_inspection vi ON 
-  sd.vehicle_inspection_id =   vi.vehicle_inspection_id  
-  set 
-  inspection_status = '${inspec_status}',
-  inspection_comment = '${inspec_comment}'
-  where 
-  sd.vehicle_inspection_id = ${id};
-  `
-    connection.query(statement, (error, result) => {
-    connection.end()
-    response.send(utils.createResult(error, result))
-})
-  
-
-})
-
-//Update Pick-Up status
-router.put('/W_PickStatus/:id', (request, response) => {
-  const{id} = request.params
-  const {pick_status} = request.body
+// P_done
+// Update Pick-Up status
+router.put('/W_uvehiclepickupstatus', (request, response) => {
+  const { pick_up_status,vehicle_id } = request.body
   const connection = db.openConnection()
 
   const statement = 
@@ -254,9 +243,9 @@ router.put('/W_PickStatus/:id', (request, response) => {
   vehicle_inspection vi on 
   pd.vehicle_id = vi.vehicle_id 
   set 
-  pick_up_status = '${pick_status}' 
+  pick_up_status = '${pick_up_status}' 
   where 
-  pd.vehicle_id = ${id};
+  pd.vehicle_id = ${vehicle_id};
   `
   connection.query(statement, (error, result) => {
   connection.end()
@@ -266,21 +255,21 @@ router.put('/W_PickStatus/:id', (request, response) => {
 
 })
 
-//Update Drop status
-router.put('/W_DropStatus/:id', (request, response) => {
-  const {id} = request.params
-  const {drop_status} = request.body
+// P_done
+// Update Drop status
+router.put('/W_uvehicledropstatus', (request, response) => {
+  const { drop_status,vehicle_id } = request.body
   const connection = db.openConnection()
   const statement = 
   `
-  update pick_up_details pd 
-  INNER JOIN 
-  vehicle_inspection vi on 
-  pd.vehicle_id = vi.vehicle_id 
+  update 
+  pick_up_details pd 
+  INNER JOIN vehicle_inspection vi 
+  on pd.vehicle_id = vi.vehicle_id 
   set 
   pick_up_status = '${drop_status}'
   where 
-  pd.vehicle_id = ${id};
+  pd.vehicle_id = ${vehicle_id};
   `
     connection.query(statement, (error, result) => {
     connection.end()
@@ -289,69 +278,126 @@ router.put('/W_DropStatus/:id', (request, response) => {
   
 })
 
-//view specific feedbacks given by all customers
-router.get('/W_viewFeedback', (request, response) => {
+// P_done
+// onkar > modified
+// view specific feedbacks given by all customers
+router.get('/W_viewallfeedbacks', (request, response) => {
+  const connection = db.openConnection()
 
-const {w_id} = request.body
-const statement = `
-select 
-ad.first_name as W_FirstName,
-ad.last_name as W_LastName,
-ad.role,
-ad.dept_id,
-fd.feedback_data,
-cd.first_name as Customer_FirstName,
-cd.last_name as Customer_LastName 
-from feedback_details fd 
-INNER JOIN 
-administrator ad 
-ON 
-fd.staff_id = ad.staff_id 
-INNER JOIN 
-customer_details cd 
-ON 
-fd.customer_id = cd.customer_id 
-where 
-fd.staff_id = '${w_id}'
-`
-const connection = db.openConnection()
-  connection.query(statement, (error, result) => {
-    connection.end()
-    response.send(utils.createResult(error, result))
-})
-})
-
-//view specific ratings given by all customers
-router.get('/W_viewRatings', (request, response) => {
-  
-const {w_id} = request.body
-const statement = `
-select 
-  ad.first_name as W_FirstName,
-  ad.last_name as W_LastName,
-  ad.role,
-  ad.dept_id,
-  fd.rating,
-  cd.first_name as Customer_FirstName,
-  cd.last_name as Customer_LastName 
+  const statement = `
+  select 
+  dd.dept_id,
+  dd.dept_name,
+  fd.feedback_data,
+  cd.first_name as cust_fname,
+  cd.last_name as cust_lname 
   from feedback_details fd 
-  INNER JOIN 
-  administrator ad 
-  ON 
-  fd.staff_id = ad.staff_id 
-  INNER JOIN 
-  customer_details cd 
-  ON 
-  fd.customer_id = cd.customer_id 
-  where 
-  fd.staff_id = '${w_id}'
-`
+  INNER JOIN dept_details dd 
+  ON fd.dept_id = dd.dept_id 
+  INNER JOIN customer_details cd 
+  ON fd.customer_id = cd.customer_id 
+  order by fd.dept_id
+  `
 
-const connection = db.openConnection()
+  connection.query(statement,(error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+// onkar > modified
+//view specific ratings given by all customers
+router.get('/W_viewallratings', (request, response) => {
+  const connection = db.openConnection()
+
+  const statement = `
+  select 
+  dd.dept_id,
+  dd.dept_name,
+  fd.rating,
+  cd.first_name as cust_fname,
+  cd.last_name as cust_lname 
+  from feedback_details fd 
+  INNER JOIN dept_details dd 
+  ON fd.dept_id = dd.dept_id 
+  INNER JOIN customer_details cd 
+  ON fd.customer_id = cd.customer_id 
+  order by fd.dept_id
+  `
+
   connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))
+  })
 })
+
+// P_done
+// karan
+// Customer List
+router.get('/W_allcustomerdetailslist', (request, response) => {
+  const connection = db.openConnection()
+  const statement = `
+  select 
+  cd.customer_id,
+  cd.first_name c_fname , 
+  cd.Last_Name as c_lname , 
+  cd.mobile_no,
+  vd.company_name,
+  vd.model,
+  vd.chasis_no,
+  vd.vehicle_pic,
+  ca.house_no,
+  ca.status,
+  ca.area,
+  ca.city,
+  ca.district,
+  ca.postal_code,
+  ca.state,
+  pud.pick_up_status,
+  pud.drop_status 
+  from 
+  vehicle_details vd 
+  INNER JOIN customer_details cd 
+  ON vd.customer_id = cd.customer_id 
+  INNER JOIN customer_address ca 
+  ON ca.customer_id=cd.customer_id
+  INNER JOIN pick_up_details pud 
+  ON pud.vehicle_id = vd.vehicle_id
+  where
+  ca.status = 'profile'
+  order by customer_id
+  `
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
 })
 
 module.exports = router
+
+// already done by mansi
+// // Update Inspection status, Inspection comment
+// router.put('/W_uInspectionStatus&Comment/:id', (request, response) => {
+//   const{id} = request.params
+//   const {inspec_status,inspec_comment} = request.body
+//   const connection = db.openConnection()
+//     const statement = 
+//   `
+//   update 
+//   servicing_job_details sd 
+//   INNER JOIN  
+//   vehicle_inspection vi ON 
+//   sd.vehicle_inspection_id =   vi.vehicle_inspection_id  
+//   set 
+//   inspection_status = '${inspec_status}',
+//   inspection_comment = '${inspec_comment}'
+//   where 
+//   sd.vehicle_inspection_id = ${id};
+//   `
+//     connection.query(statement, (error, result) => {
+//     connection.end()
+//     response.send(utils.createResult(error, result))
+// })
+//
+//})

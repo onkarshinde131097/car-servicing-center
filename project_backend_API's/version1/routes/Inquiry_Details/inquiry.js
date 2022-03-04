@@ -87,4 +87,59 @@ router.delete("/deleteinquiry",(request,response) => {
     })
 })
 
+// karan
+// Delete Inquiry > completed
+router.delete('/A_deleteinquiry/:inquiry_id', (request, response) => {
+const { inquiry_id } = request.params
+const connection = db.openConnection()
+
+const statement = `
+delete 
+from 
+inquiry_details 
+where 
+inquiry_id = ${inquiry_id}
+`
+connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+})
+})
+
+//All Inquiries > completed
+router.get('/A_allinquiries', (request, response) => {
+const connection = db.openConnection()
+
+    const statement = `
+    select 
+    *
+    from
+    inquiry_details;
+    `
+    connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+})
+})
+
+//Comment By Admin > completed
+router.put('/A_comment/:inquiry_id', (request, response) => {
+const { inquiry_id } = request.params
+const { organizational_comment} = request.body
+const connection = db.openConnection()
+
+const statement = `
+update 
+inquiry_details 
+SET 
+organisational_comment = '${organizational_comment}' 
+where 
+inquiry_id = ${inquiry_id};
+`
+    connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+})
+})
+
 module.exports = router

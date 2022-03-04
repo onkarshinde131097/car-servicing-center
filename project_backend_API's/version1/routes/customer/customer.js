@@ -5,8 +5,9 @@ const cryptojs = require('crypto-js')
 
 const router = express.Router()
 
+
 //customer sign_up with validation
-router.post('/C_addcustomer',(request, response) => {
+router.post('/C_signup',(request, response) => {
     const { first_name, last_name, email, password, mobile_no } = request.body
     const crypto_password = cryptojs.MD5(password)
     
@@ -25,7 +26,7 @@ router.post('/C_addcustomer',(request, response) => {
 })
 
 //customer sign_in with validation
-router.post('/C_signincustomer',(request, response) => {
+router.post('/C_signin',(request, response) => {
     const { email, password } = request.body
     const crypto_password = cryptojs.MD5(password)
     const connection = db.openConnection()
@@ -57,44 +58,57 @@ router.post('/C_signincustomer',(request, response) => {
     })
 })
 
+// onkar > modified
 //customer update details with validation
-router.put('/C_updatedetails/:customer_id',(request, response) => {
+router.put('/C_updatedetails',(request, response) => {
   const { customer_id,first_name,last_name,mobile_no,email } = request.body
 
   const connection = db.openConnection()
   
-  const emailstatement = 
+  const checkstatement = 
   `
-  select * from customer_details where email = '${email}'
+  select * from customer_details where customer_id = '${customer_id}'
   `
-  if(emailstatement == null)
-  {
-    const statement = 
-    `
-    update
-    customer_details
-    set
-    first_name = '${first_name}',
-    last_name = '${last_name}',
-    email = '${email}',
-    mobile_no = '${mobile_no}'
-    where
-    customer_id = ${customer_id}
-    `
 
-    connection.query(statement, (error, users) => {
+  connection.query(checkstatement, (error, result) => {
+    if(error)
+    {
       connection.end()
-      response.send(utils.createResult(error,result))
-    })
-  }
-  else
-  {
-    response.send("This email address is already exist, Sorry Data fail to update")
-  }
+      response.send(utils.createResult(error))
+    }
+    else
+    {
+      if(result.length != 0)
+      {
+        const statement = 
+        `
+        update
+        customer_details
+        set
+        first_name = '${first_name}',
+        last_name = '${last_name}',
+        email = '${email}',
+        mobile_no = '${mobile_no}'
+        where
+        customer_id = ${customer_id}
+        `
+  
+        connection.query(statement, (error, users) => {
+          connection.end()
+          response.send(utils.createResult(error,users))
+        })
+      }
+      else
+      {
+        response.send("You are not signed in yet...")
+      }
+  
+    }
+  })
 })
 
 //customer update password with validation 
-router.put('/C_updatepassword/:customer_id',(request, response) => {
+router.put('/C_updatepassword',(request, response) => {
   const { customer_id,password } = request.body
   const crypto_password = cryptojs.MD5(password)
   const connection = db.openConnection()
@@ -114,19 +128,20 @@ router.put('/C_updatepassword/:customer_id',(request, response) => {
     where
     customer_id = ${customer_id}
     `
-    connection.query(statement, (error, users) => {
+    connection.query(statement, (error, result) => {
       connection.end()
       response.send(utils.createResult(error,result))
     })
   }
   else
   {
+    connection.end()
     response.send("You are entering Old password again, please enter passowrd different than Old password")
   }
 })
 
 //view all customers
-router.get('/C_getlist', (request, response) => {
+router.get('/C_getallcustomerlist', (request, response) => {
   const connection = db.openConnection()
 
   const statement = `
@@ -143,7 +158,7 @@ router.get('/C_getlist', (request, response) => {
 })
 
 //view perticular customer
-router.get('/C_getdetails', (request, response) => {
+router.get('/C_getalldetailsperticular', (request, response) => {
   const { customer_id } = request.body
 
   const statement = `
@@ -163,7 +178,7 @@ router.get('/C_getdetails', (request, response) => {
 })
 
 //Delete Customer
-router.delete('/C_delete', (request, response) => {
+router.delete('/C_deletedetails', (request, response) => {
   const { customer_id } = request.body
   const connection = db.openConnection()
 
@@ -180,5 +195,278 @@ router.delete('/C_delete', (request, response) => {
   })
 })
 
+// karan
+//Add/Update Customer address of profile
+router.post('/C_add-customer-profile-address',(request, response) => {
+  // const {customer_id } =sessionStorage.getItem['customer_id']
+   const { country, state, district, city, area ,house_no,postal_code} = request.body
+   const{customer_id} =request.body
+   const customer = 
+   `
+   select
+   *
+   from 
+   customer_address
+   where
+   customer_id = '${customer_id}'
+   and
+   status= 'profile'
+   `
+    if(customer == null){ 
+   const statement = 
+   `
+   INSERT INTO 
+   customer_address (customer_id,country, state, district, city, area ,house_no,postal_code,status)
+   VALUES
+   ('${customer_id}','${country}', '${state}', '${district}', '${city}', '${area}', '${house_no}', '${postal_code}','profile')
+   `
+ 
+   const connection = db.openConnection()
+   connection.query(statement, (error, result) => {
+     // connection.end()
+     response.send(utils.createResult(error, result))
+ })
+ 
+    }
+   else {
+     const statement = 
+   `
+   update 
+   customer_address 
+   set 
+   country = '${country}', 
+   state = '${state}', 
+   district = '${district}' , 
+   city = '${city}', 
+   area = '${area}',
+   house_no = '${house_no}',
+   postal_code = '${postal_code}'
+   where
+   customer_id = '${customer_id}'
+   and
+   status= 'profile'
+   `
+ 
+   const connection = db.openConnection()
+   connection.query(statement, (error, result) => {
+     connection.end()
+     response.send(utils.createResult(error, result))
+ })
+   } 
+})
+ 
+ //Add/Update customer pick-up-address 
+ router.post('/C_add-customer-pickup-address',(request, response) => {
+   //const {customer_id } =sessionStorage.getItem['customer_id']
+   const { country, state, district, city, area ,house_no,postal_code} = request.body
+   const{customer_id} =request.body
+   const customer = 
+   `
+   select
+   country
+   from 
+   customer_address
+   where
+   customer_id = ${customer_id}
+   and
+   status= 'pick_up'
+   `
+    if(customer.length == 0){
+   const statement = 
+   `
+   INSERT INTO 
+   customer_address (customer_id,country, state, district, city, area ,house_no,postal_code,status)
+   VALUES
+   ('${customer_id}','${country}', '${state}', '${district}', '${city}', '${area}', '${house_no}', '${postal_code}','pick_up')
+   `
+   const connection = db.openConnection()
+     connection.query(statement, (error, result) => {
+       connection.end()
+       response.send(utils.createResult(error, result))
+   })
+        
+ 
+ }
+   else {
+ 
+     const statement = 
+   `
+   update 
+   customer_address 
+   set 
+   country = '${country}', 
+   state = '${state}', 
+   district = '${district}' , 
+   city = '${city}', 
+   area = '${area}',
+   house_no = '${house_no}',
+   postal_code = '${postal_code}'
+   where
+   customer_id = '${customer_id}'
+   and
+   status= 'pick-up'
+   `
+   const connection = db.openConnection()
+     connection.query(statement, (error, result) => {
+       connection.end()
+       response.send(utils.createResult(error, result))
+   })
+   }
+ 
+})
+ 
+ //Add/update customer drop-address 
+ router.post('/C_add-customer-drop-address',(request, response) => {
+   //const {customer_id } =sessionStorage.getItem['customer_id']
+   const { country, state, district, city, area ,house_no,postal_code} = request.body
+   const{customer_id} =request.body
+ 
+   const customer = 
+   `
+   select
+   *
+   from 
+   customer_address
+   where
+   customer_id = '${customer_id}'
+   and
+   status= 'drop'
+   `
+    if(customer == null)
+    {
+       const statement = 
+       `
+       INSERT INTO 
+       customer_address (customer_id,country, state, district, city, area ,house_no,postal_code,status)
+       VALUES
+       ('${customer_id}','${country}', '${state}', '${district}', '${city}', '${area}', '${house_no}', '${postal_code}','drop')
+       `
+       const connection = db.openConnection()
+       connection.query(statement, (error, result) => {
+         connection.end()
+         response.send(utils.createResult(error, result))
+     })
+   }
+   else 
+   {
+     const statement = 
+       `
+       update 
+       customer_address 
+       set 
+       country = '${country}', 
+       state = '${state}', 
+       district = '${district}' , 
+       city = '${city}', 
+       area = '${area}',
+       house_no = '${house_no}',
+       postal_code = '${postal_code}'
+       where
+       customer_id = '${customer_id}'
+       and
+       status= 'drop'
+       `
+ 
+       const connection = db.openConnection()
+       connection.query(statement, (error, result) => {
+         connection.end()
+         response.send(utils.createResult(error, result))
+     })
+   }
+})
+ 
+ //delete Customer Address
+ router.delete('/C_delete-customer-profile-address',(request, response) => {
+   //const {customer_id } =sessionStorage.getItem['customer_id']
+   const{customer_id} =request.body
+ 
+   const statement = 
+   `
+   delete
+   from 
+   customer_address 
+   where
+   customer_id = ${customer_id}
+   and 
+   status = 'profile'
+   `
+   const connection = db.openConnection()
+     connection.query(statement, (error, result) => {
+       connection.end()
+       response.send(utils.createResult(error, result))
+   })
+})
+ 
+ //delete Customer pick-up Address 
+ router.delete('/C_delete-customer-pickup-address',(request, response) => {
+   //const {customer_id } = sessionStorage.getItem['customer_id']
+   const{customer_id} =request.body
+ 
+   const statement = 
+   `
+   delete
+   from 
+   customer_address 
+   where
+   customer_id = ${customer_id}
+   and 
+   status = 'pick_up'
+   `
+   const connection = db.openConnection()
+     connection.query(statement, (error, result) => {
+       connection.end()
+       response.send(utils.createResult(error, result))
+   })
+})
+ 
+ //delete Customer drop Address
+ router.delete('/C_delete-customer-drop-address',(request, response) => {
+ //  const {customer_id } =sessionStorage.getItem['customer_id']
+ const{customer_id} =request.body  
+ 
+   const statement = 
+   `
+   delete
+   from 
+   customer_address 
+   where
+   customer_id = ${customer_id}
+   and 
+   status = 'drop'
+   `
+   const connection = db.openConnection()
+     connection.query(statement, (error, result) => {
+       connection.end()
+       response.send(utils.createResult(error, result))
+   })
+}) 
 
 module.exports=router
+
+// Update Customer Address
+// router.put('/C_updatecustomeraddress',(request, response) => {
+//   const {customer_id } =sessionStorage.getItem['customer_id']
+//   const { country, state, district, city, area ,house_no,postal_code} = request.body
+  
+//   const statement = 
+//   `
+//   update 
+//   customer_address 
+//   set 
+//   country = '${country}', 
+//   state = '${state}', 
+//   district = '${district}' , 
+//   city = '${city}', 
+//   area = '${area}',
+//   house_no = '${house_no}',
+//   postal_code = '${postal_code}'
+//   where
+//   customer_id = '${customer_id}'
+//   `
+//   const connection = db.openConnection()
+//     connection.query(statement, (error, result) => {
+//       connection.end()
+//       response.send(utils.createResult(error, result))
+//   })
+// })
+
