@@ -17,7 +17,7 @@ function SymbolMarquee() {
          <img src="https://www.freepnglogos.com/uploads/ford-cars-logo-brands-png-images-15.png" height={100} width={150}/>
          <img src="https://listcarbrands.com/wp-content/uploads/2017/10/Tata-Motors-Logo.png" height={100} width={130}/>     
        </marquee>
-       <div id="end">
+       <div>
        </div>
     </div>
   )

@@ -1,5 +1,8 @@
 #sidenav{
     background-image: linear-gradient(180deg, rgb(0, 0, 0), rgb(173, 165, 165));
     margin-top: 7.5%;
-   
+}
+
+.sidebar{
+    margin-left: 100px;
 }

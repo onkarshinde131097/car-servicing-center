@@ -1,17 +1,40 @@
 import React from 'react'
+import axios from 'axios'
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import { Button, CardActionArea, CardActions } from '@mui/material';
+import { URL } from './../../../config';
+import { toast } from 'react-toastify';
 
-export default function MappingService({ service }) {
+function MappingService({ service }) {
+    function DeleteService(service){
+      console.log(service)
+      const body = {
+        serviceid : service,
+      }
+      const url = `${URL}/admin/S_deleteservice`
+      axios.delete(url,body).then((response)=>{
+        const result = response.data
+        if(result.status === 'success')
+        {
+            console.log(result);
+            toast.success(`Service deleted successfully by + ${sessionStorage.first_name}`)
+        }
+        else if(result.status === 'error')
+        {
+          console.log(result);
+          toast.warning('Something is wrong...')
+        }
+      })
+  }
   return (
-      <tr>
+      <tr key={service.service_id}>
     <Card sx={{ display: 'flex' }}>
-      <CardActionArea>
       <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+      <CardActionArea>
         <CardContent sx={{ width: 700 }}>
           <Typography component="div" variant="h5">
             {service.service_id}
@@ -22,13 +45,16 @@ export default function MappingService({ service }) {
             {service.service_description}       
           </Typography>
         </CardContent>
+      </CardActionArea>
         <CardActions>
-           <Button size="small" color="primary" defaultValue={service.service_id}>
-             Take a Service
+           <Button size="small" color="primary" >
+             Edit Service
            </Button>
+           <Button variant="outlined" color="error" onClick={()=>DeleteService(service.service_id)}>
+            Delete
+          </Button>
         </CardActions>
       </Box>
-      </CardActionArea>
       <CardMedia
         component="img"
         sx={{ width: 580, height: 350 }}
@@ -40,3 +66,6 @@ export default function MappingService({ service }) {
     </tr>
   )
 }
+
+
+export default MappingService

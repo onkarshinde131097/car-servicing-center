@@ -1,0 +1,92 @@
+/* Position and sizing of burger button */
+.bm-burger-button {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    left: 0%;
+    top: 3%;
+}
+  
+  /* Color/shape of burger icon bars */
+  .bm-burger-bars {
+    background: #0f0c01;
+}
+  
+  /* Color/shape of burger icon bars on hover*/
+  .bm-burger-bars-hover {
+    background: #f57803;
+}
+  
+  /* Position and sizing of clickable cross button */
+  .bm-cross-button {
+    height: 24px;
+    width: 24px;
+    background: #656363;
+}
+  
+  /* Color/shape of close button cross */
+  .bm-cross {
+    background: #fbfbfb;
+}
+
+    .bm-cross-button:hover{
+        background: #e21414;
+}
+
+  /*
+  Sidebar wrapper styles
+  Note: Beware of modifying this element as it can break the animations - you should not need to touch it in most cases
+  */
+  .bm-menu-wrap {
+    position: fixed;
+    height: 100%;
+}
+  
+  /* General sidebar styles */
+  .bm-menu {
+    background: #373a47;
+    padding: 1.5em 1.5em 0;
+    font-size: 1.15em;
+    height: 100%;
+}
+  
+  /* Morph shape necessary with bubble or elastic */
+  .bm-morph-shape {
+    fill: #333744;
+}
+  
+  /* Wrapper for item list */
+  .bm-item-list {
+    color: #b8b7ad;
+    padding: 2em;
+}
+  
+  /* Individual item */
+  .bm-item {
+    display: inline-block;
+}
+  
+  /* Styling of overlay */
+  .bm-overlay {
+    background: rgba(186, 174, 174, 0.3);
+}
+
+/* Individual item */
+.bm-item {
+    color: #d1d1d1;
+    margin-bottom: 10px;
+    text-align: left;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+  
+  .bm-item:hover {
+    color: #e61212;
+    color: rgb(10, 221, 42);
+	transition: 300ms ease-in-out;
+	font-size: 25px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+  
+  

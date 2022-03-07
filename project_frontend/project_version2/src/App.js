@@ -34,7 +34,6 @@ function App() {
   return (
     <div className="container">
       <BrowserRouter>
-        <Navbar />
         <Routes>
           <Route path="/" element={<Authorization />} />
           <Route path="/signin" element={<Signin />} />

@@ -133,10 +133,11 @@ const Footer = () => {
         className="text-center p-3"
         style={{ backgroundColor: "rgba(0, 0, 0, 0.1)" }}
       >
-        © {year}{" "}
+        {/* © {year}{" "}
         <a className="text-white" href="test.com">
           Vehicle Servicing Center
-        </a>
+        </a> */}
+        <marquee direction="left">| Copyright © 2021-2022 VehicleServicing.com | Inc. All Rights Reserved. All other trademarks and copyrights are the property of their respective holders. | Contact us : Prop.Onkar Shinde Mob No. +91 9579493957 | E-Mail : onkar131097@gmail.com |</marquee>
       </div>
       {/* <!-- Copyright --> */}
     </footer>

@@ -20,11 +20,11 @@ function demoNav() {
       }
 
   return (
+<div className='sidebar'>
   <SideNav
     collapseOnSelect Collapse expand='lg' bg="dark" variant="dark"
     onSelect={(selected) => {
     }}
-    id='sidenav'
 >
     <SideNav.Toggle />
     <SideNav.Nav defaultSelected="home" >
@@ -110,6 +110,7 @@ function demoNav() {
         </NavItem>
     </SideNav.Nav>
 </SideNav>
+</div>
   )
 };
 

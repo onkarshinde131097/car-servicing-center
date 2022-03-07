@@ -1,12 +1,12 @@
 import React from 'react'
 import axios from 'axios'
-import SymbolMarquee from './../../../../component/SymbolMarquee/SymbolMarquee';
 import ServiceCard from './../../../../component/cards/ServiceCard';
 import { URL } from '../../../../config';
 import { toast } from 'react-toastify';
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router'
+import AdminNavbar from '../../../../component/Navbar/AdminNavbar/navbar';
 
 function AdminHome() {
   const [thumbnail, setThumbnail] = useState(undefined)
@@ -41,7 +41,7 @@ function AdminHome() {
 
   return (
     <div>
-        <SymbolMarquee />
+        <AdminNavbar />
         <br />
         <br />
         <div className="mb-3">
