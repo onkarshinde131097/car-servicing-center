@@ -6,7 +6,7 @@ const cryptojs = require('crypto-js')
 
 // P_done
 // ADMIN SIGNUP
-router.post('/A_signup', (request, response) => {
+router.post('/A_signup',(request, response) => {
   const { first_name, last_name, email, password,mobile_no,dept_id,salary } = request.body
   const crypto_password = cryptojs.MD5(password)
 
@@ -14,7 +14,7 @@ router.post('/A_signup', (request, response) => {
   insert into
   administrator(first_name, last_name, email, password,mobile_no,role,dept_id,salary )
   values 
-  ('${first_name}', '${last_name}', '${email}', '${crypto_password}','${mobile_no}', 'Admin','${dept_id}','${salary}')
+  ('${first_name}', '${last_name}', '${email}', '${crypto_password}','${mobile_no}', 'Admin',${dept_id},${salary})
   `
   
   const connection = db.openConnection()
@@ -37,6 +37,8 @@ router.post('/A_signin', (request, response) => {
   email = '${email}'
   AND
   password = '${crypto_password}'
+  and
+  role = 'admin'
   `
 
   const connection = db.openConnection()
@@ -214,8 +216,8 @@ router.get('/A_adminaddress',(request, response) => {
 })
 
 // P_done
-// Update address of Admin
-router.put('/A_uaddress', (request, response) => {
+// Update address of Staff
+router.put('/S_uaddress', (request, response) => {
   const { country, state, district, city, area, house_no, postal_code, staff_id } = request.body
 
   const connection = db.openConnection()

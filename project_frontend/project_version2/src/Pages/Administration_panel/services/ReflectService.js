@@ -1,0 +1,50 @@
+import React from 'react';
+import axios from 'axios'
+import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { toast } from 'react-toastify';
+import MappingService from './MappingService'
+import { URL } from './../../../config';
+
+
+const ShowServices = ()=>{
+    const [services, setServices] = useState([])
+    useEffect(() => {
+        console.log(`Profile component got loaded`)
+        getServices()
+    }, [])
+
+    const getServices = () => {
+        axios.get(`${URL}/S_getservices`).then((response) => {
+        const result = response.data
+        if (result.status == 'success') {
+            console.log(result);
+            toast.success('datafetched successfully...')
+            setServices(result.data)
+        } else {
+            console.log(result);
+            toast.warning('kuch to gadbad hain daya...')
+        }
+    })
+    }
+
+    return (
+    <div className='container'>
+      <h1 className="page-title">Products</h1>
+
+        <Link to="/updateservice">
+            <a className="btn btn-success">Add Service</a>
+        </Link>
+
+        {services.map((service) =>{
+        return <MappingService service={service} />
+        })}
+
+        <Link to="/profileshowadmin">
+            <a className="btn btn-warning">Back</a>
+        </Link>
+    </div>
+    )
+}
+
+export default ShowServices

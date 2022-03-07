@@ -1,5 +1,6 @@
 const express = require('express')
 const cors = require('cors')
+
 const adminRouter=require('./routes/administartion_panel/admin/admin')
 const vehicleRouter = require('./routes/vehicle_services/vehicle')
 const addressRouter=require('./routes/address/address')
@@ -7,30 +8,10 @@ const customerRouter = require('./routes/customer/customer')
 const workerRouter = require('./routes/administartion_panel/worker/worker')
 const departmentRouter = require('./routes/department/department')
 const inquiryRouter = require('./routes/Inquiry_Details/inquiry')
-const multer = require('multer')
+const db = require('./db')
+const utils = require('./util')
 
 const app = express()
-
-const fileStaorageEngine = multer.diskStorage({
-    destination : (req, file, cb) =>{
-        cb(null, './images')
-    },
-    filename : (req,file,cb) =>{
-        cb(null, Date.now() + "--" + file.originalname)
-    },
-})
-
-const upload = multer({ storage : fileStaorageEngine})
-
-app.post("/single" ,upload.single("image"),(req,resp)=>{
-    console.log(req.file)
-    resp.send("file uploaded")
-})
-
-app.post("/multiple",upload.array("images", 4),(req,resp)=>{
-    console.log(req.files)
-    resp.send("Multiple selected file uploaded successfully")
-})
 
 // enable CORS (Cross Origin Resource Sharing)
 // needed for client to call the apis from different url
@@ -53,6 +34,181 @@ app.use('/worker', workerRouter )
 app.use('/department', departmentRouter)
 
 app.use('/inquiry',inquiryRouter)
+
+app.use(express.static("./images/admin"))
+app.use(express.static("./images/worker"))
+app.use(express.static("./images/Services"))
+
+const multer = require('multer')
+
+const adminstorage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, './images/admin')
+  },
+  filename: function (req, file, cb) {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
+    cb(null, file.fieldname + '-' + uniqueSuffix)
+  }
+})
+
+const workerstorage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        cb(null, './images/worker')
+    },
+    filename: function (req, file, cb) {
+        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
+        cb(null, file.fieldname + '-' + uniqueSuffix)
+    }
+})
+
+const servicestorage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        cb(null, './images/Services')
+    },
+    filename: function (req, file, cb) {
+        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
+        cb(null, file.fieldname + '-' + uniqueSuffix)
+    }
+})
+
+const adminupload = multer({ storage: adminstorage })
+const workerupload = multer({ storage: workerstorage })
+const serviceupload = multer({ storage: servicestorage })
+
+// P_done
+// show profile photo of admin
+app.get('/A_profilephoto',(request, response) => {
+    const connection = db.openConnection()
+    const statement = 
+    `
+    select
+    profile_photo
+    from
+    administrator
+    where
+    staff_id = 1
+    and
+    role = 'admin'
+    `
+
+    connection.query(statement, (error, result) => {
+        console.log(result);
+        connection.end()
+        response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+// show profile photo of worker
+app.get('/W_profilephoto',(request, response) => {
+    const { staff_id } = request.body
+    const connection = db.openConnection()
+    const statement = 
+    `
+    select
+    profile_photo
+    from
+    administrator
+    where
+    staff_id = ${staff_id}
+    and
+    role = 'worker'
+    `
+
+    connection.query(statement, (error, result) => {
+        console.log(result);
+        connection.end()
+        response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+// Upload Profile Photo of admin
+app.put('/A_updateprofileimage',adminupload.single('image'),(request, response) => {
+  const {  staff_id } = request.body
+  const filename = request.file.filename
+
+    const connection = db.openConnection()
+    const statement = 
+    `
+    update 
+    administrator
+    set 
+    profile_photo = '${filename}'
+    where
+    staff_id = ${staff_id}
+    `
+  
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+// Upload Profile Photo of worker
+app.put('/W_updateprofileimage',workerupload.single('image'),(request, response) => {
+    const {  staff_id } = request.body
+    const filename = request.file.filename
+  
+    const connection = db.openConnection()
+    const statement = `
+      update 
+      administrator
+      set 
+      profile_photo = '${filename}'
+      where
+      staff_id = ${staff_id}
+      and
+      role = 'worker'
+    `
+    
+    connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
+    })
+})
+
+// P_done
+// Upload Service Photo as per service details
+app.put('/A_updateserviceimage',serviceupload.single('image'),(request, response) => {
+    const { service_id } = request.body
+    const filename = request.file.filename
+  
+      const connection = db.openConnection()
+      const statement = 
+      `
+      update 
+      service_details
+      set 
+      service_image = '${filename}'
+      where
+      service_id = ${service_id}
+      `
+    
+    connection.query(statement, (error, result) => {
+        connection.end()
+        response.send(utils.createResult(error, result))
+    })
+})
+
+// P_done
+// show profile photo of worker
+app.get('/S_getservices',(request, response) => {
+    const connection = db.openConnection()
+    const statement = 
+    `
+    select
+    *
+    from
+    service_details
+    `
+
+    connection.query(statement, (error, result) => {
+        connection.end()
+        response.send(utils.createResult(error, result))
+  })
+})
 
 app.listen(4000, () => {
     console.log(`server started on port 4000`)

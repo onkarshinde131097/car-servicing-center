@@ -1,0 +1,46 @@
+import React from 'react';
+import axios from 'axios'
+import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { URL } from './../../../../config';
+import { toast } from 'react-toastify';
+import MappingImage from './MappingImage';
+
+
+const ProfileShow = ()=>{
+    const [profile, setProfile] = useState([])
+    useEffect(() => {
+        console.log(`Profile component got loaded`)
+        getProfile()
+    }, [])
+
+    const getProfile = () => {
+        axios.get(`${URL}/A_profilephoto`).then((response) => {
+        const result = response.data
+        if (result.status == 'success') {
+            console.log(result);
+            toast.success('datafetched successfully...')
+            setProfile(result.data)
+        } else {
+            console.log(result);
+            toast.warning('kuch to gadbad hain daya...')
+        }
+    })
+    }
+
+    return (
+    <div className='container'>
+      <h1 className="page-title">Products</h1>
+
+      <Link to="/adminhome">
+        <a className="btn btn-success">Add Product</a>
+      </Link>
+
+          {profile.map((profile) =>{
+            return <MappingImage profile={profile} />
+          })}
+    </div>
+    )
+}
+
+export default ProfileShow

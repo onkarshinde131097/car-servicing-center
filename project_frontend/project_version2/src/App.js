@@ -1,32 +1,57 @@
+// react imports
 import React from 'react'
-import Signin from './Pages/Signin/index'
-import Signup from './Pages/signup/index'
 import { BrowserRouter, Route, Routes, Link } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
+// component imports
+import MasterTable from './Assets/table/tableFormat';
+import Navbar from './component/Navbar/AdminNavbar/navbar'
+import Footer from './component/footer/Footer';
+// pages imports
+import Signin from './Pages/Customer/Signin'
+import Signup from './Pages/Customer/signup'
+import Home from './Pages/Home/index';
+import WorkerHome from './Pages/Administration_panel/Worker/Home/Home';
+import Address from './Pages/Customer/Address/address';
+import AdministratorAddress from './Pages/Administration_panel/Address/address';
+import AdminHome from './Pages/Administration_panel/Admin/Home/adminHomePage';
+import AdminSignin from './Pages/Administration_panel/Signin/index';
+import AdministratorSignup from './Pages/Administration_panel/signup/index';
+import ProfileShow from './Pages/Administration_panel/Admin/ImageReflect/Profilemap';
+import Updateservice from './Pages/Administration_panel/services/Updateservice';
+import ShowServices from './Pages/Administration_panel/services/ReflectService';
+// CSS CDN imports 
 import 'react-toastify/dist/ReactToastify.css'
-import Navbar from './component/Navbar/navbar'
-import Home from './Pages/Home/index'
-import AdminHomePage from './Pages/Admin/adminHomePage'
 import 'bootstrap/dist/css/bootstrap.min.css';
-import MasterTable from './Pages/Admin/masterTable'
-import AdminSignin from './Pages/Admin/Signin/index';
-import Address from './Pages/Address/address';
 import './App.css'
 
+const Authorization = () => {
+  const loginStatus = sessionStorage['loginStatus']
+  return loginStatus == '1' ? <Home /> : <Signin />
+}
+
+// Function
 function App() {
   return (
     <div className="container">
       <BrowserRouter>
-      <Navbar />
+        <Navbar />
         <Routes>
+          <Route path="/" element={<Authorization />} />
           <Route path="/signin" element={<Signin />} />
-          <Route path="/adminsignin" element={<AdminSignin />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/adminsistratorsignin" element={<AdminSignin />} />
+          <Route path="/adminsistratorsignup" element={<AdministratorSignup />} />
           <Route path="/home" element={<Home />} />
-          <Route path="/admin" element={<AdminHomePage />} />
+          <Route path="/adminhome" element={<AdminHome />} />
           <Route path="/admin/mastertable" element={<MasterTable />} />
           <Route path="/address" element={<Address />} />
+          <Route path="/administratoraddress" element={<AdministratorAddress />} />
+          <Route path="/workerhome" element={<WorkerHome />} />
+          <Route path="/profileshowadmin" element={<ProfileShow />} />
+          <Route path="/updateservice" element={<Updateservice />} />
+          <Route path="/showservices" element={<ShowServices />} />
         </Routes>
+        <Footer />
       </BrowserRouter>
       <ToastContainer theme="colored" />
     </div>

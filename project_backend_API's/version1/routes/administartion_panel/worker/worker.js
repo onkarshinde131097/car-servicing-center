@@ -39,6 +39,8 @@ router.post('/W_signup', (request, response) => {
     email = '${email}'
     AND
     password = '${crypto_password}'
+    and
+    role = 'worker'
     `
   
     const connection = db.openConnection()

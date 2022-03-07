@@ -102,7 +102,9 @@ CREATE TABLE service_details
 (
     service_id integer primary key auto_increment,
     service_name varchar(512),
-    service_cost float(10,2)
+    service_description varchar(1024) default 'description',
+    service_image varchar(512) default 'no-image',
+    service_cost float(10,2) 
 );
 
 CREATE TABLE pick_up_details
