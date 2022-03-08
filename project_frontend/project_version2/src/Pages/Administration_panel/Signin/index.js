@@ -91,7 +91,8 @@ const AdminSignin = () => {
           sessionStorage['last_name'] = last_name
           sessionStorage['role'] = role
           sessionStorage['dept_id'] = dept_id
-
+          sessionStorage['loginStatus'] = 1
+  
           // navigate to home component
           navigate('/home')
         } else {

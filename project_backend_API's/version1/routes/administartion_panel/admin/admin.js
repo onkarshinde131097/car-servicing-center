@@ -535,14 +535,14 @@ router.post('/A_uvehicleinspectiondept', (request, response) => {
 //P_done
 // Delete perticular service
 router.delete('/S_deleteservice', (request, response) => {
-  const { serviceid } = request.body
+  const { service_id } = request.body
   const connection = db.openConnection()
   const statement = 
   `
   delete from 
   service_details
   where
-  service_id = ${serviceid}
+  service_id = ${service_id}
   `
 
   connection.query(statement, (error, result) => {

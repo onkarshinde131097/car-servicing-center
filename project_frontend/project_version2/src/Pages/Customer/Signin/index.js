@@ -47,6 +47,7 @@ const Signin = () => {
           sessionStorage['mobile_no'] = mobile_no
           sessionStorage['first_name'] = first_name
           sessionStorage['last_name'] = last_name
+          sessionStorage['loginStatus'] = 1
 
           // navigate to home component
           navigate('/home')

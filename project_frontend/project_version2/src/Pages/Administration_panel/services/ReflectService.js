@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify';
 import MappingService from './MappingService'
 import { URL } from './../../../config';
-import AdminNavbar from '../../../component/Navbar/AdminNavbar/navbar';
+import AdminNavbar from './../../../component/Navbar/AdminNavbar/AdminNavbar';
 
 
 const ShowServices = ()=>{

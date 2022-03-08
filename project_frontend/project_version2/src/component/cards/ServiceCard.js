@@ -38,7 +38,7 @@ function ServiceCard() {
       <a href='https://youtu.be/iE5RN9tu1rU'>
       <CardMedia
         component="img"
-        sx={{ width: 700, height: 350 }}
+        sx={{ width: '100%', height: '100%' }}
         image="https://images.pexels.com/photos/7568433/pexels-photo-7568433.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
         alt="oil change"
       />

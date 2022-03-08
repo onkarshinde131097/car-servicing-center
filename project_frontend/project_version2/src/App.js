@@ -4,7 +4,6 @@ import { BrowserRouter, Route, Routes, Link } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 // component imports
 import MasterTable from './Assets/table/tableFormat';
-import Navbar from './component/Navbar/AdminNavbar/navbar'
 import Footer from './component/footer/Footer';
 // pages imports
 import Signin from './Pages/Customer/Signin'
@@ -23,6 +22,7 @@ import ShowServices from './Pages/Administration_panel/services/ReflectService';
 import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
+import ProfilePage from './Assets/ProfilePage/ProfilePage';
 
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
@@ -49,6 +49,7 @@ function App() {
           <Route path="/profileshowadmin" element={<ProfileShow />} />
           <Route path="/updateservice" element={<Updateservice />} />
           <Route path="/showservices" element={<ShowServices />} />
+          <Route path="/profilepage" element={<ProfilePage />} />
         </Routes>
         <Footer />
       </BrowserRouter>

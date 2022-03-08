@@ -6,7 +6,7 @@ import { toast } from 'react-toastify';
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router'
-import AdminNavbar from '../../../../component/Navbar/AdminNavbar/navbar';
+import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
 
 function AdminHome() {
   const [thumbnail, setThumbnail] = useState(undefined)

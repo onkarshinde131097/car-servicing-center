@@ -2,9 +2,9 @@ import React from 'react'
 import Tabs from '../../component/Tabs/tabs';
 import './index.css'
 import Carousel from './../../component/carousel/home/carousel';
-import AdminNavbar from './../../component/Navbar/AdminNavbar/navbar';
 import SymbolMarquee from './../../component/SymbolMarquee/SymbolMarquee';
 import ServiceCard from '../../component/cards/ServiceCard';
+import AdminNavbar from './../../component/Navbar/AdminNavbar/AdminNavbar';
 
 function Home() {
   return <div>

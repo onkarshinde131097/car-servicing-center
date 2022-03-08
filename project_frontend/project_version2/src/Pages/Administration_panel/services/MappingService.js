@@ -13,7 +13,7 @@ function MappingService({ service }) {
     function DeleteService(service){
       console.log(service)
       const body = {
-        serviceid : service,
+        service_id : service,
       }
       const url = `${URL}/admin/S_deleteservice`
       axios.delete(url,body).then((response)=>{
@@ -31,7 +31,7 @@ function MappingService({ service }) {
       })
   }
   return (
-      <tr key={service.service_id}>
+      <tr>
     <Card sx={{ display: 'flex' }}>
       <Box sx={{ display: 'flex', flexDirection: 'column' }}>
       <CardActionArea>
