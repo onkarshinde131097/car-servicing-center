@@ -3,6 +3,8 @@ const db = require('../../../db')
 const utils = require('../../../util')
 const router = express.Router()
 const cryptojs = require('crypto-js')
+const { request } = require('express')
+const { response } = require('express')
 
 // P_done
 // ADMIN SIGNUP
@@ -56,9 +58,58 @@ router.post('/A_signin', (request, response) => {
 })
 
 // P_done
-// MASTER SEARCH
+// SIMPLE MASTER SEARCH
 router.get('/master', (request, response) => {
-  const { chasis_no,service_name,customer_id,staff_id,model,company_name } = request.query
+  const connection = db.openConnection()
+
+  const statement = 
+      `
+      SELECT
+      ad.Staff_id,
+      ad.First_name,
+      ad.Last_name,
+      dd.dept_id,
+      dd.dept_name,
+      cd.customer_id,
+      cd.first_name,
+      cd.last_name,
+      vd.company_name,
+      vd.model,
+      vd.chasis_no,
+      vd.rto_reg_no,
+      Id.createdTimestamp,
+      Id.dept_work_status,
+      sd.service_id,
+      sd.service_name,
+      sd.service_cost
+      FROM vehicle_inspection vi 
+      INNER JOIN vehicle_details vd
+      on vd.vehicle_id = vi.vehicle_id
+      INNER JOIN inspection_details Id 
+      on vi.vehicle_inspection_id = Id.vehicle_inspection_id
+      INNER JOIN servicing_job_details sjd
+      on Id.inspection_details_id = sjd.inspection_details_id
+      INNER JOIN administrator ad
+      on ad.staff_id = Id.staff_id
+      INNER JOIN dept_details dd 
+      on ad.dept_id = dd.dept_id
+      INNER JOIN service_details sd 
+      on sd.service_id = sjd.service_id
+      INNER JOIN customer_details cd
+      on cd.customer_id = vd.customer_id
+      `
+
+  // console.log(statement);
+  connection.query(statement, (error, blogs) => {
+    connection.end()
+    response.send(utils.createResult(error, blogs))
+  })
+})
+
+// P_done
+// MASTER SEARCH WITH CONSITIONAL QUERY
+router.get('/conditionalmaster/:chasis_no', (request, response) => {
+  const { chasis_no } = request.params
 
   const conditions = []
 
@@ -95,18 +146,18 @@ router.get('/master', (request, response) => {
       `
       SELECT
       ad.Staff_id,
-      ad.First_name staff_first,
-      ad.Last_name staff_last,
+      ad.First_name,
+      ad.Last_name,
       dd.dept_id,
       dd.dept_name,
       cd.customer_id,
-      cd.first_name cust_first,
-      cd.last_name cust_last,
+      cd.first_name,
+      cd.last_name,
       vd.company_name,
       vd.model,
       vd.chasis_no,
       vd.rto_reg_no,
-      Id.createdTimestamp inspection_date,
+      Id.createdTimestamp,
       Id.dept_work_status,
       sd.service_id,
       sd.service_name,
@@ -131,6 +182,7 @@ router.get('/master', (request, response) => {
       `
 
   // console.log(statement);
+  console.log(statement);
   const connection = db.openConnection()
   connection.query(statement, (error, blogs) => {
     connection.end()
@@ -534,8 +586,8 @@ router.post('/A_uvehicleinspectiondept', (request, response) => {
 
 //P_done
 // Delete perticular service
-router.delete('/S_deleteservice', (request, response) => {
-  const { service_id } = request.body
+router.delete('/S_deleteservice/:service_id', (request, response) => {
+  const { service_id } = request.params
   const connection = db.openConnection()
   const statement = 
   `
@@ -548,6 +600,84 @@ router.delete('/S_deleteservice', (request, response) => {
   connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))
+  })
+})
+
+// customer add profile address 
+router.get('/O_Counts', (request, response) => {
+//   // async function is needed to use await inside it
+//   const customer = async () => {
+//   const connection = await db.openConnection2()
+//   const statement = 
+//   `
+//   select
+//   COUNT(customer_id) customer_count
+//   from customer_details
+//   `
+//   // connection.query(statement, (error, result) => {
+
+//   const [customer] = await connection.query(statement)
+
+//     const [vehicle] = await connection.query(
+//     `
+//     select COUNT(vehicle_id) vehicle_count from vehicle_details
+//     `
+//     )
+//     customer['vehicle'] = vehicle
+
+//     const [pendingwork] = await connection.query(
+//       `
+//       select COUNT(final_work_status) pending_work_count from vehicle_inspection where final_work_status = 'pending'
+//       `
+//     )
+//     customer['pendingwork'] = pendingwork
+
+//     const [completedwork] = await connection.query(
+//       `
+//       select COUNT(final_work_status) completed_work_count from vehicle_inspection where final_work_status = 'completed'
+//       `
+//     )
+//     customer['completedwork'] = completedwork
+//     console.log(customer);
+//     connection.end()
+//     response.send(utils.createResult(null, customer)
+//   )
+    
+  
+  
+//   // const connection = db.openConnection()
+
+//   // const statement = 
+//   // `
+//   // select 
+//   // count(customer_id),
+//   // (select count(vehicle_id) from vehicle_details) vehicle_count,
+//   // (select COUNT(final_work_status) pending_work_count from vehicle_inspection where final_work_status = 'pending') pending_work_status,
+//   // (select COUNT(final_work_status) pending_work_count from vehicle_inspection where final_work_status = 'completed') completed_work_status
+//   // from customer_details
+//   // `
+//   // connection.query(statement, (error, result) => {
+//   //   connection.end()
+//   //   response.send(utils.createResult(error, result))
+//   // })
+// }
+// customer()
+})
+
+// customer_counts
+router.get('/O_customer_counts',(request,response) =>{
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  select
+  count(customer_id)
+  from
+  customer_details
+  `
+  connection.query(statement,(error,result)=>{
+    connection.end()
+    response.send(utils.createResult(error,result))
   })
 })
 

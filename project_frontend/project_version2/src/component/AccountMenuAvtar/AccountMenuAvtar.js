@@ -1,4 +1,6 @@
-import * as React from 'react';
+import React from 'react';
+import { useNavigate } from 'react-router';
+import { useState } from 'react'
 import Box from '@mui/material/Box';
 import Avatar from '@mui/material/Avatar';
 import Menu from '@mui/material/Menu';
@@ -13,7 +15,8 @@ import Settings from '@mui/icons-material/Settings';
 import Logout from '@mui/icons-material/Logout';
 
 function AccountMenu() {
-  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const navigate = useNavigate()
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -21,6 +24,23 @@ function AccountMenu() {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+  const logoutUser = () => {
+    // remove the logged users details from session storage
+    sessionStorage.removeItem('customer_id')
+    sessionStorage.removeItem('first_name')
+    sessionStorage.removeItem('last_name')
+    sessionStorage.removeItem('loginStatus')
+    sessionStorage.removeItem('mobile_no')
+    sessionStorage.removeItem('email')
+    sessionStorage.removeItem('role')
+    var myDate = new Date()
+    localStorage['key'] = ''+myDate.getTime();
+
+    // navigate to sign in component
+    navigate('/signin')
+  }
+
   return (
     <React.Fragment>
       <Box sx={{ display: 'flex', alignItems: 'center', textAlign: 'center' }}>
@@ -93,7 +113,7 @@ function AccountMenu() {
           </ListItemIcon>
           Settings
         </MenuItem>
-        <MenuItem>
+        <MenuItem onClick={logoutUser}>
           <ListItemIcon>
             <Logout fontSize="small" />
           </ListItemIcon>

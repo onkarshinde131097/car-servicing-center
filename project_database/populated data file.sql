@@ -455,6 +455,8 @@ INSERT INTO Servicing_Job_Details VALUES(37,15);
 
 SELECT * FROM Servicing_Job_Details ORDER BY inspection_details_id;
 
+-- ******************************************************************************************
+
 -- FOR REFERENCE
 
 -- ****************************** # star_dept ********************************** view done

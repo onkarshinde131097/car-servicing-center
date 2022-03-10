@@ -16,7 +16,7 @@ function vehicledetails({data}) {
       <td>{data.chasis_no}</td>
       <td>{data.rto_reg_no}</td>
       <td>{moment(data.inspection_date).format('MMM DD, YYYY')}({moment(data.inspection_date).fromNow()})</td>
-      <td>{data.inspection_status}</td>
+      <td>{data.dept_work_status}</td>
       <td>{data.service_id}</td>
       <td>{data.service_name}</td>
       <td>{data.service_cost}</td>

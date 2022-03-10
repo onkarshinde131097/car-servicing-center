@@ -12,11 +12,9 @@ import { toast } from 'react-toastify';
 function MappingService({ service }) {
     function DeleteService(service){
       console.log(service)
-      const body = {
-        service_id : service,
-      }
-      const url = `${URL}/admin/S_deleteservice`
-      axios.delete(url,body).then((response)=>{
+
+      const url = `${URL}/admin/S_deleteservice/${service}`
+      axios.delete(url).then((response)=>{
         const result = response.data
         if(result.status === 'success')
         {

@@ -1,0 +1,33 @@
+import React from 'react'
+import { Card,Col } from 'react-bootstrap'
+import { CardActionArea } from '@mui/material';
+
+function ProfileCard({data}) {
+    function loadProfileData(data){
+        console.log(data.staff_id)
+    }
+
+  return (
+      <Col>
+        <Card>
+        <CardActionArea onClick={()=>{loadProfileData(data)}}>
+        <Card.Body>
+            <Card.Title>{data.first_name}{' '}{data.last_name}</Card.Title>
+        </Card.Body>
+          <Card.Img variant="top" src={'http://localhost:4000/' + data.profile_photo} style={{width:'100%',height:'400px', padding:'20px' }}/>
+          <Card.Body>
+            <hr />
+            <Card.Text>Staff_Id : <b>{data.staff_id}</b></Card.Text>
+            <Card.Text>Dept_Id : <b>{data.dept_id}</b></Card.Text>
+            <Card.Text>Email : <b>{data.email}</b></Card.Text>
+            <Card.Text>Mobile_No : <b>{data.mobile_no}</b></Card.Text>
+            <Card.Text>Role : <b>{data.role}</b></Card.Text>
+            <Card.Text>Staff_Id : <b>{data.staff_id}</b></Card.Text>
+          </Card.Body>
+          </CardActionArea>
+        </Card>
+      </Col>
+    )
+}
+
+export default ProfileCard

@@ -10,6 +10,7 @@ import AdminNavbar from './../../../component/Navbar/AdminNavbar/AdminNavbar';
 
 const ShowServices = ()=>{
     const [services, setServices] = useState([])
+    
     useEffect(() => {
         console.log(`Profile component got loaded`)
         getServices()
@@ -17,16 +18,16 @@ const ShowServices = ()=>{
 
     const getServices = () => {
         axios.get(`${URL}/S_getservices`).then((response) => {
-        const result = response.data
-        if (result.status == 'success') {
-            console.log(result);
-            toast.success('datafetched successfully...')
-            setServices(result.data)
-        } else {
-            console.log(result);
-            toast.warning('kuch to gadbad hain daya...')
-        }
-    })
+            const result = response.data
+            if (result.status == 'success') {
+                console.log(result);
+                toast.success('datafetched successfully...')
+                setServices(result.data)
+            } else {
+                console.log(result);
+                toast.warning('kuch to gadbad hain daya...')
+            }
+        })
     }
 
     return (

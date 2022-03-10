@@ -22,7 +22,7 @@ import ShowServices from './Pages/Administration_panel/services/ReflectService';
 import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
-import ProfilePage from './Assets/ProfilePage/ProfilePage';
+import WorkerProfilePage from './Assets/ProfilePage/ProfilePage';
 
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
@@ -49,7 +49,7 @@ function App() {
           <Route path="/profileshowadmin" element={<ProfileShow />} />
           <Route path="/updateservice" element={<Updateservice />} />
           <Route path="/showservices" element={<ShowServices />} />
-          <Route path="/profilepage" element={<ProfilePage />} />
+          <Route path="/workerprofilepage" element={<WorkerProfilePage />} />
         </Routes>
         <Footer />
       </BrowserRouter>

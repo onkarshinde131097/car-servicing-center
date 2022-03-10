@@ -144,7 +144,7 @@ CREATE TABLE complaint_details
     complaint_id integer primary key auto_increment,
     customer_id integer, 
     complaint_data varchar(512),
-    organizational varchar(512),
+    organizational_comment varchar(512),
     staff_id integer, 
     createdTimestamp timestamp default CURRENT_TIMESTAMP,
     foreign key (customer_id) references customer_details(customer_id),
@@ -167,6 +167,13 @@ CREATE TABLE servicing_job_details
     service_id integer,
     foreign key (inspection_details_id) references inspection_details(inspection_details_id),
     foreign key (service_id) references service_details(service_id)
+);
+
+CREATE TABLE servicing_job_details
+(
+    vehicle_id integer,
+    vehicle_pictures varhar(500),
+    foreign key (vehicle_id) references vehicle_details(vehicle_id)
 );
 
 CREATE view star_dept 

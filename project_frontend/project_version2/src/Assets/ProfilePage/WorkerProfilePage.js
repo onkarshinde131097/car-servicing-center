@@ -1,0 +1,44 @@
+import React from 'react'
+import axios from 'axios'
+import { useState,useEffect } from 'react'
+import Box from '@mui/material/Box'
+import ProfileCard from '../../component/cards/ProfileCard'
+import { URL } from '../../config';
+import { Row } from 'react-bootstrap'
+import AdminNavbar from '../../component/Navbar/AdminNavbar/AdminNavbar';
+
+function WorkerProfilePage() {
+  const [data, setData] = useState([])
+  
+  const loadProfiles =() =>{
+    const url = `${URL}/admin/A_getallworkers`
+      axios.get(url).then((response) => {
+      const result = response.data
+      if (result['status'] == 'success') {
+        setData(result['data'])
+        console.log(result)
+      }
+    })
+  }
+
+  useEffect(() => {
+    loadProfiles()
+  }, []);
+
+  return (
+  <table>
+    <AdminNavbar />
+    <h1 style={{border:'1px solid black',padding:'20px',textAlign:'center'}}>Worker Profile List</h1>
+    <Box sx={{ flexGrow: 1 }}>
+    <Row xs={1} md={3} className="g-4">
+    {data.map((data) => (
+      <ProfileCard data={data} />        
+    ))}
+    </Row>
+    </Box>
+    <br />
+  </table>  
+  )
+}
+
+export default WorkerProfilePage

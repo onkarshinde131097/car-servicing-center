@@ -15,7 +15,7 @@ const ProfileShow = ()=>{
     }, [])
 
     const getProfile = () => {
-        axios.get(`${URL}/A_profilephoto`).then((response) => {
+        axios.get(`${URL}/W_updateprofileimage`).then((response) => {
         const result = response.data
         if (result.status == 'success') {
             console.log(result);
