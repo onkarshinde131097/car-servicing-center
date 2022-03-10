@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import Vehicledetails from './vehicleDetails';
 import axios from 'axios';
 import { Table, Form, FormControl, Button} from 'react-bootstrap';
-import { URL } from './../../config';
+import { URL } from '../../config';
 import { toast } from 'react-toastify';
 
 function VehicleInfo() {

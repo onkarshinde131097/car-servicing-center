@@ -328,7 +328,8 @@ router.get('/V_pickupdropstatus', (request, response) => {
     vd.vehicle_id,
     vd.rto_reg_no, 
     vd.company_name,
-    vd.model, 
+    vd.model,
+    vd.vehicle_pic, 
     pd.pick_up_status, 
     pd.drop_status 
     FROM 

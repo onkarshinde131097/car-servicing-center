@@ -8,7 +8,7 @@ function ProfileCard({data}) {
     }
 
   return (
-      <Col>
+      <Col style={{padding:'20px' }}>
         <Card>
         <CardActionArea onClick={()=>{loadProfileData(data)}}>
         <Card.Body>
@@ -22,7 +22,6 @@ function ProfileCard({data}) {
             <Card.Text>Email : <b>{data.email}</b></Card.Text>
             <Card.Text>Mobile_No : <b>{data.mobile_no}</b></Card.Text>
             <Card.Text>Role : <b>{data.role}</b></Card.Text>
-            <Card.Text>Staff_Id : <b>{data.staff_id}</b></Card.Text>
           </Card.Body>
           </CardActionArea>
         </Card>

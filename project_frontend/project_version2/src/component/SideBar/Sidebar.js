@@ -63,7 +63,7 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Vehicle_Information/Pick-up_&_drop_Status" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/vpickupdropstatus" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Pick-up_&_drop_Status
                         </Link>
                         </NavText>
@@ -77,7 +77,7 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Vehicle_Information/Delete_Vehicle_Details" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/VehicleWarning" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Delete_Vehicle_Details
                         </Link>
                         </NavText>

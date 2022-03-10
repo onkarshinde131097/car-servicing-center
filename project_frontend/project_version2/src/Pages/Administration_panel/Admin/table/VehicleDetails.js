@@ -13,12 +13,12 @@ import Paper from '@mui/material/Paper';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import axios from 'axios';
-import { URL } from './../../config';
 import { useState, useEffect } from 'react'
 import moment from 'moment'
 import { Form, FormControl, Button } from 'react-bootstrap';
-import AdminNavbar from './../../component/Navbar/AdminNavbar/AdminNavbar';
+import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
 import { toast } from 'react-toastify';
+import { URL } from './../../../../config';
 
 const styles = {
   
@@ -218,7 +218,7 @@ function MasterTable() {
                 </td>
               </tr>
             </table>
-            <br />
+          <br />
     <TableContainer component={Paper}>
       <Table aria-label="collapsible table">
         <TableHead>

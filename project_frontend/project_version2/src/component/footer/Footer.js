@@ -38,7 +38,7 @@ const Footer = () => {
     >
       <div
         className="text-center p-4"
-        style={{ backgroundColor: "rgb(57, 54, 54)" }}
+        style={{ backgroundColor: "rgba(0, 0, 0, 0.05)" }}
       >
         <h1 style={styles.heading1}>Vehicle Servicing Center</h1>
       </div>

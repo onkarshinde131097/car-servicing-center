@@ -3,8 +3,8 @@ import React from 'react'
 import { BrowserRouter, Route, Routes, Link } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 // component imports
-import MasterTable from './Assets/table/tableFormat';
 import Footer from './component/footer/Footer';
+import VehicleWarning from './Assets/ExtraPages/Vehic;leWarning';
 // pages imports
 import Signin from './Pages/Customer/Signin'
 import Signup from './Pages/Customer/signup'
@@ -18,11 +18,14 @@ import AdministratorSignup from './Pages/Administration_panel/signup/index';
 import ProfileShow from './Pages/Administration_panel/Admin/ImageReflect/Profilemap';
 import Updateservice from './Pages/Administration_panel/services/Updateservice';
 import ShowServices from './Pages/Administration_panel/services/ReflectService';
+import WorkerProfilePage from './Pages/Administration_panel/Admin/ProfilePage/WorkerProfilePage';
+import MasterTable from './Pages/Administration_panel/Admin/table/VehicleDetails';
+import DeleteMasterTable from './Pages/Administration_panel/Admin/table/DeleteVehicleDetails';
+import PickupAndDrop from './Pages/Administration_panel/Admin/VehicleDetailsMenu/PickupAndDrop'
 // CSS CDN imports 
 import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
-import WorkerProfilePage from './Assets/ProfilePage/ProfilePage';
 
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
@@ -42,7 +45,8 @@ function App() {
           <Route path="/adminsistratorsignup" element={<AdministratorSignup />} />
           <Route path="/home" element={<Home />} />
           <Route path="/adminhome" element={<AdminHome />} />
-          <Route path="/admin/mastertable" element={<MasterTable />} />
+          <Route path="/mastertable" element={<MasterTable />} />
+          <Route path="/deletemastertable" element={<DeleteMasterTable />} />
           <Route path="/address" element={<Address />} />
           <Route path="/administratoraddress" element={<AdministratorAddress />} />
           <Route path="/workerhome" element={<WorkerHome />} />
@@ -50,6 +54,8 @@ function App() {
           <Route path="/updateservice" element={<Updateservice />} />
           <Route path="/showservices" element={<ShowServices />} />
           <Route path="/workerprofilepage" element={<WorkerProfilePage />} />
+          <Route path="/vpickupdropstatus" element={<PickupAndDrop />} />
+          <Route path="/VehicleWarning" element={<VehicleWarning />} />
         </Routes>
         <Footer />
       </BrowserRouter>

@@ -77,8 +77,10 @@ router.get('/master', (request, response) => {
       vd.model,
       vd.chasis_no,
       vd.rto_reg_no,
+      vd.vehicle_id,
       Id.createdTimestamp,
       Id.dept_work_status,
+      id.inspection_details_id,
       sd.service_id,
       sd.service_name,
       sd.service_cost
@@ -157,6 +159,7 @@ router.get('/conditionalmaster/:chasis_no', (request, response) => {
       vd.model,
       vd.chasis_no,
       vd.rto_reg_no,
+      vd.vehicle_id,
       Id.createdTimestamp,
       Id.dept_work_status,
       sd.service_id,
@@ -554,7 +557,7 @@ router.get('/V_vehicleinspectionfinalworkstatus', (request, response) => {
       else
       {
         connection.end()
-        response.send('Invalid request...vehcile inspection details not found...Please check Again...something is wrong!')
+        response.send('Invalid request...vehicle inspection details not found...Please check Again...something is wrong!')
       }
     }
     
@@ -665,20 +668,98 @@ router.get('/O_Counts', (request, response) => {
 })
 
 // customer_counts
-router.get('/O_customer_counts',(request,response) =>{
+router.get('/O_customercounts',(request,response) =>{
   const connection = db.openConnection()
 
   const statement = 
   `
   select
-  count(customer_id)
+  count(customer_id) customer_count
   from
   customer_details
   `
   connection.query(statement,(error,result)=>{
     connection.end()
-    response.send(utils.createResult(error,result))
+    const data = result[0]
+    response.send(utils.createResult(error,data))
   })
+})
+
+// customer_counts
+router.get('/O_vehiclecounts',(request,response) =>{
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  select
+  count(vehicle_id) vehicle_count
+  from
+  vehicle_details
+  `
+  connection.query(statement,(error,result)=>{
+    connection.end()
+    const data = result[0]
+    response.send(utils.createResult(error,data))
+  })
+})
+
+// customer_counts
+router.get('/O_completedworkcounts',(request,response) =>{
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  select 
+  COUNT(final_work_status) completed_work_count 
+  from vehicle_inspection 
+  where 
+  final_work_status = 'completed'
+  `
+  connection.query(statement,(error,result)=>{
+    connection.end()
+    const data = result[0]
+    response.send(utils.createResult(error,data))
+  })
+})
+
+// customer_counts
+router.get('/O_pendingworkcounts',(request,response) =>{
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  select 
+  COUNT(final_work_status) pending_work_count 
+  from vehicle_inspection 
+  where 
+  final_work_status = 'pending'
+  `
+  connection.query(statement,(error,result)=>{
+    connection.end()
+    const data = result[0]
+    response.send(utils.createResult(error,data))
+  })
+})
+
+router.delete('/A_deleteservicehistoryofvehicle/:inspection_details_id/:service_id',(request,response)=>{
+  const { inspection_details_id,service_id } = request.params
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  delete
+  from
+  servicing_job_details
+  where
+  inspection_details_id = ${inspection_details_id}
+  and
+  service_id = ${service_id}
+  `
+
+  connection.query(statement,(error,result)=>{
+      connection.end()
+      response.send(utils.createResult(error,result))
+    })
 })
 
 module.exports=router

@@ -2,8 +2,8 @@ import React from 'react';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 import { Box, ThemeProvider, createTheme } from '@mui/system';
-import { Row,Col } from 'react-bootstrap';
-import { URL } from './../../config';
+import { Col } from 'react-bootstrap';
+import { URL } from '../../config';
 
 const theme = createTheme({
   palette: {
@@ -23,41 +23,40 @@ const theme = createTheme({
   },
 });
 
-function Sessionbox() {
-  const [data,setData] = useState([])
+function Sessioncustomerbox() {
+  const [customerdata,setCustomerData] = useState([])
 
-  const loadCountes =() =>{
-    const url = `${URL}/admin/O_counts`
-      axios.get(url).then((response) => {
+  const loadcustomerCountes =() =>{
+    const url4 = `${URL}/admin/O_customercounts`
+      axios.get(url4).then((response) => {
       const result = response.data
       if (result['status'] == 'success') {
-        setData(result['data'])
+        setCustomerData(result['data'])
         console.log(result)
       }
     })
   }
 
   useEffect(() => {
-    loadCountes()
-  }, []);
+    loadcustomerCountes()
+  });
 
   return (
-    <ThemeProvider theme={theme}> 
-      {data.map((data) => (    
-        <Body data={data} />
+    <ThemeProvider theme={theme}>
+      {customerdata.map((customer) => (    
+        <Body1 customer={customer} />
       ))}
     </ThemeProvider>
   );
 }
 
-export default Sessionbox
+export default Sessioncustomerbox
 
-function Body(data) {
+function Body1({customerdata}) {
   var today = new Date();
   var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
 
   return(
-    <Row xs={1} md={5} className="g-4">
     <Col>
       <Box
         sx={{
@@ -72,7 +71,7 @@ function Body(data) {
       >
         <Box sx={{ color: 'text.secondary' }}>Sessions</Box>
         <Box sx={{ color: 'text.primary', fontSize: 34, fontWeight: 'medium' }}>
-          {data.customer_count}
+          {customerdata}
         </Box>
         <Box
           sx={{
@@ -90,6 +89,5 @@ function Body(data) {
         </Box>
       </Box>
     </Col>
-    </Row>
   )
 }

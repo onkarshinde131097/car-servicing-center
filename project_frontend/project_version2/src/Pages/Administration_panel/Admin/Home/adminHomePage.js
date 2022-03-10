@@ -7,7 +7,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router'
 import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
-import Sessionbox from './../../../../component/Sessions/Session';
+import Sessioncustomerbox from './../../../../component/Sessions/Sessioncustomerbox';
 
 function AdminHome() {
   const [thumbnail, setThumbnail] = useState(undefined)
@@ -44,7 +44,6 @@ function AdminHome() {
     <div>
         <AdminNavbar />
         <br />
-        <Sessionbox />
         <br />
         <div className="mb-3">
         <label htmlFor="">Thumbail</label>

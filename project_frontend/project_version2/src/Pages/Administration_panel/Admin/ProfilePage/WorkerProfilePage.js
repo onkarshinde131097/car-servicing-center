@@ -2,10 +2,10 @@ import React from 'react'
 import axios from 'axios'
 import { useState,useEffect } from 'react'
 import Box from '@mui/material/Box'
-import ProfileCard from '../../component/cards/ProfileCard'
-import { URL } from '../../config';
 import { Row } from 'react-bootstrap'
-import AdminNavbar from '../../component/Navbar/AdminNavbar/AdminNavbar';
+import { URL } from './../../../../config';
+import ProfileCard from './../../../../component/cards/ProfileCard';
+import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
 
 function WorkerProfilePage() {
   const [data, setData] = useState([])
@@ -28,7 +28,7 @@ function WorkerProfilePage() {
   return (
   <table>
     <AdminNavbar />
-    <h1 style={{border:'1px solid black',padding:'20px',textAlign:'center'}}>Worker Profile List</h1>
+    <h1 style={{border:'1px dotted black',padding:'20px',textAlign:'center'}}>Worker Profile List</h1>
     <Box sx={{ flexGrow: 1 }}>
     <Row xs={1} md={3} className="g-4">
     {data.map((data) => (
