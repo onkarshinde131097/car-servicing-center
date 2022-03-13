@@ -22,6 +22,7 @@ import WorkerProfilePage from './Pages/Administration_panel/Admin/ProfilePage/Wo
 import MasterTable from './Pages/Administration_panel/Admin/table/VehicleDetails';
 import DeleteMasterTable from './Pages/Administration_panel/Admin/table/DeleteVehicleDetails';
 import PickupAndDrop from './Pages/Administration_panel/Admin/VehicleDetailsMenu/PickupAndDrop'
+import VehicleRegistration from './Pages/Customer/RegistrationForm/VehicleRegistration'
 // CSS CDN imports 
 import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -56,6 +57,7 @@ function App() {
           <Route path="/workerprofilepage" element={<WorkerProfilePage />} />
           <Route path="/vpickupdropstatus" element={<PickupAndDrop />} />
           <Route path="/VehicleWarning" element={<VehicleWarning />} />
+          <Route path="/vehicleregistration" element={<VehicleRegistration />} />
         </Routes>
         <Footer />
       </BrowserRouter>

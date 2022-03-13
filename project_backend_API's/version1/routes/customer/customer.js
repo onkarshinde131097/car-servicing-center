@@ -374,6 +374,72 @@ router.post('/C_add-customer-profile-address',(request, response) => {
      })
    }
 })
+
+// onkar
+// P_done
+// address_status taken from client
+router.post('/C_addvehicleaddress',(request, response) => {
+  const { country, state, district, city, area ,house_no,postal_code,status,customer_id } = request.body
+  const connection = db.openConnection()
+  const customer = 
+  `
+  select
+  *
+  from 
+  customer_address
+  where
+  customer_id = '${customer_id}'
+  and
+  status = '${status}'
+  `
+
+  connection.query(customer, (error, result) => {
+    if(error)
+    {
+      connection.end()
+      response.send(utils.createResult(error))
+    }
+    else if(result.length == 0)
+    {
+        const statement = 
+        `
+        INSERT INTO 
+        customer_address (customer_id,country, state, district, city, area ,house_no,postal_code,status)
+        VALUES
+        ('${customer_id}','${country}', '${state}', '${district}', '${city}', '${area}', '${house_no}', '${postal_code}','${status}')
+        `
+
+        connection.query(statement, (error, result) => {
+          connection.end()
+          response.send(utils.createResult(error, result))
+      })
+    }
+    else 
+    {
+      const statement = 
+        `
+        update 
+        customer_address 
+        set 
+        country = '${country}', 
+        state = '${state}', 
+        district = '${district}' , 
+        city = '${city}', 
+        area = '${area}',
+        house_no = '${house_no}',
+        postal_code = '${postal_code}'
+        where
+        customer_id = ${customer_id}
+        and
+        status= '${status}'
+        `
+        connection.query(statement, (error, result) => {
+          connection.end()
+          response.send(utils.createResult(error, result))
+      })
+    }
+  })
+})
  
  //delete Customer Address
  router.delete('/C_delete-customer-profile-address',(request, response) => {

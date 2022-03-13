@@ -154,8 +154,8 @@ function Row({data}) {
             onClick={() => setOpen(!open)}
           >
             {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
-            </IconButton>
-          </TableCell>
+          </IconButton>
+        </TableCell>
         <TableCell align="center">{data.customer_id}</TableCell>
         <TableCell align="center">{data.first_name}</TableCell>
         <TableCell align="center">{data.last_name}</TableCell>
@@ -165,7 +165,6 @@ function Row({data}) {
         <TableCell align="center">{data.rto_reg_no}</TableCell>
         <TableCell align="center">{data.dept_name}</TableCell>
         <TableCell align="center"><Button onClick={()=>DeleteVehicleService(data)} style={{backgroundColor:'red',fontSize:'13px',textOrientation:'mixed'}}>Delete_Service</Button></TableCell>
-        
       </TableRow>
       <TableRow>
         <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={9}>

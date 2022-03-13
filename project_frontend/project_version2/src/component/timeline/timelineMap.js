@@ -14,6 +14,10 @@ import Typography from '@mui/material/Typography';
 function CustomizedTimeline({Signup,Address}) {
   return (
     <Timeline position="alternate">
+      <Typography variant="h4" component="span" color="white" align='center'>
+        REGISTRATION PROCESS    
+      </Typography>
+      <br /><br />
       <TimelineItem>
         <TimelineSeparator>
           <TimelineConnector />

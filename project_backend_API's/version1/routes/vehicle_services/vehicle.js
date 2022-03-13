@@ -1,5 +1,4 @@
 const express = require('express')
-const { NULL } = require('mysql/lib/protocol/constants/types')
 const db = require('../../db')
 const utils = require('../../util')
 
@@ -8,15 +7,17 @@ const router = express.Router()
 // P_done
 // REGISTRATION OF VEHICLE BY CUSTOMER
 router.post('/V_caddvehicle', (request, response) => {
-  
-    const { customer_id,company_name, model, chasis_no, engine_no, battery_no, rto_reg_no } = request.body
-
-    const statement = `
-    INSERT INTO vehicle_details (company_name, model, chasis_no, engine_no, battery_no, rto_reg_no, customer_id)
-    VALUES ('${company_name}', '${model}', '${chasis_no}', '${engine_no}', '${battery_no}', '${rto_reg_no}', 
-    '${customer_id}')`
-
+    const { customer_id,company_name, model, chasis_no, engine_no, battery_no, rto_reg_no} = request.body
     const connection = db.openConnection()
+
+    const statement = 
+    `
+    INSERT INTO 
+    vehicle_details(company_name, model, chasis_no, engine_no, battery_no, rto_reg_no, customer_id)
+    VALUES 
+    ('${company_name}', '${model}', '${chasis_no}', '${engine_no}', '${battery_no}', '${rto_reg_no}', '${customer_id}')
+    `
+
     connection.query(statement, (error, result) => {
         connection.end()
         response.send(utils.createResult(error, result))

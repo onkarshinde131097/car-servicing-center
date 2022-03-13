@@ -38,6 +38,7 @@ app.use('/inquiry',inquiryRouter)
 app.use(express.static("./images/admin"))
 app.use(express.static("./images/worker"))
 app.use(express.static("./images/Services"))
+app.use(express.static("./images/vehicle"))
 
 const multer = require('multer')
 
@@ -71,9 +72,20 @@ const servicestorage = multer.diskStorage({
     }
 })
 
+const vehiclestorage = multer.diskStorage({
+  destination: function (req, file, cb) {
+      cb(null, './images/vehicle')
+  },
+  filename: function (req, file, cb) {
+      const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
+      cb(null, file.fieldname + '-' + uniqueSuffix)
+  }
+})
+
 const adminupload = multer({ storage: adminstorage })
 const workerupload = multer({ storage: workerstorage })
 const serviceupload = multer({ storage: servicestorage })
+const vehicleupload = multer({ storage: vehiclestorage })
 
 // P_done
 // show profile photo of admin
@@ -139,6 +151,25 @@ app.put('/A_updateprofileimage',adminupload.single('image'),(request, response) 
     staff_id = ${staff_id}
     `
   
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+app.post('/V_updatevehicleprofileimage',vehicleupload.single('image'),(request, response) => {
+  const {  customer_id,company_name, model, chasis_no, engine_no, battery_no, rto_reg_no } = request.body
+  const filename = request.file.filename
+  console.log(customer_id);
+  const connection = db.openConnection()
+  const statement = 
+  `
+  INSERT INTO 
+  vehicle_details(company_name, model, chasis_no, engine_no, battery_no, rto_reg_no, customer_id,vehicle_pic)
+  VALUES
+  ('${company_name}', '${model}', '${chasis_no}', '${engine_no}', '${battery_no}', '${rto_reg_no}', ${customer_id},'${filename}')
+  `
+  console.log(statement);
   connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))
