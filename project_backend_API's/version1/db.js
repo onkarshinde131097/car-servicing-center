@@ -6,7 +6,7 @@ const openConnection = () => {
     port: 3306,
     host: 'localhost',
     user: 'root',
-    password: 'sunbeam',
+    password: 'root',
     database: 'project_v2',
   })
 
@@ -20,7 +20,7 @@ const openConnection2 = async () => {
     port: 3306,
     host: 'localhost',
     user: 'root',
-    password: 'sunbeam',
+    password: 'root',
     database: 'project_v2',
   })
 

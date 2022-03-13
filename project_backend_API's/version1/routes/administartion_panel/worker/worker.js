@@ -139,8 +139,6 @@ router.get('/W_vinspectionstatuspendperticular', (request, response) => {
     INNER JOIN dept_details dd
     on id.dept_id = dd.dept_id 
     where
-    vd.vehicle_id = ${vehicle_id}
-    and
     id.dept_work_status = 'pending'
     `
     console.log(statement)
@@ -182,8 +180,6 @@ router.get('/W_vinspectionstatuscompperticular', (request, response) => {
   INNER JOIN dept_details dd
   on id.dept_id = dd.dept_id 
   where
-  vd.vehicle_id = ${vehicle_id}
-  and
   id.dept_work_status = 'completed'
   `
   console.log(statement)
@@ -208,8 +204,8 @@ router.get('/W_viewalldeptworklist', (request, response) => {
   vi.vehicle_id,
   vd.chasis_no,
   vd.model,
-  cd.first_name cust_fname,
-  cd.last_name cust_lname 
+  cd.first_name as cust_fname,
+  cd.last_name as cust_lname 
   from 
   inspection_details id 
   INNER JOIN administrator ad 
@@ -232,10 +228,48 @@ router.get('/W_viewalldeptworklist', (request, response) => {
   })
 })
 
+router.get('/W_viewalldeptwork/:dept_id', (request, response) => {
+    const {dept_id} =request.params
+  const statement = 
+  `
+  select 
+  ad.dept_id,
+  dd.dept_name,
+  id.dept_work_status,
+  id.inspection_comment,
+  vi.vehicle_id,
+  vd.chasis_no,
+  vd.model,
+  cd.first_name as cust_fname,
+  cd.last_name as cust_lname 
+  from 
+  inspection_details id 
+  INNER JOIN administrator ad 
+  ON id.staff_id = ad.staff_id 
+  INNER JOIN vehicle_inspection vi 
+  ON vi.vehicle_inspection_id = id.vehicle_inspection_id 
+  INNER JOIN vehicle_details vd
+  ON vd.vehicle_id = vi.vehicle_id 
+  INNER JOIN customer_details cd
+  ON cd.customer_id = vd.customer_id 
+  INNER JOIN dept_details dd
+  on id.dept_id = dd.dept_id
+  where
+  dd.dept_id = '${dept_id}'
+  order by 
+  id.dept_id  
+  `
+  const connection = db.openConnection()
+    connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
+  })
+})
 // P_done
 // Update Pick-Up status
-router.put('/W_uvehiclepickupstatus', (request, response) => {
-  const { pick_up_status,vehicle_id } = request.body
+router.put('/W_uvehiclepickupstatus/:vehicle_id', (request, response) => {
+  const { pick_up_status } = request.body
+  const { vehicle_id } = request.params
   const connection = db.openConnection()
 
   const statement = 
@@ -345,6 +379,7 @@ router.get('/W_allcustomerdetailslist', (request, response) => {
   cd.first_name c_fname , 
   cd.Last_Name as c_lname , 
   cd.mobile_no,
+  vd.vehicle_id,
   vd.company_name,
   vd.model,
   vd.chasis_no,
@@ -376,6 +411,88 @@ router.get('/W_allcustomerdetailslist', (request, response) => {
   })
 })
 
+
+router.get('/W_viewallinquirylist', (request, response) => {
+    
+  const statement = 
+  `
+  select 
+  cd.first_name,
+  cd.last_name,
+  cd.email,
+  cd.mobile_no,
+  id.inquiry_data,
+  id.organisational_comment as Staff_Commented 
+  from 
+  inquiry_details id 
+  join 
+  customer_details cd 
+  on 
+  id.customer_id=cd.customer_id
+  `
+  const connection = db.openConnection()
+    connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
+  })
+})
+
+router.get('/W_deptwiseworkerlist/:dept_id', (request, response) => {
+  const { dept_id } = request.params
+  const connection = db.openConnection()
+  const statement = 
+  `
+  select 
+  * 
+  from 
+  administrator 
+  where dept_id=${dept_id} 
+  and 
+  role = 'worker';
+  
+  `
+  console.log(statement)
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+
+})
+
+
+router.get('/W_servicedetails', (request, response) => {
+  const connection = db.openConnection()
+
+  const statement = `
+  select 
+  *
+  from 
+  service_details
+  `
+
+  connection.query(statement,(error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+router.get('/W_servicedetailss', (request, response) => {
+  const connection = db.openConnection()
+
+  const statement = `
+  select 
+  service_image
+  from 
+  service_details
+  where 
+  service_id =  25
+  `
+
+  connection.query(statement,(error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
 module.exports = router
 
 // already done by mansi
@@ -403,3 +520,5 @@ module.exports = router
 // })
 //
 //})
+
+

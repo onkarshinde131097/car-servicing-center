@@ -12,9 +12,9 @@ router.get('/WO_workdetails', (request, response) => {
     dd.dept_id,
     dd.dept_name,
     vd.chasis_no ,
-    sd.inspection_status,
-    sd.inspection_comment,
-    vi.vehicle_id, 
+    vi.dept_work_status,
+    vi.inspection_comment,
+    vd.vehicle_id, 
     vd.model,
     cd.first_name,
     cd.last_name 
@@ -24,7 +24,7 @@ router.get('/WO_workdetails', (request, response) => {
     ON sd.dept_id = dd.dept_id
     INNER JOIN administrator ad 
     ON sd.dept_id = ad.dept_id 
-    INNER JOIN vehicle_inspection vi 
+    INNER JOIN inspection_details vi 
     ON vi.vehicle_inspection_id = sd.vehicle_inspection_id 
     INNER JOIN vehicle_details vd 
     ON vd.vehicle_id = vi.vehicle_id 

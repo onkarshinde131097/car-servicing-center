@@ -9,7 +9,6 @@ import VehicleWarning from './Assets/ExtraPages/Vehic;leWarning';
 import Signin from './Pages/Customer/Signin'
 import Signup from './Pages/Customer/signup'
 import Home from './Pages/Home/index';
-import WorkerHome from './Pages/Administration_panel/Worker/Home/Home';
 import Address from './Pages/Customer/Address/address';
 import AdministratorAddress from './Pages/Administration_panel/Address/address';
 import AdminHome from './Pages/Administration_panel/Admin/Home/adminHomePage';
@@ -22,10 +21,25 @@ import WorkerProfilePage from './Pages/Administration_panel/Admin/ProfilePage/Wo
 import MasterTable from './Pages/Administration_panel/Admin/table/VehicleDetails';
 import DeleteMasterTable from './Pages/Administration_panel/Admin/table/DeleteVehicleDetails';
 import PickupAndDrop from './Pages/Administration_panel/Admin/VehicleDetailsMenu/PickupAndDrop'
+
 // CSS CDN imports 
 import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
+// Karan =>Worker
+import WorkerHome from './Pages/Administration_panel/Worker/Home/WorkerHomePage';
+import WorkerMaster from './Pages/Administration_panel/Worker/Master/customerInfo'
+import WorkerFeedback from './Pages/Administration_panel/Worker/feedback/customerFeedbackInfo'
+import WorkerComplete from './Pages/Administration_panel/Worker/CompletedWork/completedworkinfo'
+import Workerpending from './Pages/Administration_panel/Worker/PendingWork/pendingworkinfo'
+import InquiryDetails from './Pages/Administration_panel/Worker/inquiry/inquiryinfo'
+import VehicleDetailsStatus from './Pages/Administration_panel/Worker/VehicleDetailsMenu/VehicleDetailsStatus';
+import DeptWorkerListInfo from './Pages/Administration_panel/Worker/DeptworkerList/DeptWorkerListInfo';
+import ShowAllServices from './Pages/Administration_panel/Worker/services/ReflectService';
+import Inspectinfo from './Pages/Administration_panel/Worker/inspect/inspectinfo';
+import Inspectdeptinfo from './Pages/Administration_panel/Worker/inspectdept/inspectdeptinfo';
+
+
 
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
@@ -49,14 +63,28 @@ function App() {
           <Route path="/deletemastertable" element={<DeleteMasterTable />} />
           <Route path="/address" element={<Address />} />
           <Route path="/administratoraddress" element={<AdministratorAddress />} />
-          <Route path="/workerhome" element={<WorkerHome />} />
+          
           <Route path="/profileshowadmin" element={<ProfileShow />} />
           <Route path="/updateservice" element={<Updateservice />} />
           <Route path="/showservices" element={<ShowServices />} />
           <Route path="/workerprofilepage" element={<WorkerProfilePage />} />
           <Route path="/vpickupdropstatus" element={<PickupAndDrop />} />
           <Route path="/VehicleWarning" element={<VehicleWarning />} />
-        </Routes>
+             {/* Karan => Worker */}
+        
+           <Route path="/workerhome" element={<WorkerHome />} />
+          <Route path="/wokermaster" element={<WorkerMaster />} />
+          <Route path="/wokerfeedback" element={<WorkerFeedback />} />
+          <Route path="/wokercomplete" element={<WorkerComplete />} />
+          <Route path="/workerpending" element={<Workerpending />} />
+          <Route path="/inquirydetails" element={<InquiryDetails />} />
+          <Route path="/vehicledetailsstatus" element={<VehicleDetailsStatus />} />
+          <Route path="/deptWorkerListInfo" element={<DeptWorkerListInfo />} />
+          <Route path="/inspectinfo" element={<Inspectinfo />} />
+          <Route path="/inspectdeptinfo" element={<Inspectdeptinfo />} />
+           
+        
+          </Routes>
         <Footer />
       </BrowserRouter>
       <ToastContainer theme="colored" />
