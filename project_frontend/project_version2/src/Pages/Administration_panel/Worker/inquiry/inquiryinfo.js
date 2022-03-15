@@ -1,0 +1,85 @@
+import React from 'react';
+import { useState, useEffect } from 'react'
+import Inquiry from './inquiry'
+import axios from 'axios';
+import { URL } from '../../../../config';
+import { Table, Form, FormControl, Button} from 'react-bootstrap';
+import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
+function Inquiryinfo() {
+    const [data, setData] = useState([])
+
+    const loadinquiryDetails = () => {
+        const url = `${URL}/inquiry/C_getallinquiries`
+        axios.get(url).then((response) => {
+            const result = response.data
+            console.log(result)
+            if (result['status'] == 'success') {
+                setData(result['data'])
+                console.log(result)
+            }
+        })
+    }
+
+    useEffect(() => {
+       loadinquiryDetails()
+    }, []);
+
+    return (
+        <div>
+          <WorkerNavbar />
+            <br />
+            <Form className="d-flex">
+              <FormControl
+                type="search"
+                placeholder="Search"
+                className="me-2"
+                aria-label="Search"
+                id="myInput"
+                onKeyUp={myFunction}
+              />
+              <Button variant="outline-success" onClick={loadinquiryDetails}>Search</Button>
+            </Form>
+            <br />
+            <Table responsive striped bordered hover size="xl">
+                <thead>
+                    <tr>
+                    <th>first_name</th>
+                    <th>last_name</th>
+                    <th>email</th>
+                    <th>mobile_no</th>
+                    <th>inquiry_data</th>
+                    <th>Staff_Commented</th>
+                        
+                    </tr>
+                </thead>
+                <tbody id="myTable">
+                {data.map((data) => {
+                    return <Inquiry data={data} />
+                })} 
+                </tbody>        
+            </Table>
+        </div>
+    )
+
+}
+
+function myFunction() {
+  var input, filter, table, tr, td, i, txtValue;
+  input = document.getElementById("myInput");
+  filter = input.value.toUpperCase();
+  table = document.getElementById("myTable");
+  tr = table.getElementsByTagName("tr");
+  for (i = 0; i < tr.length; i++) {
+    td = tr[i].getElementsByTagName("td")[0];
+    if (td) {
+      txtValue = td.textContent || td.innerText;
+      if (txtValue.toUpperCase().indexOf(filter) > -1) {
+        tr[i].style.display = "";
+      } else {
+        tr[i].style.display = "none";
+      }
+    }       
+  }
+}
+
+export default Inquiryinfo;

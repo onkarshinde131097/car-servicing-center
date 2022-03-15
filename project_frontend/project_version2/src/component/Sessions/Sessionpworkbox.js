@@ -25,6 +25,8 @@ const theme = createTheme({
 
 function Sessionpworkdatabox() {
     const [pworkdata,setPWorkData] = useState([])
+    var today = new Date();
+    var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   
     const loadpendingworkCountes =() =>{
       const url2 = `${URL}/admin/O_pendingworkcounts`
@@ -43,21 +45,7 @@ function Sessionpworkdatabox() {
   
     return (
       <ThemeProvider theme={theme}> 
-        {pworkdata.map((pworkdata) => (    
-          <Body4 pworkdata={pworkdata} />
-        ))}
-      </ThemeProvider>
-    );
-  }
-  
-  export default Sessionpworkdatabox
-  
-  function Body4(pworkdata) {
-    var today = new Date();
-    var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
-  
-    return(
-      <Col>
+        <Col>
         <Box
           sx={{
             bgcolor: 'background.paper',
@@ -69,9 +57,9 @@ function Sessionpworkdatabox() {
           }}
           style={{border:'1px solid black',marginRight:'20px'}}
         >
-          <Box sx={{ color: 'text.secondary' }}>Sessions</Box>
+          <Box sx={{ color: 'text.secondary' }}>Pending_Work_Count</Box>
           <Box sx={{ color: 'text.primary', fontSize: 34, fontWeight: 'medium' }}>
-            {pworkdata.pending_work_count}
+          <h1>{pworkdata.pending_work_count}</h1>
           </Box>
           <Box
             sx={{
@@ -85,9 +73,14 @@ function Sessionpworkdatabox() {
             {date}
           </Box>
           <Box sx={{ color: 'text.secondary', display: 'inline', fontSize: 14 }}>
-            vs. last week
+            
           </Box>
         </Box>
       </Col>
-    )
-}
+      </ThemeProvider>
+    );
+  }
+  
+  export default Sessionpworkdatabox
+    
+  

@@ -47,8 +47,15 @@ router.put("/V_cuvehicledetails",(request, response) => {
     `
 
     connection.query(statement,(error,result) => {
-        connection.end()
-        response.send(utils.createResult(error,result))
+        if (error) {
+        response.send(utils.createResult(error))
+        } else if (result.length == 0) {
+        // there is no user matching the criteria
+        response.send(utils.createResult('user not found'))
+        } else {
+        const user = result[0]
+        response.send(utils.createResult(null, user))
+        }
     })
 })
 
@@ -75,6 +82,79 @@ router.get("/V_cuvehicledetails/:customer_id",(request, response) => {
     })
 })
 
+// P_done
+// onkar 
+// update vehicle details ( chasis_no required for operation)
+router.get("/V_cuvehicledetailsbyVid/:vehicle_id",(request, response) => {
+    const { vehicle_id } = request.params
+    const connection = db.openConnection()
+
+    const statement =
+    `
+    select
+    *
+    from
+    vehicle_details
+    where
+    vehicle_id = ${vehicle_id}
+    `
+
+    connection.query(statement,(error,result) => {
+        if (error) {
+        response.send(utils.createResult(error))
+        } else if (result.length == 0) {
+        // there is no user matching the criteria
+        response.send(utils.createResult('user not found'))
+        } else {
+        const user = result[0]
+        response.send(utils.createResult(null, user))
+        }
+    })
+})
+
+// P_done
+// onkar 
+// List of vehicle_inspection_id for perticular Vehicle_id
+router.get("/V_vinspectionidlist/:vehicle_id",(request, response) => {
+    const { vehicle_id } = request.params
+    const connection = db.openConnection()
+
+    const statement =
+    `
+    select
+    vehicle_inspection_id
+    from
+    vehicle_inspection
+    where
+    vehicle_id = ${vehicle_id}
+    `
+
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
+    })
+})
+
+// P_done
+// onkar 
+// List of vehicle_inspection_id for perticular Vehicle_id
+router.get("/V_vdetailsidlist",(request, response) => {
+    const connection = db.openConnection()
+
+    const statement =
+    `
+    select
+    vehicle_id
+    from
+    vehicle_details
+    order by vehicle_id
+    `
+
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
+    })
+})
 
 //P_done
 // mansi

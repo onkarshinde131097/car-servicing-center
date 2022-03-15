@@ -25,6 +25,8 @@ const theme = createTheme({
 
 function Sessioncworkdatabox() {
     const [cworkdata,setCWorkData] = useState([])
+    var today = new Date();
+    var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
     
     const loadcompletedworkCountes =() =>{
       const url3 = `${URL}/admin/O_completedworkcounts`
@@ -43,21 +45,7 @@ function Sessioncworkdatabox() {
   
     return (
       <ThemeProvider theme={theme}> 
-        {cworkdata.map((cworkdata) => (    
-          <Body3 cworkdata={cworkdata} />
-        ))}
-      </ThemeProvider>
-    );
-  }
-  
-  export default Sessioncworkdatabox
-  
-  function Body3(cworkdata) {
-    var today = new Date();
-    var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
-  
-    return(
-      <Col>
+        <Col>
         <Box
           sx={{
             bgcolor: 'background.paper',
@@ -69,9 +57,9 @@ function Sessioncworkdatabox() {
           }}
           style={{border:'1px solid black',marginRight:'20px'}}
         >
-          <Box sx={{ color: 'text.secondary' }}>Sessions</Box>
+          <Box sx={{ color: 'text.secondary' }}>Completed_Work_Count</Box>
           <Box sx={{ color: 'text.primary', fontSize: 34, fontWeight: 'medium' }}>
-            {cworkdata.completed_work_count}
+          <h1>{cworkdata.completed_work_count}</h1>
           </Box>
           <Box
             sx={{
@@ -89,5 +77,9 @@ function Sessioncworkdatabox() {
           </Box>
         </Box>
       </Col>
-    )
-}
+      </ThemeProvider>
+    );
+  }
+  
+  export default Sessioncworkdatabox
+  

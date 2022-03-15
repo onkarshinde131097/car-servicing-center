@@ -13,7 +13,9 @@ function ControlledAccordions() {
     const [data,setData] = useState([])
     const [add,setAdd] = useState([])
     const [vehicles,setVehicles] = useState([])
-    const [expanded, setExpanded] = useState(false);
+    const [expanded, setExpanded] = useState(false)
+    var today = new Date();
+    var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate()
     const customer_id = sessionStorage.getItem('customer_id')
 
     const loadProfiles =() =>{
@@ -169,14 +171,14 @@ function ControlledAccordions() {
           Vehicle History
           </Typography>
           <Typography sx={{ color: 'text.secondary' }}>
-            Filtering has been entirely disabled for whole web server
+            
           </Typography>
         </AccordionSummary>
         <AccordionDetails>
           <Typography>
           <table style={{width:'100%',border:'2px solid black'}}>
             <tr>
-                <h3 style={{width:'100%',padding:'10px 0 0 10%'}}>Vehicle History</h3>
+                <h3 style={{width:'100%',padding:'10px 0 0 10%'}}>Vehicle History<h6>( The Filtered History is recorded till date : {date}. )</h6></h3>
             </tr>
             
                 {vehicles.map((vehicle) => {

@@ -68,7 +68,7 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Vehicle_Information/Worker_&_Vehicle_Mapping" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/workervehiclemapping" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Worker_&_Vehicle_Mapping
                         </Link>
                         </NavText>

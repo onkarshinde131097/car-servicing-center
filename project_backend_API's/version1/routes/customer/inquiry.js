@@ -1,7 +1,6 @@
 const express = require('express')
 const db = require('../../db')
 const utils = require('../../util')
-
 const router = express.Router()
 
 // customer add new inquery 
@@ -71,7 +70,7 @@ router.delete("/C_deleteinquiry",(request,response) => {
 })
 
 // list of exhisting inquiries find by customer_id
-router.get("/C_getallinquiries",(request,response) => {
+router.get("/C_getallinquiriesbyid",(request,response) => {
     const { customer_id } = request.body
 
     const connection = db.openConnection()
@@ -88,3 +87,23 @@ router.get("/C_getallinquiries",(request,response) => {
         response.send(utils.createResult(error,result))
     })
 })
+
+// onkar
+// list of exhisting inquiries find by customer_id
+router.get('/C_getallinquiries',(request,response) => {
+    const connection = db.openConnection()
+
+    const statement =
+    `
+    select
+    *
+    from
+    inquiry_details
+    `
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
+    })
+})
+
+module.exports = router

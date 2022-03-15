@@ -25,6 +25,8 @@ const theme = createTheme({
 
 function Sessionvehiclebox() {
     const [vehicledata,setVehicleData] = useState([])
+    var today = new Date();
+    var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   
     const loadvehicleCountes =() =>{
       const url = `${URL}/admin/O_vehiclecounts`
@@ -43,21 +45,7 @@ function Sessionvehiclebox() {
   
     return (
       <ThemeProvider theme={theme}> 
-        {vehicledata.map((vehicledata) => (    
-          <Body2 vehicledata={vehicledata} />
-        ))}
-      </ThemeProvider>
-    );
-  }
-  
-  export default Sessionvehiclebox
-  
-  function Body2(vehicledata) {
-    var today = new Date();
-    var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
-  
-    return(
-      <Col>
+        <Col>
         <Box
           sx={{
             bgcolor: 'background.paper',
@@ -69,9 +57,9 @@ function Sessionvehiclebox() {
           }}
           style={{border:'1px solid black',marginRight:'20px'}}
         >
-          <Box sx={{ color: 'text.secondary' }}>Sessions</Box>
+          <Box sx={{ color: 'text.secondary' }}>Vehicle_Count</Box>
           <Box sx={{ color: 'text.primary', fontSize: 34, fontWeight: 'medium' }}>
-            {vehicledata.vehicle_count}
+          <h1>{vehicledata.vehicle_count}</h1>
           </Box>
           <Box
             sx={{
@@ -89,5 +77,8 @@ function Sessionvehiclebox() {
           </Box>
         </Box>
       </Col>
-    )
+      </ThemeProvider>
+    );
   }
+  
+  export default Sessionvehiclebox

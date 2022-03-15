@@ -26,7 +26,7 @@ router.post('/W_signup', (request, response) => {
 
 // P_done
 // WORKER SIGNIN
-  router.post('/W_signin', (request, response) => {
+router.post('/W_signin', (request, response) => {
     const { email, password } = request.body
     const crypto_password = cryptojs.MD5(password)
 
@@ -223,7 +223,7 @@ router.get('/W_viewalldeptworklist', (request, response) => {
   INNER JOIN dept_details dd
   on id.dept_id = dd.dept_id
   order by 
-  id.dept_id  
+  vd.vehicle_id 
   `
   const connection = db.openConnection()
     connection.query(statement, (error, result) => {

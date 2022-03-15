@@ -25,6 +25,8 @@ const theme = createTheme({
 
 function Sessioncustomerbox() {
   const [customerdata,setCustomerData] = useState([])
+  var today = new Date();
+  var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
 
   const loadcustomerCountes =() =>{
     const url4 = `${URL}/admin/O_customercounts`
@@ -43,20 +45,6 @@ function Sessioncustomerbox() {
 
   return (
     <ThemeProvider theme={theme}>
-      {customerdata.map((customer) => (    
-        <Body1 customer={customer} />
-      ))}
-    </ThemeProvider>
-  );
-}
-
-export default Sessioncustomerbox
-
-function Body1({customerdata}) {
-  var today = new Date();
-  var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
-
-  return(
     <Col>
       <Box
         sx={{
@@ -69,9 +57,9 @@ function Body1({customerdata}) {
         }}
         style={{border:'1px solid black',marginRight:'20px'}}
       >
-        <Box sx={{ color: 'text.secondary' }}>Sessions</Box>
+        <Box sx={{ color: 'text.secondary' }}>Customer_Counts</Box>
         <Box sx={{ color: 'text.primary', fontSize: 34, fontWeight: 'medium' }}>
-          {customerdata}
+          <h1>{customerdata.customer_count}</h1>
         </Box>
         <Box
           sx={{
@@ -89,5 +77,11 @@ function Body1({customerdata}) {
         </Box>
       </Box>
     </Col>
-  )
+    </ThemeProvider>
+  );
 }
+
+export default Sessioncustomerbox
+
+
+  

@@ -510,55 +510,35 @@ router.get('/V_inspectionstatus', (request, response) => {
 // onkar > modified
 // nilesh
 // Check Inspection Status Of Particular >> update required
-router.get('/V_vehicleinspectionfinalworkstatus', (request, response) => {
-  const { vehicle_id } = request.body
+router.get('/V_vehicleinspectionfinalworkstatus/:vehicle_inspection_id', (request, response) => {
+  const { vehicle_inspection_id } = request.params
   const connection = db.openConnection()
 
-  const check = `select * from vehicle_details where vehicle_id = '${vehicle_id}'`
+  const statement = 
+  `
+  SELECT
+  cd.customer_id,
+  cd.first_name cust_fname,
+  cd.last_name cust_lname,
+  vi.vehicle_id,
+  vi.milage_in,
+  vi.milage_out,
+  vi.cust_req,
+  vi.final_work_status,
+  vi.cust_reqTimestamp request_date
+  FROM vehicle_inspection vi 
+  INNER JOIN vehicle_details vd 
+  ON vi.vehicle_id = vd.vehicle_id
+  INNER JOIN customer_details cd
+  on cd.customer_id = vd.customer_id
+  WHERE 
+  vi.vehicle_inspection_id = ${vehicle_inspection_id}
+  `
 
-  connection.query(check, (error, result) => {
-    if(error)
-    {
-      connection.end()
-      response.send(utils.createResult(error))
-    }
-    else
-    {
-      if(result.length != 0)
-      {
-        const statement = 
-        `
-        SELECT
-        cd.customer_id,
-        cd.first_name cust_fname,
-        cd.last_name cust_lname,
-        vi.vehicle_id,
-        vi.milage_in,
-        vi.milage_out,
-        vi.final_work_status,
-        vi.cust_reqTimestamp request_date
-        FROM vehicle_inspection vi 
-        INNER JOIN vehicle_details vd 
-        ON vi.vehicle_id = vd.vehicle_id
-        INNER JOIN customer_details cd
-        on cd.customer_id = vd.customer_id
-        WHERE 
-        vd.vehicle_id = '${vehicle_id}'
-        `
-  
-        connection.query(statement, (error, result) => {
-          connection.end()
-          const data = result[0]
-          response.send(utils.createResult(error, data))
-        })
-      }
-      else
-      {
-        connection.end()
-        response.send('Invalid request...vehicle inspection details not found...Please check Again...something is wrong!')
-      }
-    }
-    
+  connection.query(statement, (error, result) => {
+    connection.end()
+    const data = result[0]
+    response.send(utils.createResult(error, data))
   })
 })
 

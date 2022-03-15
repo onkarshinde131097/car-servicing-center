@@ -23,12 +23,25 @@ import MasterTable from './Pages/Administration_panel/Admin/table/VehicleDetails
 import DeleteMasterTable from './Pages/Administration_panel/Admin/table/DeleteVehicleDetails';
 import PickupAndDrop from './Pages/Administration_panel/Admin/VehicleDetailsMenu/PickupAndDrop'
 import VehicleRegistration from './Pages/Customer/RegistrationForm/VehicleRegistration'
+import CustomerProfile from './component/Profile/CustomerProfile';
+import ControlledAccordions from './component/Accordion/customerProfile/CustomerProfilePage';
+import WorkerRating from './Assets/Rating/WorkerRatings';
+// worker imports
+import WorkerMaster from './Pages/Administration_panel/Worker/Master/customerInfo'
+import WorkerFeedback from './Pages/Administration_panel/Worker/feedback/customerFeedbackInfo'
+import WorkerComplete from './Pages/Administration_panel/Worker/CompletedWork/completedworkinfo'
+import Workerpending from './Pages/Administration_panel/Worker/PendingWork/pendingworkinfo'
+import InquiryDetails from './Pages/Administration_panel/Worker/inquiry/inquiryinfo'
+import VehicleDetailsStatus from './Pages/Administration_panel/Worker/VehicleDetailsMenu/VehicleDetailsStatus';
+import DeptWorkerListInfo from './Pages/Administration_panel/Worker/DeptworkerList/DeptWorkerListInfo';
+import Inspectinfo from './Pages/Administration_panel/Worker/inspect/inspectinfo';
+import Inspectdeptinfo from './Pages/Administration_panel/Worker/inspectdept/inspectdeptinfo';
+import WorkerVehicleMapping from './Pages/Administration_panel/Admin/WorkerVehicleMapping/WorkerVehicleMapping';
 // CSS CDN imports 
 import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
-import CustomerProfile from './component/Profile/CustomerProfile';
-import ControlledAccordions from './component/Accordion/customerProfile/CustomerProfilePage';
+
 
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
@@ -41,6 +54,7 @@ function App() {
     <div className="container">
       <BrowserRouter>
         <Routes>
+          {/* Onkar Shinde */}
           <Route path="/" element={<Authorization />} />
           <Route path="/signin" element={<Signin />} />
           <Route path="/signup" element={<Signup />} />
@@ -62,6 +76,20 @@ function App() {
           <Route path="/vehicleregistration" element={<VehicleRegistration />} />
           <Route path="/customerprofile" element={<CustomerProfile />} />
           <Route path="/controlledaccordions" element={<ControlledAccordions />} />
+          <Route path="/workervehiclemapping" element={<WorkerVehicleMapping />} />
+
+          {/* Karan => Worker */}
+          <Route path="/workerhome" element={<WorkerHome />} />
+          <Route path="/wokermaster" element={<WorkerMaster />} />
+          <Route path="/wokerfeedback" element={<WorkerFeedback />} />
+          <Route path="/wokercomplete" element={<WorkerComplete />} />
+          <Route path="/workerpending" element={<Workerpending />} />
+          <Route path="/inquirydetails" element={<InquiryDetails />} />
+          <Route path="/vehicledetailsstatus" element={<VehicleDetailsStatus />} />
+          <Route path="/deptWorkerListInfo" element={<DeptWorkerListInfo />} />
+          <Route path="/inspectinfo" element={<Inspectinfo />} />
+          <Route path="/inspectdeptinfo" element={<Inspectdeptinfo />} />
+          <Route path="/workerrating" element={<WorkerRating />} />
         </Routes>
         <Footer />
       </BrowserRouter>
