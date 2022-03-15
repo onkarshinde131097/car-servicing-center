@@ -5,8 +5,7 @@ const cryptojs = require('crypto-js')
 
 const router = express.Router()
 
-
-//customer sign_up with validation
+// customer sign_up with validation
 router.post('/C_signup',(request, response) => {
     const { first_name, last_name, email, password, mobile_no } = request.body
     const crypto_password = cryptojs.MD5(password)
@@ -25,7 +24,7 @@ router.post('/C_signup',(request, response) => {
     })
 })
 
-//customer sign_in with validation
+// customer sign_in with validation
 router.post('/C_signin',(request, response) => {
     const { email, password } = request.body
     const crypto_password = cryptojs.MD5(password)
@@ -59,7 +58,7 @@ router.post('/C_signin',(request, response) => {
 })
 
 // onkar > modified
-//customer update details with validation
+// customer update details with validation
 router.put('/C_updatedetails',(request, response) => {
   const { customer_id,first_name,last_name,mobile_no,email } = request.body
 
@@ -107,7 +106,7 @@ router.put('/C_updatedetails',(request, response) => {
   })
 })
 
-//customer update password with validation 
+// customer update password with validation 
 router.put('/C_updatepassword',(request, response) => {
   const { customer_id,password } = request.body
   const crypto_password = cryptojs.MD5(password)
@@ -140,7 +139,7 @@ router.put('/C_updatepassword',(request, response) => {
   }
 })
 
-//view all customers
+// view all customers
 router.get('/C_getallcustomerlist', (request, response) => {
   const connection = db.openConnection()
 
@@ -157,9 +156,10 @@ router.get('/C_getallcustomerlist', (request, response) => {
   })
 })
 
-//view perticular customer
-router.get('/C_getalldetailsperticular', (request, response) => {
-  const { customer_id } = request.body
+// view perticular customer
+router.get('/C_getalldetailsperticular/:customer_id', (request, response) => {
+  const { customer_id } = request.params
+  const connection = db.openConnection()
 
   const statement = `
     select 
@@ -170,14 +170,21 @@ router.get('/C_getalldetailsperticular', (request, response) => {
     customer_id = ${customer_id}
   `
 
-  const connection = db.openConnection()
-  connection.query(statement, (error, result) => {
-    connection.end()
-    response.send(utils.createResult(error, result))
+  connection.query(statement, (error, users) => {
+      connection.end()
+      if (error) {
+        response.send(utils.createResult(error))
+      } else if (users.length == 0) {
+        // there is no user matching the criteria
+        response.send(utils.createResult('user not found'))
+      } else {
+        const user = users[0]
+        response.send(utils.createResult(null, user))
+      }
   })
 })
 
-//Delete Customer
+// Delete Customer
 router.delete('/C_deletedetails', (request, response) => {
   const { customer_id } = request.body
   const connection = db.openConnection()
@@ -196,7 +203,7 @@ router.delete('/C_deletedetails', (request, response) => {
 })
 
 // karan
-//Add/Update Customer address of profile
+// Add/Update Customer address of profile
 router.post('/C_add-customer-profile-address',(request, response) => {
   // const {customer_id } =sessionStorage.getItem['customer_id']
    const { country, state, district, city, area ,house_no,postal_code} = request.body
@@ -254,8 +261,28 @@ router.post('/C_add-customer-profile-address',(request, response) => {
  })
    } 
 })
+
+router.get('/C_viewcustomeralladresses/:customer_id',(request, response) => {
+   const{customer_id} =request.params
+   const connection = db.openConnection()
+   
+   const statement = 
+   `
+   select
+   *
+   from 
+   customer_address
+   where
+   customer_id = '${customer_id}'
+   `
+
+   connection.query(statement,(error,result) => {
+     connection.end()
+     response.send(utils.createResult(error,result))
+   })
+})
  
- //Add/Update customer pick-up-address 
+// Add/Update customer pick-up-address 
  router.post('/C_add-customer-pickup-address',(request, response) => {
    //const {customer_id } =sessionStorage.getItem['customer_id']
    const { country, state, district, city, area ,house_no,postal_code} = request.body
@@ -315,7 +342,7 @@ router.post('/C_add-customer-profile-address',(request, response) => {
  
 })
  
- //Add/update customer drop-address 
+// Add/update customer drop-address 
  router.post('/C_add-customer-drop-address',(request, response) => {
    //const {customer_id } =sessionStorage.getItem['customer_id']
    const { country, state, district, city, area ,house_no,postal_code} = request.body
@@ -441,7 +468,7 @@ router.post('/C_addvehicleaddress',(request, response) => {
   })
 })
  
- //delete Customer Address
+// delete Customer Address
  router.delete('/C_delete-customer-profile-address',(request, response) => {
    //const {customer_id } =sessionStorage.getItem['customer_id']
    const{customer_id} =request.body
@@ -463,7 +490,7 @@ router.post('/C_addvehicleaddress',(request, response) => {
    })
 })
  
- //delete Customer pick-up Address 
+// delete Customer pick-up Address 
  router.delete('/C_delete-customer-pickup-address',(request, response) => {
    //const {customer_id } = sessionStorage.getItem['customer_id']
    const{customer_id} =request.body
@@ -485,7 +512,7 @@ router.post('/C_addvehicleaddress',(request, response) => {
    })
 })
  
- //delete Customer drop Address
+// delete Customer drop Address
  router.delete('/C_delete-customer-drop-address',(request, response) => {
  //  const {customer_id } =sessionStorage.getItem['customer_id']
  const{customer_id} =request.body  
@@ -534,5 +561,5 @@ module.exports=router
 //       connection.end()
 //       response.send(utils.createResult(error, result))
 //   })
-// })
+//})
 

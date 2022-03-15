@@ -2,7 +2,7 @@ import React from 'react';
 import { Navbar, NavDropdown, Nav, Container, Form, FormControl, Button } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 import AccountMenu from '../../AccountMenuAvtar/AccountMenuAvtar';
-import Sidebar from '../../SideBar/Sidebar';
+import AdminSidebar from '../../SideBar/AdminSidebar';
 
 const styles = {
   
@@ -65,9 +65,9 @@ function AdminNavbar() {
       </Navbar.Collapse>
     </Container>
     </Navbar>
-    <Navbar>
+    <Navbar style={{background:'white'}}>
     <Nav>
-      <Sidebar pageWrapId={'page-wrap'} outerContainerId={'outer-container'} /><h3 style={{marginLeft: '10px',marginRight:'10px'}}>STAR_DEPT</h3>
+      <AdminSidebar pageWrapId={'page-wrap'} outerContainerId={'outer-container'} /><h3 style={{marginLeft: '10px',marginRight:'10px'}}>STAR_DEPT</h3>
     </Nav>
     <marquee direction="left">Copyright © 2004-2022 Website.com Solutions Inc. All Rights Reserved. All other trademarks and copyrights are the property of their respective holders.</marquee>
     </Navbar>

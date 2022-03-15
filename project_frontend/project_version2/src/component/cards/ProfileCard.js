@@ -1,11 +1,13 @@
 import React from 'react'
 import { Card,Col } from 'react-bootstrap'
 import { CardActionArea } from '@mui/material';
+import CustomerProfile from './../Profile/CustomerProfile';
 
 function ProfileCard({data}) {
-    function loadProfileData(data){
-        console.log(data.staff_id)
-    }
+
+  function loadProfileData(data){
+    console.log(data);
+  }
 
   return (
       <Col style={{padding:'20px' }}>

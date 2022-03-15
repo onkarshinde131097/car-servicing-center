@@ -3,8 +3,6 @@ const db = require('../../../db')
 const utils = require('../../../util')
 const router = express.Router()
 const cryptojs = require('crypto-js')
-const { request } = require('express')
-const { response } = require('express')
 
 // P_done
 // ADMIN SIGNUP
@@ -109,7 +107,7 @@ router.get('/master', (request, response) => {
 })
 
 // P_done
-// MASTER SEARCH WITH CONSITIONAL QUERY
+// MASTER SEARCH WITH CONDITIONAL QUERY
 router.get('/conditionalmaster/:chasis_no', (request, response) => {
   const { chasis_no } = request.params
 

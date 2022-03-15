@@ -27,6 +27,8 @@ import VehicleRegistration from './Pages/Customer/RegistrationForm/VehicleRegist
 import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
+import CustomerProfile from './component/Profile/CustomerProfile';
+import ControlledAccordions from './component/Accordion/customerProfile/CustomerProfilePage';
 
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
@@ -58,6 +60,8 @@ function App() {
           <Route path="/vpickupdropstatus" element={<PickupAndDrop />} />
           <Route path="/VehicleWarning" element={<VehicleWarning />} />
           <Route path="/vehicleregistration" element={<VehicleRegistration />} />
+          <Route path="/customerprofile" element={<CustomerProfile />} />
+          <Route path="/controlledaccordions" element={<ControlledAccordions />} />
         </Routes>
         <Footer />
       </BrowserRouter>

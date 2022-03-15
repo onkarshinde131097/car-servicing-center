@@ -4,7 +4,7 @@ import './index.css'
 import Carousel from './../../component/carousel/home/carousel';
 import SymbolMarquee from './../../component/SymbolMarquee/SymbolMarquee';
 import ServiceCard from '../../component/cards/ServiceCard';
-import AdminNavbar from './../../component/Navbar/AdminNavbar/AdminNavbar';
+import AdminNavbar from './../../component/Navbar/AdminNavbar/AdminNavbar';                                                                                                                                                                                                
 
 function Home() {
   return <div>

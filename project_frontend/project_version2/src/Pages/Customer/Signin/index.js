@@ -6,6 +6,7 @@ import axios from 'axios'
 import { useNavigate } from 'react-router'
 import './index.css'
 import { URL } from './../../../config';
+import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar'
 
 
 
@@ -60,6 +61,7 @@ const Signin = () => {
 
   return (
     <div id='wholepage'>
+      <CustomerNavbar />
       <h1 id='fontcolorH1'>Signin</h1>
       <div className="row">
         <div className="col"></div>

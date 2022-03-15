@@ -1,10 +1,9 @@
 import React from 'react';
 import SideNav, { NavItem, NavIcon, NavText } from '@trendmicro/react-sidenav';
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 // Be sure to include styles at some point, probably during your bootstraping
 import '@trendmicro/react-sidenav/dist/react-sidenav.css';
 // import Box from '@mui/material/Box';
-
 import SvgIcon from '@mui/material/SvgIcon';
 import ScheduleIcon from '@mui/icons-material/Schedule';
 import CarRepairIcon from '@mui/icons-material/CarRepair';
@@ -13,7 +12,6 @@ import EngineeringIcon from '@mui/icons-material/Engineering';
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import FeedbackIcon from '@mui/icons-material/Feedback';
 import ReportIcon from '@mui/icons-material/Report';
-
 import { bubble as Menu } from 'react-burger-menu';
 import './Sidebar.css';
 

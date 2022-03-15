@@ -5,6 +5,7 @@ import { Tab,Tabs,Form, Col, Row, Button } from 'react-bootstrap'
 import CustomizedTimeline from './../timeline/timelineMap';
 import { toast } from 'react-toastify';
 import { URL } from './../../config';
+import { Link } from 'react-router-dom';
 
 function RegistrationTabs({}) {
     const [country, setCountry] = useState('')
@@ -198,14 +199,15 @@ function RegistrationTabs({}) {
                             <br />
                             <Button variant="primary" type="submit" onClick={(e) => { SavevehicleDetails()}}>
                                 Save Vehicle Details
-                            </Button>
+                            </Button><br />
+                            <Link to='address'>go to address</Link>
                         </div>
                     </Col>
                 </Row>
             </Tab>
 
             {/* Add Address */}
-            <Tab eventKey="Address" title="Add Address">
+            <Tab eventKey="Address" title="Add Address" id='address'>
             <h1 style={{ marginTop:'20px',marginLeft:'20%',paddingRight:'10%',paddingLeft:'15%',marginRight:'20%',border:'1px solid black'}}>Add / Update Address</h1><br />
                 <Row>
                     <Col xs={12} style={{padding:'3%'}}>

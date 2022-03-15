@@ -52,6 +52,30 @@ router.put("/V_cuvehicledetails",(request, response) => {
     })
 })
 
+// P_done
+// onkar 
+// update vehicle details ( chasis_no required for operation)
+router.get("/V_cuvehicledetails/:customer_id",(request, response) => {
+    const { customer_id } = request.params
+    const connection = db.openConnection()
+
+    const statement =
+    `
+    select
+    *
+    from
+    vehicle_details
+    where
+    customer_id = ${customer_id}
+    `
+
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
+    })
+})
+
+
 //P_done
 // mansi
 // insert customer_requirements and vehicle_id in vehicle inspection  
