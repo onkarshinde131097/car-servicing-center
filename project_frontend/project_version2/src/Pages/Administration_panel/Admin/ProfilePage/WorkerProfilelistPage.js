@@ -3,9 +3,9 @@ import axios from 'axios'
 import { useState,useEffect } from 'react'
 import Box from '@mui/material/Box'
 import { Row } from 'react-bootstrap'
-import { URL } from './../../../../config';
-import ProfileCard from './../../../../component/cards/ProfileCard';
-import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
+import { URL } from '../../../../config';
+import ProfileCard from '../../../../component/cards/ProfileCard';
+import AdminNavbar from '../../../../component/Navbar/AdminNavbar/AdminNavbar';
 
 function WorkerProfilePage() {
   const [data, setData] = useState([])

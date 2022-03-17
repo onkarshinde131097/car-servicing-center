@@ -1,18 +1,15 @@
 import React from 'react'
 import { Card,Col } from 'react-bootstrap'
 import { CardActionArea } from '@mui/material';
-import CustomerProfile from './../Profile/CustomerProfile';
+import { useNavigate } from 'react-router';
 
 function ProfileCard({data}) {
-
-  function loadProfileData(data){
-    console.log(data);
-  }
-
+  const navigate = useNavigate() 
+  
   return (
       <Col style={{padding:'20px' }}>
         <Card>
-        <CardActionArea onClick={()=>{loadProfileData(data)}}>
+        <CardActionArea onClick={() => {navigate('/workerprofiledetails', { state: { data: data } })}}>
         <Card.Body>
             <Card.Title>{data.first_name}{' '}{data.last_name}</Card.Title>
         </Card.Body>

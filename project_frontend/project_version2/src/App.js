@@ -18,13 +18,14 @@ import AdministratorSignup from './Pages/Administration_panel/signup/index';
 import ProfileShow from './Pages/Administration_panel/Admin/ImageReflect/Profilemap';
 import Updateservice from './Pages/Administration_panel/services/Updateservice';
 import ShowServices from './Pages/Administration_panel/services/ReflectService';
-import WorkerProfilePage from './Pages/Administration_panel/Admin/ProfilePage/WorkerProfilePage';
+import WorkerProfilePage from './Pages/Administration_panel/Admin/ProfilePage/WorkerProfilelistPage';
 import MasterTable from './Pages/Administration_panel/Admin/table/VehicleDetails';
 import DeleteMasterTable from './Pages/Administration_panel/Admin/table/DeleteVehicleDetails';
 import PickupAndDrop from './Pages/Administration_panel/Admin/VehicleDetailsMenu/PickupAndDrop'
 import VehicleRegistration from './Pages/Customer/RegistrationForm/VehicleRegistration'
 import CustomerProfile from './component/Profile/CustomerProfile';
-import ControlledAccordions from './component/Accordion/customerProfile/CustomerProfilePage';
+import CustomerProfileDetails from './component/Accordion/customerProfile/CustomerProfilePage';
+import WorkerProfileDetails from './component/Accordion/WorkerProfile/WorkerProfilePage';
 import WorkerRating from './Assets/Rating/WorkerRatings';
 // worker imports
 import WorkerMaster from './Pages/Administration_panel/Worker/Master/customerInfo'
@@ -41,7 +42,6 @@ import WorkerVehicleMapping from './Pages/Administration_panel/Admin/WorkerVehic
 import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
-
 
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
@@ -72,11 +72,12 @@ function App() {
           <Route path="/showservices" element={<ShowServices />} />
           <Route path="/workerprofilepage" element={<WorkerProfilePage />} />
           <Route path="/vpickupdropstatus" element={<PickupAndDrop />} />
-          <Route path="/VehicleWarning" element={<VehicleWarning />} />
+          <Route path="/vehiclewarning" element={<VehicleWarning />} />
           <Route path="/vehicleregistration" element={<VehicleRegistration />} />
           <Route path="/customerprofile" element={<CustomerProfile />} />
-          <Route path="/controlledaccordions" element={<ControlledAccordions />} />
+          <Route path="/customerprofiledetails" element={<CustomerProfileDetails />} />
           <Route path="/workervehiclemapping" element={<WorkerVehicleMapping />} />
+          <Route path="/workerprofiledetails" element={<WorkerProfileDetails />} />
 
           {/* Karan => Worker */}
           <Route path="/workerhome" element={<WorkerHome />} />

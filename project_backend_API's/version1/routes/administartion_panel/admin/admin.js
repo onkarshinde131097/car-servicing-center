@@ -719,6 +719,9 @@ router.get('/O_pendingworkcounts',(request,response) =>{
   })
 })
 
+// onkar
+// P_done
+// forign key problem => pending resolve
 router.delete('/A_deleteservicehistoryofvehicle/:inspection_details_id/:service_id',(request,response)=>{
   const { inspection_details_id,service_id } = request.params
   const connection = db.openConnection()
@@ -738,6 +741,68 @@ router.delete('/A_deleteservicehistoryofvehicle/:inspection_details_id/:service_
       connection.end()
       response.send(utils.createResult(error,result))
     })
+})
+
+router.post('/A_vehicleworkermapping/:vehicle_inspection_id/:dept_name', (request, response) => {
+  const { vehicle_inspection_id,dept_name } = request.params
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+    insert into
+    inspection_details(vehicle_inspection_id,dept_id)
+    values
+    (${vehicle_inspection_id},(select dept_id from dept_details where dept_name = '${dept_name}'))
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+router.put('/A_assignworkerforassigneddept/:vehicle_inspection_id/:dept_name/:staff_id',(request,response) => {
+  const { vehicle_inspection_id,dept_name,staff_id } = request.params
+  const connection = db.openConnection()
+
+  const statement =
+  `
+  update 
+  inspection_details
+  set
+  staff_id = ${staff_id}
+  where
+  vehicle_inspection_id = ${vehicle_inspection_id}
+  and
+  dept_id = (select dept_id from dept_details where dept_name = '${dept_name}')
+  `
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+router.delete('/A_deleteperticulardeptinspectiondetails/:vehicle_inspection_id/:dept_name/:staff_id',(request,response) => {
+  const { vehicle_inspection_id,dept_name,staff_id } = request.params
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  delete
+  from
+  inspection_details
+  where
+  vehicle_inspection_id = ${vehicle_inspection_id}
+  and
+  dept_id = (select dept_id from dept_details where dept_name = '${dept_name}')
+  and
+  staff_id = ${staff_id}
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
 })
 
 module.exports=router

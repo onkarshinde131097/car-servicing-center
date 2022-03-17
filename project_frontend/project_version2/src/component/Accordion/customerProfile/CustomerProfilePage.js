@@ -9,7 +9,7 @@ import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import CustomerNavbar from '../../Navbar/CustomerNavbar/CustomerNavbar';
 
-function ControlledAccordions() {
+function CustomerProfileDetails() {
     const [data,setData] = useState([])
     const [add,setAdd] = useState([])
     const [vehicles,setVehicles] = useState([])
@@ -236,4 +236,4 @@ function ControlledAccordions() {
   );
 }
 
-export default ControlledAccordions
+export default CustomerProfileDetails

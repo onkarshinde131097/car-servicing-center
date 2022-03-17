@@ -367,6 +367,7 @@ router.get('/V_inspectionstatuspending',(request,response) => {
 // UPDATE VEHICLE_INSPECTION_STATUS, VEHICLE_INSPECTION-COMMENT BY ADMIN OR WORKER
 router.put('/V_uinspectionstatusandcomment',(request,response) => {
     const { inspection_details_id,dept_work_status, inspection_comment } = request.body
+    const connection = db.openConnection()
 
     const statement = 
     `
@@ -379,7 +380,6 @@ router.put('/V_uinspectionstatusandcomment',(request,response) => {
     inspection_details_id = ${inspection_details_id}
     `
 
-    const connection = db.openConnection()
     connection.query(statement, (error, result) => {
         connection.end()
         response.send(utils.createResult(error, result))

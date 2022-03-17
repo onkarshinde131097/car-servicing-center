@@ -49,7 +49,7 @@ router.put('/A_udepartmentdetails', (request, response) => {
 
 // P_done
 // Delete Department Details
-router.post('/A_deletedepartmentdetails', (request, response) => {
+router.delete('/A_deletedepartmentdetails', (request, response) => {
     const{ dept_id } = request.body
 
     const statement = 
@@ -65,6 +65,48 @@ router.post('/A_deletedepartmentdetails', (request, response) => {
     connection.query(statement, (error, result) => {
         connection.end()
         response.send(utils.createResult(error, result))
+    })
+})
+
+// onkar
+// P_done
+//get dept name list
+router.get('/D_deptnamelist',(request,response) => {
+    const connection = db.openConnection()
+
+    const statement =
+    `
+    select
+    dept_name
+    from
+    dept_details
+    `
+
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
+    })
+})
+
+// onkar
+// P_done
+//get list of staff_id by dept_name 
+router.get('/D_deptwisestaff/:dept_name',(request,response) => {
+    const { dept_name } = request.params
+    const connection = db.openConnection()
+
+    const statement = 
+    `
+    select
+    staff_id
+    from
+    administrator
+    where
+    dept_id = (select dept_id from dept_details where dept_name = "${dept_name}")
+    `
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
     })
 })
 

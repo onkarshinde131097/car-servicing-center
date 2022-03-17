@@ -376,6 +376,42 @@ router.get('/W_allcustomerdetailslist', (request, response) => {
   })
 })
 
+// onkar
+// P_done
+// vehicle inspection history by vehicle_inspection_id
+router.get('/W_vehicleinspectionhistory/:vehicle_inspection_id', (request, response) => {
+  const { vehicle_inspection_id } = request.params
+  const connection = db.openConnection()
+  const statement = 
+  `
+  select 
+  id.inspection_details_id,
+  dd.dept_name,
+  ad.first_name staff_fname,
+  ad.last_name staff_lname,
+  id.dept_work_status,
+  id.inspection_comment,
+  id.createdTimestamp
+  from 
+  inspection_details id
+  INNER JOIN vehicle_inspection vi
+  on id.vehicle_inspection_id = vi.vehicle_inspection_id
+  INNER JOIN dept_details dd
+  on id.dept_id = dd.dept_id
+  INNER JOIN administrator ad
+  on ad.staff_id = id.staff_id
+  where
+  id.vehicle_inspection_id = ${vehicle_inspection_id}
+  order by dept_work_status
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+
+})
+
 module.exports = router
 
 // already done by mansi

@@ -4,19 +4,25 @@ import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import axios from 'axios'
 import { useNavigate } from 'react-router'
-import { Form,Col,Row,Button } from 'react-bootstrap'
+import { Form,Col,Row,Button,Table } from 'react-bootstrap'
 import { URL } from './../../../../config';
 import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
-
+import { formatDate, formatDateAgo } from './../../../../Utils';
 const WorkerVehicleMapping = () => {
     const [data, setData] = useState([])
     const [vid, setvid] = useState([])
+    const [sid, setSid] = useState([])
+    const [dname, setDName] = useState([])
+    const [inspdata, setInspData] = useState([])
+    const [deptname, setDeptName] = useState('')
     const [vidata, setVIData] = useState([])
     const [videtails, setVIDetails] = useState([])
-    const [dept_id, setDept_Id] = useState(0)
     const [vehicle_id, setVehicle_Id] = useState()
     const [flag, setFlag] = useState(false)
+    const [flag2, setFlag2] = useState(false)
+    const [flag3, setFlag3] = useState(false)
     const [vehicle_inspection_id, setVehicle_Inspection_Id] = useState(0)
+    const [staff_id, setStaff_Id] = useState(0)
     const navigate = useNavigate()
     
     const loadvehicledetails =() =>{
@@ -27,45 +33,161 @@ const WorkerVehicleMapping = () => {
             setData(result['data'])
                 console.log(result)
                 toast.success('data fetched successfully...')
-                console.log(vehicle_inspection_id);
                 setFlag(true)
                 loadvehicleinspectionid()
+            }
+            else
+            {
+                console.log(result)
+                toast.warning('error')
             }
         })
     }
 
     const loadvehicledetailsid =() =>{
         const url = `${URL}/vehicle/V_vdetailsidlist`
-          axios.get(url).then((response) => {
-          const result = response.data
-          if(result['status'] == 'success') {
-            setvid(result['data'])
-                console.log(vehicle_inspection_id);
+            axios.get(url).then((response) => {
+            const result = response.data
+            if(result['status'] == 'success') {
                 console.log(result)
+                setvid(result['data'])
+            }
+            else
+            {
+                console.log(result)
+                toast.warning('error')
+            }
+        })
+    }
+
+    const loaddeptidlist=() =>{
+        const url = `${URL}/department/D_deptnamelist`
+            axios.get(url).then((response) => {
+            const result = response.data
+            if(result['status'] == 'success') {
+                console.log(result)
+                setDName(result['data'])
+            }
+            else
+            {
+                console.log(result)
+                toast.warning('error')
             }
         })
     }
 
     const loadvehicleinspectionid =() =>{
         const url = `${URL}/vehicle/V_vinspectionidlist/${vehicle_id}`
-          axios.get(url).then((response) => {
-          const result = response.data
-          if(result['status'] == 'success') {
-            setVIData(result['data'])
-                console.log(vehicle_inspection_id);
+            axios.get(url).then((response) => {
+            const result = response.data
+            if(result['status'] == 'success') {
                 console.log(result)
+                setVIData(result['data'])
+            }
+            else
+            {
+                console.log(result)
+                toast.warning('error')
             }
         })
     }
 
     const loadvehicleinspectiondetails =() =>{
         const url = `${URL}/admin/V_vehicleinspectionfinalworkstatus/${vehicle_inspection_id}`
-          axios.get(url).then((response) => {
-          const result = response.data
-          if(result['status'] == 'success') {
-            setVIDetails(result['data'])
-                console.log(vehicle_inspection_id);
+            axios.get(url).then((response) => {
+            const result = response.data
+            if(result['status'] == 'success') {
                 console.log(result)
+                setVIDetails(result['data'])
+                loadvehicleinspectionhistory()
+            }
+            else
+            {
+                console.log(result)
+                toast.warning('error')
+            }
+        })
+    }
+
+    const loadvehicleinspectionhistory =() =>{
+        setFlag2(true)
+        const url = `${URL}/worker/W_vehicleinspectionhistory/${vehicle_inspection_id}`
+            axios.get(url).then((response) => {
+            const result = response.data
+            if(result['status'] == 'success') {
+                console.log(result)
+                setInspData(result['data'])
+            }
+            else
+            {
+                console.log(result)
+                toast.warning('error')
+            }
+        })
+    }
+
+    const MappingVehicleWithdept =() =>{
+        setFlag3(true)
+        const url = `${URL}/admin/A_vehicleworkermapping/${vehicle_inspection_id}/${deptname}`
+            axios.post(url).then((response) => {
+            const result = response.data
+            if(result['status'] == 'success') {
+                console.log(result)
+                loadvehicleinspectionhistory()
+                loadstaffidlist()
+            }
+            else
+            {
+                console.log(result)
+                toast.warning('error')
+            }
+        })
+    }
+
+    const loadstaffidlist =() =>{
+        const url = `${URL}/department/D_deptwisestaff/${deptname}`
+            axios.get(url).then((response) => {
+            const result = response.data
+            if(result['status'] == 'success') {
+                console.log(result)
+                setSid(result['data'])
+            }
+            else
+            {
+                console.log(result)
+                toast.warning('error')
+            }
+        })
+    }
+
+    const assignworkerfromassigneddept =() =>{
+        const url = `${URL}/admin/A_assignworkerforassigneddept/${vehicle_inspection_id}/${deptname}/${staff_id}`
+            axios.put(url).then((response) => {
+            const result = response.data
+            if(result['status'] == 'success') {
+                console.log(result)
+                loadvehicleinspectionhistory()
+            }
+            else
+            {
+                console.log(result)
+                toast.warning('error')
+            }
+        })
+    }
+
+    const deleteperticulardeptinspectiondetails =(e) =>{
+        const url = `${URL}/admin/A_deleteperticulardeptinspectiondetails/${vehicle_inspection_id}/${deptname}/${e.staff_id}`
+            axios.delete(url).then((response) => {
+            const result = response.data
+            if(result['status'] == 'success') {
+                console.log(result)
+                loadvehicleinspectionhistory()
+            }
+            else
+            {
+                console.log(result)
+                toast.warning('error')
             }
         })
     }
@@ -79,6 +201,7 @@ const WorkerVehicleMapping = () => {
         loadvehicledetailsid()
         loadvehicledetails()
         loadvehicleinspectionid()
+        loaddeptidlist()
     }, []);
 
     return (
@@ -88,7 +211,7 @@ const WorkerVehicleMapping = () => {
         <h1 style={{ marginTop:'20px',margin:'0 10% 0 10%',padding:' 1% 0 1% 29%',border:'1px solid black'}}>Vehicle Details</h1><br />
         <h6 style={{textAlign:'center'}}>(Please Enter Vehicle_id and click button to Fetch Data)</h6>
         <Row className="mb-3">
-            <Button onClick={handlechange} style={{width:'20%',margin:'0 0 -2% 5%'}} className='btn btn-warning'>Reset form cleck me</Button>
+            <Button onClick={handlechange} style={{width:'20%',margin:'0 0 0 5%'}} className='btn btn-warning'>Reset form cleck me</Button>
         <Col xs={12} style={{padding:'3%'}}>
             <div style={{border:'2px solid black',padding:'20px'}}>
                 <Row className="mb-3">
@@ -219,18 +342,18 @@ const WorkerVehicleMapping = () => {
 
                     <Form.Group as={Col} controlId="formGridHouseNo">
                     <Form.Label>Customer Requested On.</Form.Label>
-                    <Form.Control type='text' value={videtails.request_date}/>
+                    <Form.Control type='text' value={`${formatDate(videtails.request_date)}  ${formatDateAgo(videtails.request_date)}`}/>
                     </Form.Group>
                 </Row>
                 </Form.Group>
 
                 <Form.Group className="mb-3" controlId="exampleForm.ControlTextarea1">
                     <Form.Label>Customer Requirement</Form.Label>
-                    <Form.Control as="textarea" rows={3} value={videtails.cust_req}/>
+                    <Form.Control as="textarea" rows={1} value={videtails.cust_req}/>
                 </Form.Group>
 
                 <Row className="mb-3" >
-                    <Form.Group as={Col} controlId="formGridCity">
+                    <Form.Group as={Col} xs={4} controlId="formGridCity">
                     <Form.Label>Final Work Status</Form.Label>
                     <Form.Control type='text' value={videtails.final_work_status}/>
                     </Form.Group>
@@ -248,6 +371,121 @@ const WorkerVehicleMapping = () => {
     </Row>
     </>
     }
+    <br />
+    <br />
+    { flag2 != false ?
+        <>
+            <h1 style={{ marginTop:'20px',padding:' 1% 0 1% 10%',border:'1px solid black'}}>Vehicle Departmental Mapping And Dept_Work_History</h1><br />
+            <h6 style={{textAlign:'center'}}>(Please Select Dept_Name from list and Press button 'confirm' to Assign the Vehicle To selected Departent)</h6>
+            <Row>
+                <Col xs={12} style={{padding:'3%'}}>
+                    <div style={{border:'2px solid black',padding:'20px'}}>
+                    { videtails.final_work_status == 'pending' ? 
+                        <Row className="mb-3">
+                            <Form.Group as={Col} xs={4}>
+                            <Form.Label>Dept_Name</Form.Label>
+                                <Form.Select onChange={(e) => setDeptName(e.currentTarget.value)}>
+                                <option>...other</option>
+                                {dname.map((e) => {
+                                    return(
+                                        <option>{e.dept_name}</option>
+                                    )
+                                })}
+                                </Form.Select>
+                            </Form.Group>
+                            
+                            <Form.Group as={Col} xs={4}>
+                                <Form.Label>(Click me to Fetch Data)</Form.Label><br />
+                                <Button variant="primary" type="submit" as={Col} onClick={(e) => {MappingVehicleWithdept()}}>
+                                    Assign Department
+                                </Button><br />    
+                            </Form.Group>
+                        </Row>
+                        :
+                        <>
+                            <Form.Label><h4>Work Completed {formatDateAgo(videtails.request_date)}</h4></Form.Label>
+                            <br />
+                        </>
+                    }
+                    { flag3 != false ?
+                    <>
+                        <Row className="mb-3">
+                            <Form.Group as={Col} xs={4}>
+                            <Form.Label>Vehicle_Id</Form.Label>
+                                <Form.Select onChange={(e) => setStaff_Id(e.currentTarget.value)}>
+                                <option>...other</option>
+                                {sid.map((e) => {
+                                    return(
+                                        <option>{e.staff_id}</option>
+                                    )
+                                })}
+                                </Form.Select>
+                            </Form.Group>
+                            
+                            <Form.Group as={Col} xs={4}>
+                                <Form.Label>(Click me to Fetch Data)</Form.Label><br />
+                                <Button variant="primary" type="submit" as={Col} onClick={(e) => {assignworkerfromassigneddept()}}>
+                                    Assign Department
+                                </Button><br />    
+                            </Form.Group>
+                        </Row>
+                    </>
+                    :
+                    <>
+                        <Form.Label>(Give details and press button for mapping)</Form.Label>
+                        <br />
+                    </>    
+                    }
+
+                        <Table striped bordered hover responsive size="xl" >
+                            <thead>
+                                <tr>
+                                <th>Inspection_Details_Id</th>
+                                <th>Dept_Name</th>
+                                <th>Staff_Name</th>
+                                <th>Dept_Work_Status</th>
+                                <th>Inspection_Comment</th>
+                                <th>Inspection_Date</th>
+                                <th>Delete_Operation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {inspdata.map((e) => {
+                                    return(
+                                        <tr>
+                                            <td>{e.inspection_details_id}</td>
+                                            <td>{e.dept_name}</td>
+                                            <td>{'Mr/Mrs '}{e.staff_fname}{' '}{e.staff_lname}</td>
+                                            <td>{e.dept_work_status}</td>
+                                            <td>{e.inspection_comment}</td>
+                                            <td>{formatDate(e.createdTimestamp)}{' '}{formatDateAgo(e.createdTimestamp)}</td>
+                                            {sessionStorage.getItem('role') == 'admin' ? 
+                                                <td style={{margin:'0 0 0 1%'}}>
+                                                    <Button variant="danger" type="submit" as={Col} onClick={(e) => {deleteperticulardeptinspectiondetails(e)}}>
+                                                        delete
+                                                    </Button>
+                                                </td>
+                                                :
+                                                <>
+                                                    <Form.Label>Not Authorized</Form.Label><br />
+                                                </>
+                                            }
+                                        </tr>
+                                    )
+                                })}
+                            </tbody>
+                        </Table>
+                    </div>
+                </Col>
+            </Row>
+        </>
+        :
+        <>
+            <input value={'Waiting for vehicle_inspection_details'} style={{width:'22%'}}/>
+            <br />
+        </>
+    }
+    <br />
     </div>
   )
 }
