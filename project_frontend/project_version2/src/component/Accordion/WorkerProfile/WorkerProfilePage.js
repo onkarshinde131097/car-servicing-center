@@ -111,7 +111,7 @@ function WorkerProfileDetails() {
                             <i>{data.area},</i><br />
                             <i>house_no. {data.house_no},</i><br />
                             <i>Dist. {data.district}, {data.postal_code},</i><br />
-                            <i>{data.data}, {data.country}</i>
+                            <i><b>{data.country}</b></i>
                             <hr />
                         </address>
                 </td>

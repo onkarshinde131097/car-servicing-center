@@ -265,7 +265,7 @@ router.put('/W_uvehicledropstatus', (request, response) => {
   const statement = 
   `
   update 
-  pick_up_details pd 
+  pick_up_details
   INNER JOIN vehicle_inspection vi 
   on pd.vehicle_id = vi.vehicle_id 
   set 
@@ -276,8 +276,7 @@ router.put('/W_uvehicledropstatus', (request, response) => {
     connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))
-})
-  
+  })
 })
 
 // P_done
@@ -307,37 +306,35 @@ router.get('/W_viewallfeedbacks', (request, response) => {
   })
 })
 
-// P_done
-// onkar > modified
-//view specific ratings given by all customers
-router.get('/W_viewallratings', (request, response) => {
-  const connection = db.openConnection()
+// router.get('/W_viewallratings', (request, response) => {
+//   const connection = db.openConnection()
 
-  const statement = `
-  select 
-  dd.dept_id,
-  dd.dept_name,
-  fd.rating,
-  cd.first_name as cust_fname,
-  cd.last_name as cust_lname 
-  from feedback_details fd 
-  INNER JOIN dept_details dd 
-  ON fd.dept_id = dd.dept_id 
-  INNER JOIN customer_details cd 
-  ON fd.customer_id = cd.customer_id 
-  order by fd.dept_id
-  `
+//   const statement = `
+//   select 
+//   dd.dept_id,
+//   dd.dept_name,
+//   fd.rating,
+//   cd.first_name as cust_fname,
+//   cd.last_name as cust_lname 
+//   from feedback_details fd 
+//   INNER JOIN dept_details dd 
+//   ON fd.dept_id = dd.dept_id 
+//   INNER JOIN customer_details cd 
+//   ON fd.customer_id = cd.customer_id 
+//   order by fd.dept_id
+//   `
 
-  connection.query(statement, (error, result) => {
-    connection.end()
-    response.send(utils.createResult(error, result))
-  })
-})
+//   connection.query(statement, (error, result) => {
+//     connection.end()
+//     response.send(utils.createResult(error, result))
+//   })
+// })
 
 // P_done
-// karan
+// onkar
 // Customer List
-router.get('/W_allcustomerdetailslist', (request, response) => {
+router.get('/W_customerpickupdropdetails/:vehicle_id', (request, response) => {
+  const { vehicle_id } = request.params
   const connection = db.openConnection()
   const statement = `
   select 
@@ -349,26 +346,17 @@ router.get('/W_allcustomerdetailslist', (request, response) => {
   vd.model,
   vd.chasis_no,
   vd.vehicle_pic,
-  ca.house_no,
-  ca.status,
-  ca.area,
-  ca.city,
-  ca.district,
-  ca.postal_code,
-  ca.state,
   pud.pick_up_status,
-  pud.drop_status 
+  pud.drop_status,
+  pud.vehicle_id
   from 
   vehicle_details vd 
   INNER JOIN customer_details cd 
   ON vd.customer_id = cd.customer_id 
-  INNER JOIN customer_address ca 
-  ON ca.customer_id=cd.customer_id
   INNER JOIN pick_up_details pud 
   ON pud.vehicle_id = vd.vehicle_id
   where
-  ca.status = 'profile'
-  order by customer_id
+  vd.vehicle_id = ${vehicle_id}
   `
   connection.query(statement, (error, result) => {
     connection.end()
@@ -410,6 +398,86 @@ router.get('/W_vehicleinspectionhistory/:vehicle_inspection_id', (request, respo
     response.send(utils.createResult(error, result))
   })
 
+})
+
+// P_done
+// onkar > modified
+//view specific ratings given by all customers
+router.get('/W_viewallratings', (request, response) => {
+  const connection = db.openConnection()
+
+  const statement = `
+  select 
+  dd.dept_id,
+  dd.dept_name,
+  fd.*,
+  cd.first_name as cust_fname,
+  cd.last_name as cust_lname 
+  from feedback_details fd 
+  INNER JOIN dept_details dd 
+  ON fd.dept_id = dd.dept_id 
+  INNER JOIN customer_details cd 
+  ON fd.customer_id = cd.customer_id 
+  order by fd.createdTimestamp
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+// onkar > modified
+//view specific ratings given by all customers
+router.get('/W_viewallratingsofcustomerid/:customer_id', (request, response) => {
+  const { customer_id } = request.params
+  const connection = db.openConnection()
+
+  const statement = `
+  select 
+  dd.dept_id,
+  dd.dept_name,
+  fd.*,
+  cd.first_name as cust_fname,
+  cd.last_name as cust_lname 
+  from feedback_details fd 
+  INNER JOIN dept_details dd 
+  ON fd.dept_id = dd.dept_id 
+  INNER JOIN customer_details cd 
+  ON fd.customer_id = cd.customer_id
+  WHERE
+  fd.customer_id = ${customer_id} 
+  order by fd.createdTimestamp
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+// onkar
+// Update Drop&pickup status
+router.put('/W_uvehicledroppickupstatus/:vehicle_id/:pick_up_status/:drop_status', (request, response) => {
+  const { drop_status,pick_up_status,vehicle_id } = request.params
+  const connection = db.openConnection()
+  const statement = 
+  `
+  update 
+  pick_up_details
+  set 
+  pick_up_status = '${pick_up_status}',
+  drop_status = '${drop_status}'
+  where 
+  vehicle_id = ${vehicle_id};
+  `
+  console.log(statement);
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
 })
 
 module.exports = router

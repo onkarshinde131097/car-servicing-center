@@ -8,6 +8,7 @@ import { toast } from 'react-toastify'
 import CustomizedTimeline from './../../../component/timeline/timelineMap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css'
+import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar'
 
 const Signup = () => {
   const [first_name, setFirst_name] = useState('')
@@ -67,6 +68,7 @@ const Signup = () => {
 
   return (
     <div id='wholepage'>
+      <CustomerNavbar />
       <div className="row">
         <div className="col" id='timeline'>
           <CustomizedTimeline Signup = {{ fontSize : '1000' }}/>

@@ -254,7 +254,7 @@ export default props => {
                     </NavText>
                     <NavItem eventKey="Feedback_Details/View_Customer_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/departmentalfeedback" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}View_Feedback_&_Rating's
                         </Link>
                         </NavText>

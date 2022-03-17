@@ -176,8 +176,8 @@ const WorkerVehicleMapping = () => {
         })
     }
 
-    const deleteperticulardeptinspectiondetails =(e) =>{
-        const url = `${URL}/admin/A_deleteperticulardeptinspectiondetails/${vehicle_inspection_id}/${deptname}/${e.staff_id}`
+    const deleteperticulardeptinspectiondetails =(data) =>{
+        const url = `${URL}/admin/A_deleteperticulardeptinspectiondetails/${data}`
             axios.delete(url).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
@@ -450,18 +450,18 @@ const WorkerVehicleMapping = () => {
                                 </tr>
                             </thead>
                             <tbody>
-                                {inspdata.map((e) => {
+                                {inspdata.map((data) => {
                                     return(
                                         <tr>
-                                            <td>{e.inspection_details_id}</td>
-                                            <td>{e.dept_name}</td>
-                                            <td>{'Mr/Mrs '}{e.staff_fname}{' '}{e.staff_lname}</td>
-                                            <td>{e.dept_work_status}</td>
-                                            <td>{e.inspection_comment}</td>
-                                            <td>{formatDate(e.createdTimestamp)}{' '}{formatDateAgo(e.createdTimestamp)}</td>
+                                            <td>{data.inspection_details_id}</td>
+                                            <td>{data.dept_name}</td>
+                                            <td>{'Mr/Mrs '}{data.staff_fname}{' '}{data.staff_lname}</td>
+                                            <td>{data.dept_work_status}</td>
+                                            <td>{data.inspection_comment}</td>
+                                            <td>{formatDate(data.createdTimestamp)}{' '}{formatDateAgo(data.createdTimestamp)}</td>
                                             {sessionStorage.getItem('role') == 'admin' ? 
                                                 <td style={{margin:'0 0 0 1%'}}>
-                                                    <Button variant="danger" type="submit" as={Col} onClick={(e) => {deleteperticulardeptinspectiondetails(e)}}>
+                                                    <Button variant="danger" type="submit" as={Col} onClick={() => deleteperticulardeptinspectiondetails(data.inspection_details_id)}>
                                                         delete
                                                     </Button>
                                                 </td>

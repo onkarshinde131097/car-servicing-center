@@ -42,9 +42,7 @@ router.post('/C_signin',(request, response) => {
     `
 
     connection.query(statement, (error, users) => {
-        
         connection.end()
-    
         if (error) {
           response.send(utils.createResult(error))
         } else if (users.length == 0) {
@@ -532,7 +530,70 @@ router.post('/C_addvehicleaddress',(request, response) => {
        connection.end()
        response.send(utils.createResult(error, result))
    })
-}) 
+})
+
+// onkar
+// P_done
+// feedbacks count
+router.get('/C_feedbackcountes',(request,response) => {
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  select
+  COUNT(feedback_id) feedback_count
+  from
+  feedback_details
+  `
+
+  connection.query(statement,(error,result) => {
+    if (error) {
+      response.send(utils.createResult(error))
+    } else if (result.length == 0) {
+      // there is no user matching the criteria
+      response.send(utils.createResult('user not found'))
+    } else {
+      const count = result[0]
+      response.send(utils.createResult(null, count))
+    }
+  })
+})
+
+router.get('/C_positivefeedbackcountes',(request,response) =>{
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  select 
+  COUNT(feedback_id) positive_feedback_count 
+  from feedback_details 
+  where 
+  rating >= 3
+  `
+  connection.query(statement,(error,result)=>{
+    connection.end()
+    const data = result[0]
+    response.send(utils.createResult(error,data))
+  })
+})
+
+router.get('/C_negativefeedbackcountes',(request,response) =>{
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  select 
+  COUNT(feedback_id) negative_feedback_count 
+  from feedback_details 
+  where 
+  rating < 3
+  `
+  connection.query(statement,(error,result)=>{
+    connection.end()
+    const data = result[0]
+    response.send(utils.createResult(error,data))
+  })
+})
 
 module.exports=router
 

@@ -3,30 +3,63 @@ import { useState, useEffect } from 'react'
 import CustomerFeedbackDetails from './customerFeedback'
 import axios from 'axios';
 import { URL } from '../../../../config';
-import { Table, Form, FormControl, Button} from 'react-bootstrap';
+import { Form, FormControl, Button, Col, Row } from 'react-bootstrap';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
-function customerFeedbackInfo() {
+import Sessionfeedbackbox from '../../../../component/Sessions/Sessionfeedbackbox';
+import Sessioncustomerbox from './../../../../component/Sessions/Sessioncustomerbox';
+import SessionPositiveFeedbackBox from './../../../../component/Sessions/SessionPositiveFeedbackBox';
+import SessionNegativeFeedbackBox from './../../../../component/Sessions/SessionNegativeFeedbackBox';
+import { toast } from 'react-toastify';
+function CustomerFeedbackInfo() {
     const [data, setData] = useState([])
-
+    
     const loadCustomerFeedbackDetails = () => {
-        const url = `${URL}/worker/W_viewallfeedbacks`
-        axios.get(url).then((response) => {
-            const result = response.data
-            console.log(result)
-            if (result['status'] == 'success') {
-                setData(result['data'])
+      if(sessionStorage.getItem('role') == 'admin' || sessionStorage.getItem('role') == 'worker')
+      {
+        
+            const url = `${URL}/worker/W_viewallratings`
+            axios.get(url).then((response) => {
+                const result = response.data
                 console.log(result)
-            }
-        })
-    }
+                if (result['status'] == 'success') {
+                    setData(result['data'])
+                    console.log(result)
+                }
+            })
+      }
+      else if(sessionStorage.getItem('customer_id'))
+      {
+          const customer_id = sessionStorage.getItem('customer_id')
+          const url = `${URL}/worker/W_viewallratingsofcustomerid/${customer_id}`
+          axios.get(url).then((response) => {
+              const result = response.data
+              console.log(result)
+              if (result['status'] == 'success') {
+                  setData(result['data'])
+                  console.log(result)
+              }
+          })
+      }
+      else
+      {
+          toast.warning('Sorry, I think Ypu dont have any Feedback given to services or May be Not sign in yet...')
+      }
+  }
 
-    useEffect(() => {
-        console.log(loadCustomerFeedbackDetails)
-    }, []);
+  useEffect(() => {
+    loadCustomerFeedbackDetails()
+  }, []);
 
     return (
         <div>
           <WorkerNavbar />
+            <br />
+            <Row>
+              <Col xs={3}><Sessioncustomerbox /></Col>
+              <Col xs={3}><Sessionfeedbackbox /></Col>
+              <Col xs={3}><SessionPositiveFeedbackBox /></Col>
+              <Col xs={3}><SessionNegativeFeedbackBox /></Col>
+            </Row>
             <br />
             <Form className="d-flex">
               <FormControl
@@ -34,51 +67,18 @@ function customerFeedbackInfo() {
                 placeholder="Search"
                 className="me-2"
                 aria-label="Search"
-                id="myInput"
-                onKeyUp={myFunction}
               />
-              <Button variant="outline-success" onClick={loadCustomerFeedbackDetails}>Search</Button>
+              <Button variant="outline-success">Search</Button>
             </Form>
             <br />
-            <Table responsive striped bordered hover size="xl">
-                <thead>
-                    <tr>
-                      <th>dept_id</th>
-                      <th>dept_name</th>
-                    <th>feedback_data</th>
-                      <th>cust_fname</th>
-                      <th>cust_lname</th>
-                        
-                    </tr>
-                </thead>
-                <tbody id="myTable">
+            <div>
                 {data.map((data) => {
                     return <CustomerFeedbackDetails data={data} />
-                })} 
-                </tbody>        
-            </Table>
+                })}
+            </div>
         </div>
     )
 
 }
 
-function myFunction() {
-  var input, filter, table, tr, td, i, txtValue;
-  input = document.getElementById("myInput");
-  filter = input.value.toUpperCase();
-  table = document.getElementById("myTable");
-  tr = table.getElementsByTagName("tr");
-  for (i = 0; i < tr.length; i++) {
-    td = tr[i].getElementsByTagName("td")[0];
-    if (td) {
-      txtValue = td.textContent || td.innerText;
-      if (txtValue.toUpperCase().indexOf(filter) > -1) {
-        tr[i].style.display = "";
-      } else {
-        tr[i].style.display = "none";
-      }
-    }       
-  }
-}
-
-export default customerFeedbackInfo;
+export default CustomerFeedbackInfo;

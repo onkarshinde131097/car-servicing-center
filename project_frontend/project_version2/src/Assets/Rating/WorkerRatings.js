@@ -1,13 +1,17 @@
-import * as React from 'react';
+import React from 'react';
+import Box from '@mui/material/Box';
 import Rating from '@mui/material/Rating';
-import Stack from '@mui/material/Stack';
 
-function WorkerRating() {
+function WorkerRating({data}) {
+
   return (
-    <Stack spacing={1}>
-      <Rating name="half-rating" defaultValue={2.5} precision={0.5} />
-      <Rating name="half-rating-read" defaultValue={2.5} precision={0.5} readOnly />
-    </Stack>
+    <Box
+      sx={{
+        '& > legend': { mt: 2 },
+      }}
+    >
+      <Rating name="read-only" value={data} precision={0.5} size="large" readOnly />
+    </Box>
   );
 }
 

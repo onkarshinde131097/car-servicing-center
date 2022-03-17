@@ -41,7 +41,7 @@ function Sessioncustomerbox() {
 
   useEffect(() => {
     loadcustomerCountes()
-  });
+  },[]);
 
   return (
     <ThemeProvider theme={theme}>
@@ -73,7 +73,7 @@ function Sessioncustomerbox() {
           {date}
         </Box>
         <Box sx={{ color: 'text.secondary', display: 'inline', fontSize: 14 }}>
-          vs. last week
+            from Organization Established
         </Box>
       </Box>
     </Col>

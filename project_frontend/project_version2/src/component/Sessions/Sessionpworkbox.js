@@ -73,7 +73,7 @@ function Sessionpworkdatabox() {
             {date}
           </Box>
           <Box sx={{ color: 'text.secondary', display: 'inline', fontSize: 14 }}>
-            
+              from Organization Established
           </Box>
         </Box>
       </Col>

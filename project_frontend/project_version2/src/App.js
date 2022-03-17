@@ -81,20 +81,20 @@ function App() {
 
           {/* Karan => Worker */}
           <Route path="/workerhome" element={<WorkerHome />} />
-          <Route path="/wokermaster" element={<WorkerMaster />} />
-          <Route path="/wokerfeedback" element={<WorkerFeedback />} />
+          <Route path="/wokerpickupdropstatus" element={<WorkerMaster />} />
+          <Route path="/departmentalfeedback" element={<WorkerFeedback />} />
           <Route path="/wokercomplete" element={<WorkerComplete />} />
           <Route path="/workerpending" element={<Workerpending />} />
           <Route path="/inquirydetails" element={<InquiryDetails />} />
           <Route path="/vehicledetailsstatus" element={<VehicleDetailsStatus />} />
-          <Route path="/deptWorkerListInfo" element={<DeptWorkerListInfo />} />
+          <Route path="/deptworkerlistinfo" element={<DeptWorkerListInfo />} />
           <Route path="/inspectinfo" element={<Inspectinfo />} />
           <Route path="/inspectdeptinfo" element={<Inspectdeptinfo />} />
           <Route path="/workerrating" element={<WorkerRating />} />
         </Routes>
         <Footer />
       </BrowserRouter>
-      <ToastContainer theme="colored" />
+      <ToastContainer theme="colored"/>
     </div>
   )
 }

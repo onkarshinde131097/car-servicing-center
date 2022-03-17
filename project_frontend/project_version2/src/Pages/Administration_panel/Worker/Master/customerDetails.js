@@ -1,26 +1,17 @@
 import React from 'react';
 import axios from 'axios';
+import { useState } from 'react';
 import { URL } from './../../../../config';
+import { Form, Col } from 'react-bootstrap';
 
-function customerdetails({data}) {
+function Customerdetails({data}) {
+  const [pickupdata,setPickupdata] = useState('')
+  const [dropdata,setDropdata] = useState('')
+
   function updatePickUpdropStatus(data){
-    let pickUp = '';
-    
-    if(data.pick_up_status === 'complete')
-      {
-        pickUp = 'pending';
-      }
-      else{
-        pickUp = 'complete';
-      }
-      const body = {
-        pick_up_status : pickUp ,
-        
-        
-      }
-      console.log({body})
-      const url = `${URL}/worker/W_uvehiclepickupstatus/${data.vehicle_id}`
-      axios.put(url,body).then((response) => {
+      console.log(data);
+      const url = `${URL}/worker/W_uvehicledroppickupstatus/${data}/${pickupdata}/${dropdata}`
+      axios.put(url).then((response) => {
           const result = response.data
           window.location.reload();
           console.log(result)
@@ -33,35 +24,42 @@ function customerdetails({data}) {
     }
   return (
       <tr>
-      <td>{data.customer_id}</td>
-      <td>{data.c_fname}</td>
-      <td>{data.c_lname}</td>
-      <td>{data.mobile_no}</td>
-      <td>{data.company_name}</td>
-      <td>{data.model}</td>
-      <td>{data.chasis_no}</td>
-      <td>{data.vehicle_pic}</td>
-      <td>{data.house_no}</td>
-      <td>{data.status}</td>
-      <td>{data.area}</td>
-      <td>{data.city}</td>
-      <td>{data.district}</td>
-      <td>{data.postal_code}</td>
-      <td>{data.state}</td>
-      <td><button className='btn btn-primary' onClick = {()=> {
-        updatePickUpdropStatus(data)
-      }}>{data.pick_up_status}</button></td>
-      <td><button className='btn btn-primary' onClick = {()=> {
-        updatePickUpdropStatus(data)
-      }}>{data.drop_status}</button></td>
-      {/* <td><button onClick = {()=> {
-        updatePickUpdropStatus(data)
-      }}>
-        Update Pickup
-        </button></td> */}
-      
+        <td>{data.customer_id}</td>
+        <td>{data.vehicle_id}</td>
+        <td>{data.c_fname}</td>
+        <td>{data.c_lname}</td>
+        <td>{data.mobile_no}</td>
+        <td>{data.company_name}</td>
+        <td>{data.model}</td>
+        <td>{data.chasis_no}</td>
+        <td>
+          <Form.Group as={Col} xs={16}>
+              <Form.Select onChange={(e) => setPickupdata(e.currentTarget.value)}>
+              <option>...choose</option>
+              <option>pending</option>
+              <option>complete</option>
+              </Form.Select>
+          </Form.Group>
+        </td>
+        <td>
+          <Form.Group as={Col} xs={16}>
+              <Form.Select onChange={(e) => setDropdata(e.currentTarget.value)}>
+              <option>...choose</option>
+              <option>pending</option>
+              <option>complete</option>
+              </Form.Select>
+          </Form.Group>
+        </td>
+        <td>
+          <button className='btn btn-outline-success' onClick={() => {updatePickUpdropStatus(data.vehicle_id)}}>Save Changes</button>
+        </td>
+        <td>
+          <Form.Group as={Col}>
+            <img src={'http://localhost:4000/' + data.vehicle_pic} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse',alignItems:'center'}} height={350} width={600} />
+          </Form.Group>
+        </td>
       </tr> 
   )
 }
 
-export default customerdetails;
+export default Customerdetails;

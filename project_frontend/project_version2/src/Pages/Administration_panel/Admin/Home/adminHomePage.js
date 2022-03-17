@@ -54,9 +54,6 @@ function AdminHome() {
           <Col xs={3}><Sessionpworkdatabox /></Col>
           <Col xs={3}><Sessionvehiclebox /></Col>
         </Row>
-        
-        
-        
         <br />
         <div className="mb-3">
         <label htmlFor="">Thumbail</label>

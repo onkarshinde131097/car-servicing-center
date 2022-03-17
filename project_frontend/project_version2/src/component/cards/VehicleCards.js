@@ -1,16 +1,19 @@
 import React from 'react'
 import { Card,Col } from 'react-bootstrap'
 import { CardActionArea } from '@mui/material';
+import { useNavigate } from 'react-router';
 
 function VehicleCard({data}) {
-    function loadProfileData(data){
-        console.log(data.vehicle_id)
-    }
+  const navigate = useNavigate()
+
+  function loadProfileData(data){
+      navigate('/wokerpickupdropstatus',{state : {vehicle_id : data}})
+  }
 
   return (
       <Col style={{padding:'20px'}}>
         <Card>
-        <CardActionArea onClick={()=>{loadProfileData(data)}}>
+        <CardActionArea onClick={()=>{loadProfileData(data.vehicle_id)}}>
         <Card.Body>
             <Card.Title>{data.vehicle_id} : {data.cust_fname}{' '}{data.cust_lname}</Card.Title>
         </Card.Body>

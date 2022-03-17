@@ -645,6 +645,8 @@ router.get('/O_Counts', (request, response) => {
 // customer()
 })
 
+// onkar
+// P_done
 // customer_counts
 router.get('/O_customercounts',(request,response) =>{
   const connection = db.openConnection()
@@ -663,6 +665,8 @@ router.get('/O_customercounts',(request,response) =>{
   })
 })
 
+// onkar
+// P_done
 // customer_counts
 router.get('/O_vehiclecounts',(request,response) =>{
   const connection = db.openConnection()
@@ -681,6 +685,8 @@ router.get('/O_vehiclecounts',(request,response) =>{
   })
 })
 
+// onkar
+// P_done
 // customer_counts
 router.get('/O_completedworkcounts',(request,response) =>{
   const connection = db.openConnection()
@@ -700,6 +706,8 @@ router.get('/O_completedworkcounts',(request,response) =>{
   })
 })
 
+// onkar
+// P_done
 // customer_counts
 router.get('/O_pendingworkcounts',(request,response) =>{
   const connection = db.openConnection()
@@ -761,6 +769,9 @@ router.post('/A_vehicleworkermapping/:vehicle_inspection_id/:dept_name', (reques
   })
 })
 
+// onkar
+// P_done
+// assign worker for assigned dept
 router.put('/A_assignworkerforassigneddept/:vehicle_inspection_id/:dept_name/:staff_id',(request,response) => {
   const { vehicle_inspection_id,dept_name,staff_id } = request.params
   const connection = db.openConnection()
@@ -782,8 +793,11 @@ router.put('/A_assignworkerforassigneddept/:vehicle_inspection_id/:dept_name/:st
   })
 })
 
-router.delete('/A_deleteperticulardeptinspectiondetails/:vehicle_inspection_id/:dept_name/:staff_id',(request,response) => {
-  const { vehicle_inspection_id,dept_name,staff_id } = request.params
+// onkar
+// P_done
+// delete perticular dept inspection details
+router.delete('/A_deleteperticulardeptinspectiondetails/:inspection_details_id',(request,response) => {
+  const { inspection_details_id } = request.params
   const connection = db.openConnection()
 
   const statement = 
@@ -792,11 +806,7 @@ router.delete('/A_deleteperticulardeptinspectiondetails/:vehicle_inspection_id/:
   from
   inspection_details
   where
-  vehicle_inspection_id = ${vehicle_inspection_id}
-  and
-  dept_id = (select dept_id from dept_details where dept_name = '${dept_name}')
-  and
-  staff_id = ${staff_id}
+  inspection_details_id = ${inspection_details_id}
   `
 
   connection.query(statement, (error, result) => {

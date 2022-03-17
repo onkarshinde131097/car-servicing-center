@@ -73,7 +73,7 @@ function Sessioncworkdatabox() {
             {date}
           </Box>
           <Box sx={{ color: 'text.secondary', display: 'inline', fontSize: 14 }}>
-            vs. last week
+                from Organization Established
           </Box>
         </Box>
       </Col>

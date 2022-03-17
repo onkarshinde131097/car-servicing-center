@@ -3,15 +3,18 @@ import { useState, useEffect } from 'react'
 import CustomerDetails from './customerDetails'
 import axios from 'axios';
 import { URL } from './../../../../config';
-import { Table, Form, FormControl, Button} from 'react-bootstrap';
+import { Table, Form, FormControl, Button, Col } from 'react-bootstrap';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
+import { useLocation } from 'react-router';
 
 
-function customerInfo() {
+function CustomerInfo() {
     const [data, setData] = useState([])
+    const { state } = useLocation()
+    const { vehicle_id } = state
 
     const loadCustomerDetails = () => {
-        const url = `${URL}/worker/W_allcustomerdetailslist`
+        const url = `${URL}/worker/W_customerpickupdropdetails/${vehicle_id}`
         axios.get(url).then((response) => {
             const result = response.data
             console.log(result)
@@ -22,7 +25,6 @@ function customerInfo() {
         })
     }
 
-    
     useEffect(() => {
         loadCustomerDetails()
     }, []);
@@ -30,6 +32,9 @@ function customerInfo() {
     return (
         <div>
           <WorkerNavbar />
+          <br />
+          <h1 style={{ marginTop:'20px',margin:'0 10% 0 10%',padding:' 1% 0 1% 19%',border:'1px solid black'}}>Update Pick_up and Drop Status</h1><br />
+          <h6 style={{textAlign:'center'}}>(You can <b>Update the status for pick_up and drop</b> here...)</h6>
             <br />
             <Form className="d-flex">
               <FormControl
@@ -37,8 +42,6 @@ function customerInfo() {
                 placeholder="Search"
                 className="me-2"
                 aria-label="Search"
-                id="myInput"
-                onKeyUp={myFunction}
               />
               <Button variant="outline-success" >Search</Button>
             </Form>
@@ -47,29 +50,65 @@ function customerInfo() {
                 <thead>
                     <tr>
                         <th>customer_id</th>
+                        <th>vehicle_id</th>
                         <th>customer first_name</th>
                         <th>customer Last Name</th>
                         <th>mobile_no</th>
                         <th>company_name </th>
                         <th>model</th>
                         <th>chasis_no</th>
+                        <th>vehicle_pick_up_status</th>
+                        <th>vehicle_drop_status</th>
+                        <th>Save_Changes_operation</th>
                         <th>vehicle_pic</th>
-                        <th>house_no</th>
-                        <th>status</th>
-                        <th>area</th>
-                        <th>city</th>
-                        <th>district</th>
-                        <th>postal_code</th>
-                        <th>state</th>
-                        <th>pick_up_status</th>
-                        <th>drop_status</th>
-                        
-                        
                     </tr>
                 </thead>
-                <tbody id="myTable">
+                <tbody style={{textAlign:'center'}}>
                 {data.map((data) => {
                     return <CustomerDetails data={data} />
+                })} 
+                </tbody>        
+            </Table>
+          <br />
+          <h1 style={{ marginTop:'20px',margin:'0 10% 0 10%',padding:' 1% 0 1% 19%',border:'1px solid black'}}>Vehicle Pick_up and Drop Status</h1><br />
+          <h6 style={{textAlign:'center'}}>(You can <b>check the status for pick_up and drop</b> here...)</h6>
+            <Table responsive striped bordered hover size="xl">
+                <thead>
+                    <tr>
+                        <th>customer_id</th>
+                        <th>vehicle_id</th>
+                        <th>customer first_name</th>
+                        <th>customer Last Name</th>
+                        <th>mobile_no</th>
+                        <th>company_name </th>
+                        <th>model</th>
+                        <th>chasis_no</th>
+                        <th>vehicle_pick_up_status</th>
+                        <th>vehicle_drop_status</th>
+                        <th>vehicle_pic</th>
+                    </tr>
+                </thead>
+                <tbody style={{textAlign:'center'}}>
+                {data.map((data) => {
+                    return (
+                      <tr>
+                        <td>{data.customer_id}</td>
+                        <td>{data.vehicle_id}</td>
+                        <td>{data.c_fname}</td>
+                        <td>{data.c_lname}</td>
+                        <td>{data.mobile_no}</td>
+                        <td>{data.company_name}</td>
+                        <td>{data.model}</td>
+                        <td>{data.chasis_no}</td>
+                        <td>{data.pick_up_status}</td>
+                        <td>{data.drop_status}</td>
+                        <td>
+                          <Form.Group as={Col}>
+                            <img src={'http://localhost:4000/' + data.vehicle_pic} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse',alignItems:'center'}} height={350} width={600} />
+                          </Form.Group>
+                        </td>
+                      </tr>
+                    )
                 })} 
                 </tbody>        
             </Table>
@@ -78,27 +117,7 @@ function customerInfo() {
 
 }
 
-function myFunction() {
-  var input, filter, table, tr, td, i, txtValue;
-  input = document.getElementById("myInput");
-  filter = input.value.toUpperCase();
-  table = document.getElementById("myTable");
-  tr = table.getElementsByTagName("tr");
-  for (i = 0; i < tr.length; i++) {
-    td = tr[i].getElementsByTagName("td")[0];
-    if (td) {
-      txtValue = td.textContent || td.innerText;
-      if (txtValue.toUpperCase().indexOf(filter) > -1) {
-        tr[i].style.display = "";
-      } else {
-        tr[i].style.display = "none";
-      }
-    }       
-  }
-}
-
-
-export default customerInfo;
+export default CustomerInfo;
 
 
 

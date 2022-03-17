@@ -54,7 +54,7 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Vehicle_Information/Vehcile_Details_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Vehcile_Details_List
                         </Link>
                         </NavText>
@@ -318,22 +318,8 @@ export default props => {
                     </NavText>
                     <NavItem eventKey="Feedback_Details/View_Feedback_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/departmentalfeedback" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}View_Feedback_List
-                        </Link>
-                        </NavText>
-                    </NavItem>
-                    <NavItem eventKey="Feedback_Details/Reply_to_Feedback" id='Navitem2'>
-                        <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Reply_to_Feedback
-                        </Link>
-                        </NavText>
-                    </NavItem>
-                    <NavItem eventKey="Feedback_Details/Update_Feedback_Details" id='Navitem2'>
-                        <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Update_Feedback_Details
                         </Link>
                         </NavText>
                     </NavItem>
@@ -372,13 +358,6 @@ export default props => {
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Update_Complaint_Details
-                        </Link>
-                        </NavText>
-                    </NavItem>
-                    <NavItem eventKey="Complaint_Details/Delete_Complaint" id='Navitem2'>
-                        <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Delete_Complaint
                         </Link>
                         </NavText>
                     </NavItem>
