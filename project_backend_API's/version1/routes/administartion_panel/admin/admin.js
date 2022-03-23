@@ -751,6 +751,9 @@ router.delete('/A_deleteservicehistoryofvehicle/:inspection_details_id/:service_
     })
 })
 
+// onkar
+// P_done
+// vehicle details assigned with worker details
 router.post('/A_vehicleworkermapping/:vehicle_inspection_id/:dept_name', (request, response) => {
   const { vehicle_inspection_id,dept_name } = request.params
   const connection = db.openConnection()
@@ -835,18 +838,25 @@ router.get('/A_paymentdetails/:vehicle_id',(request,response) => {
     vd.chasis_no,
     vd.engine_no,
     vd.battery_no,
-    vd.rto_reg_no
+    vd.rto_reg_no,
+    ca.*,
+    pd.status payment_status
     from payment_details pd
     INNER JOIN customer_details cd
     ON pd.customer_id = cd.customer_id
+    INNER JOIN customer_address ca
+    ON ca.customer_id = cd.customer_id
     INNER JOIN vehicle_details vd
     ON pd.vehicle_id = vd.vehicle_id
     where
     pd.vehicle_id = ${vehicle_id}
+    and
+    ca.status = 'profile'
     `
 
-    const [personaldetail] = await connection.query(statement)
+    const [personaldetails] = await connection.query(statement)
 
+    for (let paymentdetail of personaldetails) {
     const [servicedetails] = await connection.query(
       `
       select
@@ -867,12 +877,57 @@ router.get('/A_paymentdetails/:vehicle_id',(request,response) => {
       `
     )
 
-    personaldetail['servicedetails'] = servicedetails
-
+    paymentdetail['servicedetails'] = servicedetails
+    }
     connection.end()
-    response.send(utils.createResult(null, personaldetail))
+    response.send(utils.createResult(null, personaldetails[0]))
   }
   address()
+})
+
+// onkar
+// P_done
+// customer id list
+router.get('/A_customeridlist',(request,response) => {
+  const connection = db.openConnection()
+
+  const statement =
+  `
+  select
+  customer_id,
+  first_name,
+  last_name
+  from
+  customer_details
+  `
+
+  connection.query(statement,(error,result) => {
+    connection.end()
+    response.send(utils.createResult(error,result))
+  })
+})
+
+// onkar
+// P_done
+// vehicle id list by customer id
+router.get('/A_vehicleidlistbycustomer/:customer_id',(request,response) => {
+  const { customer_id } = request.params
+  const connection = db.openConnection()
+
+  const statement =
+  `
+  select
+  vehicle_id
+  from
+  vehicle_details
+  where
+  customer_id = ${customer_id}
+  `
+
+  connection.query(statement,(error,result) => {
+    connection.end()
+    response.send(utils.createResult(error,result))
+  })
 })
 
 module.exports=router

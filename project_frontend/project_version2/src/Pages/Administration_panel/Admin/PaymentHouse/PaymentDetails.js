@@ -1,93 +1,352 @@
-import * as React from 'react';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Paper from '@mui/material/Paper';
+import React from 'react';
+import axios from 'axios';
+import { URL } from '../../../../config';
+import { useState, useEffect } from 'react';
+import { toast } from 'react-toastify';
+import { Row, Form, Col, Button } from 'react-bootstrap';
+import AdminNavbar from '../../../../component/Navbar/AdminNavbar/AdminNavbar';
 
-const TAX_RATE = 0.07;
+// import Table from '@mui/material/Table';
+// import TableBody from '@mui/material/TableBody';
+// import TableCell from '@mui/material/TableCell';
+// import TableContainer from '@mui/material/TableContainer';
+// import TableHead from '@mui/material/TableHead';
+// import TableRow from '@mui/material/TableRow';
+// import Paper from '@mui/material/Paper';
 
-function ccyFormat(num: number) {
-  return `${num.toFixed(2)}`;
-}
+// const TAX_RATE = 0.07;
 
-function priceRow(qty: number, unit: number) {
-  return qty * unit;
-}
+// function ccyFormat(num: number) {
+//   return `${num.toFixed(2)}`;
+// }
 
-function createRow(desc: string, qty: number, unit: number) {
-  const price = priceRow(qty, unit);
-  return { desc, qty, unit, price };
-}
+// function priceRow(qty: number, unit: number) {
+//   return qty * unit;
+// }
 
-interface Row {
-  desc: string;
-  qty: number;
-  unit: number;
-  price: number;
-}
+// function createRow(desc: string, qty: number, unit: number) {
+//   const price = priceRow(qty, unit);
+//   return { desc, qty, unit, price };
+// }
 
-function subtotal(items: readonly Row[]) {
-  return items.map(({ price }) => price).reduce((sum, i) => sum + i, 0);
-}
+// interface Row {
+//   desc: string;
+//   qty: number;
+//   unit: number;
+//   price: number;
+// }
 
-const rows = [
-  createRow('Paperclips (Box)', 100, 1.15),
-  createRow('Paper (Case)', 10, 45.99),
-  createRow('Waste Basket', 2, 17.99),
-];
+// function subtotal(items: readonly Row[]) {
+//   return items.map(({ price }) => price).reduce((sum, i) => sum + i, 0);
+// }
 
-const invoiceSubtotal = subtotal(rows);
-const invoiceTaxes = TAX_RATE * invoiceSubtotal;
-const invoiceTotal = invoiceTaxes + invoiceSubtotal;
+// const rows = [
+//   createRow('Paperclips (Box)', 100, 1.15),
+//   createRow('Paper (Case)', 10, 45.99),
+//   createRow('Waste Basket', 2, 17.99),
+// ];
+
+// const invoiceSubtotal = subtotal(rows);
+// const invoiceTaxes = TAX_RATE * invoiceSubtotal;
+// const invoiceTotal = invoiceTaxes + invoiceSubtotal;
 
 function PaymentDetails() {
+  const [data, setData] = useState([])
+  const [customerlist,setCustomerlist] = useState([])
+  const [vehiclelist,setVehiclelist] = useState([])
+  const [customer_id, setCustomer_id] = useState(0)
+  const [vehicle_id, setVehicle_id] = useState(0)
+  let sum = 0
+  
+  useEffect(() => {
+      console.log(`customer list component got loaded`)
+      getcustomerlist()
+  }, [])
+
+  const getPaymentDetails = () => {
+
+    axios.get(`${URL}/admin/A_paymentdetails/${vehicle_id}`).then((response) => {
+      const result = response.data
+      if (result.status == 'success') 
+      {
+        console.log(result);
+        toast.success('datafetched successfully...')
+        setData(result.data)
+      } 
+      else
+      {
+        console.log(result);
+        toast.warning('kuch to gadbad hain daya...')
+      }
+    })
+  }
+
+  const getcustomerlist = () => {
+
+    axios.get(`${URL}/admin/A_customeridlist`).then((response) => {
+      const result = response.data
+      if (result.status == 'success') 
+      {
+        console.log(result);
+        toast.success('datafetched successfully...')
+        setCustomerlist(result.data)
+        getvehiclelistaspercustomer()
+      } 
+      else
+      {
+        console.log(result);
+        toast.warning('kuch to gadbad hain daya...')
+      }
+    })
+  }
+
+  const getvehiclelistaspercustomer = () => {
+
+    axios.get(`${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`).then((response) => {
+      const result = response.data
+      if (result.status == 'success') 
+      {
+        console.log(result);
+        toast.success('datafetched successfully...')
+        setVehiclelist(result.data)
+      } 
+      else
+      {
+        console.log(result);
+        toast.warning('kuch to gadbad hain daya...')
+      }
+    })
+  }
+
   return (
-    <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 700 }} aria-label="spanning table">
-        <TableHead>
-          <TableRow>
-            <TableCell align="center" colSpan={3}>
-              Details
-            </TableCell>
-            <TableCell align="right">Price</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>Desc</TableCell>
-            <TableCell align="right">Qty.</TableCell>
-            <TableCell align="right">Unit</TableCell>
-            <TableCell align="right">Sum</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow key={row.desc}>
-              <TableCell>{row.desc}</TableCell>
-              <TableCell align="right">{row.qty}</TableCell>
-              <TableCell align="right">{row.unit}</TableCell>
-              <TableCell align="right">{ccyFormat(row.price)}</TableCell>
-            </TableRow>
-          ))}
-          <TableRow>
-            <TableCell rowSpan={3} />
-            <TableCell colSpan={2}>Subtotal</TableCell>
-            <TableCell align="right">{ccyFormat(invoiceSubtotal)}</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>Tax</TableCell>
-            <TableCell align="right">{`${(TAX_RATE * 100).toFixed(0)} %`}</TableCell>
-            <TableCell align="right">{ccyFormat(invoiceTaxes)}</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell colSpan={2}>Total</TableCell>
-            <TableCell align="right">{ccyFormat(invoiceTotal)}</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
-    </TableContainer>
+    <div>
+      <AdminNavbar />
+      <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',background:'skyblue',color:'whitesmoke'}}>Payment Details</h2>
+    <div style={{border:'2px solid gray',padding:'2%',margin:'1%'}}>
+      <Row className="mb-3">
+        <Form.Group>
+          <Form.Label style={{fontFamily:'-moz-initial',fontSize:'250%',border:'2px solid gray',padding:'1%'}}>Vehicle Servicing Center</Form.Label>
+        </Form.Group>
+      </Row><hr />
+      <Row className="mb-3">
+          <Form.Group as={Col} xs={4}>
+          <Form.Label>Vehicle_Id</Form.Label>
+              <Form.Select onChange={(e) => setCustomer_id(e.currentTarget.value)}>
+              <option>...other</option>
+              {customerlist.map((e) => {
+                  return(
+                      <option>{e.customer_id}</option>
+                  )
+              })}
+              </Form.Select>
+          </Form.Group>
+          
+          <Form.Group as={Col} xs={4}>
+              <Form.Label>(Click me to Fetch Data)</Form.Label><br />
+              <Button variant="primary" type="submit" as={Col} onClick={(e) => {getvehiclelistaspercustomer()}}>
+                  Fetch vehicle details
+              </Button><br />    
+          </Form.Group>
+      </Row>
+      <Row className="mb-3">
+          <Form.Group as={Col} xs={4}>
+          <Form.Label>Vehicle_Id</Form.Label>
+              <Form.Select onChange={(e) => setVehicle_id(e.currentTarget.value)}>
+              <option>...other</option>
+              {vehiclelist.map((e) => {
+                  return(
+                      <option>{e.vehicle_id}</option>
+                  )
+              })}
+              </Form.Select>
+          </Form.Group>
+          
+          <Form.Group as={Col} xs={4}>
+              <Form.Label>(Click me to Fetch Data)</Form.Label><br />
+              <Button variant="primary" type="submit" as={Col} onClick={(e) => {getPaymentDetails()}}>
+                  Fetch vehicle details
+              </Button><br />    
+          </Form.Group>
+      </Row>
+      <hr />
+      { vehicle_id != 0 ?
+      <>
+      <h3 style={{fontFamily:'sans-serif',border:'1px solid black',padding:'1% 2% 1% 2%',marginRight:'50%'}}>Customer Details</h3>
+      <hr />
+      <Row className="mb-3">
+        <Form.Group as={Col} xs={2}>
+          <Form.Label><b>Customer ID</b></Form.Label>
+          <Form.Control type="text" value={data.customer_id} style={{fontSize:'150%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+        
+        <Form.Group as={Col}>
+          <Form.Label><b>Customer Name</b></Form.Label>
+          <Form.Control type="text" value={`Mr/Mrs.${' '}${data.first_name}${' '}${data.last_name}`} style={{fontSize:'150%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+      </Row>
+      <hr />
+      <Row className="mb-3">
+        <Form.Group as={Col} xs={4}>
+          <Form.Label><b>Mobile Number</b></Form.Label>
+          <Form.Control type="text" value={data.mobile_no} style={{fontSize:'150%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+
+        <Form.Group as={Col}>
+          <Form.Label><b>Customer Email</b></Form.Label>
+          <Form.Control type="text" value={data.email} style={{fontSize:'150%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+      </Row><hr />
+      <address>
+      <h3 style={{fontFamily:'sans-serif',border:'1px solid black',padding:'1% 2% 1% 2%',marginRight:'50%'}}>{data.status} Address of {data.first_name}{' '}{data.last_name}</h3><hr />
+          <i><b>Written by {data.first_name}{' '}{data.last_name}.</b></i><br />
+          <i>Visit us at : <a class="btn btn-link" href="#">{data.email}</a></i><br />
+          <i>A/P.{data.city},</i><br />
+          <i>{data.area},</i><br />
+          <i>house_no. {data.house_no},</i><br />
+          <i>Dist. {data.district}, {data.postal_code},</i><br />
+          <i>{data.state}, {data.country}</i>
+          <hr />
+      </address>
+      <h3 style={{fontFamily:'sans-serif',border:'1px solid black',padding:'1% 2% 1% 2%',marginRight:'50%'}}>Customer vehicle details</h3>
+      <hr />
+      <Row className="mb-3">
+        <Form.Group as={Col} xs={4}>
+          <Form.Label><b>Chasis Number</b></Form.Label>
+          <Form.Control type="text" value={data.chasis_no} style={{fontSize:'110%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+
+        <Form.Group as={Col} xs={4}>
+          <Form.Label><b>Engine Number</b></Form.Label>
+          <Form.Control type="text" value={data.engine_no} style={{fontSize:'110%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+
+        <Form.Group as={Col} xs={4}>
+          <Form.Label><b>Battery Number</b></Form.Label>
+          <Form.Control type="text" value={data.battery_no} style={{fontSize:'110%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+      </Row>
+      <Row className="mb-3">
+        <h3 style={{color:'darkgoldenrod',fontSize:'300%',textAlign:'center',fontWeight:'bolder'}}>{data.rto_reg_no}</h3>
+      </Row><hr />
+      <h3 style={{fontFamily:'sans-serif',border:'1px solid black',padding:'1% 2% 1% 2%',marginRight:'50%'}}>Servicing Details</h3>
+      <Row className="mb-3">
+            <Form.Group as={Col} xs={2}>
+            </Form.Group>
+            <Form.Group as={Col} xs={2}>
+              <Form.Label style={{fontSize:'110%',fontFamily:'sans-serif',fontWeight:'bolder'}}><b>Service ID</b></Form.Label>
+            </Form.Group>
+
+            <Form.Group as={Col} xs={6}>
+              <Form.Label style={{fontSize:'110%',fontFamily:'sans-serif',fontWeight:'bolder'}}><b>Service Name</b></Form.Label>
+            </Form.Group>
+
+            <Form.Group as={Col} xs={2}>
+              <Form.Label style={{fontSize:'110%',fontFamily:'sans-serif',fontWeight:'bolder'}}><b>Service Cost</b></Form.Label>
+            </Form.Group>
+      </Row>
+      {data.length != 0 ?
+      <>
+      {data.servicedetails.map((e) => {
+        return(
+          <Row className="mb-3">
+            <Form.Group as={Col} xs={2}>
+            </Form.Group>
+            <Form.Group as={Col} xs={2}>
+              <Form.Control type="text" value={e.service_id} style={{fontSize:'110%',fontFamily:'sans-serif',textAlign:'end',fontWeight:'bolder'}}/>
+            </Form.Group>
+
+            <Form.Group as={Col} xs={6}>
+              <Form.Control type="text" value={e.service_name} style={{fontSize:'110%',fontFamily:'sans-serif',textAlign:'center',fontWeight:'bolder'}}/>
+            </Form.Group>
+
+            <Form.Group as={Col} xs={2}>
+              <Form.Control type="text" value={`${'$'}${'  '}${e.service_cost}`} style={{fontSize:'110%',fontFamily:'sans-serif',fontWeight:'bolder'}}/>
+            </Form.Group>
+            <noscript>{sum = sum + e.service_cost}</noscript>
+          </Row>
+        )
+      })}
+      </> 
+      :
+      <>
+        {'waiting for data'}
+      </>
+    }
+      <hr />
+      <Row className="mb-3">
+        <Form.Group as={Col} xs={5}>
+        </Form.Group>
+
+        <Form.Group as={Col} xs={3}>
+          <Form.Label style={{color:'blue'}}><h3>Total Service cost</h3></Form.Label>
+        </Form.Group>
+
+        <Form.Group as={Col} xs={4}>
+          <Form.Control type="text" value={`${'$'}${'  '}${sum}`} style={{fontSize:'130%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+      </Row>
+      <Row className="mb-3">
+        <Form.Group as={Col} xs={5}>
+        </Form.Group>
+
+        <Form.Group as={Col} xs={3}>
+          <Form.Label style={{color:'blue'}}><h3>Labour Charges</h3></Form.Label>
+        </Form.Group>
+
+        <Form.Group as={Col} xs={4}>
+          <Form.Control type="text" value={`${'$'}${'  '}${Math.round(647)}`} style={{fontSize:'130%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+      </Row>
+      <Row className="mb-3">
+        <Form.Group as={Col} xs={5}>
+        </Form.Group>
+
+        <Form.Group as={Col} xs={3}>
+          <Form.Label style={{color:'blue'}}><h3>GST Taxes : 9%</h3></Form.Label>
+        </Form.Group>
+
+        <Form.Group as={Col} xs={4}>
+          <Form.Control type="text" value={`${'$'}${'  '}${Math.round((sum)*(9/100))}`} style={{fontSize:'130%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+      </Row><hr />
+      <Row className="mb-3">
+        <Form.Group as={Col} xs={4}>
+        </Form.Group>
+
+        <Form.Group as={Col} xs={3}>
+          <Form.Label><h3  style={{color:'green',fontSize:'300%'}}>Grand Total</h3></Form.Label>
+        </Form.Group>
+
+        <Form.Group as={Col} xs={5}>
+          <Form.Control type="text" value={`${'$'}${'  '}${Math.round(sum + 647 + ((sum)*(9/100)))}`} style={{fontSize:'280%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+      </Row><hr />
+      <Row>
+        <Form.Group as={Col} xs={7}>
+          <Form.Label><h3>Payment Status</h3></Form.Label>
+        </Form.Group>
+        <Form.Group as={Col} xs={5}>
+          <Form.Control type="text" value={data.payment_status} style={{fontSize:'280%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+      </Row><hr />
+      </>
+      :
+      <>
+        {'waiting for vehicle details'}
+      </>
+}
+    </div>
+    </div>
   );
 }
 
 export default PaymentDetails
+
+{/* 
+<Form.Group as={Col} xs={4}>
+<Form.Label>(Click me to Fetch Data)</Form.Label><br />
+<Button variant="primary" type="submit" as={Col}>
+  Fetch Data
+</Button><br />    
+</Form.Group> 
+*/}
