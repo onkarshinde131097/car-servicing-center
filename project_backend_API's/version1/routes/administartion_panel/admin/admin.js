@@ -815,6 +815,66 @@ router.delete('/A_deleteperticulardeptinspectiondetails/:inspection_details_id',
   })
 })
 
+// onkar
+// P_done
+// Payment_Details for perticular customer_id and vehicle_id-------------------------------------------------------------------------------------------------------------------------------------
+router.get('/A_paymentdetails/:vehicle_id',(request,response) => {
+  // async function is needed to use await inside it
+  const address = async () => {
+    const { vehicle_id } = request.params
+    const connection = await db.openConnection2()
+
+    const statement = 
+    `
+    select
+    cd.customer_id,
+    cd.first_name,
+    cd.last_name,
+    cd.email,
+    cd.mobile_no,  
+    vd.chasis_no,
+    vd.engine_no,
+    vd.battery_no,
+    vd.rto_reg_no
+    from payment_details pd
+    INNER JOIN customer_details cd
+    ON pd.customer_id = cd.customer_id
+    INNER JOIN vehicle_details vd
+    ON pd.vehicle_id = vd.vehicle_id
+    where
+    pd.vehicle_id = ${vehicle_id}
+    `
+
+    const [personaldetail] = await connection.query(statement)
+
+    const [servicedetails] = await connection.query(
+      `
+      select
+      sd.service_id,
+      sd.service_name,
+      sd.service_cost
+      from vehicle_details vd
+      INNER JOIN vehicle_inspection vi
+      ON vi.vehicle_id = vd.vehicle_id
+      INNER JOIN inspection_details id
+      ON vi.vehicle_inspection_id = id.vehicle_inspection_id
+      INNER JOIN servicing_job_details sjd
+      ON sjd.inspection_details_id = id.inspection_details_id
+      INNER JOIN service_details sd
+      ON sjd.service_id = sd.service_id
+      where
+      vd.vehicle_id = ${vehicle_id}
+      `
+    )
+
+    personaldetail['servicedetails'] = servicedetails
+
+    connection.end()
+    response.send(utils.createResult(null, personaldetail))
+  }
+  address()
+})
+
 module.exports=router
 
 // raw stage

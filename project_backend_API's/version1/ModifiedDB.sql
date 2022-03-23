@@ -169,10 +169,10 @@ CREATE TABLE servicing_job_details
     foreign key (service_id) references service_details(service_id)
 );
 
-CREATE TABLE servicing_job_details
+CREATE TABLE vehicle_pictures
 (
     vehicle_id integer,
-    vehicle_pictures varhar(500),
+    vehicle_pictures varhar(500) default 'image-1647127930116-609209151',
     foreign key (vehicle_id) references vehicle_details(vehicle_id)
 );
 

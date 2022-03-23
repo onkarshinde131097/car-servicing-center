@@ -455,7 +455,33 @@ INSERT INTO Servicing_Job_Details VALUES(37,15);
 
 SELECT * FROM Servicing_Job_Details ORDER BY inspection_details_id;
 
--- ******************************************************************************************
+-- ********************************* vehicle_pictures ***************************************
+
+INSERT INTO vehicle_pictures VALUES(1,'image-1647127930116-609209151');
+INSERT INTO vehicle_pictures VALUES(1,'image-1647127930116-609209151');
+INSERT INTO vehicle_pictures VALUES(1,'image-1647127930116-609209151');
+INSERT INTO vehicle_pictures VALUES(1,'image-1647127930116-609209151');
+INSERT INTO vehicle_pictures VALUES(1,'image-1647127930116-609209151');
+INSERT INTO vehicle_pictures VALUES(1,'image-1647127930116-609209151');
+INSERT INTO vehicle_pictures VALUES(1,'image-1647127930116-609209151');
+INSERT INTO vehicle_pictures VALUES(1,'image-1647127930116-609209151');
+INSERT INTO vehicle_pictures VALUES(1,'image-1647127930116-609209151');
+INSERT INTO vehicle_pictures VALUES(1,'image-1647127930116-609209151');
+
+-- ************************************* payment_details **************************************
+
+insert into payment_details values(default,1,1,default);
+insert into payment_details values(default,2,2,default);
+insert into payment_details values(default,3,3,default);
+insert into payment_details values(default,4,4,default);
+insert into payment_details values(default,5,5,default);
+insert into payment_details values(default,6,6,default);
+insert into payment_details values(default,7,7,default);
+insert into payment_details values(default,8,8,default);
+insert into payment_details values(default,9,9,default);
+insert into payment_details values(default,10,10,default);
+
+-- ********************************************************************************************
 
 -- FOR REFERENCE
 

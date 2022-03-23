@@ -27,6 +27,8 @@ import CustomerProfile from './component/Profile/CustomerProfile';
 import CustomerProfileDetails from './component/Accordion/customerProfile/CustomerProfilePage';
 import WorkerProfileDetails from './component/Accordion/WorkerProfile/WorkerProfilePage';
 import WorkerRating from './Assets/Rating/WorkerRatings';
+import VehicleImageList from './component/ImageList/ImageListOfVehicle';
+import PaymentDetails from './Pages/Administration_panel/Admin/PaymentHouse/PaymentDetails';
 // worker imports
 import WorkerMaster from './Pages/Administration_panel/Worker/Master/customerInfo'
 import WorkerFeedback from './Pages/Administration_panel/Worker/feedback/customerFeedbackInfo'
@@ -78,7 +80,9 @@ function App() {
           <Route path="/customerprofiledetails" element={<CustomerProfileDetails />} />
           <Route path="/workervehiclemapping" element={<WorkerVehicleMapping />} />
           <Route path="/workerprofiledetails" element={<WorkerProfileDetails />} />
-
+          <Route path="/vehicleimagelist" element={<VehicleImageList />} />
+          <Route path="/paymentdetails" element={<PaymentDetails />} />
+          
           {/* Karan => Worker */}
           <Route path="/workerhome" element={<WorkerHome />} />
           <Route path="/wokerpickupdropstatus" element={<WorkerMaster />} />

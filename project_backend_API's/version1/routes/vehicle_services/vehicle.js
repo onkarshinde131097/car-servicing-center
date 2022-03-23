@@ -420,6 +420,7 @@ router.delete('/V_cdeletevehicle', (request, response) => {
 })
   
 // P_done
+// onkar
 // status view for pickup and drop -- modified completed
 router.get('/V_pickupdropstatus', (request, response) => {
     const connection = db.openConnection()
@@ -443,6 +444,29 @@ router.get('/V_pickupdropstatus', (request, response) => {
     ON vd.customer_id = cd.customer_id 
     INNER JOIN pick_up_details pd 
     ON vd.vehicle_id = pd.vehicle_id
+    `
+  
+    connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
+    })
+})
+
+// P_done
+// onkar
+// vehicle library for perticular customer
+router.get('/V_vehiclelibrary/:vehicle_id', (request, response) => {
+    const { vehicle_id } = request.params
+    const connection = db.openConnection()
+  
+    const statement = 
+    `
+    select
+    *
+    from
+    vehicle_pictures
+    where
+    vehicle_id = ${vehicle_id}
     `
   
     connection.query(statement, (error, result) => {

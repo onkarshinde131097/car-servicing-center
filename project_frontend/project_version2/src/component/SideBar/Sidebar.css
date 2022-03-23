@@ -22,9 +22,9 @@
   Note: Beware of modifying this element as it can break the animations - you should not need to touch it in most cases
   */
   
-  /* General sidebar styles */
+  /* General sidebar styles https://images.pexels.com/photos/11392874/pexels-photo-11392874.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940 http://students.sunbeamapps.org/assets/img/sidebar-bg/01.jpg */
   .bm-menu {
-    background-image: url('https://images.pexels.com/photos/11392874/pexels-photo-11392874.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940');
+    background-image: url('http://students.sunbeamapps.org/assets/img/sidebar-bg/01.jpg');
     opacity: 0.5;
     background-size: 100% 80%;
     padding: 2em 6em;
