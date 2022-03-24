@@ -24,8 +24,7 @@ const AdminSignin = () => {
         password,
         role : 'admin',
       }
-
-      // url to make signin api call
+// url to make signin api call
       const url = `${URL}/admin/A_signin`
 
       // make api call using axios
@@ -55,6 +54,7 @@ const AdminSignin = () => {
         }
       })
     }
+      
   }
 
   const Worker_Signin = () => {

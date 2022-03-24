@@ -57,7 +57,7 @@ function SessionNegativeFeedbackBox() {
           }}
           style={{border:'1px solid black',marginRight:'20px'}}
         >
-          <Box sx={{ color: 'text.secondary' }}>Feedback Count</Box>
+          <Box sx={{ color: 'text.secondary' }}>Negative Feedback Count</Box>
           <Box sx={{ color: 'text.primary', fontSize: 34, fontWeight: 'medium' }}>
           <h1>{feedbackdata.negative_feedback_count}</h1>
           </Box>

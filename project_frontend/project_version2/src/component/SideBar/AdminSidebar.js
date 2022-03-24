@@ -301,7 +301,7 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Payment_Details/Customer_Invoices" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/paymentdetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Customer_Invoices
                         </Link>
                         </NavText>

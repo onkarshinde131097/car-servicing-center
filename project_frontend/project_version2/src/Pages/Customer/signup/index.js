@@ -3,12 +3,12 @@ import axios from 'axios'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { URL } from './../../../config';
 import { toast } from 'react-toastify'
-import CustomizedTimeline from './../../../component/timeline/timelineMap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css'
-import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar'
+import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar';
+import { URL } from '../../../config';
+import CustomizedTimeline from '../../../component/timeline/timelineMap';
 
 const Signup = () => {
   const [first_name, setFirst_name] = useState('')

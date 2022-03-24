@@ -154,8 +154,8 @@ router.get('/W_vinspectionstatuspendperticular', (request, response) => {
 // P_done
 // onkar > modified
 // View Particular Vehicle Departmental Inspectional work Status (status : completed)
-router.get('/W_vinspectionstatuscompperticular', (request, response) => {
-  const { vehicle_id } = request.body
+router.get('/W_vinspectionstatuscompperticular/:vehicle_id', (request, response) => {
+  const { vehicle_id } = request.params
   const connection = db.openConnection()
   const statement = 
   `

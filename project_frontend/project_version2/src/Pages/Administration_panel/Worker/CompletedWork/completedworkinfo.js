@@ -2,17 +2,18 @@ import React from 'react';
 import { useState, useEffect } from 'react'
 import CompletedWork from './completedwork'
 import axios from 'axios';
-import { URL } from '../../../../config';
 import { Table, Form, FormControl, Button} from 'react-bootstrap';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
+import { URL } from './../../../../config';
 
 
 
 function Completedworkinfo() {
     const [data, setData] = useState([])
-
+    const vehicle_id = 2
     const loadCompletedWorkDetails = () => {
-        const url = `${URL}/worker/W_vinspectionstatuscompperticular`
+        const url = `${URL}/worker/W_vinspectionstatuscompperticular/${vehicle_id}`
+
         axios.get(url).then((response) => {
             const result = response.data
             console.log(result)
@@ -40,7 +41,7 @@ function Completedworkinfo() {
                 id="myInput"
                 onKeyUp={myFunction}
               />
-              <Button variant="outline-success" onClick={loadCompletedWorkDetails}>Search</Button>
+              <Button variant="outline-success" onClick={() => loadCompletedWorkDetails()}>Search</Button>
             </Form>
             <br />
             <Table responsive striped bordered hover size="xl">

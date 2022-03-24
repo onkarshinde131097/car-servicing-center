@@ -9,6 +9,7 @@ const styles = {
   heading1 : {
     fontFamily: 'Dancing Script',
     fontSize : '2em',
+    padding:'0 1% 0 2%'
   },
 
   heading2 : {
@@ -21,7 +22,7 @@ function AdminNavbar() {
   <Navbar collapseOnSelect Collapse expand='lg' bg="dark" variant="dark">
     <Container>
     <Navbar.Brand href="/home" style={styles.heading1}>
-    Vehicle Servicing
+      Vehicle Servicing
     </Navbar.Brand>
     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
     <Navbar.Collapse>
@@ -48,11 +49,9 @@ function AdminNavbar() {
             <NavDropdown.Item href="#action/3.4">Customers reviews</NavDropdown.Item>
         </NavDropdown>
         </Nav>
+      </Navbar.Collapse>
+      <Navbar.Collapse>
         <AccountMenu />
-        <Nav>
-        <Nav.Link><Link to='/signin' className='btn btn-outline-success'>Login</Link></Nav.Link>
-        <Nav.Link eventKey={2}><Link to="/signup" className='btn btn-outline-warning'>Register</Link></Nav.Link>
-        </Nav>
         <Form className="d-flex">
         <FormControl
           type="search"
@@ -69,7 +68,7 @@ function AdminNavbar() {
     <Nav>
       <AdminSidebar pageWrapId={'page-wrap'} outerContainerId={'outer-container'} /><h3 style={{marginLeft: '10px',marginRight:'10px'}}>STAR_DEPT</h3>
     </Nav>
-    <marquee direction="left">Copyright © 2004-2022 Website.com Solutions Inc. All Rights Reserved. All other trademarks and copyrights are the property of their respective holders.</marquee>
+    <marquee>Copyright © 2004-2022 Website.com Solutions Inc. All Rights Reserved. All other trademarks and copyrights are the property of their respective holders.</marquee>
     </Navbar>
   </div>;
 }

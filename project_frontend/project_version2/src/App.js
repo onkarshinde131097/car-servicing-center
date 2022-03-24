@@ -6,9 +6,9 @@ import { ToastContainer } from 'react-toastify'
 import Footer from './component/footer/Footer';
 import VehicleWarning from './Assets/ExtraPages/Vehic;leWarning';
 // pages imports
-import Signin from './Pages/Customer/Signin'
-import Signup from './Pages/Customer/signup'
-import Home from './Pages/Home/index';
+import Signin from './Pages/Customer/Signin';
+import Signup from './Pages/Customer/signup';
+import Home from './Pages/Customer/Home/index';
 import WorkerHome from './Pages/Administration_panel/Worker/Home/Home';
 import Address from './Pages/Customer/Address/address';
 import AdministratorAddress from './Pages/Administration_panel/Address/address';
@@ -45,6 +45,7 @@ import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
 
+
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
   return loginStatus == '1' ? <Home /> : <Signin />
@@ -56,37 +57,56 @@ function App() {
     <div className="container">
       <BrowserRouter>
         <Routes>
-          {/* Onkar Shinde */}
+          {/* ****************** OnkarShinde => admin ********************* */}
           <Route path="/" element={<Authorization />} />
+
+          {/* Signin Signup home */}
           <Route path="/signin" element={<Signin />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/adminsistratorsignin" element={<AdminSignin />} />
           <Route path="/adminsistratorsignup" element={<AdministratorSignup />} />
           <Route path="/home" element={<Home />} />
           <Route path="/adminhome" element={<AdminHome />} />
+          
+          {/* vehicle details */}
           <Route path="/mastertable" element={<MasterTable />} />
           <Route path="/deletemastertable" element={<DeleteMasterTable />} />
-          <Route path="/address" element={<Address />} />
-          <Route path="/administratoraddress" element={<AdministratorAddress />} />
-          <Route path="/workerhome" element={<WorkerHome />} />
-          <Route path="/profileshowadmin" element={<ProfileShow />} />
-          <Route path="/updateservice" element={<Updateservice />} />
-          <Route path="/showservices" element={<ShowServices />} />
-          <Route path="/workerprofilepage" element={<WorkerProfilePage />} />
           <Route path="/vpickupdropstatus" element={<PickupAndDrop />} />
           <Route path="/vehiclewarning" element={<VehicleWarning />} />
           <Route path="/vehicleregistration" element={<VehicleRegistration />} />
+          <Route path="/workervehiclemapping" element={<WorkerVehicleMapping />} />
+
+          {/* address details */}
+          <Route path="/address" element={<Address />} />
+          <Route path="/administratoraddress" element={<AdministratorAddress />} />
+
+          {/* worker-Home */}
+          <Route path="/workerhome" element={<WorkerHome />} />
+
+          {/* profile details */}
+          <Route path="/profileshowadmin" element={<ProfileShow />} />
+          <Route path="/workerprofilepage" element={<WorkerProfilePage />} />
           <Route path="/customerprofile" element={<CustomerProfile />} />
           <Route path="/customerprofiledetails" element={<CustomerProfileDetails />} />
-          <Route path="/workervehiclemapping" element={<WorkerVehicleMapping />} />
           <Route path="/workerprofiledetails" element={<WorkerProfileDetails />} />
-          <Route path="/vehicleimagelist" element={<VehicleImageList />} />
+
+          {/* service details */}
+          <Route path="/updateservice" element={<Updateservice />} />
+          <Route path="/showservices" element={<ShowServices />} />
+
+          {/* payment details */}
           <Route path="/paymentdetails" element={<PaymentDetails />} />
+          {/* <Route path="/vehicleimagelist" element={<VehicleImageList />} /> */}
           
-          {/* Karan => Worker */}
-          <Route path="/workerhome" element={<WorkerHome />} />
+          {/* ************ Karan => Worker ***************** */}
+          {/* <Route path="/workerhome" element={<WorkerHome />} /> */}
+          {/* worker pick up drop status */}
           <Route path="/wokerpickupdropstatus" element={<WorkerMaster />} />
+
+          {/* departmental feedback */}
           <Route path="/departmentalfeedback" element={<WorkerFeedback />} />
+
+          
           <Route path="/wokercomplete" element={<WorkerComplete />} />
           <Route path="/workerpending" element={<Workerpending />} />
           <Route path="/inquirydetails" element={<InquiryDetails />} />

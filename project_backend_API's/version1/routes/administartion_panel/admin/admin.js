@@ -874,6 +874,7 @@ router.get('/A_paymentdetails/:vehicle_id',(request,response) => {
       ON sjd.service_id = sd.service_id
       where
       vd.vehicle_id = ${vehicle_id}
+      order by service_id
       `
     )
 

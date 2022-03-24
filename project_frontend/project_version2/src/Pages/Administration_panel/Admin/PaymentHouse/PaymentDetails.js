@@ -76,7 +76,7 @@ function PaymentDetails() {
       else
       {
         console.log(result);
-        toast.warning('kuch to gadbad hain daya...')
+        toast.warning('Error while fetching data')
       }
     })
   }
@@ -95,7 +95,7 @@ function PaymentDetails() {
       else
       {
         console.log(result);
-        toast.warning('kuch to gadbad hain daya...')
+        toast.warning('Error while fetching data')
       }
     })
   }
@@ -113,7 +113,7 @@ function PaymentDetails() {
       else
       {
         console.log(result);
-        toast.warning('kuch to gadbad hain daya...')
+        toast.warning('Error while fetching data')
       }
     })
   }
@@ -129,18 +129,29 @@ function PaymentDetails() {
         </Form.Group>
       </Row><hr />
       <Row className="mb-3">
-          <Form.Group as={Col} xs={4}>
-          <Form.Label>Vehicle_Id</Form.Label>
-              <Form.Select onChange={(e) => setCustomer_id(e.currentTarget.value)}>
-              <option>...other</option>
-              {customerlist.map((e) => {
-                  return(
-                      <option>{e.customer_id}</option>
-                  )
-              })}
-              </Form.Select>
-          </Form.Group>
-          
+        { sessionStorage.getItem('customer_id') ?
+          <>
+            <Form.Group as={Col} xs={4}>
+              <Form.Label><b>Customer ID</b></Form.Label>
+              <Form.Control type="text" value={sessionStorage.getItem('customer_id')} style={{fontSize:'150%',fontFamily:'sans-serif'}}/>
+            </Form.Group>
+          </>
+          :
+          <>
+            <Form.Group as={Col} xs={4}>
+            <Form.Label>Customer_Id</Form.Label>
+                <Form.Select onChange={(e) => setCustomer_id(e.currentTarget.value)}>
+                <option>...other</option>
+                {customerlist.map((e) => {
+                    return(
+                        <option>{e.customer_id}</option>
+                    )
+                })}
+                </Form.Select>
+            </Form.Group>
+          </>
+        }
+
           <Form.Group as={Col} xs={4}>
               <Form.Label>(Click me to Fetch Data)</Form.Label><br />
               <Button variant="primary" type="submit" as={Col} onClick={(e) => {getvehiclelistaspercustomer()}}>
@@ -271,7 +282,7 @@ function PaymentDetails() {
       <>
         {'waiting for data'}
       </>
-    }
+      }
       <hr />
       <Row className="mb-3">
         <Form.Group as={Col} xs={5}>
@@ -306,7 +317,7 @@ function PaymentDetails() {
         </Form.Group>
 
         <Form.Group as={Col} xs={4}>
-          <Form.Control type="text" value={`${'$'}${'  '}${Math.round((sum)*(9/100))}`} style={{fontSize:'130%',fontFamily:'sans-serif'}}/>
+          <Form.Control type="text" value={`${'$'}${'  '}${Math.round(((sum) + 647)*(9/100))}`} style={{fontSize:'130%',fontFamily:'sans-serif'}}/>
         </Form.Group>
       </Row><hr />
       <Row className="mb-3">
@@ -325,18 +336,43 @@ function PaymentDetails() {
         <Form.Group as={Col} xs={7}>
           <Form.Label><h3>Payment Status</h3></Form.Label>
         </Form.Group>
-        <Form.Group as={Col} xs={5}>
-          <Form.Control type="text" value={data.payment_status} style={{fontSize:'280%',fontFamily:'sans-serif'}}/>
-        </Form.Group>
-      </Row><hr />
-      </>
-      :
-      <>
-        {'waiting for vehicle details'}
-      </>
-}
+        { data.payment_status == 'unpaid' ?
+        <>
+          <Form.Group as={Col} xs={5}>
+            <Form.Control type="text" value={data.payment_status} style={{fontSize:'280%',fontFamily:'sans-serif',background:'red',color:'whitesmoke'}}/>
+          </Form.Group>
+        </>
+        :
+        <>
+          <Form.Group as={Col} xs={5}>
+            <Form.Control type="text" value={data.payment_status} style={{fontSize:'280%',fontFamily:'sans-serif',background:'green',color:'whitesmoke'}}/>
+          </Form.Group>
+        </>
+        }
+        </Row>
+        <Row>
+        { data.payment_status == 'unpaid' && sessionStorage.getItem('customer_id') ?
+        <>
+          <Form.Group as={Col} xs={4}>
+            <Button variant="primary" type="submit" as={Col}>
+              Start Payment
+            </Button><br />    
+          </Form.Group>
+        </>
+        :
+        <>
+        </>
+        }
+        </Row>
+        <hr />
+        </>
+        :
+        <>
+          {'waiting for vehicle details'}
+        </>
+        }
     </div>
-    </div>
+  </div>
   );
 }
 
