@@ -1,8 +1,9 @@
 import React from 'react'; 
 import { Carousel,Button,Container } from 'react-bootstrap'
+import './carousel.css'
 
 function carousel() {
-  return <div id='curousel#Home'>
+  return <div id='Home'>
       <Container>
       <Carousel>
         <Carousel.Item interval={2000}>

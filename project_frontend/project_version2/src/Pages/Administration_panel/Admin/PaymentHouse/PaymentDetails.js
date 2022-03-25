@@ -5,67 +5,35 @@ import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { Row, Form, Col, Button } from 'react-bootstrap';
 import AdminNavbar from '../../../../component/Navbar/AdminNavbar/AdminNavbar';
-
-// import Table from '@mui/material/Table';
-// import TableBody from '@mui/material/TableBody';
-// import TableCell from '@mui/material/TableCell';
-// import TableContainer from '@mui/material/TableContainer';
-// import TableHead from '@mui/material/TableHead';
-// import TableRow from '@mui/material/TableRow';
-// import Paper from '@mui/material/Paper';
-
-// const TAX_RATE = 0.07;
-
-// function ccyFormat(num: number) {
-//   return `${num.toFixed(2)}`;
-// }
-
-// function priceRow(qty: number, unit: number) {
-//   return qty * unit;
-// }
-
-// function createRow(desc: string, qty: number, unit: number) {
-//   const price = priceRow(qty, unit);
-//   return { desc, qty, unit, price };
-// }
-
-// interface Row {
-//   desc: string;
-//   qty: number;
-//   unit: number;
-//   price: number;
-// }
-
-// function subtotal(items: readonly Row[]) {
-//   return items.map(({ price }) => price).reduce((sum, i) => sum + i, 0);
-// }
-
-// const rows = [
-//   createRow('Paperclips (Box)', 100, 1.15),
-//   createRow('Paper (Case)', 10, 45.99),
-//   createRow('Waste Basket', 2, 17.99),
-// ];
-
-// const invoiceSubtotal = subtotal(rows);
-// const invoiceTaxes = TAX_RATE * invoiceSubtotal;
-// const invoiceTotal = invoiceTaxes + invoiceSubtotal;
+import { formatDate,formatDateAgo } from './../../../../Utils';
 
 function PaymentDetails() {
   const [data, setData] = useState([])
   const [customerlist,setCustomerlist] = useState([])
   const [vehiclelist,setVehiclelist] = useState([])
+  const [vehicleinspectionlist,setVehicleInspectionlist] = useState([])
   const [customer_id, setCustomer_id] = useState(0)
   const [vehicle_id, setVehicle_id] = useState(0)
+  const [vehicle_inspection_id, setVehicle_Inspection_id] = useState(0)
+  const [flag, setFlag] = useState(false)
+  const [flag2, setFlag2] = useState(false)
   let sum = 0
   
   useEffect(() => {
       console.log(`customer list component got loaded`)
+      if(sessionStorage.getItem('customer_id'))
+      {
+        getvehiclelistaspercustomer()
+      }
+      else
+      {
       getcustomerlist()
+      }
   }, [])
 
   const getPaymentDetails = () => {
-
-    axios.get(`${URL}/admin/A_paymentdetails/${vehicle_id}`).then((response) => {
+    setFlag(true)
+    axios.get(`${URL}/admin/A_paymentdetails/${vehicle_inspection_id}`).then((response) => {
       const result = response.data
       if (result.status == 'success') 
       {
@@ -102,13 +70,55 @@ function PaymentDetails() {
 
   const getvehiclelistaspercustomer = () => {
 
-    axios.get(`${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`).then((response) => {
+    if(sessionStorage.getItem('customer_id'))
+    {
+      const customer_id = sessionStorage.getItem('customer_id')
+      const url = `${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`
+      axios.get(url).then((response) => {
+        const result = response.data
+        if (result.status == 'success') 
+        {
+          console.log(result);
+          toast.success('datafetched successfully...')
+          setVehiclelist(result.data)
+        } 
+        else
+        {
+          console.log(result);
+          toast.warning('Error while fetching data')
+        }
+      })
+    }
+    else
+    {
+      const url = `${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`
+      axios.get(url).then((response) => {
+        const result = response.data
+        if (result.status == 'success') 
+        {
+          console.log(result);
+          toast.success('datafetched successfully...')
+          setVehiclelist(result.data)
+        } 
+        else
+        {
+          console.log(result);
+          toast.warning('Error while fetching data')
+        }
+      })
+    } 
+  }
+
+  const getvehicleinspectionlist = () => {
+    setFlag2(true)
+    axios.get(`${URL}/vehicle/V_vehicleinspectionidlist/${vehicle_id}`).then((response) => {
       const result = response.data
       if (result.status == 'success') 
       {
         console.log(result);
         toast.success('datafetched successfully...')
-        setVehiclelist(result.data)
+        setVehicleInspectionlist(result.data)
+        getvehiclelistaspercustomer()
       } 
       else
       {
@@ -133,13 +143,13 @@ function PaymentDetails() {
           <>
             <Form.Group as={Col} xs={4}>
               <Form.Label><b>Customer ID</b></Form.Label>
-              <Form.Control type="text" value={sessionStorage.getItem('customer_id')} style={{fontSize:'150%',fontFamily:'sans-serif'}}/>
+              <Form.Control type="text" value={sessionStorage.getItem('customer_id')} style={{fontFamily:'sans-serif'}}/>
             </Form.Group>
           </>
           :
           <>
             <Form.Group as={Col} xs={4}>
-            <Form.Label>Customer_Id</Form.Label>
+            <Form.Label><b>Customer ID</b></Form.Label>
                 <Form.Select onChange={(e) => setCustomer_id(e.currentTarget.value)}>
                 <option>...other</option>
                 {customerlist.map((e) => {
@@ -149,24 +159,46 @@ function PaymentDetails() {
                 })}
                 </Form.Select>
             </Form.Group>
-          </>
-        }
 
-          <Form.Group as={Col} xs={4}>
+            <Form.Group as={Col} xs={4}>
               <Form.Label>(Click me to Fetch Data)</Form.Label><br />
               <Button variant="primary" type="submit" as={Col} onClick={(e) => {getvehiclelistaspercustomer()}}>
                   Fetch vehicle details
               </Button><br />    
-          </Form.Group>
+            </Form.Group>
+          </>
+        }
       </Row>
       <Row className="mb-3">
           <Form.Group as={Col} xs={4}>
-          <Form.Label>Vehicle_Id</Form.Label>
+          <Form.Label><b>Vehicle ID</b></Form.Label>
               <Form.Select onChange={(e) => setVehicle_id(e.currentTarget.value)}>
               <option>...other</option>
               {vehiclelist.map((e) => {
                   return(
                       <option>{e.vehicle_id}</option>
+                  )
+              })}
+              </Form.Select>
+          </Form.Group>
+          
+          <Form.Group as={Col} xs={4}>
+              <Form.Label>(Click me to Fetch Data)</Form.Label><br />
+              <Button variant="primary" type="submit" as={Col} onClick={(e) => {getvehicleinspectionlist()}}>
+                  Fetch vehicle details
+              </Button><br />    
+          </Form.Group>
+      </Row>
+      { flag2 == true ?
+      <>
+      <Row className="mb-3">
+          <Form.Group as={Col} xs={4}>
+          <Form.Label><b>Service Details and Payment Details</b></Form.Label>
+              <Form.Select onChange={(e) => setVehicle_Inspection_id(e.currentTarget.value)}>
+              <option>...other</option>
+              {vehicleinspectionlist.map((e) => {
+                  return(
+                      <option>{e.vehicle_inspection_id}</option>
                   )
               })}
               </Form.Select>
@@ -180,7 +212,13 @@ function PaymentDetails() {
           </Form.Group>
       </Row>
       <hr />
-      { vehicle_id != 0 ?
+      </>
+      :
+      <>
+        {'Waiting for Vehical details'}
+      </>
+      }
+      { flag == true ?
       <>
       <h3 style={{fontFamily:'sans-serif',border:'1px solid black',padding:'1% 2% 1% 2%',marginRight:'50%'}}>Customer Details</h3>
       <hr />
@@ -240,6 +278,12 @@ function PaymentDetails() {
         <h3 style={{color:'darkgoldenrod',fontSize:'300%',textAlign:'center',fontWeight:'bolder'}}>{data.rto_reg_no}</h3>
       </Row><hr />
       <h3 style={{fontFamily:'sans-serif',border:'1px solid black',padding:'1% 2% 1% 2%',marginRight:'50%'}}>Servicing Details</h3>
+      <Row>
+        <Form.Group as={Col} xs={6}>
+          <Form.Label><b>Payment Details of Servicing Date</b></Form.Label>
+          <Form.Control type="text" value={`${formatDate(data.cust_reqTimestamp)} - ${formatDateAgo(data.cust_reqTimestamp)}`} style={{fontSize:'150%',fontFamily:'sans-serif'}}/>
+        </Form.Group>
+      </Row>
       <Row className="mb-3">
             <Form.Group as={Col} xs={2}>
             </Form.Group>
@@ -277,12 +321,6 @@ function PaymentDetails() {
           </Row>
         )
       })}
-      </> 
-      :
-      <>
-        {'waiting for data'}
-      </>
-      }
       <hr />
       <Row className="mb-3">
         <Form.Group as={Col} xs={5}>
@@ -353,8 +391,11 @@ function PaymentDetails() {
         <Row>
         { data.payment_status == 'unpaid' && sessionStorage.getItem('customer_id') ?
         <>
-          <Form.Group as={Col} xs={4}>
-            <Button variant="primary" type="submit" as={Col}>
+          <Form.Group as={Col} xs={10}>
+          </Form.Group>
+
+          <Form.Group as={Col} xs={2}>
+            <Button variant="success" type="submit" size='lg' as={Col}>
               Start Payment
             </Button><br />    
           </Form.Group>
@@ -365,24 +406,21 @@ function PaymentDetails() {
         }
         </Row>
         <hr />
-        </>
-        :
-        <>
-          {'waiting for vehicle details'}
-        </>
-        }
+        </> 
+      :
+      <>
+        {'waiting for data'}
+      </>
+      }
+      </>
+      :
+      <>
+        {'waiting for vehicle details'}<hr />
+      </>
+      }
     </div>
   </div>
   );
 }
 
 export default PaymentDetails
-
-{/* 
-<Form.Group as={Col} xs={4}>
-<Form.Label>(Click me to Fetch Data)</Form.Label><br />
-<Button variant="primary" type="submit" as={Col}>
-  Fetch Data
-</Button><br />    
-</Form.Group> 
-*/}

@@ -12,7 +12,7 @@ function VehicleCard({data}) {
 
   return (
       <Col style={{padding:'20px'}}>
-        <Card>
+        <Card style={{background:'white'}}>
         <CardActionArea onClick={()=>{loadProfileData(data.vehicle_id)}}>
         <Card.Body>
             <Card.Title>{data.vehicle_id} : {data.cust_fname}{' '}{data.cust_lname}</Card.Title>

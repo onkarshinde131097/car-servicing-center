@@ -111,8 +111,8 @@ router.delete('/W_deleteprofilepic',(request, response) => {
 // P_done
 // onkar > modified
 // View Particular Vehicle Departmental Inspectional work Status (status : pending)
-router.get('/W_vinspectionstatuspendperticular', (request, response) => {
-    const { vehicle_id } = request.body
+router.get('/W_vinspectionstatuspendperticular/:vehicle_inspection_id', (request, response) => {
+    const { vehicle_inspection_id } = request.params
     const connection = db.openConnection()
     const statement = 
     `
@@ -139,7 +139,7 @@ router.get('/W_vinspectionstatuspendperticular', (request, response) => {
     INNER JOIN dept_details dd
     on id.dept_id = dd.dept_id 
     where
-    vd.vehicle_id = ${vehicle_id}
+    vi.vehicle_inspection_id = ${vehicle_inspection_id}
     and
     id.dept_work_status = 'pending'
     `
@@ -154,8 +154,8 @@ router.get('/W_vinspectionstatuspendperticular', (request, response) => {
 // P_done
 // onkar > modified
 // View Particular Vehicle Departmental Inspectional work Status (status : completed)
-router.get('/W_vinspectionstatuscompperticular/:vehicle_id', (request, response) => {
-  const { vehicle_id } = request.params
+router.get('/W_vinspectionstatuscompperticular/:vehicle_inspection_id', (request, response) => {
+  const { vehicle_inspection_id } = request.params
   const connection = db.openConnection()
   const statement = 
   `
@@ -182,7 +182,7 @@ router.get('/W_vinspectionstatuscompperticular/:vehicle_id', (request, response)
   INNER JOIN dept_details dd
   on id.dept_id = dd.dept_id 
   where
-  vd.vehicle_id = ${vehicle_id}
+  vi.vehicle_inspection_id = ${vehicle_inspection_id}
   and
   id.dept_work_status = 'completed'
   `

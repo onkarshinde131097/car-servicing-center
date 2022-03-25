@@ -821,10 +821,10 @@ router.delete('/A_deleteperticulardeptinspectiondetails/:inspection_details_id',
 // onkar
 // P_done
 // Payment_Details for perticular customer_id and vehicle_id-------------------------------------------------------------------------------------------------------------------------------------
-router.get('/A_paymentdetails/:vehicle_id',(request,response) => {
+router.get('/A_paymentdetails/:vehicle_inspection_id',(request,response) => {
   // async function is needed to use await inside it
   const address = async () => {
-    const { vehicle_id } = request.params
+    const { vehicle_inspection_id } = request.params
     const connection = await db.openConnection2()
 
     const statement = 
@@ -839,6 +839,7 @@ router.get('/A_paymentdetails/:vehicle_id',(request,response) => {
     vd.engine_no,
     vd.battery_no,
     vd.rto_reg_no,
+    vi.cust_reqTimestamp,
     ca.*,
     pd.status payment_status
     from payment_details pd
@@ -848,8 +849,10 @@ router.get('/A_paymentdetails/:vehicle_id',(request,response) => {
     ON ca.customer_id = cd.customer_id
     INNER JOIN vehicle_details vd
     ON pd.vehicle_id = vd.vehicle_id
+    INNER JOIN vehicle_inspection vi
+    ON vi.vehicle_id = vd.vehicle_id
     where
-    pd.vehicle_id = ${vehicle_id}
+    vi.vehicle_inspection_id = ${vehicle_inspection_id}
     and
     ca.status = 'profile'
     `
@@ -873,7 +876,7 @@ router.get('/A_paymentdetails/:vehicle_id',(request,response) => {
       INNER JOIN service_details sd
       ON sjd.service_id = sd.service_id
       where
-      vd.vehicle_id = ${vehicle_id}
+      vi.vehicle_inspection_id = ${vehicle_inspection_id}
       order by service_id
       `
     )

@@ -46,7 +46,7 @@ function CustomerInfo() {
               <Button variant="outline-success" >Search</Button>
             </Form>
             <br />
-            <Table responsive striped bordered hover size="xl">
+            <Table responsive striped bordered hover size="xl" style={{background:'white'}}>
                 <thead>
                     <tr>
                         <th>customer_id</th>
@@ -57,9 +57,9 @@ function CustomerInfo() {
                         <th>company_name </th>
                         <th>model</th>
                         <th>chasis_no</th>
+                        <th>Save_Changes_operation</th>
                         <th>vehicle_pick_up_status</th>
                         <th>vehicle_drop_status</th>
-                        <th>Save_Changes_operation</th>
                         <th>vehicle_pic</th>
                     </tr>
                 </thead>
@@ -72,7 +72,7 @@ function CustomerInfo() {
           <br />
           <h1 style={{ marginTop:'20px',margin:'0 10% 0 10%',padding:' 1% 0 1% 19%',border:'1px solid black'}}>Vehicle Pick_up and Drop Status</h1><br />
           <h6 style={{textAlign:'center'}}>(You can <b>check the status for pick_up and drop</b> here...)</h6>
-            <Table responsive striped bordered hover size="xl">
+            <Table responsive striped bordered hover size="xl" style={{background:'white'}}>
                 <thead>
                     <tr>
                         <th>customer_id</th>

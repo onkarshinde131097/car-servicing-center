@@ -6,8 +6,7 @@ function Completedwork({data}) {
       <tr>
       <td>{data.vehicle_id}</td>
       <td>{data.model}</td>
-      <td>{data.first_name}</td>
-      <td>{data.last_name}</td>
+      <td>{data.first_name}{' '}{data.last_name}</td>
       <td>{data.dept_id}</td>
       <td>{data.dept_name}</td>
       <td>{data.inspection_comment}</td>

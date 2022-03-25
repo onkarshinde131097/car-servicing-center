@@ -13,10 +13,10 @@ function Customerdetails({data}) {
       const url = `${URL}/worker/W_uvehicledroppickupstatus/${data}/${pickupdata}/${dropdata}`
       axios.put(url).then((response) => {
           const result = response.data
-          window.location.reload();
           console.log(result)
           if (result['status'] == 'success') {
               console.log(result)
+              window.location.reload();
           }else{
             console.log(result)
           }
@@ -32,6 +32,9 @@ function Customerdetails({data}) {
         <td>{data.company_name}</td>
         <td>{data.model}</td>
         <td>{data.chasis_no}</td>
+        <td>
+          <button className='btn btn-outline-success' onClick={() => {updatePickUpdropStatus(data.vehicle_id)}}>Save Changes</button>
+        </td>
         <td>
           <Form.Group as={Col} xs={16}>
               <Form.Select onChange={(e) => setPickupdata(e.currentTarget.value)}>
@@ -49,9 +52,6 @@ function Customerdetails({data}) {
               <option>complete</option>
               </Form.Select>
           </Form.Group>
-        </td>
-        <td>
-          <button className='btn btn-outline-success' onClick={() => {updatePickUpdropStatus(data.vehicle_id)}}>Save Changes</button>
         </td>
         <td>
           <Form.Group as={Col}>

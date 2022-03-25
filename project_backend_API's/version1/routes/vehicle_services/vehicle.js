@@ -475,5 +475,28 @@ router.get('/V_vehiclelibrary/:vehicle_id', (request, response) => {
     })
 })
 
+// onkar
+// P_done
+// vehicle inspection id list
+router.get('/V_vehicleinspectionidlist/:vehicle_id',(request,response) => {
+    const { vehicle_id } = request.params
+    const connection = db.openConnection()
+  
+    const statement =
+    `
+    select
+    vehicle_inspection_id
+    from
+    vehicle_inspection
+    where
+    vehicle_id = ${vehicle_id}
+    `
+  
+    connection.query(statement,(error,result) => {
+      connection.end()
+      response.send(utils.createResult(error,result))
+    })
+  })
+
 module.exports = router
 

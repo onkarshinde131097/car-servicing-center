@@ -4,7 +4,7 @@ import { useState,useEffect } from 'react'
 import Box from '@mui/material/Box'
 import { Row } from 'react-bootstrap'
 import { URL } from './../../../../config';
-import ProfileCard from '../../../../component/cards/ProfileCard';
+import WorkerProfileCard from '../../../../component/cards/ProfileCard';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 
 function DeptWorkerListInfo() {
@@ -38,7 +38,7 @@ function DeptWorkerListInfo() {
     <Box sx={{ flexGrow: 1 }}>
     <Row xs={1} md={3} className="g-4">
     {data.map((data) => (
-      <ProfileCard data={data} />        
+      <WorkerProfileCard data={data} />        
     ))}
     </Row>
     </Box>

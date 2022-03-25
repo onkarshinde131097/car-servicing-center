@@ -1,9 +1,23 @@
-import React, { Component }  from 'react';
+import React from 'react';
+import WorkerNavbar from '../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
+import { Col, Row } from 'react-bootstrap';
+import Sessioncustomerbox from './../../../../component/Sessions/Sessioncustomerbox';
+import Sessioncworkdatabox from './../../../../component/Sessions/Sessioncworkbox';
+import Sessionpworkdatabox from './../../../../component/Sessions/Sessionpworkbox';
+import Sessionvehiclebox from './../../../../component/Sessions/Sessionvehiclebox';
 
 function WorkerHome() {
   return (
     <div>
-        <h1>Worker Home page</h1>
+      <WorkerNavbar />
+        <br />
+        <Row>
+          <Col xs={3}><Sessioncustomerbox /></Col>
+          <Col xs={3}><Sessionvehiclebox /></Col>
+          <Col xs={3}><Sessioncworkdatabox /></Col>
+          <Col xs={3}><Sessionpworkdatabox /></Col>
+        </Row>
+        <br />
     </div>
   )
 }

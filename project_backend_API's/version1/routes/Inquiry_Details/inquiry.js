@@ -47,17 +47,21 @@ router.put("/C_updateinquiry",(request,response) => {
 })
 
 // list of exhisting inquiries find by customer_id
-router.get("/C_getallinquiries",(request,response) => {
-    const { customer_id } = request.body
+router.get("/C_getallinquiries/:customer_id",(request,response) => {
+    const { customer_id } = request.params
 
     const connection = db.openConnection()
 
     const statement =
     `
-    select * from
-    inquiry_details
+    select 
+    * 
+    from
+    inquiry_details id
+    INNER JOIN customer_details cd
+    ON cd.customer_id = id.customer_id
     where
-    customer_id = ${customer_id}
+    id.customer_id = ${customer_id}
     `
     connection.query(statement,(error,result) => {
         connection.end()
@@ -106,20 +110,25 @@ connection.query(statement, (error, result) => {
 })
 })
 
+// onkar => modified
 //All Inquiries > completed
 router.get('/A_allinquiries', (request, response) => {
 const connection = db.openConnection()
 
-    const statement = `
+    const statement = 
+    `
     select 
     *
     from
-    inquiry_details;
+    inquiry_details id
+    INNER JOIN customer_details cd
+    ON cd.customer_id = id.customer_id
+    order by id.customer_id
     `
     connection.query(statement, (error, result) => {
-    connection.end()
-    response.send(utils.createResult(error, result))
-})
+        connection.end()
+        response.send(utils.createResult(error, result))
+    })
 })
 
 //Comment By Admin > completed

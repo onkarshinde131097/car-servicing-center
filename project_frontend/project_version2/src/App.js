@@ -45,7 +45,6 @@ import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
 
-
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
   return loginStatus == '1' ? <Home /> : <Signin />
@@ -54,7 +53,9 @@ const Authorization = () => {
 // Function
 function App() {
   return (
-    <div className="container">
+    <div className="container" style={{ 
+      backgroundImage: `url("https://images.pexels.com/photos/7794433/pexels-photo-7794433.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1")`
+    }}>
       <BrowserRouter>
         <Routes>
           {/* ****************** OnkarShinde => admin ********************* */}
@@ -63,10 +64,12 @@ function App() {
           {/* Signin Signup home */}
           <Route path="/signin" element={<Signin />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="/adminsistratorsignin" element={<AdminSignin />} />
+          <Route path="adminsistratorsignin/" element={<AdminSignin />} />
           <Route path="/adminsistratorsignup" element={<AdministratorSignup />} />
           <Route path="/home" element={<Home />} />
           <Route path="/adminhome" element={<AdminHome />} />
+          
+          {/* Inquiry details */}
           
           {/* vehicle details */}
           <Route path="/mastertable" element={<MasterTable />} />
@@ -102,19 +105,21 @@ function App() {
           {/* <Route path="/workerhome" element={<WorkerHome />} /> */}
           {/* worker pick up drop status */}
           <Route path="/wokerpickupdropstatus" element={<WorkerMaster />} />
+          <Route path="/vehicledetailsstatus" element={<VehicleDetailsStatus />} />
 
           {/* departmental feedback */}
           <Route path="/departmentalfeedback" element={<WorkerFeedback />} />
 
-          
-          <Route path="/wokercomplete" element={<WorkerComplete />} />
-          <Route path="/workerpending" element={<Workerpending />} />
+          {/* done */}
+          <Route path="/completedworkstatus" element={<WorkerComplete />} />
+          <Route path="/pendingworkstatus" element={<Workerpending />} />
           <Route path="/inquirydetails" element={<InquiryDetails />} />
-          <Route path="/vehicledetailsstatus" element={<VehicleDetailsStatus />} />
+          <Route path="/masterinspectinfo" element={<Inspectinfo />} />
+
+          {/* not done */}
           <Route path="/deptworkerlistinfo" element={<DeptWorkerListInfo />} />
-          <Route path="/inspectinfo" element={<Inspectinfo />} />
-          <Route path="/inspectdeptinfo" element={<Inspectdeptinfo />} />
-          <Route path="/workerrating" element={<WorkerRating />} />
+          {/* <Route path="/inspectdeptinfo" element={<Inspectdeptinfo />} /> */}
+          {/* <Route path="/workerrating" element={<WorkerRating />} /> */}
         </Routes>
         <Footer />
       </BrowserRouter>
