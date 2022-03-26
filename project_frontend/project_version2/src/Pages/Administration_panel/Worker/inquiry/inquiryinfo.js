@@ -5,11 +5,14 @@ import axios from 'axios';
 import { URL } from '../../../../config';
 import { Table, Form, Button, Col, Row } from 'react-bootstrap';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
+import { Navigate, useNavigate } from 'react-router';
 function Inquiryinfo() {
     const [data, setData] = useState([])
     const [customerlist,setCustomerList] = useState([])
     const [customer_id,setCustomer_id] = useState(0)
     const [flag,setFlag] = useState(false)
+
+    const navigate = useNavigate()
 
     const loadinquiryDetails = () => {
       if(sessionStorage.getItem('customer_id'))
@@ -63,7 +66,6 @@ function Inquiryinfo() {
     }
 
     const handlechange = () => {
-      setFlag(true)
       if(customer_id != 0)
       {
         loadcustominquirydetails()
@@ -105,7 +107,8 @@ function Inquiryinfo() {
                 </Form.Group>
 
                 <Form.Group as={Col} xs={3}>
-                </Form.Group>
+                    <Button variant="outline-primary" onClick={() => navigate('/editinquiry')} style={{color:'black'}}>Edit_inquiry_data</Button>
+                  </Form.Group>
               </Row>
               :
               <>
@@ -122,7 +125,15 @@ function Inquiryinfo() {
                     <Button variant="outline-success" onClick={() => loadinquiryDetails()}>Get_data</Button>
                   </Form.Group>
 
-                  <Form.Group as={Col} xs={4}>
+                  <Form.Group as={Col} xs={1}>
+                  </Form.Group>
+
+                  <Form.Group as={Col} xs={1} style={{marginRight:'3%'}}>
+                    <Button variant="outline-primary" onClick={() => navigate('/addnewinquiry')} style={{color:'black'}}>add_new_inquiry</Button>
+                  </Form.Group>
+
+                  <Form.Group as={Col} xs={1}>
+                    <Button variant="outline-primary" onClick={() => navigate('/editinquiry')} style={{color:'black'}}>Edit_inquiry_data</Button>
                   </Form.Group>
                 </Row>
               </>
@@ -140,7 +151,7 @@ function Inquiryinfo() {
                     <th>Inquiry On</th>
                     </tr>
                 </thead>
-                <tbody id="myTable">
+                <tbody>
                 {data.map((data) => {
                     return <Inquiry data={data} />
                 })} 
@@ -149,25 +160,6 @@ function Inquiryinfo() {
         </div>
     )
 
-}
-
-function myFunction() {
-  var input, filter, table, tr, td, i, txtValue;
-  input = document.getElementById("myInput");
-  filter = input.value.toUpperCase();
-  table = document.getElementById("myTable");
-  tr = table.getElementsByTagName("tr");
-  for (i = 0; i < tr.length; i++) {
-    td = tr[i].getElementsByTagName("td")[0];
-    if (td) {
-      txtValue = td.textContent || td.innerText;
-      if (txtValue.toUpperCase().indexOf(filter) > -1) {
-        tr[i].style.display = "";
-      } else {
-        tr[i].style.display = "none";
-      }
-    }       
-  }
 }
 
 export default Inquiryinfo;

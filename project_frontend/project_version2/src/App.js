@@ -29,6 +29,8 @@ import WorkerProfileDetails from './component/Accordion/WorkerProfile/WorkerProf
 import WorkerRating from './Assets/Rating/WorkerRatings';
 import VehicleImageList from './component/ImageList/ImageListOfVehicle';
 import PaymentDetails from './Pages/Administration_panel/Admin/PaymentHouse/PaymentDetails';
+import Addnewinquiry from './Pages/Customer/Inquiry_details/Addnewinquiry';
+import Editinquiry from './Pages/Customer/Inquiry_details/Editinquiry';
 // worker imports
 import WorkerMaster from './Pages/Administration_panel/Worker/Master/customerInfo'
 import WorkerFeedback from './Pages/Administration_panel/Worker/feedback/customerFeedbackInfo'
@@ -114,6 +116,9 @@ function App() {
           <Route path="/completedworkstatus" element={<WorkerComplete />} />
           <Route path="/pendingworkstatus" element={<Workerpending />} />
           <Route path="/inquirydetails" element={<InquiryDetails />} />
+          {/* onkar */}
+          <Route path="/addnewinquiry" element={<Addnewinquiry />} />
+          <Route path="/editinquiry" element={<Editinquiry />} />
           <Route path="/masterinspectinfo" element={<Inspectinfo />} />
 
           {/* not done */}

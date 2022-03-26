@@ -128,7 +128,7 @@ useEffect(() => {
           <>
           <Row className="mb-3">
             <Form.Group as={Col} xs={12}>
-            <Form.Label style={{fontSize:'120%',fontFamily:'serif'}}>( Please select Customer_Id from below list and press search button to fetch data for perticular customer )</Form.Label>
+              <Form.Label style={{fontSize:'120%',fontFamily:'serif'}}>( Please select Customer_Id from below list and press search button to fetch data for perticular customer )</Form.Label>
             </Form.Group>
           </Row>
           {/* customer list */}

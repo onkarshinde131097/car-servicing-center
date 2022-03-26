@@ -26,7 +26,7 @@ router.post('/A_signup',(request, response) => {
 
 // P_done
 // ADMIN SIGNIN
-router.post('/A_signin', (request, response) => {
+router.post('/S_signin', (request, response) => {
   const { email, password } = request.body
   const crypto_password = cryptojs.MD5(password)
 
@@ -37,8 +37,6 @@ router.post('/A_signin', (request, response) => {
   email = '${email}'
   AND
   password = '${crypto_password}'
-  and
-  role = 'admin'
   `
 
   const connection = db.openConnection()

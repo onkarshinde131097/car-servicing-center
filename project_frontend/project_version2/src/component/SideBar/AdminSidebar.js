@@ -32,10 +32,10 @@ export default props => {
             {/* item 1 : HOME */}
             <NavItem eventKey="home">
                 <NavIcon>
-                    <Link to="/home"><HomeIcon style={{color:'white'}} /></Link>
+                    <Link to="/adminhome"><HomeIcon style={{color:'white'}} /></Link>
                 </NavIcon>
                 <NavText>
-                    <Link to="/home" style={{color:'white',border:'1px solid white',padding:'2px',paddingLeft:'20px',paddingRight:'50px',paddingBottom:'3px',textDecoration:'none'}}>Home</Link>
+                    <Link to="/adminhome" style={{color:'white',border:'1px solid white',padding:'2px',paddingLeft:'20px',paddingRight:'50px',paddingBottom:'3px',textDecoration:'none'}}>Home</Link>
                 </NavText>
             </NavItem>
 
@@ -73,13 +73,13 @@ export default props => {
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Vehicle_Information/Delete_Vehicle_Details" id='Navitem2'>
+                    {/* <NavItem eventKey="Vehicle_Information/Delete_Vehicle_Details" id='Navitem2'>
                         <NavText>
                         <Link to="/VehicleWarning" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Delete_Vehicle_Details
                         </Link>
                         </NavText>
-                    </NavItem>
+                    </NavItem> */}
                     <NavItem eventKey="Vehicle_Details/Vehicle_Inspection">
                         <NavText>
                         <b>Vehicle_Inspection</b>
@@ -87,51 +87,56 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Vehicle_Inspection/Inspection_WorkStatus_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Inspection_WorkStatus_List
+                        <Link to="/masterinspectinfo" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}Master_Inspection_Info
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Vehicle_Inspection/Inspection_Dept'L_WorkStatus" id='Navitem2'>
+                    {/* <NavItem eventKey="Vehicle_Inspection/Inspection_Dept'L_WorkStatus" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Inspection_Dept'L_WorkStatus
                         </Link>
                         </NavText>
-                    </NavItem>
-                    <NavItem eventKey="Vehicle_Inspection/Update_Inspection_Details" id='Navitem2'>
+                    </NavItem> */}
+                    {/* <NavItem eventKey="Vehicle_Inspection/Update_Inspection_Details" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Update_Inspection_Details
                         </Link>
                         </NavText>
-                    </NavItem>
-                    <NavItem eventKey="Vehicle_Details/Service_Details">
-                        <NavText>
+                    </NavItem> */}
+                </NavItem>
+
+                {/* services */}
+                <NavItem eventKey="Complaint_Details">
+                    <NavIcon>
+                        <ReportIcon style={{color:'white'}} />
+                    </NavIcon>
+                    <NavText>
                         <b>Service_Details</b>
-                        </NavText>
-                    </NavItem>
+                    </NavText>
                     <NavItem eventKey="Service_Details/Service_Details_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/showservices" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Service_Details_List
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Service_Details/Service_Details_History" id='Navitem2'>
+                    {/* <NavItem eventKey="Service_Details/Service_Details_History" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Service_Details_History
                         </Link>
                         </NavText>
-                    </NavItem>
-                    <NavItem eventKey="Service_Details/Update_Services" id='Navitem2'>
+                    </NavItem> */}
+                    {/* <NavItem eventKey="Service_Details/Update_Services" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Update_Services
                         </Link>
                         </NavText>
-                    </NavItem>
+                    </NavItem> */}
                 </NavItem>
 
                 {/* item 3 : Customer_Details */}
@@ -144,12 +149,12 @@ export default props => {
                     </NavText>
                     <NavItem eventKey="Customer_Details/View_Customer_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}View_Customer_List
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Customer_Details/Find_A_Customer" id='Navitem2'>
+                    {/* <NavItem eventKey="Customer_Details/Find_A_Customer" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Find_A_Customer
@@ -162,14 +167,14 @@ export default props => {
                             {' '}Delete_Customer
                         </Link>
                         </NavText>
-                    </NavItem>
-                    <NavItem eventKey="Customer_Details/Block_Customer" id='Navitem2'>
+                    </NavItem> */}
+                    {/* <NavItem eventKey="Customer_Details/Block_Customer" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Block_Customer
                         </Link>
                         </NavText>
-                    </NavItem>
+                    </NavItem> */}
                 </NavItem>
 
                 {/* item 4 : Daily_Schedules */}
@@ -185,10 +190,17 @@ export default props => {
                         <b>Work_details</b>
                     </NavText>
                     </NavItem>
-                    <NavItem eventKey="workdetails/View_Work_Details" id='Navitem2'>
+                    <NavItem eventKey="workdetails/View_completed_Work_Details" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}View_Work_Details
+                        <Link to="/completedworkstatus" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}View_Completed_Work_Details
+                        </Link>
+                        </NavText>
+                    </NavItem>
+                    <NavItem eventKey="workdetails/View_pending_Work_Details" id='Navitem2'>
+                        <NavText>
+                        <Link to="/pendingworkstatus" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}View_Pending_Work_Details
                         </Link>
                         </NavText>
                     </NavItem>
@@ -199,12 +211,12 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Inquiry_Details/View_All_Inquiries" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/inquirydetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}View_All_Inquiries
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Inquiry_Details/Update_Inquiry" id='Navitem2'> 
+                    {/* <NavItem eventKey="Inquiry_Details/Update_Inquiry" id='Navitem2'> 
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Update_Inquiry
@@ -217,26 +229,26 @@ export default props => {
                             {' '}Delete_Inquiry
                         </Link>
                         </NavText>
-                    </NavItem>
+                    </NavItem> */}
                     <NavItem eventKey="Daily_schedule/Registration_Details" id='Navitem2'>
-                    <NavText>
-                        <b>Registration_Details</b>
-                    </NavText>
+                        <NavText>
+                            <b>Registration_Details</b>
+                        </NavText>
                     </NavItem>
                     <NavItem eventKey="Registration_Details/New_Registrations" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}New_Registrations
+                            {' '}New_Registrations_list
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Registration_Details/Delete_Request" id='Navitem2'>
+                    {/* <NavItem eventKey="Registration_Details/Delete_Request" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Delete_Request
                         </Link>
                         </NavText>
-                    </NavItem>
+                    </NavItem> */}
                 </NavItem>
 
                 {/* item 5 : Worker_Details */}
@@ -256,25 +268,18 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Worker_Details/Add_Worker" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/adminsistratorsignup" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Add_Worker
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Worker_Details/Update_Worker_Details" id='Navitem2'>
-                        <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Update_Worker_Details
-                        </Link>
-                        </NavText>
-                    </NavItem>
-                    <NavItem eventKey="Worker_Details/Remove_Worker" id='Navitem2'>
+                    {/* <NavItem eventKey="Worker_Details/Remove_Worker" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Remove_Worker
                         </Link>
                         </NavText>
-                    </NavItem>
+                    </NavItem> */}
                 </NavItem>
 
                 {/* item 6 : Payment_Details */}
@@ -294,7 +299,7 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Payment_Details/Due_Payment_status" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Due_Payment_status
                         </Link>
                         </NavText>
@@ -323,13 +328,6 @@ export default props => {
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Feedback_Details/Delete_Feedback" id='Navitem2'>
-                        <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Delete_Feedback
-                        </Link>
-                        </NavText>
-                    </NavItem>
                 </NavItem>
 
                 {/* item 8 : Complaint_Details */}        
@@ -342,22 +340,22 @@ export default props => {
                     </NavText>
                     <NavItem eventKey="Complaint_Details/View_Complaint_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}View_Complaint_List
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Complaint_Details/Reply_to_Complaint" id='Navitem2'>
+                    {/* <NavItem eventKey="Complaint_Details/Reply_to_Complaint" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Reply_to_Complaint
                         </Link>
                         </NavText>
-                    </NavItem>
+                    </NavItem> */}
                     <NavItem eventKey="Complaint_Details/Update_Complaint_Details" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Update_Complaint_Details
+                            {' '}Update_Complaint_reply
                         </Link>
                         </NavText>
                     </NavItem>

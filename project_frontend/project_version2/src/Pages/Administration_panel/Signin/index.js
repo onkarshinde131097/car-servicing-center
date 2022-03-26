@@ -13,7 +13,7 @@ const AdminSignin = () => {
 
   const navigate = useNavigate()
 
-  const Admin_Signin = () => {
+  const Staff_Signin = () => {
     if(email.length === 0) {
       toast.warning('please enter email')
     } else if (password.length === 0) {
@@ -22,55 +22,9 @@ const AdminSignin = () => {
       const body = {
         email,
         password,
-        role : 'admin',
       }
 // url to make signin api call
-      const url = `${URL}/admin/A_signin`
-
-      // make api call using axios
-      axios.post(url,body).then((response) => {
-        // get the server result
-        const result = response.data
-        console.log(result)
-        if (result['status'] == 'success') {
-          toast.success('Welcome to the application')
-
-          // get the data sent by server
-          const { staff_id,email,mobile_no,first_name,last_name,role,dept_id } = result['data']
-
-          // persist the logged in user's information for future use
-          sessionStorage['staff_id'] = staff_id
-          sessionStorage['email'] = email
-          sessionStorage['mobile_no'] = mobile_no
-          sessionStorage['first_name'] = first_name
-          sessionStorage['last_name'] = last_name
-          sessionStorage['role'] = role
-          sessionStorage['dept_id'] = dept_id
-
-          // navigate to home component
-          navigate('/adminhome')
-        } else {
-          toast.error('Invalid user name or password')
-        }
-      })
-    }
-      
-  }
-
-  const Worker_Signin = () => {
-    if(email.length === 0) {
-      toast.warning('please enter email')
-    } else if (password.length === 0) {
-      toast.warning('please enter password')
-    } else {
-      const body = {
-        email,
-        password,
-        role : 'worker',
-      }
-
-      // url to make signin api call
-      const url = `${URL}/worker/W_signin`
+      const url = `${URL}/admin/S_signin`
 
       // make api call using axios
       axios.post(url,body).then((response) => {
@@ -92,14 +46,23 @@ const AdminSignin = () => {
           sessionStorage['role'] = role
           sessionStorage['dept_id'] = dept_id
           sessionStorage['loginStatus'] = 1
-  
-          // navigate to home component
-          navigate('/home')
+
+          if(role == 'Admin')
+          {
+            // navigate to home component
+            navigate('/adminhome')
+          }
+          else
+          {
+            // navigate to home component
+            navigate('/workerhome')
+          }
         } else {
           toast.error('Invalid user name or password')
         }
       })
     }
+      
   }
 
   return (
@@ -139,11 +102,8 @@ const AdminSignin = () => {
               <div>
                 <Link to="/adminsistratorsignup">Add Admin/Worker</Link>
               </div>
-              <button onClick={Admin_Signin} className="btn btn-primary">
-              Admin_Signin
-              </button>
-              <button onClick={Worker_Signin} className="btn btn-primary">
-              Worker_Signin
+              <button onClick={Staff_Signin} className="btn btn-primary">
+              Staff_Signin
               </button>
             </div>
           </div>

@@ -6,7 +6,7 @@ import { URL } from '../../../../config';
 import { Table, Form, FormControl, Button} from 'react-bootstrap';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 
-function inspectdeptinfo() {
+function Inspectdeptinfo() {
     const [data, setData] = useState([])
 
     const loadinspectDeptDetails = () => {
@@ -42,8 +42,6 @@ function inspectdeptinfo() {
                 placeholder="Search"
                 className="me-2"
                 aria-label="Search"
-                id="myInput"
-                onKeyUp={myFunction}
               />
               <Button variant="outline-success" >Search</Button>
             </Form>
@@ -59,11 +57,10 @@ function inspectdeptinfo() {
                     <th>model</th>
                     <th>cust_fname</th>
                     <th>cust_lname</th>
-                    <th>dept_work_status</th>  
-                        
+                    <th>dept_work_status</th>   
                     </tr>
                 </thead>
-                <tbody id="myTable">
+                <tbody>
                 {data.map((data) => {
                     return <InspectionDept data={data} />
                 })} 
@@ -71,26 +68,6 @@ function inspectdeptinfo() {
             </Table>
         </div>
     )
-
 }
 
-function myFunction() {
-  var input, filter, table, tr, td, i, txtValue;
-  input = document.getElementById("myInput");
-  filter = input.value.toUpperCase();
-  table = document.getElementById("myTable");
-  tr = table.getElementsByTagName("tr");
-  for (i = 0; i < tr.length; i++) {
-    td = tr[i].getElementsByTagName("td")[0];
-    if (td) {
-      txtValue = td.textContent || td.innerText;
-      if (txtValue.toUpperCase().indexOf(filter) > -1) {
-        tr[i].style.display = "";
-      } else {
-        tr[i].style.display = "none";
-      }
-    }       
-  }
-}
-
-export default inspectdeptinfo;
+export default Inspectdeptinfo;
