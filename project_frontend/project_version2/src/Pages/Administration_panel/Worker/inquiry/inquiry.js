@@ -1,8 +1,26 @@
 import React from 'react';
 import { formatDate,formatDateAgo } from './../../../../Utils';
+import { Button } from 'react-bootstrap';
+import axios from 'axios';
+import { toast } from 'react-toastify';
+import { URL } from '../../../../config';
 
 
 function inquiry({data}) {
+
+  const deleteinquiry = (data) => {
+    const url = `${URL}/inquiry/C_deleteinquiry/${data}`
+    axios.delete(url).then((Response) => {
+        const result = Response.data
+        if(result.status === 'success')
+        {
+            toast.warning('deleted successfully')
+            console.log(result)
+            window.location.reload()
+        }
+    })
+}
+
   return (
       <tr>
       <td>{data.customer_id}</td>
@@ -12,6 +30,16 @@ function inquiry({data}) {
       <td>{data.inquiry_data}</td>
       <td>{data.organisational_comment}</td>
       <td>{`${formatDate(data.createdTimestamp)}${' '}${formatDateAgo(data.createdTimestamp)}`}</td>
+      { sessionStorage.getItem('customer_id')   ?
+        <>
+            <td>
+                <Button variant="outline-danger" onClick={() => deleteinquiry(data.inquiry_id)}>Delete_Inquiry</Button>
+            </td>
+        </>
+        :
+        <>
+        </>
+      }
       </tr> 
   )
 }

@@ -74,6 +74,10 @@ function Inquiryinfo() {
 
     useEffect(() => {
        loadcustomeridlist()
+       if(sessionStorage.getItem('customer_id'))
+       {
+        loadinquiryDetails()
+       }
     }, []);
 
     return (
@@ -149,6 +153,13 @@ function Inquiryinfo() {
                     <th>inquiry_data</th>
                     <th>Staff_Commented</th>
                     <th>Inquiry On</th>
+                    {sessionStorage.getItem('customer_id') ?
+                      <>
+                          <th>Operation</th>
+                      </>
+                      :
+                      <></>
+                      }
                     </tr>
                 </thead>
                 <tbody>

@@ -105,6 +105,60 @@ router.get('/master', (request, response) => {
 })
 
 // P_done
+// SIMPLE MASTER SEARCH
+router.get('/masterbyid/:customer_id', (request, response) => {
+  const { customer_id } = request.params
+  const connection = db.openConnection()
+
+  const statement = 
+      `
+      SELECT
+      ad.Staff_id,
+      ad.First_name,
+      ad.Last_name,
+      dd.dept_id,
+      dd.dept_name,
+      cd.customer_id,
+      cd.first_name,
+      cd.last_name,
+      vd.company_name,
+      vd.model,
+      vd.chasis_no,
+      vd.rto_reg_no,
+      vd.vehicle_id,
+      Id.createdTimestamp,
+      Id.dept_work_status,
+      id.inspection_details_id,
+      sd.service_id,
+      sd.service_name,
+      sd.service_cost
+      FROM vehicle_inspection vi 
+      INNER JOIN vehicle_details vd
+      on vd.vehicle_id = vi.vehicle_id
+      INNER JOIN inspection_details Id 
+      on vi.vehicle_inspection_id = Id.vehicle_inspection_id
+      INNER JOIN servicing_job_details sjd
+      on Id.inspection_details_id = sjd.inspection_details_id
+      INNER JOIN administrator ad
+      on ad.staff_id = Id.staff_id
+      INNER JOIN dept_details dd 
+      on ad.dept_id = dd.dept_id
+      INNER JOIN service_details sd 
+      on sd.service_id = sjd.service_id
+      INNER JOIN customer_details cd
+      on cd.customer_id = vd.customer_id
+      where
+      cd.customer_id = ${customer_id}
+      `
+
+  // console.log(statement);
+  connection.query(statement, (error, blogs) => {
+    connection.end()
+    response.send(utils.createResult(error, blogs))
+  })
+})
+
+// P_done
 // MASTER SEARCH WITH CONDITIONAL QUERY
 router.get('/conditionalmaster/:chasis_no', (request, response) => {
   const { chasis_no } = request.params

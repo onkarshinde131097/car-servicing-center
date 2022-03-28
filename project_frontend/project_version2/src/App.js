@@ -31,6 +31,12 @@ import VehicleImageList from './component/ImageList/ImageListOfVehicle';
 import PaymentDetails from './Pages/Administration_panel/Admin/PaymentHouse/PaymentDetails';
 import Addnewinquiry from './Pages/Customer/Inquiry_details/Addnewinquiry';
 import Editinquiry from './Pages/Customer/Inquiry_details/Editinquiry';
+import MasterComplaint from './Pages/Customer/Complaint_details/MasterComplaint';
+import EditComplaintData from './Pages/Customer/Complaint_details/EditComplaintData';
+import AddNewComplaint from './Pages/Customer/Complaint_details/AddNewComplaint';
+import EditFeedbackPage from './Pages/Administration_panel/Worker/feedback/EditFeedbackPage';
+import AddFeedback from './Pages/Administration_panel/Worker/feedback/AddFeedback';
+
 // worker imports
 import WorkerMaster from './Pages/Administration_panel/Worker/Master/customerInfo'
 import WorkerFeedback from './Pages/Administration_panel/Worker/feedback/customerFeedbackInfo'
@@ -46,6 +52,7 @@ import WorkerVehicleMapping from './Pages/Administration_panel/Admin/WorkerVehic
 import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
+
 
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
@@ -72,6 +79,19 @@ function App() {
           <Route path="/adminhome" element={<AdminHome />} />
           
           {/* Inquiry details */}
+          <Route path="/inquirydetails" element={<InquiryDetails />} />
+          <Route path="/addnewinquiry" element={<Addnewinquiry />} />          
+          <Route path="/editinquiry" element={<Editinquiry />} />
+          
+          {/* complaint details */}
+          <Route path="/mastercomplaint" element={<MasterComplaint />} />
+          <Route path="/editcomplaintdata" element={<EditComplaintData />} />
+          <Route path="/addnewcomplaint" element={<AddNewComplaint />} />
+
+          {/* departmental feedback */}
+          <Route path="/departmentalfeedback" element={<WorkerFeedback />} />
+          <Route path="/editfeedback" element={<EditFeedbackPage />} />
+          <Route path="/addfeedback" element={<AddFeedback />} />
           
           {/* vehicle details */}
           <Route path="/mastertable" element={<MasterTable />} />
@@ -105,22 +125,15 @@ function App() {
           
           {/* ************ Karan => Worker ***************** */}
           {/* <Route path="/workerhome" element={<WorkerHome />} /> */}
-          {/* worker pick up drop status */}
+          {/* worker update pick up drop status */}
           <Route path="/wokerpickupdropstatus" element={<WorkerMaster />} />
           <Route path="/vehicledetailsstatus" element={<VehicleDetailsStatus />} />
-
-          {/* departmental feedback */}
-          <Route path="/departmentalfeedback" element={<WorkerFeedback />} />
 
           {/* done */}
           <Route path="/completedworkstatus" element={<WorkerComplete />} />
           <Route path="/pendingworkstatus" element={<Workerpending />} />
-          <Route path="/inquirydetails" element={<InquiryDetails />} />
-          {/* onkar */}
-          <Route path="/addnewinquiry" element={<Addnewinquiry />} />
-          <Route path="/editinquiry" element={<Editinquiry />} />
           <Route path="/masterinspectinfo" element={<Inspectinfo />} />
-
+          
           {/* not done */}
           <Route path="/deptworkerlistinfo" element={<DeptWorkerListInfo />} />
           {/* <Route path="/inspectdeptinfo" element={<Inspectdeptinfo />} /> */}

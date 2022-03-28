@@ -8,6 +8,7 @@ const customerRouter = require('./routes/customer/customer')
 const workerRouter = require('./routes/administartion_panel/worker/worker')
 const departmentRouter = require('./routes/department/department')
 const inquiryRouter = require('./routes/Inquiry_Details/inquiry')
+const workRouter = require('./routes/administartion_panel/work_details/work')
 const db = require('./db')
 const utils = require('./util')
 
@@ -34,6 +35,8 @@ app.use('/worker', workerRouter )
 app.use('/department', departmentRouter)
 
 app.use('/inquiry',inquiryRouter)
+
+app.use('/work',workRouter)
 
 app.use(express.static("./images/admin"))
 app.use(express.static("./images/worker"))

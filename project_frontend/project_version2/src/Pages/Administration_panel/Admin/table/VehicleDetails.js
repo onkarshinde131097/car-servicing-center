@@ -43,6 +43,23 @@ function MasterTable() {
     const [check, setCheck] = useState(false)
 
     const loadVehicleDetails = () => {
+      if(sessionStorage.getItem('customer_id'))
+      {
+        const url = `${URL}/admin/masterbyid/${sessionStorage.getItem('customer_id')}`
+        axios.get(url).then((response) => {
+            const result = response.data
+            if (result['status'] == 'success') {
+                setData(result['data'])
+                console.log(result)
+            }
+            else
+            {
+              console.log(result)
+            }
+        })
+      }
+      else
+      {
         const url = `${URL}/admin/master`
         axios.get(url).then((response) => {
             const result = response.data
@@ -51,7 +68,10 @@ function MasterTable() {
                 console.log(result)
             }
         })
+      }
     }
+
+
 
     const loadMasterDetails = () => {
       const data = new FormData()

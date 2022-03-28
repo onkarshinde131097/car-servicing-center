@@ -99,8 +99,8 @@ router.get("/C_getallinquiriesbyid/:inquiry_id",(request,response) => {
 // onkar 
 // P_done
 // customer or admin delete exhisting inquiry by customer_id & inquiry_id
-router.delete("/deleteinquiry",(request,response) => {
-    const { customer_id, inquiry_id } = request.body
+router.delete("/C_deleteinquiry/:inquiry_id",(request,response) => {
+    const { inquiry_id } = request.params
 
     const connection = db.openConnection()
 
@@ -110,8 +110,6 @@ router.delete("/deleteinquiry",(request,response) => {
     from
     inquiry_details
     where
-    customer_id = ${customer_id}
-    and
     inquiry_id = ${inquiry_id}
     `
     connection.query(statement,(error,result) => {
@@ -178,9 +176,9 @@ where
 inquiry_id = ${inquiry_id};
 `
     connection.query(statement, (error, result) => {
-    connection.end()
-    response.send(utils.createResult(error, result))
-})
+        connection.end()
+        response.send(utils.createResult(error, result))
+    })
 })
 
 // onkar 

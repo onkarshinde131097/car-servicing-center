@@ -11,15 +11,30 @@ function PickupAndDrop() {
   const [data, setData] = useState([])
   
   const loadPickDropStatus =() =>{
-    const url = `${URL}/vehicle/V_pickupdropstatus`
-      axios.get(url).then((response) => {
-      const result = response.data
-      if (result['status'] == 'success') {
-        setData(result['data'])
-        console.log(result)
-      }
-    })
+    if(sessionStorage.getItem('customer_id'))
+    {
+      const url = `${URL}/vehicle/V_pickupdropstatusbyid/${sessionStorage.getItem('customer_id')}`
+        axios.get(url).then((response) => {
+        const result = response.data
+        if (result['status'] == 'success') {
+          setData(result['data'])
+          console.log(result)
+        }
+      })
+    }
+    else
+    {
+      const url = `${URL}/vehicle/V_pickupdropstatus`
+        axios.get(url).then((response) => {
+        const result = response.data
+        if (result['status'] == 'success') {
+          setData(result['data'])
+          console.log(result)
+        }
+      })
+    }
   }
+  
 
   useEffect(() => {
     loadPickDropStatus()

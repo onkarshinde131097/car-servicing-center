@@ -266,15 +266,15 @@ SELECT * FROM inspection_details;
 
 -- ****************************** complaint_details ********************************** done
 
-INSERT INTO complaint_details VALUES(default,3,"fork lamps are not Serviced well !! it is flickering too much","Sorry ! we will inspect your vehicle once again!! don't worry",1,default);
+INSERT INTO complaint_details VALUES(default,3,"fork lamps are not Serviced well !! it is flickering too much","Sorry ! we will inspect your vehicle once again!! don't worry",60,default);
 
-INSERT INTO complaint_details VALUES(default,4,"Still it have Noise","we did complete service !!! your carburator needs a replacement",1,default);
+INSERT INTO complaint_details VALUES(default,4,"Still it have Noise","we did complete service !!! your carburator needs a replacement",20,default);
 
-INSERT INTO complaint_details VALUES(default,5,"Bonnet is not closing properly","it needs to penetrate oil",1,default);
+INSERT INTO complaint_details VALUES(default,5,"Bonnet is not closing properly","it needs to penetrate oil",30,default);
 
-INSERT INTO complaint_details VALUES(default,9,"Some parts are not working properly","We will check it soon !! place service",1,default);
+INSERT INTO complaint_details VALUES(default,9,"Some parts are not working properly","We will check it soon !! place service",20,default);
 
-INSERT INTO complaint_details VALUES(default,10,"Insurence and Costing is mismatched","We will estimate your bill again!! Dont worry",1,default);
+INSERT INTO complaint_details VALUES(default,10,"Insurence and Costing is mismatched","We will estimate your bill again!! Dont worry",70,default);
 
 SELECT * FROM complaint_details;
 

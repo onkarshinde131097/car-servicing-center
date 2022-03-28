@@ -33,6 +33,8 @@ function CustomerInfo() {
         <div>
           <WorkerNavbar />
           <br />
+          { !sessionStorage.getItem('customer_id') ?
+          <>
           <h1 style={{ marginTop:'20px',margin:'0 10% 0 10%',padding:' 1% 0 1% 19%',border:'1px solid black'}}>Update Pick_up and Drop Status</h1><br />
           <h6 style={{textAlign:'center'}}>(You can <b>Update the status for pick_up and drop</b> here...)</h6>
             <br />
@@ -70,6 +72,11 @@ function CustomerInfo() {
                 </tbody>        
             </Table>
           <br />
+          </>
+          :
+          <>
+          </>
+          }
           <h1 style={{ marginTop:'20px',margin:'0 10% 0 10%',padding:' 1% 0 1% 19%',border:'1px solid black'}}>Vehicle Pick_up and Drop Status</h1><br />
           <h6 style={{textAlign:'center'}}>(You can <b>check the status for pick_up and drop</b> here...)</h6>
             <Table responsive striped bordered hover size="xl" style={{background:'white'}}>

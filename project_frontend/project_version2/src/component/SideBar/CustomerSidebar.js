@@ -54,16 +54,9 @@ export default props => {
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Profile_Settings/Reply_to_Complaint" id='Navitem2'>
-                        <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}View_Profile_Address
-                        </Link>
-                        </NavText>
-                    </NavItem>
                     <NavItem eventKey="Profile_Settings/Update_Complaint_Details" id='Navitem2'>
                         <NavText>
-                        <Link to="/customerprofile" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/customerprofiledetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}View_Profile
                         </Link>
                         </NavText>
@@ -75,13 +68,13 @@ export default props => {
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
+                    {/* <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Remove_Profile_Picture
                         </Link>
                         </NavText>
-                    </NavItem>
+                    </NavItem> */}
                 </NavItem>
 
                 {/* item 3 : Inquiry_Details */}        
@@ -94,29 +87,29 @@ export default props => {
                     </NavText>
                     <NavItem eventKey="Profile_Settings/View_Complaint_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Add_Inquiry_Details
+                        <Link to="/addnewinquiry" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}Add_Inquiry
                         </Link>
                         </NavText>
                     </NavItem>
                     <NavItem eventKey="Profile_Settings/Reply_to_Complaint" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/inquirydetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}View_Inquiry_Details
                         </Link>
                         </NavText>
                     </NavItem>
                     <NavItem eventKey="Profile_Settings/Update_Complaint_Details" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Update_Inquiry_Details
+                        <Link to="/editinquiry" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}Update_Inquiry
                         </Link>
                         </NavText>
                     </NavItem>
                     <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Delete_Inquiry_Details
+                        <Link to="/inquirydetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}Delete_Inquiry
                         </Link>
                         </NavText>
                     </NavItem>
@@ -132,14 +125,14 @@ export default props => {
                     </NavText>
                     <NavItem eventKey="Profile_Settings/View_Complaint_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/vehicleregistration" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Add_Vehicle_Details
                         </Link>
                         </NavText>
                     </NavItem>
                     <NavItem eventKey="Profile_Settings/Reply_to_Complaint" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}View_Vehicle_Details_List
                         </Link>
                         </NavText>
@@ -163,25 +156,32 @@ export default props => {
                     </NavText>
                     <NavItem eventKey="Profile_Settings/Reply_to_Complaint" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}View_Vehicle_Work_Status
+                        <Link to="/completedworkstatus" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}View_Completed_Work_Status
+                        </Link>
+                        </NavText>
+                    </NavItem>
+                    <NavItem eventKey="Profile_Settings/Reply_to_Complaint" id='Navitem2'>
+                        <NavText>
+                        <Link to="/pendingworkstatus" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}View_Pending_Work_Status
                         </Link>
                         </NavText>
                     </NavItem>
                     <NavItem eventKey="Profile_Settings/Update_Complaint_Details" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/vpickupdropstatus" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}View_Pickup_&_Drop_Status
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
+                    {/* <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
                         <NavText>
                         <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Master_Status
                         </Link>
                         </NavText>
-                    </NavItem>
+                    </NavItem> */}
                 </NavItem>
 
                 {/* item 6 : Payment_Details */}
@@ -199,8 +199,8 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Vehicle_Information/Vehcile_Details_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Start_Payment_Process
+                        <Link to="/paymentdetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}Payment_Details
                         </Link>
                         </NavText>
                     </NavItem>
@@ -216,28 +216,28 @@ export default props => {
                     </NavText>
                     <NavItem eventKey="Complaint_Details/View_Complaint_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/addnewcomplaint" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Add_Complaint_Details
                         </Link>
                         </NavText>
                     </NavItem>
                     <NavItem eventKey="Profile_Settings/Reply_to_Complaint" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/mastercomplaint" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}View_Complaint_Details
                         </Link>
                         </NavText>
                     </NavItem>
                     <NavItem eventKey="Profile_Settings/Update_Complaint_Details" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/editcomplaintdata" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Update_Complaint_Details
                         </Link>
                         </NavText>
                     </NavItem>
                     <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/mastercomplaint" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Delete_Complaint_Details
                         </Link>
                         </NavText>
@@ -261,21 +261,21 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Customer_Details/Find_A_Customer" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/departmentalfeedback" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Update_Feedback_&_Rating's
                         </Link>
                         </NavText>
                     </NavItem>
                     <NavItem eventKey="Customer_Details/Delete_Customer" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/addfeedback" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Give_Feedback_&_Rating's
                         </Link>
                         </NavText>
                     </NavItem>
                     <NavItem eventKey="Customer_Details/Block_Customer" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/departmentalfeedback" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Delete_Feedback_&_Rating's
                         </Link>
                         </NavText>

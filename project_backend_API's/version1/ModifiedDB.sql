@@ -144,11 +144,11 @@ CREATE TABLE complaint_details
     complaint_id integer primary key auto_increment,
     customer_id integer, 
     complaint_data varchar(512),
-    organizational_comment varchar(512),
-    staff_id integer, 
+    organizational_comment varchar(512) default 'Sorry for Any issue related to service, We are trying to improve our services, Our expert team check and give better service to you, have a nice day..!',
+    dept_id integer, 
     createdTimestamp timestamp default CURRENT_TIMESTAMP,
     foreign key (customer_id) references customer_details(customer_id),
-    foreign key (staff_id) references administrator(staff_id)
+    foreign key (dept_id) references dept_details(dept_id)
 );
 
 CREATE TABLE payment_details

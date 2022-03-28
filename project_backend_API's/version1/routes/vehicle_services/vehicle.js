@@ -454,6 +454,42 @@ router.get('/V_pickupdropstatus', (request, response) => {
 
 // P_done
 // onkar
+// status view for pickup and drop -- modified completed
+router.get('/V_pickupdropstatusbyid/:customer_id', (request, response) => {
+    const { customer_id } = request.params
+    const connection = db.openConnection()
+  
+    const statement = 
+    `
+    SELECT 
+    cd.customer_id,
+    cd.first_name cust_fname, 
+    cd.last_name cust_lname, 
+    vd.vehicle_id,
+    vd.rto_reg_no, 
+    vd.company_name,
+    vd.model,
+    vd.vehicle_pic, 
+    pd.pick_up_status, 
+    pd.drop_status 
+    FROM 
+    vehicle_details vd 
+    INNER JOIN customer_details cd 
+    ON vd.customer_id = cd.customer_id 
+    INNER JOIN pick_up_details pd 
+    ON vd.vehicle_id = pd.vehicle_id
+    where
+    cd.customer_id = ${customer_id}
+    `
+  
+    connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
+    })
+})
+
+// P_done
+// onkar
 // vehicle library for perticular customer
 router.get('/V_vehiclelibrary/:vehicle_id', (request, response) => {
     const { vehicle_id } = request.params
