@@ -1,6 +1,6 @@
 import React from 'react';
 
-function inspectdept({data}) {
+function Inspectdept({data}) {
   return (
       <tr>
       <td>{data.dept_id}</td>
@@ -20,4 +20,4 @@ function inspectdept({data}) {
   )
 }
 
-export default inspectdept;
+export default Inspectdept

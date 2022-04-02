@@ -16,7 +16,7 @@ function Home() {
   useEffect(() => {
     if(sessionStorage.getItem('loginStatus') != 1)
     {
-      navigate('/signup')
+      navigate('/signin') 
     }
   },[])
 

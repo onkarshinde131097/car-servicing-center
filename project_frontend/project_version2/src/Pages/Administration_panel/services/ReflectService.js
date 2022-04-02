@@ -1,6 +1,7 @@
 import React from 'react';
 import axios from 'axios'
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router';
 import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify';
 import MappingService from './MappingService'
@@ -10,8 +11,13 @@ import AdminNavbar from './../../../component/Navbar/AdminNavbar/AdminNavbar';
 
 const ShowServices = ()=>{
     const [services, setServices] = useState([])
+    const navigate = useNavigate()
     
-    useEffect(() => {
+    useEffect((e) => {
+        if(sessionStorage.getItem('loginStatus') != 1)
+        {
+            navigate('/signin')
+        }
         console.log(`Profile component got loaded`)
         getServices()
     }, [])

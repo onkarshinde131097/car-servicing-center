@@ -14,8 +14,8 @@ function AddFeedback() {
     const [data,setData] = useState('')
     const [dept_name,setDept_name] = useState('')
     const [rating,setRating] = useState(0)
-
     const navigate = useNavigate()
+
 //| feedback_id | customer_id | feedback_data | rating | dept_id | createdTimestamp |
     const addnewfeedback = () => {
         const url = `${URL}/work/C_addnewfeedback/${customer_id}`
@@ -60,6 +60,10 @@ function AddFeedback() {
     }
 
     useEffect((e) => {
+        if(sessionStorage.getItem('loginStatus') != 1)
+        {
+          navigate('/signin')
+        }
         loaddeptlist()
     },[])
 

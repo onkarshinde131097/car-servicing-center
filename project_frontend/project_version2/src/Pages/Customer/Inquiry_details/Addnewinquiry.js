@@ -1,6 +1,6 @@
 import React from 'react'
 import axios from 'axios';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { Form, Button, Col, Row } from 'react-bootstrap';
 import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar';
@@ -33,6 +33,13 @@ function Addnewinquiry() {
             })
         }
     }
+
+    useEffect((e) => {
+        if(sessionStorage.getItem('loginStatus') != 1)
+        {
+            navigate('/signin')
+        }
+    })
 
   return (
     <div>

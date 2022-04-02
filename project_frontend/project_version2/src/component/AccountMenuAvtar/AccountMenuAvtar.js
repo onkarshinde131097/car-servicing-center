@@ -14,8 +14,10 @@ import PersonAdd from '@mui/icons-material/PersonAdd';
 import Settings from '@mui/icons-material/Settings';
 import Logout from '@mui/icons-material/Logout';
 
-function AccountMenu() {
+function  AccountMenu() {
   const [anchorEl, setAnchorEl] = useState(null);
+  const [data, setData] = useState();
+  
   const navigate = useNavigate()
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -34,8 +36,6 @@ function AccountMenu() {
     sessionStorage.removeItem('mobile_no')
     sessionStorage.removeItem('email')
     sessionStorage.removeItem('role')
-    var myDate = new Date()
-    localStorage['key'] = ''+myDate.getTime();
 
     // navigate to sign in component
     navigate('/signin')
@@ -44,9 +44,8 @@ function AccountMenu() {
   return (
     <React.Fragment>
       <Box sx={{ display: 'flex', alignItems: 'center', textAlign: 'center' }}>
-        <Typography sx={{ minWidth: 100 }}>Contact</Typography>
-        <Typography sx={{ minWidth: 100 }}>Profile</Typography>
         <Tooltip title="Account settings">
+          { sessionStorage.getItem('loginStatus') == 1 ? 
           <IconButton
             onClick={handleClick}
             size="small"
@@ -55,8 +54,12 @@ function AccountMenu() {
             aria-haspopup="true"
             aria-expanded={open ? 'true' : undefined}
           >
-            <Avatar sx={{ width: 32, height: 32 }}>M</Avatar>
+            <Avatar sx={{ width: 35, height: 35 }}>m</Avatar><b style={{padding:'0 13% 0 5%',color:'white'}}>{sessionStorage.getItem('first_name')}</b>
           </IconButton>
+          :
+          <>
+          </>
+          }
         </Tooltip>
       </Box>
       <Menu

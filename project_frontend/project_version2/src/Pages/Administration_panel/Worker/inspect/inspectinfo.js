@@ -5,11 +5,27 @@ import axios from 'axios';
 import { URL } from '../../../../config';
 import { Table, Form, FormControl, Button} from 'react-bootstrap';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
+import { useNavigate } from 'react-router';
 
 function Inspectinfo() {
     const [data, setData] = useState([])
+    const navigate = useNavigate()
 
     const loadinspectWorkDetails = () => {
+    if(sessionStorage.getItem('customer_id'))
+    {
+        const url = `${URL}/worker/W_viewalldeptworklistbyid/${sessionStorage.getItem('customer_id')}`
+        axios.get(url).then((response) => {
+            const result = response.data
+            console.log(result)
+            if (result['status'] == 'success') {
+                setData(result['data'])
+                console.log(result)
+            }
+        })
+    }
+    else
+    {
         const url = `${URL}/worker/W_viewalldeptworklist`
         axios.get(url).then((response) => {
             const result = response.data
@@ -20,8 +36,13 @@ function Inspectinfo() {
             }
         })
     }
+    }
 
     useEffect(() => {
+        if(sessionStorage.getItem('loginStatus') != 1)
+        {
+            navigate('/signin')
+        }
        loadinspectWorkDetails()
     }, []);
 
@@ -38,6 +59,13 @@ function Inspectinfo() {
               />
               <Button variant="outline-success" >Search</Button>
             </Form>
+            { sessionStorage.getItem('role') == 'worker' ?
+            <>
+                <Button>Edit Comment</Button>
+            </>
+            :
+            <></>
+            }
             <br />
             <Table responsive striped bordered hover size="xl" style={{background:'white'}}>
                 <thead>
@@ -50,7 +78,14 @@ function Inspectinfo() {
                       <th>model</th>
                       <th>cust_fname</th>
                       <th>cust_lname</th>
-                      <th>dept_work_status</th>  
+                      <th>dept_work_status</th>
+                      { sessionStorage.getItem('role') == 'worker' ?
+                        <>
+                            <th>Operations</th>
+                        </>
+                        :
+                        <></>
+                      } 
                     </tr>
                 </thead>
                 <tbody>

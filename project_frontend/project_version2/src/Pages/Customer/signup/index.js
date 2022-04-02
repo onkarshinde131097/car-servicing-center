@@ -5,10 +5,9 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { toast } from 'react-toastify'
 import 'bootstrap/dist/css/bootstrap.min.css';
-import './index.css'
 import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar';
-import { URL } from '../../../config';
 import CustomizedTimeline from '../../../component/timeline/timelineMap';
+import { URL } from './../../../config';
 
 const Signup = () => {
   const [first_name, setFirst_name] = useState('')
@@ -46,7 +45,7 @@ const Signup = () => {
       }
 
       // url to call the api
-      const url = `${URL}/customer/add_customer`
+      const url = `${URL}/customer/C_signup`
 
       // http method: post
       // body: contains the data to be sent to the API
@@ -58,7 +57,7 @@ const Signup = () => {
           toast.success('Successfully signed up new user')
 
           // navigate to the signin page
-          navigate('/address')
+          navigate('/signin')
         } else {
           toast.error(result['error'])
         }
@@ -67,14 +66,14 @@ const Signup = () => {
   }
 
   return (
-    <div id='wholepage'>
+    <div id='wholepage' style={{backgroundImage:`url('https://www.capco.com/-/media/CapcoMedia/Capco-2/V2-Hero-Banners/Personal-Finance-Management-PFM-A-Race-For-Primary-Customer-Relation-Ownership.ashx')`,backgroundRepeat:'no-repeat',backgroundAttachment:'fixed',backgroundSize:'100% 100%'}}>
       <CustomerNavbar />
       <div className="row">
-        <div className="col" id='timeline'>
+        <div className="col" id='timeline'  style={{padding:'10% 1% 10% 1%',margin:'1%'}}>
           <CustomizedTimeline Signup = {{ fontSize : '1000' }}/>
         </div>
-        <div className="col">
-          <div className="form" id='form'>
+        <div className="col" style={{padding:'10% 1% 10% 1%',margin:'1%'}}>
+          <div className="form" id='form' style={{border:'1px solid white'}}>
           <h1 id='fontcolorH1'>Signup</h1>
             <div className="mb-3">
               <label htmlFor="" className="label-control"  id='fontcolor'>

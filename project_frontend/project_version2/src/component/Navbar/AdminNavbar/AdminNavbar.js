@@ -1,6 +1,5 @@
 import React from 'react';
 import { Navbar, NavDropdown, Nav, Container, Form, FormControl, Button } from 'react-bootstrap'
-import { Link } from 'react-router-dom'
 import AccountMenu from '../../AccountMenuAvtar/AccountMenuAvtar';
 import AdminSidebar from '../../SideBar/AdminSidebar';
 
@@ -50,21 +49,21 @@ function AdminNavbar() {
         </NavDropdown>
         </Nav>
       </Navbar.Collapse>
-      <Navbar.Collapse>
+      <Navbar.Collapse style={{padding:'0 0 0 25%'}}>
         <AccountMenu />
         <Form className="d-flex">
-        <FormControl
-          type="search"
-          placeholder="Search"
-          className="me-2"
-          aria-label="Search"
-        />
-        <Button variant="outline-primary">Search</Button>
+          <FormControl
+            type="search"
+            placeholder="Search"
+            className="me-2"
+            aria-label="Search"
+          />
+          <Button variant="outline-primary">Search</Button>
         </Form>
       </Navbar.Collapse>
     </Container>
     </Navbar>
-    <Navbar style={{background:'white'}}>
+    <Navbar style={{background:'white',color:'black'}}>
     <Nav>
       <AdminSidebar pageWrapId={'page-wrap'} outerContainerId={'outer-container'} /><h3 style={{marginLeft: '10px',marginRight:'10px'}}>STAR_DEPT</h3>
     </Nav>

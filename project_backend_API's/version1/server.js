@@ -160,6 +160,8 @@ app.put('/A_updateprofileimage',adminupload.single('image'),(request, response) 
   })
 })
 
+// P_done
+// Upload Photo of vehicle
 app.post('/V_updatevehicleprofileimage',vehicleupload.single('image'),(request, response) => {
   const {  customer_id,company_name, model, chasis_no, engine_no, battery_no, rto_reg_no } = request.body
   const filename = request.file.filename

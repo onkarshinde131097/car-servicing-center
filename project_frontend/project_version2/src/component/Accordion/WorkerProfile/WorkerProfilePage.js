@@ -1,6 +1,6 @@
 import React from 'react'
-import { useState } from 'react';
-import { useLocation } from 'react-router';
+import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
@@ -13,10 +13,18 @@ function WorkerProfileDetails() {
     const [expanded, setExpanded] = useState(false)
     const { state } = useLocation()
     const { data } = state
-    console.log(data);
+    const navigate = useNavigate()
+
     const handleChange = (panel) => (event, isExpanded) => {
       setExpanded(isExpanded ? panel : false);
     };
+
+    useEffect((e) => {
+      if(sessionStorage.getItem('loginStatus') != 1)
+      {
+        navigate('/signin')
+      }
+    },[])
 
   return(
     <div>

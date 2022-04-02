@@ -73,11 +73,15 @@ function Inquiryinfo() {
     }
 
     useEffect(() => {
-       loadcustomeridlist()
-       if(sessionStorage.getItem('customer_id'))
-       {
-        loadinquiryDetails()
-       }
+      if(sessionStorage.getItem('loginStatus') != 1)
+      {
+        navigate('/signin')
+      }
+      loadcustomeridlist()
+      if(sessionStorage.getItem('customer_id'))
+      {
+      loadinquiryDetails()
+      }
     }, []);
 
     return (

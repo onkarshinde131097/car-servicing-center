@@ -12,6 +12,7 @@ import EngineeringIcon from '@mui/icons-material/Engineering';
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import FeedbackIcon from '@mui/icons-material/Feedback';
 import ReportIcon from '@mui/icons-material/Report';
+import ConstructionIcon from '@mui/icons-material/Construction';
 import { bubble as Menu } from 'react-burger-menu';
 import './Sidebar.css'
 
@@ -49,7 +50,7 @@ export default props => {
                     </NavText>
                     <NavItem eventKey="Profile_Settings/View_Complaint_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/updateprofiledetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Update_Profile_Details
                         </Link>
                         </NavText>
@@ -63,18 +64,18 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/updateprofiledetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Change_Profile_Picture
                         </Link>
                         </NavText>
                     </NavItem>
-                    {/* <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
+                    <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/updateprofiledetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Remove_Profile_Picture
                         </Link>
                         </NavText>
-                    </NavItem> */}
+                    </NavItem>
                 </NavItem>
 
                 {/* item 3 : Inquiry_Details */}        
@@ -115,7 +116,31 @@ export default props => {
                     </NavItem>
                 </NavItem>
 
-                {/* item 4 : Vehicle_Details */}        
+                {/* item 4 : Service_Details */}        
+                <NavItem eventKey="Service_Details">
+                    <NavIcon>
+                        <ConstructionIcon style={{color:'white'}} />
+                    </NavIcon>
+                    <NavText>
+                        <b>Service_Details</b>
+                    </NavText>
+                    <NavItem eventKey="Profile_Settings/View_Complaint_List" id='Navitem2'>
+                        <NavText>
+                        <Link to="/showservices" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}Service_Details_list
+                        </Link>
+                        </NavText>
+                    </NavItem>
+                    <NavItem eventKey="Profile_Settings/Reply_to_Complaint" id='Navitem2'>
+                        <NavText>
+                        <Link to="/takeaservice" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}Take_A_Service
+                        </Link>
+                        </NavText>
+                    </NavItem>
+                </NavItem>
+
+                {/* item 5 : Vehicle_Details */}        
                 <NavItem eventKey="Vehicle_Details">
                     <NavIcon>
                         <CarRepairIcon style={{color:'white'}} />
@@ -139,14 +164,14 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Profile_Settings/Update_Complaint_Details" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Update_Vehicle_Details
                         </Link>
                         </NavText>
                     </NavItem>
                 </NavItem>
 
-                {/* item 5 : Work_Details */}        
+                {/* item 6 : Work_Details */}        
                 <NavItem eventKey="Profile_Settings">
                     <NavIcon>
                         <EngineeringIcon style={{color:'white'}} />
@@ -175,16 +200,16 @@ export default props => {
                         </Link>
                         </NavText>
                     </NavItem>
-                    {/* <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
+                    <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
                         <NavText>
-                        <Link to="/admin/mastertable" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
-                            {' '}Master_Status
+                        <Link to="/finalinspectionlist" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                            {' '}Master_work_Status
                         </Link>
                         </NavText>
-                    </NavItem> */}
+                    </NavItem>
                 </NavItem>
 
-                {/* item 6 : Payment_Details */}
+                {/* item 7 : Payment_Details */}
                 <NavItem eventKey="Payment_Details" id='Navitem1'>
                     <NavIcon>
                         <AccountBalanceIcon style={{color:'white'}} />
@@ -206,7 +231,7 @@ export default props => {
                     </NavItem>
                 </NavItem>
 
-                {/* item 7 : Complaint_Details */}        
+                {/* item 8 : Complaint_Details */}        
                 <NavItem eventKey="Complaint_Details">
                     <NavIcon>
                         <ReportIcon style={{color:'white'}} />
@@ -244,7 +269,7 @@ export default props => {
                     </NavItem>
                 </NavItem>
 
-                {/* item 8 : Feedback_Details */}
+                {/* item 9 : Feedback_Details */}
                 <NavItem eventKey="Feedback_Details">
                     <NavIcon>
                         <FeedbackIcon style={{color:'white'}} />

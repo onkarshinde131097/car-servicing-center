@@ -6,6 +6,7 @@ import { toast } from 'react-toastify';
 import { Row, Form, Col, Button } from 'react-bootstrap';
 import AdminNavbar from '../../../../component/Navbar/AdminNavbar/AdminNavbar';
 import { formatDate,formatDateAgo } from './../../../../Utils';
+import { useNavigate } from 'react-router';
 
 function PaymentDetails() {
   const [data, setData] = useState([])
@@ -17,18 +18,26 @@ function PaymentDetails() {
   const [vehicle_inspection_id, setVehicle_Inspection_id] = useState(0)
   const [flag, setFlag] = useState(false)
   const [flag2, setFlag2] = useState(false)
+  const navigate = useNavigate()
+
   let sum = 0
   
   useEffect(() => {
-      console.log(`customer list component got loaded`)
-      if(sessionStorage.getItem('customer_id'))
-      {
-        getvehiclelistaspercustomer()
-      }
-      else
-      {
+    if(sessionStorage.getItem('loginStatus') != 1)
+    {
+        navigate('/signin')
+    }
+
+    console.log(`customer list component got loaded`)
+    
+    if(sessionStorage.getItem('customer_id'))
+    {
+      getvehiclelistaspercustomer()
+    }
+    else
+    {
       getcustomerlist()
-      }
+    }
   }, [])
 
   const getPaymentDetails = () => {
@@ -129,7 +138,7 @@ function PaymentDetails() {
   }
 
   return (
-    <div>
+    <div style={{backgroundImage:`url('https://wallpaperaccess.com/full/1177739.jpg')`,backgroundRepeat:'no-repeat',backgroundSize:'300% 100%',color:'white'}}>
       <AdminNavbar />
       <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',background:'skyblue',color:'whitesmoke'}}>Payment Details</h2>
     <div style={{border:'2px solid gray',padding:'2%',margin:'1%'}}>
@@ -245,7 +254,7 @@ function PaymentDetails() {
           <Form.Control type="text" value={data.email} style={{fontSize:'150%',fontFamily:'sans-serif'}}/>
         </Form.Group>
       </Row><hr />
-      <address>
+      <address style={{marginLeft:'2%',fontSize:'140%'}}>
       <h3 style={{fontFamily:'sans-serif',border:'1px solid black',padding:'1% 2% 1% 2%',marginRight:'50%'}}>{data.status} Address of {data.first_name}{' '}{data.last_name}</h3><hr />
           <i><b>Written by {data.first_name}{' '}{data.last_name}.</b></i><br />
           <i>Visit us at : <a class="btn btn-link" href="#">{data.email}</a></i><br />
@@ -368,6 +377,7 @@ function PaymentDetails() {
 
         <Form.Group as={Col} xs={5}>
           <Form.Control type="text" value={`${'$'}${'  '}${Math.round(sum + 647 + ((sum)*(9/100)))}`} style={{fontSize:'280%',fontFamily:'sans-serif'}}/>
+          <noscript>{sum = Math.round(sum + 647 + ((sum)*(9/100)))} </noscript>
         </Form.Group>
       </Row><hr />
       <Row>
@@ -388,16 +398,20 @@ function PaymentDetails() {
         </>
         }
         </Row>
+        <hr />
         <Row>
         { data.payment_status == 'unpaid' && sessionStorage.getItem('customer_id') ?
         <>
-          <Form.Group as={Col} xs={10}>
+          <Form.Group as={Col} xs={3}>
           </Form.Group>
 
-          <Form.Group as={Col} xs={2}>
-            <Button variant="success" type="submit" size='lg' as={Col}>
+          <Form.Group as={Col} xs={6}>
+            <Button variant="success" type="submit" size='lg' as={Col} style={{padding:'1% 35% 1% 35%'}} onClick={() => navigate('/paymentprocess',{state : { data : data,sum : sum}})}>
               Start Payment
             </Button><br />    
+          </Form.Group>
+
+          <Form.Group as={Col} xs={3}>
           </Form.Group>
         </>
         :

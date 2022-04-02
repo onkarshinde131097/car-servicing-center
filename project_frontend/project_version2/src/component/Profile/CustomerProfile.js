@@ -3,12 +3,14 @@ import axios from 'axios';
 import { useEffect,useState } from 'react';
 import { URL } from './../../config';
 import CustomerNavbar from './../Navbar/CustomerNavbar/CustomerNavbar';
+import { useNavigate } from 'react-router';
 
 function CustomerProfile() {
     const [data,setData] = useState([])
     const [add,setAdd] = useState([])
     const [vehicles,setVehicles] = useState([])
     const customer_id = sessionStorage.getItem('customer_id')
+    const navigate = useNavigate()
 
     const loadProfiles =() =>{
         const url = `${URL}/customer/C_getalldetailsperticular/${customer_id}`
@@ -44,6 +46,10 @@ function CustomerProfile() {
     }
     
     useEffect(() => {
+        if(sessionStorage.getItem('loginStatus') != 1)
+        {
+            navigate('/signin')
+        }
         loadProfiles()
         loadProfilesAddress()
         loadvehicledetails()

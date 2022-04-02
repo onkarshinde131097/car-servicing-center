@@ -34,7 +34,7 @@ CREATE TABLE inspection_details
     dept_id integer, -- add dept_id instead staff_id
     staff_id integer,
     dept_work_status varchar(50) default 'pending', 
-    inspection_comment varchar(200),
+    inspection_comment varchar(200) default 'wait for reply',
     vehicle_inspection_pic varchar(512) default 'no_image',
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
@@ -44,7 +44,7 @@ CREATE TABLE customer_details
     customer_id integer primary key auto_increment,
     first_name varchar(100),
     last_name varchar(100),
-    email varchar(100),
+    email varchar(100) unique,
     password varchar(1024),
     mobile_no varchar(20),
     undertaken_status boolean default false,  -- modified
@@ -58,7 +58,7 @@ CREATE TABLE administrator(
     profile_photo varchar(512) default 'no_image',
     first_name varchar(100),
     last_name varchar(100),
-    email varchar(100),
+    email varchar(100) unique,
     password varchar(1024),
     mobile_no varchar(20),
     country varchar(50),
@@ -156,9 +156,11 @@ CREATE TABLE payment_details
     invoice_no integer primary key auto_increment,
     vehicle_id integer,
     customer_id integer,
+    vehicle_inspection_id integer,
     status varchar(20) default 'unpaid',
     foreign key (vehicle_id) references vehicle_details(vehicle_id),
-    foreign key (customer_id) references customer_details(customer_id)
+    foreign key (customer_id) references customer_details(customer_id),
+    foreign key (vehicle_inspection_id) references vehicle_inspection(vehicle_inspection_id)
 );
 
 CREATE TABLE servicing_job_details
@@ -172,7 +174,7 @@ CREATE TABLE servicing_job_details
 CREATE TABLE vehicle_pictures
 (
     vehicle_id integer,
-    vehicle_pictures varhar(500) default 'image-1647127930116-609209151',
+    vehicle_pictures varchar(500) default 'image-1647127930116-609209151',
     foreign key (vehicle_id) references vehicle_details(vehicle_id)
 );
 

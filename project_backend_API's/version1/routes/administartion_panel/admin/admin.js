@@ -6,7 +6,7 @@ const cryptojs = require('crypto-js')
 
 // P_done
 // ADMIN SIGNUP
-router.post('/A_signup',(request, response) => {
+router.post('/S_signup',(request, response) => {
   const { first_name, last_name, email, password,mobile_no,dept_id,salary } = request.body
   const crypto_password = cryptojs.MD5(password)
 
@@ -14,7 +14,7 @@ router.post('/A_signup',(request, response) => {
   insert into
   administrator(first_name, last_name, email, password,mobile_no,role,dept_id,salary )
   values 
-  ('${first_name}', '${last_name}', '${email}', '${crypto_password}','${mobile_no}', 'Admin',${dept_id},${salary})
+  ('${first_name}', '${last_name}', '${email}', '${crypto_password}','${mobile_no}','${role}',${dept_id},${salary})
   `
   
   const connection = db.openConnection()
@@ -55,53 +55,92 @@ router.post('/S_signin', (request, response) => {
 
 // P_done
 // SIMPLE MASTER SEARCH
-router.get('/master', (request, response) => {
-  const connection = db.openConnection()
+router.get('/master/:customer_id/:vehicle_id', (request, response) => {
+  // async function is needed to use await inside it
+  const servicedetails = async () => {
+  const connection = await db.openConnection2()
+  const { customer_id, vehicle_id } = request.params
+  // ad.Staff_id,
+  // ad.First_name,
+  // ad.Last_name,
+  // dd.dept_id,
+  // dd.dept_name,
+  // Id.createdTimestamp,
+  // Id.dept_work_status,
+  // id.inspection_details_id,
+  // sd.service_id,
+  // sd.service_name,
+  // sd.service_cost
 
   const statement = 
-      `
-      SELECT
-      ad.Staff_id,
-      ad.First_name,
-      ad.Last_name,
-      dd.dept_id,
-      dd.dept_name,
-      cd.customer_id,
-      cd.first_name,
-      cd.last_name,
-      vd.company_name,
-      vd.model,
-      vd.chasis_no,
-      vd.rto_reg_no,
-      vd.vehicle_id,
-      Id.createdTimestamp,
-      Id.dept_work_status,
-      id.inspection_details_id,
-      sd.service_id,
-      sd.service_name,
-      sd.service_cost
-      FROM vehicle_inspection vi 
-      INNER JOIN vehicle_details vd
-      on vd.vehicle_id = vi.vehicle_id
-      INNER JOIN inspection_details Id 
-      on vi.vehicle_inspection_id = Id.vehicle_inspection_id
-      INNER JOIN servicing_job_details sjd
-      on Id.inspection_details_id = sjd.inspection_details_id
-      INNER JOIN administrator ad
-      on ad.staff_id = Id.staff_id
-      INNER JOIN dept_details dd 
-      on ad.dept_id = dd.dept_id
-      INNER JOIN service_details sd 
-      on sd.service_id = sjd.service_id
-      INNER JOIN customer_details cd
-      on cd.customer_id = vd.customer_id
-      `
+  `
+  SELECT
+  cd.customer_id,
+  cd.first_name,
+  cd.last_name,
+  vd.company_name,
+  vd.model,
+  vd.chasis_no,
+  vd.rto_reg_no,
+  vd.vehicle_id,
+  vd.createdTimestamp,
+  vi.final_work_status
+  FROM vehicle_inspection vi 
+  INNER JOIN vehicle_details vd
+  on vd.vehicle_id = vi.vehicle_id
+  INNER JOIN customer_details cd
+  on cd.customer_id = vd.customer_id
+  where
+  cd.customer_id = ${customer_id}
+  and
+  vd.vehicle_id = ${vehicle_id}
+  `
 
-  // console.log(statement);
-  connection.query(statement, (error, blogs) => {
+  const [vehicles] = await connection.query(statement)
+
+  for (let vehicle of vehicles) {
+    const [servicedetails] = await connection.query(
+    `
+    select
+    ad.Staff_id,
+    ad.First_name,
+    ad.Last_name,
+    ad.mobile_no,
+    dd.dept_id,
+    dd.dept_name,
+    Id.createdTimestamp,
+    Id.dept_work_status,
+    id.inspection_details_id,
+    sd.service_id,
+    sd.service_name,
+    sd.service_cost
+    FROM vehicle_inspection vi 
+    INNER JOIN vehicle_details vd
+    on vd.vehicle_id = vi.vehicle_id
+    INNER JOIN inspection_details Id 
+    on vi.vehicle_inspection_id = Id.vehicle_inspection_id
+    INNER JOIN servicing_job_details sjd
+    on Id.inspection_details_id = sjd.inspection_details_id
+    INNER JOIN administrator ad
+    on ad.staff_id = Id.staff_id
+    INNER JOIN dept_details dd 
+    on ad.dept_id = dd.dept_id
+    INNER JOIN service_details sd 
+    on sd.service_id = sjd.service_id
+    INNER JOIN customer_details cd
+    on cd.customer_id = vd.customer_id
+    where
+    vd.vehicle_id = ${vehicle_id}
+    order by service_id
+    `
+    )
+  
+    vehicle['servicedetails'] = servicedetails
+  }
     connection.end()
-    response.send(utils.createResult(error, blogs))
-  })
+    response.send(utils.createResult(null,vehicles))
+  }
+  servicedetails()
 })
 
 // P_done
@@ -875,13 +914,14 @@ router.delete('/A_deleteperticulardeptinspectiondetails/:inspection_details_id',
 // Payment_Details for perticular customer_id and vehicle_id-------------------------------------------------------------------------------------------------------------------------------------
 router.get('/A_paymentdetails/:vehicle_inspection_id',(request,response) => {
   // async function is needed to use await inside it
-  const address = async () => {
+  const payment = async () => {
     const { vehicle_inspection_id } = request.params
     const connection = await db.openConnection2()
 
     const statement = 
     `
     select
+    pd.invoice_no,
     cd.customer_id,
     cd.first_name,
     cd.last_name,
@@ -938,7 +978,7 @@ router.get('/A_paymentdetails/:vehicle_inspection_id',(request,response) => {
     connection.end()
     response.send(utils.createResult(null, personaldetails[0]))
   }
-  address()
+  payment()
 })
 
 // onkar
@@ -985,6 +1025,127 @@ router.get('/A_vehicleidlistbycustomer/:customer_id',(request,response) => {
     response.send(utils.createResult(error,result))
   })
 })
+
+// Karan
+// P_done
+router.get('/A_profile/:staff_id',(request,response) => {
+  const connection = db.openConnection()
+  const { staff_id } = request.params
+  const statement = 
+  `
+  select 
+  *
+  from 
+  administrator
+	where
+  staff_id= '${staff_id}'
+  `
+  connection.query(statement,(error,result)=>{
+    connection.end()
+    response.send(utils.createResult(error, result[0]))
+  })
+})
+
+// Karan
+// P_done
+router.put('/A_uprofile/:staff_id',(request,response) =>{
+  const connection = db.openConnection()
+  const { staff_id } = request.params
+  const {firstname,lastname,state,country,mobileno,email,profileImage,city,area,houseno,district,postalcode} = request.body
+  console.log(request.body);
+  const statement = 
+  `
+  update 
+  administrator
+  set
+  first_name = '${firstname}',
+  last_name = '${lastname}',
+  email = '${email}',
+  mobile_no ='${mobileno}',
+  profile_photo = '${profileImage}',
+  city = '${city}',
+  state= '${state}',
+  area ='${area}',
+  house_no ='${houseno}',
+  country = '${country}',
+  district = '${district}',
+  postal_code = '${postalcode}'
+  where
+  staff_id= '${staff_id}'
+  `
+  connection.query(statement,(error,result)=>{
+    connection.end()
+    const data = result[0]
+    response.send(utils.createResult(error,data))
+  })
+})
+
+// onkar
+// P_done
+// Automatic payment generation when customer requested for service
+router.post('/P_updatepayment/:vehicle_id/:customer_id',(request,response) => {
+  const { customer_id,vehicle_id } = request.params
+  const connection = db.openConnection()
+
+  const statement =
+  `
+  insert into
+  payment_details(vehicle_id,customer_id,vehicle_inspection_id)
+  values
+  (${vehicle_id},${customer_id},(select vehicle_inspection_id from vehicle_inspection where vehicle_id = ${vehicle_id} order by vehicle_inspection_id desc limit 1))
+  `
+  connection.query(statement,(error,result) => {
+    connection.end()
+    response.send(utils.createResult(error,result))
+  })
+})
+
+// onkar
+// P_done
+// delete payment status by admin
+router.delete('/P_deletepayments/:invoice_no',(request,response) => {
+  const { invoice_no } = request.params
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  delete
+  from
+  payment_details
+  where
+  invoice_no = ${invoice_no}
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+// onkar
+// P_done
+// payment invoice list by customer and vehicle mapping
+router.get('/P_paymentinvoiceidlist/:vehicle_id',(request,response) => {
+  const { vehicle_id } = request.params
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  select
+  invoice_no
+  from 
+  payment_details
+  where
+  vehicle_id = ${vehicle_id}
+  order by invoice_no
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
 
 module.exports=router
 

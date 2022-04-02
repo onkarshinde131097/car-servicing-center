@@ -5,14 +5,15 @@ import axios from 'axios';
 import { URL } from './../../../../config';
 import { Table, Form, FormControl, Button, Col } from 'react-bootstrap';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
 
 function CustomerInfo() {
     const [data, setData] = useState([])
     const { state } = useLocation()
     const { vehicle_id } = state
-
+    const navigate = useNavigate()
+    
     const loadCustomerDetails = () => {
         const url = `${URL}/worker/W_customerpickupdropdetails/${vehicle_id}`
         axios.get(url).then((response) => {
@@ -26,7 +27,11 @@ function CustomerInfo() {
     }
 
     useEffect(() => {
-        loadCustomerDetails()
+      if(sessionStorage.getItem('loginStatus') != 1)
+      {
+          navigate('/signin')
+      }
+      loadCustomerDetails()
     }, []);
 
     return (

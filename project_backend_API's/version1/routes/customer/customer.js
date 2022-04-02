@@ -200,66 +200,68 @@ router.delete('/C_deletedetails', (request, response) => {
   })
 })
 
-// karan
+// karan => onkar modified
 // Add/Update Customer address of profile
-router.post('/C_add-customer-profile-address',(request, response) => {
-  // const {customer_id } =sessionStorage.getItem['customer_id']
-   const { country, state, district, city, area ,house_no,postal_code} = request.body
-   const{customer_id} =request.body
-   const customer = 
-   `
-   select
-   *
-   from 
-   customer_address
-   where
-   customer_id = '${customer_id}'
-   and
-   status= 'profile'
-   `
-    if(customer == null){ 
-   const statement = 
-   `
-   INSERT INTO 
-   customer_address (customer_id,country, state, district, city, area ,house_no,postal_code,status)
-   VALUES
-   ('${customer_id}','${country}', '${state}', '${district}', '${city}', '${area}', '${house_no}', '${postal_code}','profile')
-   `
- 
-   const connection = db.openConnection()
-   connection.query(statement, (error, result) => {
-     // connection.end()
-     response.send(utils.createResult(error, result))
- })
- 
-    }
-   else {
-     const statement = 
-   `
-   update 
-   customer_address 
-   set 
-   country = '${country}', 
-   state = '${state}', 
-   district = '${district}' , 
-   city = '${city}', 
-   area = '${area}',
-   house_no = '${house_no}',
-   postal_code = '${postal_code}'
-   where
-   customer_id = '${customer_id}'
-   and
-   status= 'profile'
-   `
- 
-   const connection = db.openConnection()
-   connection.query(statement, (error, result) => {
-     connection.end()
-     response.send(utils.createResult(error, result))
- })
-   } 
+router.post('/C_addcustomerprofileaddress/:customer_id',(request, response) => {
+  const connection = db.openConnection()
+  const { country, state, district, city, area ,houseNo,postalCode} = request.body
+  const{ customer_id } = request.params
+  const customer = 
+  `
+  select
+  *
+  from 
+  customer_address
+  where
+  customer_id = '${customer_id}'
+  and
+  status= 'profile'
+  `
+  connection.query(customer,(error,result) => {
+    if(result.length == 0)
+    {
+    const statement = 
+    `
+    INSERT INTO 
+    customer_address (customer_id,country, state, district, city, area ,house_no,postal_code,status)
+    VALUES
+    ('${customer_id}','${country}', '${state}', '${district}', '${city}', '${area}', '${houseNo}', '${postalCode}','profile')
+    `
+
+    connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
+    })
+  }
+  else
+  {
+    const statement = 
+    `
+    update 
+    customer_address 
+    set 
+    country = '${country}', 
+    state = '${state}', 
+    district = '${district}' , 
+    city = '${city}', 
+    area = '${area}',
+    house_no = '${houseNo}',
+    postal_code = '${postalCode}'
+    where
+    customer_id = '${customer_id}'
+    and
+    status= 'profile'
+    `
+  
+    connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
+    })
+  }
+})
 })
 
+// karan
 router.get('/C_viewcustomeralladresses/:customer_id',(request, response) => {
    const{customer_id} =request.params
    const connection = db.openConnection()
@@ -403,8 +405,9 @@ router.get('/C_viewcustomeralladresses/:customer_id',(request, response) => {
 // onkar
 // P_done
 // address_status taken from client
-router.post('/C_addvehicleaddress',(request, response) => {
-  const { country, state, district, city, area ,house_no,postal_code,status,customer_id } = request.body
+router.post('/C_addvehicleaddress/:customer_id',(request, response) => {
+  const { customer_id } = request.params
+  const { country, state, district, city, area ,house_no,postal_code,status } = request.body
   const connection = db.openConnection()
   const customer = 
   `
@@ -431,7 +434,7 @@ router.post('/C_addvehicleaddress',(request, response) => {
         INSERT INTO 
         customer_address (customer_id,country, state, district, city, area ,house_no,postal_code,status)
         VALUES
-        ('${customer_id}','${country}', '${state}', '${district}', '${city}', '${area}', '${house_no}', '${postal_code}','${status}')
+        (${customer_id},'${country}', '${state}', '${district}', '${city}', '${area}', ${house_no}, ${postal_code},'${status}')
         `
 
         connection.query(statement, (error, result) => {
@@ -451,8 +454,8 @@ router.post('/C_addvehicleaddress',(request, response) => {
         district = '${district}' , 
         city = '${city}', 
         area = '${area}',
-        house_no = '${house_no}',
-        postal_code = '${postal_code}'
+        house_no = ${house_no},
+        postal_code = ${postal_code}
         where
         customer_id = ${customer_id}
         and
@@ -559,6 +562,9 @@ router.get('/C_feedbackcountes',(request,response) => {
   })
 })
 
+// onkar
+// P_done
+// positive feedbacks count
 router.get('/C_positivefeedbackcountes',(request,response) =>{
   const connection = db.openConnection()
 
@@ -577,6 +583,9 @@ router.get('/C_positivefeedbackcountes',(request,response) =>{
   })
 })
 
+// onkar
+// P_done
+// negative feedbacks count
 router.get('/C_negativefeedbackcountes',(request,response) =>{
   const connection = db.openConnection()
 
@@ -592,6 +601,29 @@ router.get('/C_negativefeedbackcountes',(request,response) =>{
     connection.end()
     const data = result[0]
     response.send(utils.createResult(error,data))
+  })
+})
+
+// onkar
+// P_done
+// payment_process upadate to paid
+router.put('/C_paymentprocess/:invoice_no',(request,response) => {
+  const { invoice_no } = request.params
+  const connection = db.openConnection()
+
+  const statement =
+  `
+  update
+  payment_details
+  set
+  status = 'paid'
+  where
+  invoice_no = ${invoice_no}
+  `
+
+  connection.query(statement,(error,result) => {
+    connection.end()
+    response.send(utils.createResult(error,result))
   })
 })
 

@@ -1,7 +1,8 @@
+import { Button } from 'bootstrap';
 import React from 'react';
 
-
 function inspectdetails({data}) {
+  
   return (
       <tr>
       <td>{data.dept_id}</td>
@@ -13,10 +14,25 @@ function inspectdetails({data}) {
       <td>{data.cust_fname}</td>
       <td>{data.cust_lname}</td>
       <td>
-        <span class="badge rounded-pill bg-danger">
+      { data.dept_work_status == 'pending' ?
+        <span class="badge rounded-pill bg-danger" style={{padding:'5%'}}>
           {data.dept_work_status}
         </span>
-      </td>  
+        :
+        <span class="badge rounded-pill bg-success" style={{padding:'5%'}}>
+          {data.dept_work_status}
+        </span>
+      }
+      </td>
+      { sessionStorage.getItem('role') == 'worker' ?
+        <>
+            <td>
+              <Button>delete Comment</Button>
+            </td>
+        </>
+        :
+        <></>
+      }
       </tr> 
   )
 }

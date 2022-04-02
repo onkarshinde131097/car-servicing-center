@@ -223,7 +223,8 @@ router.get('/W_viewalldeptworklist', (request, response) => {
   INNER JOIN dept_details dd
   on id.dept_id = dd.dept_id
   order by 
-  vd.vehicle_id 
+  vd.vehicle_id,
+  dd.dept_id 
   `
   const connection = db.openConnection()
     connection.query(statement, (error, result) => {
@@ -400,6 +401,44 @@ router.get('/W_vehicleinspectionhistory/:vehicle_inspection_id', (request, respo
 
 })
 
+// onkar
+// P_done
+// vehicle inspection history by vehicle_inspection_id and staff_id
+router.get('/W_vehicleinspectionhistorybyid/:vehicle_inspection_id/:staff_id', (request, response) => {
+  const { vehicle_inspection_id, staff_id } = request.params
+  const connection = db.openConnection()
+  const statement = 
+  `
+  select 
+  id.inspection_details_id,
+  dd.dept_name,
+  ad.first_name staff_fname,
+  ad.last_name staff_lname,
+  id.dept_work_status,
+  id.inspection_comment,
+  id.createdTimestamp
+  from 
+  inspection_details id
+  INNER JOIN vehicle_inspection vi
+  on id.vehicle_inspection_id = vi.vehicle_inspection_id
+  INNER JOIN dept_details dd
+  on id.dept_id = dd.dept_id
+  INNER JOIN administrator ad
+  on ad.staff_id = id.staff_id
+  where
+  id.vehicle_inspection_id = ${vehicle_inspection_id}
+  and 
+  id.staff_id = ${staff_id}
+  order by dept_work_status
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+
+})
+
 // P_done
 // onkar > modified
 //view specific ratings given by all customers
@@ -477,6 +516,48 @@ router.put('/W_uvehicledroppickupstatus/:vehicle_id/:pick_up_status/:drop_status
   connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+// onkar > modified
+// View Dept Assigned Work Details
+router.get('/W_viewalldeptworklistbyid/:customer_id', (request, response) => {
+  const { customer_id } = request.params
+  const statement = 
+  `
+  select 
+  ad.dept_id,
+  dd.dept_name,
+  id.dept_work_status,
+  id.inspection_comment,
+  vi.vehicle_id,
+  vd.chasis_no,
+  vd.model,
+  cd.first_name cust_fname,
+  cd.last_name cust_lname 
+  from 
+  inspection_details id 
+  INNER JOIN administrator ad 
+  ON id.staff_id = ad.staff_id 
+  INNER JOIN vehicle_inspection vi 
+  ON vi.vehicle_inspection_id = id.vehicle_inspection_id 
+  INNER JOIN vehicle_details vd
+  ON vd.vehicle_id = vi.vehicle_id 
+  INNER JOIN customer_details cd
+  ON cd.customer_id = vd.customer_id 
+  INNER JOIN dept_details dd
+  on id.dept_id = dd.dept_id
+  where
+  vd.customer_id = ${customer_id}
+  order by 
+  vd.vehicle_id,
+  dd.dept_id 
+  `
+  const connection = db.openConnection()
+    connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
   })
 })
 

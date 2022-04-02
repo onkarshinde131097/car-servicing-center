@@ -6,6 +6,7 @@ import { Table, Form, Button, Row, Col } from 'react-bootstrap';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 import { URL } from './../../../../config';
 import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router';
 
 function Completedworkinfo() {
     const [data, setData] = useState([])
@@ -16,7 +17,8 @@ function Completedworkinfo() {
     const [vehicle_id,setVehicle_id] = useState(0)
     const [vehicle_inspection_id,setVehicle_Inspection_id] = useState(0)
     const [flag,setFlag] = useState(false)
-    
+    const navigate = useNavigate()
+
     const loadCompletedWorkDetails = () => {
         const url = `${URL}/worker/W_vinspectionstatuscompperticular/${vehicle_inspection_id}`
         axios.get(url).then((response) => {
@@ -109,6 +111,10 @@ function Completedworkinfo() {
   }
 
   useEffect(() => {
+    if(sessionStorage.getItem('loginStatus') != 1)
+    {
+        navigate('/signin')
+    }
     if(sessionStorage.getItem('customer_id'))
     {
       getvehiclelistaspercustomer()

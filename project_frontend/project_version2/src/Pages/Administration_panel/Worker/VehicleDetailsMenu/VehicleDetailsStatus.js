@@ -6,11 +6,11 @@ import { Row } from 'react-bootstrap'
 import VehicleCard from '../../../../component/cards/VehicleCards'
 import { URL } from './../../../../config';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
-
+import { useNavigate } from 'react-router'
 
 function VehicleDetailsStatus() {
   const [data, setData] = useState([])
-  
+  const navigate= useNavigate()
   const loadPickDropStatus =() =>{
     const url = `${URL}/vehicle/V_pickupdropstatus`
       axios.get(url).then((response) => {
@@ -23,6 +23,10 @@ function VehicleDetailsStatus() {
   }
 
   useEffect(() => {
+    if(sessionStorage.getItem('loginStatus') != 1)
+    {
+        navigate('/signin')
+    }
     loadPickDropStatus()
   }, []);
 

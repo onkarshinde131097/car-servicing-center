@@ -19,16 +19,13 @@ import ProfileShow from './Pages/Administration_panel/Admin/ImageReflect/Profile
 import Updateservice from './Pages/Administration_panel/services/Updateservice';
 import ShowServices from './Pages/Administration_panel/services/ReflectService';
 import WorkerProfilePage from './Pages/Administration_panel/Admin/ProfilePage/WorkerProfilelistPage';
-import MasterTable from './Pages/Administration_panel/Admin/table/VehicleDetails';
-import DeleteMasterTable from './Pages/Administration_panel/Admin/table/DeleteVehicleDetails';
+import MasterTable from './Pages/Administration_panel/Admin/MasterTableDetails/VehicleDetails';
 import PickupAndDrop from './Pages/Administration_panel/Admin/VehicleDetailsMenu/PickupAndDrop'
 import VehicleRegistration from './Pages/Customer/RegistrationForm/VehicleRegistration'
 import CustomerProfile from './component/Profile/CustomerProfile';
 import CustomerProfileDetails from './component/Accordion/customerProfile/CustomerProfilePage';
 import WorkerProfileDetails from './component/Accordion/WorkerProfile/WorkerProfilePage';
 import WorkerRating from './Assets/Rating/WorkerRatings';
-import VehicleImageList from './component/ImageList/ImageListOfVehicle';
-import PaymentDetails from './Pages/Administration_panel/Admin/PaymentHouse/PaymentDetails';
 import Addnewinquiry from './Pages/Customer/Inquiry_details/Addnewinquiry';
 import Editinquiry from './Pages/Customer/Inquiry_details/Editinquiry';
 import MasterComplaint from './Pages/Customer/Complaint_details/MasterComplaint';
@@ -36,6 +33,15 @@ import EditComplaintData from './Pages/Customer/Complaint_details/EditComplaintD
 import AddNewComplaint from './Pages/Customer/Complaint_details/AddNewComplaint';
 import EditFeedbackPage from './Pages/Administration_panel/Worker/feedback/EditFeedbackPage';
 import AddFeedback from './Pages/Administration_panel/Worker/feedback/AddFeedback';
+import VehicleImageList from './component/ImageList/ImageListOfVehicle';
+import PaymentDetails from './Pages/Administration_panel/Admin/PaymentHouse/PaymentDetails';
+import PaymentProcess from './Pages/Administration_panel/Admin/PaymentHouse/PaymentPeocess';
+import AdminProfileDetails from './component/Profile/Updateprofile';
+import TakeAService from './Pages/Customer/VehicleInspectionService/TakeAService';
+import VehicleServiceMapping from './Pages/Administration_panel/Worker/VehicleServiceMapping/VehicleServiceMapping';
+import FinalInspectionList from './Pages/Administration_panel/Worker/FinalInspectionList/FinalInspectionList';
+import DeleteMasterTable from './Pages/Administration_panel/Admin/MasterTableDetails/DeleteVehicleDetails';
+// import ServiceDetails from './component/Accordion/ServiceDetails/ServiceDetails';
 
 // worker imports
 import WorkerMaster from './Pages/Administration_panel/Worker/Master/customerInfo'
@@ -46,12 +52,13 @@ import InquiryDetails from './Pages/Administration_panel/Worker/inquiry/inquiryi
 import VehicleDetailsStatus from './Pages/Administration_panel/Worker/VehicleDetailsMenu/VehicleDetailsStatus';
 import DeptWorkerListInfo from './Pages/Administration_panel/Worker/DeptworkerList/DeptWorkerListInfo';
 import Inspectinfo from './Pages/Administration_panel/Worker/inspect/inspectinfo';
-import Inspectdeptinfo from './Pages/Administration_panel/Worker/inspectdept/inspectdeptinfo';
 import WorkerVehicleMapping from './Pages/Administration_panel/Admin/WorkerVehicleMapping/WorkerVehicleMapping';
 // CSS CDN imports 
 import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
+// import Poster from '../public/images/car.jpg'
+// import Clip from '../public/videos/video-1.mp4'
 
 
 const Authorization = () => {
@@ -65,6 +72,9 @@ function App() {
     <div className="container" style={{ 
       backgroundImage: `url("https://images.pexels.com/photos/7794433/pexels-photo-7794433.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1")`
     }}>
+      {/* <video autoPlay loop muted poster={Poster}>
+            <source src={Clip} type='video/mp4' /> 
+      </video> */}
       <BrowserRouter>
         <Routes>
           {/* ****************** OnkarShinde => admin ********************* */}
@@ -73,8 +83,8 @@ function App() {
           {/* Signin Signup home */}
           <Route path="/signin" element={<Signin />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="adminsistratorsignin/" element={<AdminSignin />} />
-          <Route path="/adminsistratorsignup" element={<AdministratorSignup />} />
+          <Route path="/administratorsignin" element={<AdminSignin />} />
+          <Route path="/administratorsignup" element={<AdministratorSignup />} />
           <Route path="/home" element={<Home />} />
           <Route path="/adminhome" element={<AdminHome />} />
           
@@ -100,7 +110,13 @@ function App() {
           <Route path="/vehiclewarning" element={<VehicleWarning />} />
           <Route path="/vehicleregistration" element={<VehicleRegistration />} />
           <Route path="/workervehiclemapping" element={<WorkerVehicleMapping />} />
-
+          <Route path="/takeaservice" element={<TakeAService />} />
+          <Route path="/vehicleservicemapping" element={<VehicleServiceMapping />} />
+          <Route path="/finalinspectionlist" element={<FinalInspectionList />} />
+          
+          {/* <Route path="/servicedetails" element={<ServiceDetails />} /> */}
+          {/* <Route path="/finalinspectiondetails" element={<FinalInspectionDetails />} /> */}
+          
           {/* address details */}
           <Route path="/address" element={<Address />} />
           <Route path="/administratoraddress" element={<AdministratorAddress />} />
@@ -114,6 +130,8 @@ function App() {
           <Route path="/customerprofile" element={<CustomerProfile />} />
           <Route path="/customerprofiledetails" element={<CustomerProfileDetails />} />
           <Route path="/workerprofiledetails" element={<WorkerProfileDetails />} />
+          <Route path="/updateprofiledetails" element={<AdminProfileDetails />} />
+          
 
           {/* service details */}
           <Route path="/updateservice" element={<Updateservice />} />
@@ -121,7 +139,9 @@ function App() {
 
           {/* payment details */}
           <Route path="/paymentdetails" element={<PaymentDetails />} />
-          {/* <Route path="/vehicleimagelist" element={<VehicleImageList />} /> */}
+          <Route path="/paymentprocess" element={<PaymentProcess />} />
+
+          <Route path="/vehicleimagelist" element={<VehicleImageList />} />
           
           {/* ************ Karan => Worker ***************** */}
           {/* <Route path="/workerhome" element={<WorkerHome />} /> */}

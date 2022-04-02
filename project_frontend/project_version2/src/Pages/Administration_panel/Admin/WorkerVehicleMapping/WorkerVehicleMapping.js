@@ -111,19 +111,38 @@ const WorkerVehicleMapping = () => {
 
     const loadvehicleinspectionhistory =() =>{
         setFlag2(true)
-        const url = `${URL}/worker/W_vehicleinspectionhistory/${vehicle_inspection_id}`
+        if(sessionStorage.getItem('role') == 'worker')
+        {
+            const url = `${URL}/worker/W_vehicleinspectionhistory/${vehicle_inspection_id}`
             axios.get(url).then((response) => {
-            const result = response.data
-            if(result['status'] == 'success') {
-                console.log(result)
-                setInspData(result['data'])
-            }
-            else
-            {
-                console.log(result)
-                toast.warning('error')
-            }
-        })
+                const result = response.data
+                if(result['status'] == 'success') {
+                    console.log(result)
+                    setInspData(result['data'])
+                }
+                else
+                {
+                    console.log(result)
+                    toast.warning('error')
+                }
+            })
+        }
+        else
+        {
+            const url = `${URL}/worker/W_vehicleinspectionhistorybyid/${vehicle_inspection_id}/${sessionStorage.getItem('staff_id')}`
+            axios.get(url).then((response) => {
+                const result = response.data
+                if(result['status'] == 'success') {
+                    console.log(result)
+                    setInspData(result['data'])
+                }
+                else
+                {
+                    console.log(result)
+                    toast.warning('error')
+                }
+            })
+        }
     }
 
     const MappingVehicleWithdept =() =>{
@@ -198,6 +217,10 @@ const WorkerVehicleMapping = () => {
     }
     
     useEffect(() => {
+        if(sessionStorage.getItem('loginStatus') != 1)
+        {
+            navigate('/signin')
+        }
         loadvehicledetailsid()
         loadvehicledetails()
         loadvehicleinspectionid()
@@ -380,6 +403,8 @@ const WorkerVehicleMapping = () => {
             <Row>
                 <Col xs={12} style={{padding:'3%'}}>
                     <div style={{border:'2px solid black',padding:'20px'}}>
+                    { sessionStorage.getItem('role') == 'admin' ?
+                    <>
                     { videtails.final_work_status == 'pending' ? 
                         <Row className="mb-3">
                             <Form.Group as={Col} xs={4}>
@@ -425,7 +450,7 @@ const WorkerVehicleMapping = () => {
                             <Form.Group as={Col} xs={4}>
                                 <Form.Label>(Click me to Fetch Data)</Form.Label><br />
                                 <Button variant="primary" type="submit" as={Col} onClick={(e) => {assignworkerfromassigneddept()}}>
-                                    Assign Department
+                                    Assign Worker
                                 </Button><br />    
                             </Form.Group>
                         </Row>
@@ -436,8 +461,20 @@ const WorkerVehicleMapping = () => {
                         <br />
                     </>    
                     }
+                    </>
+                    :
+                    <>
+                        { sessionStorage.getItem('role') == 'worker' ?
+                        <>
+                            <Button className='btn btn-success' onClick={() => navigate('/vehicleservicemapping')} style={{margin:'2%'}}>Inspect and add servicess</Button>
+                        </>
+                        :
+                        <></>
+                        }
+                    </>
+                    }
 
-                        <Table striped bordered hover responsive size="xl" >
+                        <Table striped bordered hover responsive size="xl" style={{background:'white',textAlign:'center'}}>
                             <thead>
                                 <tr>
                                 <th>Inspection_Details_Id</th>

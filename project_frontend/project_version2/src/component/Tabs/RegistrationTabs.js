@@ -13,8 +13,8 @@ function RegistrationTabs({}) {
     const [district, setDistrict] = useState('')
     const [city, setCity] = useState('')
     const [area, setArea] = useState('')
-    const [house_no, setHouse_no] = useState('')
-    const [postal_code, setPostal_code] = useState('')
+    const [house_no, setHouse_no] = useState(0)
+    const [postal_code, setPostal_code] = useState(0)
 
     const [company_name, setCompany_name] = useState('')
     const [status, setStatus] = useState('')
@@ -24,9 +24,7 @@ function RegistrationTabs({}) {
     const [battery_no, setBattery_no] = useState('')
     const [rto_reg_no, setRTO_reg_no] = useState('')
     const [thumbnail, setThumbnail] = useState(undefined)
-
-    const customer_id = 2
-
+    const customer_id = sessionStorage.getItem('customer_id')
     const SavevehicleDetails= () =>{
         if (company_name.length === 0) {
             toast.warning('Please enter company_name')
@@ -88,6 +86,8 @@ function RegistrationTabs({}) {
         toast.warning('Please enter house no.')
         } else if (postal_code === 0) {
         toast.warning('Please enter postalCode')
+        } else if (status.length === 0) {
+        toast.warning('Please select status')
         } else {
         const body = {
             country,
@@ -97,12 +97,11 @@ function RegistrationTabs({}) {
             area,
             house_no,
             postal_code,
-            customer_id,
             status,
         }
 
         // url to call the api
-        const url = `${URL}/customer/C_addvehicleaddress`
+        const url = `${URL}/customer/C_addvehicleaddress/${customer_id}`
 
         // http method: post
         // body: contains the data to be sent to the API
@@ -221,8 +220,9 @@ function RegistrationTabs({}) {
                                 <Form.Group as={Col}>
                                 <Form.Label>Vehicle Address Status</Form.Label>
                                     <Form.Select onChange={(e) =>{setStatus(e.target.value)}}>
-                                        <option value="1">drop</option>
-                                        <option value="2">Pick_Up</option>
+                                        <option>...select</option>
+                                        <option>drop</option>
+                                        <option>pick_Up</option>
                                     </Form.Select>
                                 </Form.Group>
                             </Row>
@@ -233,16 +233,16 @@ function RegistrationTabs({}) {
                                 <Form.Label>Country</Form.Label>
                                     <Form.Select onChange={(e) => { setCountry(e.target.value)}}>
                                         <option>other..</option>
-                                        <option value="1">China</option>
-                                        <option value="2">India</option>
-                                        <option value="3">United States</option>
-                                        <option value="4">Indonesia</option>
-                                        <option value="5">Pakistan</option>
-                                        <option value="6">Brazil</option>
-                                        <option value="7">Nigeria</option>
-                                        <option value="8">Bangladesh</option>
-                                        <option value="9">Russia</option>
-                                        <option value="10">Mexico</option>
+                                        <option>China</option>
+                                        <option>India</option>
+                                        <option>United States</option>
+                                        <option>Indonesia</option>
+                                        <option>Pakistan</option>
+                                        <option>Brazil</option>
+                                        <option>Nigeria</option>
+                                        <option>Bangladesh</option>
+                                        <option>Russia</option>
+                                        <option>Mexico</option>
                                     </Form.Select>
                                 </Form.Group>
 
@@ -250,6 +250,8 @@ function RegistrationTabs({}) {
                                 <Form.Label>State</Form.Label>
                                 <Form.Select onChange={(e) => { setState(e.target.value)}}>
                                     <option>other..</option>
+                                    { country == 'India' ?
+                                    <>
                                     <option>Andhra Pradesh</option>
                                     <option>Assam</option>
                                     <option>Bihar</option>
@@ -283,6 +285,11 @@ function RegistrationTabs({}) {
                                     <option>Uttar Pradesh</option>
                                     <option>Uttarakhand</option>
                                     <option>West Bengal</option>
+                                    </>
+                                    :
+                                    <>
+                                    </>
+                                    }
                                 </Form.Select>
                                 </Form.Group>
 
@@ -290,6 +297,8 @@ function RegistrationTabs({}) {
                                 <Form.Label>District</Form.Label>
                                 <Form.Select onChange={(e) => { setDistrict(e.target.value)}}>
                                     <option>other..</option>
+                                    { state == 'Maharashtra' ?
+                                    <>
                                     <option>Ahmednagar</option>
                                     <option>Akola</option>
                                     <option>Amravati</option>
@@ -325,6 +334,11 @@ function RegistrationTabs({}) {
                                     <option>Wardha</option>
                                     <option>Washim</option>
                                     <option>Yavatmal</option>
+                                    </>
+                                    :
+                                    <>
+                                    </>
+                                    }
                                 </Form.Select>
                                 </Form.Group>
                             </Row>

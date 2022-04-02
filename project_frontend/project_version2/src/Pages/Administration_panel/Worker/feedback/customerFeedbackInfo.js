@@ -10,22 +10,24 @@ import Sessioncustomerbox from './../../../../component/Sessions/Sessioncustomer
 import SessionPositiveFeedbackBox from './../../../../component/Sessions/SessionPositiveFeedbackBox';
 import SessionNegativeFeedbackBox from './../../../../component/Sessions/SessionNegativeFeedbackBox';
 import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router';
+
 function CustomerFeedbackInfo() {
     const [data, setData] = useState([])
-    
+    const navigate = useNavigate()
+
     const loadCustomerFeedbackDetails = () => {
       if(sessionStorage.getItem('role') == 'admin' || sessionStorage.getItem('role') == 'worker')
-      {
-        
-            const url = `${URL}/worker/W_viewallratings`
-            axios.get(url).then((response) => {
-                const result = response.data
+      { 
+        const url = `${URL}/worker/W_viewallratings`
+        axios.get(url).then((response) => {
+            const result = response.data
+            console.log(result)
+            if (result['status'] == 'success') {
+                setData(result['data'])
                 console.log(result)
-                if (result['status'] == 'success') {
-                    setData(result['data'])
-                    console.log(result)
-                }
-            })
+            }
+        })
       }
       else if(sessionStorage.getItem('customer_id'))
       {
@@ -47,6 +49,10 @@ function CustomerFeedbackInfo() {
   }
 
   useEffect(() => {
+    if(sessionStorage.getItem('loginStatus') != 1)
+    {
+      navigate('/signin')
+    }
     loadCustomerFeedbackDetails()
   }, []);
 

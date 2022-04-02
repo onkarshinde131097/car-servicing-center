@@ -1,5 +1,5 @@
 import React from 'react'
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Form, Row, Col, Button } from 'react-bootstrap';
 import CustomerNavbar from '../../../../component/Navbar/CustomerNavbar/CustomerNavbar';
 import { useLocation, useNavigate } from 'react-router';
@@ -38,6 +38,14 @@ function EditFeedbackPage() {
             })
         }
     }
+
+    useEffect((e) => {
+        if(sessionStorage.getItem('loginStatus') != 1)
+        {
+            navigate('/signin')
+        }
+    },[])
+
   return (
     <div>
         <CustomerNavbar />

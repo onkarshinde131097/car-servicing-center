@@ -117,6 +117,10 @@ function EditComplaintData() {
     }
 
     useEffect((e) => {
+        if(sessionStorage.getItem('loginStatus') != 1)
+        {
+            navigate('/signin')
+        }
         loadcustomeridlist()
         if(sessionStorage.getItem('customer_id'))
         {

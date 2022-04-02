@@ -6,6 +6,7 @@ import axios from 'axios'
 import { useNavigate } from 'react-router'
 import { URL } from '../../../config'
 import './index.css'
+import AdminNavbar from './../../../component/Navbar/AdminNavbar/AdminNavbar';
 
 const AdminSignin = () => {
   const [email, setEmail] = useState('')
@@ -64,16 +65,18 @@ const AdminSignin = () => {
     }
       
   }
-
+  
   return (
-    <div id='wholepage'>
-      <h1 id='fontcolorH1'>Administrator Signin</h1>
+  <div style={{color:'white'}}>
+    <AdminNavbar />
+    <div id='wholepage' style={{backgroundImage:`url('https://wallpaperboat.com/wp-content/uploads/2019/10/gentleman-09.jpg')`,opacity:'0.8',backgroundRepeat:'no-repeat',backgroundAttachment:'fixed',backgroundSize:'100% 100%'}}>
       <div className="row">
         <div className="col"></div>
-        <div className="col">
-          <div className="form">
+        <div className="col" style={{padding:'7% 1% 7% 1%',margin:'1%'}}>
+          <div style={{border:'2px solid white',padding:'5%',margin:'2% 10% 2% 10%'}}>
+          <h1 id='fontcolorH1'>Administrator Signin</h1>
             <div className="mb-3">
-              <label htmlFor="" className="label-control" id='fontcolor'>
+              <label htmlFor="" className="label-control">
                 Email address
               </label>
               <input
@@ -86,7 +89,7 @@ const AdminSignin = () => {
             </div>
 
             <div className="mb-3">
-              <label htmlFor="" className="label-control"  id='fontcolor'>
+              <label htmlFor="" className="label-control">
                 Password
               </label>
               <input
@@ -100,17 +103,17 @@ const AdminSignin = () => {
 
             <div className="mb-3">
               <div>
-                <Link to="/adminsistratorsignup">Add Admin/Worker</Link>
-              </div>
+                <Link to="/administratorsignup">Add Employee</Link>
+              </div><br />
               <button onClick={Staff_Signin} className="btn btn-primary">
               Staff_Signin
               </button>
             </div>
           </div>
         </div>
-        <div className="col" id='end'></div>
       </div>
     </div>
+  </div>
   )
 }
 

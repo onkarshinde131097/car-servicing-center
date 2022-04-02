@@ -159,8 +159,9 @@ router.get("/V_vdetailsidlist",(request, response) => {
 //P_done
 // mansi
 // insert customer_requirements and vehicle_id in vehicle inspection  
-router.post("/V_cinsertinspectionrequirements",(request,response) => {
-    const { vehicle_id,cust_req } = request.body
+router.post("/V_cinsertinspectionrequirements/:vehicle_id",(request,response) => {
+    const { vehicle_id } = request.params
+    const { cust_req } = request.body
     const connection = db.openConnection()
     
     const statement = 
@@ -180,16 +181,16 @@ router.post("/V_cinsertinspectionrequirements",(request,response) => {
 // P_done
 // mansi
 // VEHICLE INSPECTION BY WORKER
-router.put('/V_waddinspectiondetails', (request, response) => {
-    const {vehicle_id,milage_in, milage_out} = request.body
+router.put('/V_waddinspectiondetails/:vehicle_id', (request, response) => {
+    const { vehicle_id } = request.params
+    const { milagestatus,milagevalue } = request.body
 
     const statement = 
     `
     update
     vehicle_inspection
     set
-    milage_in = '${milage_in}',
-    milage_out = '${milage_out}'
+    ${milagestatus} = '${milagevalue}'
     where
     vehicle_id = ${vehicle_id}
     `
@@ -202,38 +203,70 @@ router.put('/V_waddinspectiondetails', (request, response) => {
 })
 
 // P_done
-// mansi
+// mansi => onkar modified
 // DETAILS OF INSPECTION VEHICLE for admin
-router.get('/V_vehicleinspectionstatus',(request,response) => {
-    const { customer_id } = request.body
+router.get('/V_masterfinalinspectionstatusbyid/:customer_id',(request,response) => {
+    const { customer_id } = request.params
 
     const statement =
     `
     select
-    vd.customer_id,
+    cd.customer_id,
+    cd.first_name,
+    cd.last_name,
+    cd.mobile_no,
     vi.vehicle_inspection_id,
-    id.staff_id, 
-    vi.vehicle_id, 
-    vi.milage_in, 
-    vi.milage_out,
-    id.dept_work_status, 
-    id.inspection_comment,
+    vd.vehicle_id, 
     vd.company_name,
-    vd.model, 
-    vd.chasis_no, 
-    vd.engine_no, 
-    vd.battery_no, 
-    vd.rto_reg_no
+    vd.model,  
+    vd.rto_reg_no,
+    vi.final_work_status
     from
-    vehicle_inspection vi inner join vehicle_details vd 
-    on vi.vehicle_id = vd.vehicle_id
-    inner join inspection_details id 
-    on id.vehicle_inspection_id = vi.vehicle_inspection_id
+    vehicle_inspection vi
+    INNER JOIN vehicle_details vd
+    ON vi.vehicle_id = vd.vehicle_id
+    INNER JOIN customer_details cd
+    ON cd.customer_id = vd.customer_id 
     where
-    vd.customer_id = ${customer_id}
+    cd.customer_id = ${customer_id}
+    order by final_work_status,customer_id,vehicle_id
     `
 
     const connection = db.openConnection()
+    connection.query(statement, (error, result) => {
+        connection.end()
+        response.send(utils.createResult(error, result))
+    })  
+})
+
+// P_done
+// mansi => onkar modified
+// DETAILS OF INSPECTION VEHICLE for admin
+router.get('/V_masterfinalinspectionstatus',(request,response) => {
+    const connection = db.openConnection()
+
+    const statement =
+    `
+    select
+    cd.customer_id,
+    cd.first_name,
+    cd.last_name,
+    cd.mobile_no,
+    vi.vehicle_inspection_id,
+    vd.vehicle_id, 
+    vd.company_name,
+    vd.model,  
+    vd.rto_reg_no,
+    vi.final_work_status
+    from
+    vehicle_inspection vi
+    INNER JOIN vehicle_details vd
+    ON vi.vehicle_id = vd.vehicle_id
+    INNER JOIN customer_details cd
+    ON cd.customer_id = vd.customer_id
+    order by final_work_status,customer_id,vehicle_id
+    `
+
     connection.query(statement, (error, result) => {
         connection.end()
         response.send(utils.createResult(error, result))
@@ -532,7 +565,78 @@ router.get('/V_vehicleinspectionidlist/:vehicle_id',(request,response) => {
       connection.end()
       response.send(utils.createResult(error,result))
     })
-  })
+})
+
+// onkar
+// P_done
+// vehicle inspection comment get
+router.get('/V_inspectionComment/:dept_id/:vehicle_inspection_id',(request,response) => {
+    const connection = db.openConnection()
+    const { vehicle_inspection_id, dept_id } = request.params
+
+    const statement = 
+    `
+    select
+    inspection_comment
+    from
+    inspection_details
+    where
+    vehicle_inspection_id = ${vehicle_inspection_id}
+    and
+    dept_id = ${dept_id}
+    `
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result[0]))
+    })
+})
+
+// onkar
+// P_done
+// vehicle servicing_job_details inserted by worker
+router.post('/V_addservicingdetails/:dept_id/:vehicle_inspection_id',(request,response) => {
+    const connection = db.openConnection()
+    const { vehicle_inspection_id, dept_id } = request.params
+    const { service } = request.body
+
+    const statement = 
+    `
+    insert into 
+    servicing_job_details(inspection_details_id, service_id) 
+    values
+    ((select inspection_details_id from inspection_details where vehicle_inspection_id = ${vehicle_inspection_id} and dept_id = ${dept_id}),${service})
+    `
+
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
+    })
+})
+
+// onkar
+// P_done
+// vehicle inspection comment updated by worker
+router.put('/V_updateinspectionComment/:dept_id/:vehicle_inspection_id',(request,response) => {
+    const connection = db.openConnection()
+    const { vehicle_inspection_id, dept_id } = request.params
+    const { servicecomment } = request.body
+
+    const statement = 
+    `
+    update
+    inspection_details
+    set
+    inspection_comment = '${servicecomment}'
+    where
+    vehicle_inspection_id = ${vehicle_inspection_id}
+    and
+    dept_id = ${dept_id}
+    `
+
+    connection.query(statement,(error,result) => {
+        connection.end()
+        response.send(utils.createResult(error,result))
+    })
+})
 
 module.exports = router
-

@@ -14,11 +14,12 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import axios from 'axios';
 import { useState, useEffect } from 'react'
-import moment from 'moment'
-import { Form, FormControl, Button } from 'react-bootstrap';
+import { Form, FormControl, Button, Col, Row } from 'react-bootstrap';
 import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
 import { toast } from 'react-toastify';
 import { URL } from './../../../../config';
+import { formatDate, formatDateAgo } from './../../../../Utils';
+import { useNavigate } from 'react-router';
 
 const styles = {
   
@@ -37,15 +38,77 @@ function MasterTable() {
     const [chasis_no, setChasis_No] = useState('')
     const [service_name,setService_Name] = useState('')
     const [customer_id, setCustomer_Id] = useState(0)
+    const [vehicle_id, setVehicle_Id] = useState(0)
     const [staff_id, setStaff_Id] = useState(0)
     const [model, setModel] = useState('')
     const [company_name, setCompany_Name] = useState('')
     const [check, setCheck] = useState(false)
+    const [customerlist,setCustomerlist] = useState([])
+    const [vehiclelist,setVehiclelist] = useState([])
+    const navigate = useNavigate()
+
+    const getcustomerlist = () => {
+      axios.get(`${URL}/admin/A_customeridlist`).then((response) => {
+        const result = response.data
+        if (result.status == 'success') 
+        {
+          console.log(result);
+          toast.success('datafetched successfully...')
+          setCustomerlist(result.data)
+        } 
+        else
+        {
+          console.log(result);
+          toast.warning('Error while fetching data')
+        }
+      })
+    }
+
+    const getvehiclelistaspercustomer = () => {
+
+      if(sessionStorage.getItem('customer_id'))
+      {
+        const customer_id = sessionStorage.getItem('customer_id')
+        const url = `${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`
+        axios.get(url).then((response) => {
+          const result = response.data
+          if (result.status == 'success') 
+          {
+            console.log(result);
+            toast.success('datafetched successfully...')
+            setVehiclelist(result.data)
+          } 
+          else
+          {
+            console.log(result);
+            toast.warning('Error while fetching data')
+          }
+        })
+      }
+      else
+      {
+        const url = `${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`
+        axios.get(url).then((response) => {
+          const result = response.data
+          if (result.status == 'success') 
+          {
+            console.log(result);
+            toast.success('datafetched successfully...')
+            setVehiclelist(result.data)
+          } 
+          else
+          {
+            console.log(result);
+            toast.warning('Error while fetching data')
+          }
+        })
+      } 
+    }
 
     const loadVehicleDetails = () => {
       if(sessionStorage.getItem('customer_id'))
       {
-        const url = `${URL}/admin/masterbyid/${sessionStorage.getItem('customer_id')}`
+        const url = `${URL}/admin/master/${sessionStorage.getItem('customer_id')}/${vehicle_id}`
         axios.get(url).then((response) => {
             const result = response.data
             if (result['status'] == 'success') {
@@ -60,7 +123,7 @@ function MasterTable() {
       }
       else
       {
-        const url = `${URL}/admin/master`
+        const url = `${URL}/admin/master/${customer_id}/${vehicle_id}`
         axios.get(url).then((response) => {
             const result = response.data
             if (result['status'] == 'success') {
@@ -71,10 +134,9 @@ function MasterTable() {
       }
     }
 
-
-
     const loadMasterDetails = () => {
       const data = new FormData()
+      console.log(data);
       if(chasis_no.length !== 0)
       {
         data.append('chasis_no',chasis_no)
@@ -130,6 +192,11 @@ function MasterTable() {
     }
   
     useEffect(() => {
+      if(sessionStorage.getItem('loginStatus') != 1)
+      {
+          navigate('/signin')
+      }
+
       if(!check)
       {
         loadVehicleDetails()
@@ -138,6 +205,11 @@ function MasterTable() {
       {
         loadMasterDetails()
       }
+      if(sessionStorage.getItem('customer_id'))
+      {
+        getvehiclelistaspercustomer()
+      }
+      getcustomerlist()
     }, []);
 
     return (
@@ -239,36 +311,95 @@ function MasterTable() {
               </tr>
             </table>
           <br />
+        <Row>
+          { sessionStorage.getItem('customer_id') ?
+          <>
+            <Form.Group as={Col}>
+              <Form.Label><b>Customer ID</b></Form.Label>
+              <Form.Control type="text" value={sessionStorage.getItem('customer_id')} style={{fontFamily:'sans-serif'}}/>
+            </Form.Group>
+          </>
+          :
+          <>
+            <Form.Group as={Col}>
+            <Form.Label><b>Customer ID</b></Form.Label>
+                <Form.Select onChange={(e) => setCustomer_Id(e.target.value)}>
+                <option>select customer...</option>
+                {customerlist.map((e) => {
+                    return(
+                        <option>{e.customer_id}</option>
+                    )
+                })}
+                </Form.Select>
+            </Form.Group>
+
+            <Form.Group as={Col}>
+              <Form.Label>(Click me to Fetch Data)</Form.Label><br />
+              <Button variant="primary" type="submit" as={Col} onClick={(e) => {getvehiclelistaspercustomer()}}>
+                  Fetch vehicle details
+              </Button><br />    
+            </Form.Group>
+          </>
+          }
+          { customer_id != 0 || sessionStorage.getItem('customer_id') ?
+          <>
+            <Form.Group as={Col}>
+            <Form.Label><b>Vehicle ID</b></Form.Label>
+                <Form.Select onChange={(e) => setVehicle_Id(e.currentTarget.value)}>
+                <option>...other</option>
+                {vehiclelist.map((e) => {
+                    return(
+                        <option>{e.vehicle_id}</option>
+                    )
+                })}
+                </Form.Select>
+            </Form.Group>
+            
+            <Form.Group as={Col} xs={4}>
+                <Form.Label>(Click me to Fetch Data)</Form.Label><br />
+                <Button variant="primary" type="submit" as={Col} onClick={(e) => {loadVehicleDetails()}}>
+                    Fetch vehicle details
+                </Button><br />    
+            </Form.Group>
+          </>
+          :
+          <>
+            {'Waiting for customer_id'}
+          </>
+          }
+        </Row>
+        <br />
     <TableContainer component={Paper}>
       <Table aria-label="collapsible table">
         <TableHead>
           <TableRow>
             <TableCell />
             <TableCell align="center">Customer_Id</TableCell>
-            <TableCell align="center">Customer_F.Name</TableCell>
-            <TableCell align="center">Customer_L.Name</TableCell>
+            <TableCell align="center">Customer_Name</TableCell>
             <TableCell align="center">Company_Name</TableCell>
             <TableCell align="center">Model</TableCell>
             <TableCell align="center">Chasis_No.</TableCell>
             <TableCell align="center">RTO_Reg_No.</TableCell>
-            <TableCell align="center">Dept_Name</TableCell>
+            <TableCell align="center">Final_Work_Details</TableCell>
+            <TableCell align="center">Vehicle Registered On</TableCell>
             <TableCell />
           </TableRow>
         </TableHead>
         <TableBody>
           {data.map((data) => (
-            <Row data={data} />
+            <Details data={data} />
           ))}
         </TableBody>
       </Table>
     </TableContainer>
+    <br />
     </div>
-  );
+  )
 }
 
 export default MasterTable
 
-function Row({data}) {
+function Details({data}) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -284,47 +415,54 @@ function Row({data}) {
           </IconButton>
         </TableCell>
         <TableCell align="center">{data.customer_id}</TableCell>
-        <TableCell align="center">{data.first_name}</TableCell>
-        <TableCell align="center">{data.last_name}</TableCell>
+        <TableCell align="center">{`${data.first_name}${' '}${data.last_name}`}</TableCell>
         <TableCell align="center">{data.company_name}</TableCell>
         <TableCell align="center">{data.model}</TableCell>
         <TableCell align="center">{data.chasis_no}</TableCell>
         <TableCell align="center">{data.rto_reg_no}</TableCell>
-        <TableCell align="center">{data.dept_name}</TableCell>
+        <TableCell align="center">{data.final_work_status}</TableCell>
+        <TableCell align="center">{`${formatDate(data.createdTimestamp)}${' '}${formatDateAgo(data.createdTimestamp)}`}</TableCell>
       </TableRow>
       <TableRow>
         <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={9}>
           <Collapse in={open} timeout="auto" unmountOnExit>
             <Box sx={{ margin: 1 }}>
               <Typography variant="h6" gutterBottom component="div" style={styles.heading1}>
-               Service History
+               Service Detailing
               </Typography>
               <Table>
                 <TableHead>
                   <TableRow>
                   <TableCell />
                     <TableCell align="center">Staff_Id</TableCell>
-                    <TableCell align="center">Staff_F.Name</TableCell>
-                    <TableCell align="center">Staff_L.Name</TableCell>
-                    <TableCell align="center">Inspection_Date</TableCell>
+                    <TableCell align="center">Staff_Contact</TableCell>
+                    <TableCell align="center">Staff_Name</TableCell>
+                    <TableCell align="center">Dept_Name</TableCell>
                     <TableCell align="center">Dept Work_Status</TableCell>
+                    <TableCell align="center">Inspection Date</TableCell>
                     <TableCell align="center">Service_Id</TableCell>
                     <TableCell align="center">Service_Name</TableCell>
                     <TableCell align="center">Service_Cost</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                <TableRow>
-                    <TableCell />
-                      <TableCell component="th" scope="row" align="center">{data.Staff_id}</TableCell>
-                      <TableCell align="center">{data.First_name}</TableCell>
-                      <TableCell align="center">{data.Last_name}</TableCell>
-                      <TableCell align="center">{moment(data.inspection_date).format('MMM DD, YYYY')}({moment(data.inspection_date).fromNow()}</TableCell>
-                      <TableCell align="center">{data.dept_work_status}</TableCell>
-                      <TableCell align="center">{data.service_id}</TableCell>
-                      <TableCell align="center">{data.service_name}</TableCell>
-                      <TableCell align="center">{data.service_cost}</TableCell>
-                    </TableRow>
+                    {data.servicedetails.map((e) => {
+                      return(
+                        <TableRow>
+                            <TableCell />
+                            <TableCell component="th" scope="row" align="center">{e.Staff_id}</TableCell>
+                            <TableCell align="center">{e.mobile_no}</TableCell>
+                            <TableCell align="center">{`${e.First_name}${' '}${e.Last_name}`}</TableCell>
+                            <TableCell align="center">{e.dept_name}</TableCell>
+                            <TableCell align="center">{e.dept_work_status}</TableCell>
+                            <TableCell align="center">{`${formatDate(data.createdTimestamp)}${' '}${formatDateAgo(data.createdTimestamp)}`}</TableCell>
+                            <TableCell align="center">{e.service_id}</TableCell>
+                            <TableCell align="center">{e.service_name}</TableCell>
+                            <TableCell align="center">{e.service_cost}</TableCell>
+                            {/* moment(e.inspection_date).format('MMM DD, YYYY')}({moment(e.inspection_date).fromNow() */}
+                        </TableRow>
+                      )
+                    })}
                 </TableBody>
               </Table>
             </Box>
@@ -335,58 +473,3 @@ function Row({data}) {
   );
 }
 
-
-
-{/* <th>Staff Id</th>
-<th>Staff First Name</th>
-<th>Staff Last Name</th>
-<th>Dept Name</th>
-<th>Customer Id</th>
-<th>Customer First Name</th>
-<th>Customer Last Name</th>
-<th>Company Name</th>
-<th>Model</th>
-<th>Chasis No.</th>
-<th>RTO Reg No.</th>
-<th>Inspection Date</th>
-<th>Inspection Status</th>
-<th>Service Id</th>
-<th>Service Name</th>
-<th>Service Cost</th> */}
-
-//labour charges in final bill of customer
-
-{/*<TableCell align="center">
-    {Math.round(historyRow.amount * row.price * 100) / 100}
-</TableCell> */}
-
-// const rows = [
-//   createData('Frozen yoghurt', 159, 6.0, 24, 4.0, 3.99),
-//   createData('Ice cream sandwich', 237, 9.0, 37, 4.3, 4.99),
-//   createData('Eclair', 262, 16.0, 24, 6.0, 3.79),
-//   createData('Cupcake', 305, 3.7, 67, 4.3, 2.5),
-//   createData('Gingerbread', 356, 16.0, 49, 3.9, 1.5),
-// ];
-
-// function createData(name, calories, fat, carbs, protein, price) {
-//   return {
-//     name,
-//     calories,
-//     fat,
-//     carbs,
-//     protein,
-//     price,
-//     history: [
-//       {
-//         date: '2020-01-05',
-//         customerId: '11091700',
-//         amount: 12000,
-//       },
-//       {
-//         date: '2020-01-02',
-//         customerId: 'Anonymous',
-//         amount: 1,
-//       },
-//     ],
-//   };
-// }

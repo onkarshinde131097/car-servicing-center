@@ -8,6 +8,7 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import CustomerNavbar from '../../Navbar/CustomerNavbar/CustomerNavbar';
+import { useNavigate } from 'react-router';
 
 function CustomerProfileDetails() {
     const [data,setData] = useState([])
@@ -17,6 +18,7 @@ function CustomerProfileDetails() {
     var today = new Date();
     var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate()
     const customer_id = sessionStorage.getItem('customer_id')
+    const navigate = useNavigate()
 
     const loadProfiles =() =>{
         const url = `${URL}/customer/C_getalldetailsperticular/${customer_id}`
@@ -52,9 +54,13 @@ function CustomerProfileDetails() {
     }
     
     useEffect(() => {
-        loadProfiles()
-        loadProfilesAddress()
-        loadvehicledetails()
+      if(sessionStorage.getItem('loginStatus') != 1)
+      {
+        navigate('/signin')
+      }
+      loadProfiles()
+      loadProfilesAddress()
+      loadvehicledetails()
     }, []);
 
 

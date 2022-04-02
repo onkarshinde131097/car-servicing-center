@@ -6,9 +6,11 @@ import { Row } from 'react-bootstrap'
 import VehicleCard from './../../../../component/cards/VehicleCards';
 import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
 import { URL } from './../../../../config';
+import { useNavigate } from 'react-router'
 
 function PickupAndDrop() {
   const [data, setData] = useState([])
+  const navigate = useNavigate()
   
   const loadPickDropStatus =() =>{
     if(sessionStorage.getItem('customer_id'))
@@ -37,6 +39,10 @@ function PickupAndDrop() {
   
 
   useEffect(() => {
+    if(sessionStorage.getItem('loginStatus') != 1)
+    {
+      navigate('/signin')
+    }
     loadPickDropStatus()
   }, []);
 

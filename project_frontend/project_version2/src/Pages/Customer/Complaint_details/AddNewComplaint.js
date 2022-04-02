@@ -57,6 +57,10 @@ function AddNewComplaint() {
     }
 
     useEffect((e) => {
+        if(sessionStorage.getItem('loginStatus') != 1)
+        {
+            navigate('/signin')
+        }
         loaddeptlist()
     },[])
 

@@ -3,7 +3,7 @@ import axios from 'axios'
 import ServiceCard from './../../../../component/cards/ServiceCard';
 import { URL } from '../../../../config';
 import { toast } from 'react-toastify';
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router'
 import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
@@ -16,7 +16,7 @@ import { Row, Col } from 'react-bootstrap';
 function AdminHome() {
   const [thumbnail, setThumbnail] = useState(undefined)
   const staff_id = sessionStorage.staff_id
-  const history = useNavigate()
+  const navigate = useNavigate()
 
   const AddImageToDB = () => {
     if (!thumbnail) {
@@ -36,13 +36,20 @@ function AdminHome() {
         console.log(result)
         if (result['status'] == 'success') {
           toast.success('Picture Added...')
-          history('/profileshowadmin')
+          navigate('/profileshowadmin')
         } else {
           toast.error('Invalid selection of image...')
         }
       })
     }
   }
+
+  useEffect((e) => {
+    if(sessionStorage.getItem('loginStatus') != 1)
+    {
+        navigate('/administratorsignin')
+    }
+  },[])
 
   return (
     <div>

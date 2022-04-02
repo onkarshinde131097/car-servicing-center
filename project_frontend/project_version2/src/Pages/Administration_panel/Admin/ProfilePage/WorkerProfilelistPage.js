@@ -6,10 +6,12 @@ import { Row } from 'react-bootstrap'
 import { URL } from '../../../../config';
 import ProfileCard from '../../../../component/cards/ProfileCard';
 import AdminNavbar from '../../../../component/Navbar/AdminNavbar/AdminNavbar';
+import { useNavigate } from 'react-router'
 
 function WorkerProfilePage() {
   const [data, setData] = useState([])
-  
+  const navigate = useNavigate()
+
   const loadProfiles =() =>{
     const url = `${URL}/admin/A_getallworkers`
       axios.get(url).then((response) => {
@@ -22,6 +24,10 @@ function WorkerProfilePage() {
   }
 
   useEffect(() => {
+    if(sessionStorage.getItem('loginStatus') != 1)
+    {
+      navigate('/signin')
+    }
     loadProfiles()
   }, []);
 

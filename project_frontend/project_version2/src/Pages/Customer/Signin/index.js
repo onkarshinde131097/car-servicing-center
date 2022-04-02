@@ -4,12 +4,8 @@ import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import axios from 'axios'
 import { useNavigate } from 'react-router'
-import './index.css'
 import { URL } from './../../../config';
 import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar'
-
-
-
 
 const Signin = () => {
   const [email, setEmail] = useState('')
@@ -51,7 +47,7 @@ const Signin = () => {
           sessionStorage['loginStatus'] = 1
 
           // navigate to home component
-          navigate('/home')
+          navigate('/address')
         } else {
           toast.error('Invalid user name or password')
         }
@@ -62,13 +58,15 @@ const Signin = () => {
   return (
     <div id='wholepage'>
       <CustomerNavbar />
-      <h1 id='fontcolorH1'>Signin</h1>
+      <div style={{backgroundImage:`url('https://media.istockphoto.com/photos/concept-of-engineer-picture-id1092965168?k=20&m=1092965168&s=612x612&w=0&h=_HDMUU_l3oFMqAEVo-oSrpS7DcUOuxZpFMy0XMxdZ3w=')`,opacity:'0.8',backgroundRepeat:'no-repeat',backgroundAttachment:'scroll',backgroundSize:'100% 100%',backgroundOrigin:'content-box'}}>
       <div className="row">
         <div className="col"></div>
-        <div className="col">
+        {/* <div className="col"></div> */}
+        <div className="col" style={{border:'2px solid black',backgroundColor:'white',color:'ThreeDDarkShadow',opacity:'5',padding:'1% 5% 1% 5%',margin:'15% 5% 15% 20%'}}>
           <div className="form">
+          <h1>Signin</h1>
             <div className="mb-3">
-              <label htmlFor="" className="label-control" id='fontcolor'>
+              <label htmlFor="" className="label-control">
                 Email address
               </label>
               <input
@@ -81,7 +79,7 @@ const Signin = () => {
             </div>
 
             <div className="mb-3">
-              <label htmlFor="" className="label-control"  id='fontcolor'>
+              <label htmlFor="" className="label-control">
                 Password
               </label>
               <input
@@ -94,16 +92,16 @@ const Signin = () => {
             </div>
 
             <div className="mb-3">
-              <div id='fontcolor'>
-                No account yet? <Link to="/signup" id='link'>Signup here</Link>
+              <div>
+                No account yet? <Link to="/signup" className='btn btn-link'>Signup here</Link>
               </div>
-              <button onClick={signinUser} className="btn btn-primary"  id='fontcolor'>
+              <button onClick={signinUser} className="btn btn-primary">
                 Signin
               </button>
             </div>
           </div>
         </div>
-        <div className="col" id='end'></div>
+      </div>
       </div>
     </div>
   )

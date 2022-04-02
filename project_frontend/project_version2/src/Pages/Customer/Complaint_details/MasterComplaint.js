@@ -72,10 +72,14 @@ function MasterComplaint() {
     }
 
     useEffect((e) => {
+        if(sessionStorage.getItem('loginStatus') != 1)
+        {
+            navigate('/signin')
+        }
         loaddeptlist()
         if(sessionStorage.getItem('customer_id'))
         {
-            loadcustomercomplaintlist()
+          loadcustomercomplaintlist()
         }
     }, [])
 

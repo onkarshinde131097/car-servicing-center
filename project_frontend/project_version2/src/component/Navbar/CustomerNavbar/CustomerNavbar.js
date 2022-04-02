@@ -26,12 +26,10 @@ function CustomerNavbar() {
     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
     <Navbar.Collapse>
         <Nav className="me">
-        <NavDropdown title="Administration" id="collasible-nav-dropdown">
+        <NavDropdown title="ADMINISTRATION" id="collasible-nav-dropdown">
             <NavDropdown.Item href="/adminhome">Admin Home</NavDropdown.Item>
             <NavDropdown.Item href="/adminsistratorsignin">Administrator login</NavDropdown.Item>
             <NavDropdown.Item href="/workerhome">Worker Home</NavDropdown.Item>
-            <NavDropdown.Divider />
-            <NavDropdown.Item href="#action/3.6">logout</NavDropdown.Item>
         </NavDropdown>
         </Nav>
         <Nav>
@@ -50,6 +48,8 @@ function CustomerNavbar() {
             <NavDropdown.Item href="#action/3.4">Customers reviews</NavDropdown.Item>
         </NavDropdown>
         </Nav>
+        </Navbar.Collapse>
+        <Navbar.Collapse style={{paddingLeft:'10%'}}>
         <AccountMenu />
       <Nav>
         <Nav.Link><Link to='/signin' className='btn btn-outline-success'>Login</Link></Nav.Link>
@@ -62,13 +62,12 @@ function CustomerNavbar() {
           className="me-2"
           aria-label="Search"
         />
-        <Button variant="outline-primary">Search</Button>
+        <Button variant="primary">Search</Button>
         </Form>
-      
-      </Navbar.Collapse>
-    </Container>
+        </Navbar.Collapse>
+        </Container>
     </Navbar>
-    <Navbar style={{background:'white'}}>
+    <Navbar style={{backgroundColor:'white',color:'black'}}>
     <Nav>
       <CustomerSidebar pageWrapId={'page-wrap'} outerContainerId={'outer-container'} /><h3 style={{marginLeft: '10px',marginRight:'10px'}}>STAR_DEPT</h3>
     </Nav>

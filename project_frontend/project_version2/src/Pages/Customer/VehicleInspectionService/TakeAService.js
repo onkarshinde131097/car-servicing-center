@@ -1,0 +1,438 @@
+import React from 'react'
+import { useNavigate } from 'react-router'
+import { Row, Form, Col, Button } from 'react-bootstrap';
+import { toast } from 'react-toastify';
+import axios from 'axios';
+import { URL } from './../../../config';
+import { useState, useEffect } from 'react';
+import { formatDate,formatDateAgo } from './../../../Utils';
+import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar';
+import WorkerNavbar from '../../../component/Navbar/WorkerNavbar/WorkerNavbar';
+
+
+function TakeAService() {
+    const navigate = useNavigate()
+    const [data,setData] = useState([])
+    const [vehiclelist,setVehiclelist] = useState([])
+    const [vehicle_id, setVehicle_id] = useState(0)
+    const [cust_req,setCust_req] = useState('')
+    const [milagestatus,setMilagestatus] = useState('')
+    const [milagevalue,setMilagevalue] = useState(0)
+
+    const getvehiclelistaspercustomer = () => {
+        if(sessionStorage.getItem('customer_id'))
+        {
+            const customer_id = sessionStorage.getItem('customer_id')
+            const url = `${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`
+            axios.get(url).then((response) => {
+                const result = response.data
+                if (result.status == 'success') 
+                {
+                    console.log(result);
+                    toast.success('datafetched successfully...')
+                    setVehiclelist(result.data)
+                } 
+                else
+                {
+                    console.log(result);
+                    toast.warning('Error while fetching data')
+                }
+            })
+        }
+        else
+        {
+            const url = `${URL}/vehicle/V_vdetailsidlist`
+            axios.get(url).then((response) => {
+                const result = response.data
+                if (result.status == 'success') 
+                {
+                    console.log(result);
+                    toast.success('datafetched successfully...')
+                    setVehiclelist(result.data)
+                } 
+                else
+                {
+                    console.log(result);
+                    toast.warning('Error while fetching data')
+                }
+            })
+        }
+        
+    }
+
+    const updatepaymentdetails = () => {
+        const url = `${URL}/admin/P_updatepayment/${vehicle_id}/${sessionStorage.getItem('customer_id')}`
+        axios.post(url).then((response) => {
+            const result = response.data
+            if (result.status == 'success') 
+            {
+                console.log(result);
+                toast.success('Payment Invoice Generated...')
+            } 
+            else
+            {
+                console.log(result);
+                toast.warning('Error')
+            }
+        })
+    }
+
+    const getvehicledetailsofcustomer = () => {
+        const url = `${URL}/vehicle/V_cuvehicledetailsbyVid/${vehicle_id}`
+        axios.get(url).then((response) => {
+            const result = response.data
+            if (result.status == 'success') 
+            {
+                console.log(result);
+                toast.success('datafetched successfully...')
+                setData(result.data)
+            } 
+            else
+            {
+                console.log(result);
+                toast.warning('Error while fetching data')
+            }
+        })
+    }
+
+    const addrequestforservice = () => {
+        if(cust_req.length == 0)
+        {
+            toast.warning('please add requirement details')
+        }
+        else
+        {
+            const body =
+            {
+                cust_req,
+            }
+            const url = `${URL}/vehicle/V_cinsertinspectionrequirements/${vehicle_id}`
+            axios.post(url,body).then((response) => {
+                const result = response.data
+                if (result.status == 'success') 
+                {
+                    console.log(result);
+                    toast.success('Service requested successfully...')
+                    updatepaymentdetails()
+                    navigate('/paymentdetails')
+                } 
+                else
+                {
+                    console.log(result);
+                    toast.warning('Error while updating data')
+                }
+            })
+        }
+    }
+
+    const addinspectedmilagereading = () => {
+        if(milagestatus.length == 0)
+        {
+            toast.warning('please select Milage Status for suitable record')
+        } 
+        else if(milagevalue == 0)
+        {
+            toast.warning('please enter Milage readings for suitable record')
+        }
+        else
+        {
+            const body =
+            {
+                milagestatus,
+                milagevalue,
+            }
+            const url = `${URL}/vehicle/V_waddinspectiondetails/${vehicle_id}`
+            axios.put(url,body).then((response) => {
+                const result = response.data
+                if (result.status == 'success') 
+                {
+                    console.log(result);
+                    toast.success('Service requested successfully...')
+                    navigate('/paymentdetails')
+                } 
+                else
+                {
+                    console.log(result);
+                    toast.warning('Error while updating data')
+                }
+            })
+        }
+    }
+
+    useEffect((e) => {
+        if(sessionStorage.getItem('loginStatus') != 1)
+        {
+            navigate('/signin')
+        }
+        getvehiclelistaspercustomer()
+    },[])
+
+  return (
+    <div>
+        { sessionStorage.getItem('customer_id') ?
+        <>
+        <CustomerNavbar />
+        <br />
+        <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px'}}>Service Requesation Form</h2>
+        <br />
+        <div >
+        <Row>
+            <Form.Group as={Col} xs={4}>
+              <Form.Label><b>Customer ID</b></Form.Label>
+              <Form.Control type="text" value={sessionStorage.getItem('customer_id')} style={{fontFamily:'sans-serif'}}/>
+            </Form.Group>
+
+            <Form.Group as={Col} xs={4}>
+            <Form.Label><b>Vehicle ID</b></Form.Label>
+                <Form.Select onChange={(e) => setVehicle_id(e.currentTarget.value)}>
+                <option>...other</option>
+                {vehiclelist.map((e) => {
+                    return(
+                        <option>{e.vehicle_id}</option>
+                    )
+                })}
+                </Form.Select>
+            </Form.Group>
+            
+            <Form.Group as={Col} xs={4}>
+                <Form.Label>(Click me to Fetch Data)</Form.Label><br />
+                <Button variant="primary" type="submit" as={Col} onClick={() => getvehicledetailsofcustomer()}>
+                    Fetch vehicle details
+                </Button><br />    
+            </Form.Group>
+        </Row>
+        </div>
+        <br />
+        <div>
+        { data.length == 0 ?
+        <div style={{border:'1px solid black',margin:'1% 70% 1% 1%',padding:'1% 1% 1% 10%'}}>
+            {'Waiting for Data'}
+        </div>
+        :
+        <>
+        <h4 style={{fontFamily:'serif',textAlign:'center',fontSize:'200%',border:'1px solid black',borderRadius:'2px',padding:'1%',margin:'1% 30% 1% 30%'}}>Vehicle Details</h4>
+        <br />
+        <div style={{border:'1px solid black',margin:'1%',padding:'1%'}}>
+            <Row >
+                <Col as={Col} xs={6}>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>Vehicle_Id</b></Form.Label>
+                            <Form.Control type="text" value={data.vehicle_id} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>chasis_no</b></Form.Label>
+                            <Form.Control type="text" value={data.chasis_no} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>company_name</b></Form.Label>
+                            <Form.Control type="text" value={data.company_name} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>engine_no</b></Form.Label>
+                            <Form.Control type="text" value={data.engine_no} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>model</b></Form.Label>
+                            <Form.Control type="text" value={data.model} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>Registration Date</b></Form.Label>
+                            <Form.Control type="text" value={`${formatDate(data.createdTimestamp)}${' '}${formatDateAgo(data.createdTimestamp)}`} />
+                        </Form.Group>
+                    </Row>
+                </Col>
+                <Col as={Col} xs={6}>
+                    <br />
+                    <Row>
+                        <img src={'http://localhost:4000/' + data.vehicle_pic} width='100%'/>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>rto_reg_no</b></Form.Label>
+                            <Form.Control type="text" value={data.rto_reg_no} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                        </Form.Group>
+                    </Row>
+                </Col>
+            </Row>
+            <br />
+            <div style={{border:'1px solid black',margin:'5%',padding:'1%'}}>
+            <Row >
+                <Form.Group as={Col}> 
+                    <Form.Label style={{fontSize:'150%'}}><b>Customer Service Requirement</b></Form.Label>
+                    <Form.Control as="textarea" rows={5} onChange={(e) => setCust_req(e.target.value)} style={{background:'white'}}/>
+                </Form.Group>
+            </Row>
+            <br />
+            <Row >
+                <Form.Group as={Col}> 
+                    <Button className='btn btn-primary' onClick={() => addrequestforservice()}>Add Service Request</Button>
+                </Form.Group>
+
+                <Form.Group as={Col} xs={2}>
+                </Form.Group>
+            </Row>
+            </div>
+        </div>
+        </>
+        }
+        <br />
+        </div>
+        </>
+        :
+        <>
+        <WorkerNavbar />
+        <br />
+        <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px'}}>Service Requesation Form</h2>
+        <br />
+        <div >
+        <Row>
+            <Form.Group as={Col} xs={4}>
+            <Form.Label><b>Vehicle ID</b></Form.Label>
+                <Form.Select onChange={(e) => setVehicle_id(e.currentTarget.value)}>
+                <option>...other</option>
+                {vehiclelist.map((e) => {
+                    return(
+                        <option>{e.vehicle_id}</option>
+                    )
+                })}
+                </Form.Select>
+            </Form.Group>
+            
+            <Form.Group as={Col} xs={4}>
+                <Form.Label>(Click me to Fetch Data)</Form.Label><br />
+                <Button variant="primary" type="submit" as={Col} onClick={() => getvehicledetailsofcustomer()}>
+                    Fetch vehicle details
+                </Button><br />    
+            </Form.Group>
+        </Row>
+        </div>
+        <br />
+        <div>
+        { data.length == 0 ?
+        <div style={{border:'1px solid black',margin:'1% 70% 1% 1%',padding:'1% 1% 1% 10%'}}>
+            {'Waiting for Data'}
+        </div>
+        :
+        <>
+        <h4 style={{fontFamily:'serif',textAlign:'center',fontSize:'200%',border:'1px solid black',borderRadius:'2px',padding:'1%',margin:'1% 30% 1% 30%'}}>Vehicle Details</h4>
+        <br />
+        <div style={{border:'1px solid black',margin:'1%',padding:'1%'}}>
+            <Row >
+                <Col as={Col} xs={6}>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>Vehicle_Id</b></Form.Label>
+                            <Form.Control type="text" value={data.vehicle_id} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>chasis_no</b></Form.Label>
+                            <Form.Control type="text" value={data.chasis_no} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>company_name</b></Form.Label>
+                            <Form.Control type="text" value={data.company_name} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>engine_no</b></Form.Label>
+                            <Form.Control type="text" value={data.engine_no} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>model</b></Form.Label>
+                            <Form.Control type="text" value={data.model} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>Registration Date</b></Form.Label>
+                            <Form.Control type="text" value={`${formatDate(data.createdTimestamp)}${' '}${formatDateAgo(data.createdTimestamp)}`} />
+                        </Form.Group>
+                    </Row>
+                </Col>
+                <Col as={Col} xs={6}>
+                    <br />
+                    <Row>
+                        <img src={'http://localhost:4000/' + data.vehicle_pic} width='100%'/>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                            <Form.Label><b>rto_reg_no</b></Form.Label>
+                            <Form.Control type="text" value={data.rto_reg_no} />
+                        </Form.Group>
+                    </Row>
+                    <Row>
+                        <Form.Group as={Col}>
+                        </Form.Group>
+                    </Row>
+                </Col>
+            </Row>
+            <br />
+            <div style={{border:'1px solid black',margin:'5%',padding:'1%'}}>
+            <Row >
+                <Form.Group as={Col} xs={4}>
+                <Form.Label><b>Vehicle ID</b></Form.Label>
+                    <Form.Select onChange={(e) => setMilagestatus(e.target.value)}>
+                        <option>...select</option>
+                        <option>milage_in</option>
+                        <option>milage_out</option>
+                    </Form.Select>
+                </Form.Group>
+
+                <Form.Group as={Col}>
+                    <Form.Label><b>Milage_Value</b></Form.Label>
+                    <Form.Control type="number" placeholder='Enter Vehicle Initial Milage' onChange={(e) => setMilagevalue(e.target.value)}/>
+                </Form.Group>
+            </Row>
+            <br />
+            <Row >
+                <Form.Group as={Col}> 
+                    <Button className='btn btn-primary' onClick={() => addinspectedmilagereading()}>Add Inspected Milage</Button>
+                </Form.Group>
+
+                <Form.Group as={Col} xs={2}>
+                </Form.Group>
+            </Row>
+            </div>
+        </div>
+        </>
+        }
+        <br />
+        </div>
+        </>
+        }
+    </div>
+  )
+}
+// battery_no: "SKJDFG634536846"
+// chasis_no: "ASHDG1354SDF35F4G"
+// company_name: "Hyundai"
+// createdTimestamp: "2022-03-31T19:37:44.000Z"
+// customer_id: 14
+// engine_no: "3645CSD6F4S6DF54GDF4G"
+// model: "2015"
+// rto_reg_no: "MH-10-EB-6226"
+// vehicle_id: 26
+// vehicle_pic: "image-1648755464224-80964232"
+export default TakeAService

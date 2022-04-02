@@ -6,12 +6,16 @@ import { Row } from 'react-bootstrap'
 import { URL } from './../../../../config';
 import WorkerProfileCard from '../../../../component/cards/ProfileCard';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
+import { useNavigate } from 'react-router'
 
 function DeptWorkerListInfo() {
   const [data, setData] = useState([])
+  const navigate = useNavigate()
 
   let deptid = sessionStorage.getItem('dept_id');
-  const body = {
+
+  const body = 
+  {
    dept_id : deptid,
   }
 
@@ -28,22 +32,26 @@ function DeptWorkerListInfo() {
   }
 
   useEffect(() => {
+    if(sessionStorage.getItem('loginStatus') != 1)
+    {
+      navigate('/signin')
+    }
     loadProfiles()
   }, []);
 
   return (
-  <table>
-    <WorkerNavbar />
-    <h1 style={{border:'1px dotted black',padding:'20px',textAlign:'center'}}>Department Members</h1>
-    <Box sx={{ flexGrow: 1 }}>
-    <Row xs={1} md={3} className="g-4">
-    {data.map((data) => (
-      <WorkerProfileCard data={data} />        
-    ))}
-    </Row>
-    </Box>
-    <br />
-  </table>  
+    <table>
+      <WorkerNavbar />
+      <h1 style={{border:'1px dotted black',padding:'20px',textAlign:'center'}}>Department Members</h1>
+      <Box sx={{ flexGrow: 1 }}>
+      <Row xs={1} md={3} className="g-4">
+      {data.map((data) => (
+        <WorkerProfileCard data={data} />        
+      ))}
+      </Row>
+      </Box>
+      <br />
+    </table>  
   )
 }
 
