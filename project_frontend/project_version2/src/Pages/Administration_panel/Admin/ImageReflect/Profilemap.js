@@ -21,7 +21,15 @@ const ProfileShow = ()=>{
     }, [])
 
     const getProfile = () => {
-        axios.get(`${URL}/W_updateprofileimage`).then((response) => {
+        const url = `${URL}/S_profilephoto/${sessionStorage.getItem('staff_id')}`
+        let token = localStorage.getItem('token')
+        console.log(token);
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') {
                 console.log(result);
@@ -36,10 +44,10 @@ const ProfileShow = ()=>{
 
     return (
     <div className='container'>
-      <h1 className="page-title">Products</h1>
+      <h1 className="page-title">Profile Image</h1>
 
       <Link to="/adminhome">
-        <a className="btn btn-success">Add Product</a>
+        <a className="btn btn-success">Admin Profile</a>
       </Link>
 
           {profile.map((profile) =>{

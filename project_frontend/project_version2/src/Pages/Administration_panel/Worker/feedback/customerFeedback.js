@@ -31,10 +31,17 @@ const theme = createTheme({
 
 function Customerfeedback({data}) {
   const navigate = useNavigate()
+  let token = localStorage.getItem('token')
+  console.log(token);
 
   const deletefeedback = (data) => {
     const url = `${URL}/work/C_deletefeedback/${data}`
-    axios.delete(url).then((Response) => {
+    const options = {
+      method: 'DELETE',
+      headers: { 'token': token },
+      url,
+    };
+    axios(options).then((Response) => {
       const result = Response.data
       if(result.status === 'success')
       {

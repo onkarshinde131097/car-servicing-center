@@ -12,18 +12,26 @@ function VehicleImageList() {
 
     const loadvehicleimages = () => {
 
-        const url = `${URL}/vehicle/V_vehiclelibrary/1`
+      const url = `${URL}/vehicle/V_vehiclelibrary/1`
 
-        // make api call using axios
-        axios.get(url).then((response) => {
-            // get the server result
-            const result = response.data
-            console.log(result)
-            if (result['status'] === 'success') {
-                setData(result.data)
-                toast.success('Welcome to the application')
-            }
-        })
+      // make api call using axios
+      let token = localStorage.getItem('token')
+      console.log(token);
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      
+      axios(options).then((response) => {
+        // get the server result
+        const result = response.data
+        console.log(result)
+        if (result['status'] === 'success') {
+          setData(result.data)
+          toast.success('Welcome to the application')
+        }
+      })
     }
 
     useEffect(() => {

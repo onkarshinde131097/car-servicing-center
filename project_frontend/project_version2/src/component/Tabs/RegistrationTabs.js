@@ -56,7 +56,15 @@ function RegistrationTabs({}) {
     
             // http method: post
             // body: contains the data to be sent to the API
-            axios.post(url, data).then((response) => {
+            let token = localStorage.getItem('token')
+            console.log(token);
+            const options = {
+                method: 'POST',
+                headers: { 'token': token },
+                data,
+                url,
+            };
+            axios(options).then((response) => {
             // get the data from the response
                 const result = response.data
                 console.log(result)
@@ -105,7 +113,15 @@ function RegistrationTabs({}) {
 
         // http method: post
         // body: contains the data to be sent to the API
-        axios.post(url, body).then((response) => {
+        let token = localStorage.getItem('token')
+        console.log(token);
+        const options = {
+            method: 'POST',
+            headers: { 'token': token },
+            data : body,
+            url,
+        };
+        axios(options).then((response) => {
             // get the data from the response
             const result = response.data
             console.log(result)

@@ -13,6 +13,9 @@ function EditFeedbackPage() {
     const navigate = useNavigate()
     const { data } = state
 
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     const updatefeedbackdata = () => {
         const url = `${URL}/work/C_updatefeedback/${data.feedback_id}`
         if(feedback_data.length === 0)
@@ -24,7 +27,13 @@ function EditFeedbackPage() {
             const body = {
                 feedback_data,
             }
-            axios.put(url,body).then((Response) => {
+                const options = {
+                    method: 'PUT',
+                    headers: { 'token': token },
+                    data : body,
+                    url,
+                };
+                axios(options).then((Response) => {
                 const result = Response.data
                 if(result.status === 'success')
                 {

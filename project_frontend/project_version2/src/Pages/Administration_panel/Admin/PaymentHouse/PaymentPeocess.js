@@ -18,6 +18,9 @@ function PaymentProcess() {
     const { data,sum } = state
     const navigate = useNavigate()
 
+    let token = localStorage.getItem('token')
+    console.log(token);
+  
     const PaymentSuccessDetails = () => {
         if(gateway.length == 0)
         {
@@ -46,7 +49,12 @@ function PaymentProcess() {
         else
         {
             const url = `${URL}/customer/C_paymentprocess/${data.invoice_no}`
-            axios.put(url).then((Response) => {
+            const options = {
+                method: 'PUT',
+                headers: { 'token': token },
+                url,
+            };
+            axios(options).then((Response) => {
                 const result = Response.data
                 if(result.status === 'success')
                 {

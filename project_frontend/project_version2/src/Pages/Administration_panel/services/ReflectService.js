@@ -8,11 +8,13 @@ import MappingService from './MappingService'
 import { URL } from './../../../config';
 import AdminNavbar from './../../../component/Navbar/AdminNavbar/AdminNavbar';
 
-
 const ShowServices = ()=>{
     const [services, setServices] = useState([])
     const navigate = useNavigate()
-    
+
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     useEffect((e) => {
         if(sessionStorage.getItem('loginStatus') != 1)
         {
@@ -23,7 +25,13 @@ const ShowServices = ()=>{
     }, [])
 
     const getServices = () => {
-        axios.get(`${URL}/S_getservices`).then((response) => {
+        const url = `${URL}/S_getservices`
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') {
                 console.log(result);

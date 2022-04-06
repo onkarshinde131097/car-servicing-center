@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import axios from 'axios'
-import { Form, Col, Row } from 'react-bootstrap'
+import { Form, Col, Row, Button } from 'react-bootstrap'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { useNavigate } from 'react-router'
@@ -18,7 +18,11 @@ const AdministratorAddress = () => {
   const [area, setArea] = useState('')
   const [house_no, setHouse_no] = useState(0)
   const [postal_code, setPostal_code] = useState(0)
-
+  const [dept_id, setdept_id] = useState(0)
+  const [staff_id, setStaff_id] = useState(0)
+  const [deptlist, setDeptlist] = useState([])
+  const [deptworkerlist, setDeptworkerlist] = useState([])
+  
   // used to navigate from one component to another
   const navigate = useNavigate()
 
@@ -37,8 +41,50 @@ const AdministratorAddress = () => {
       toast.warning('Please enter house no.')
     } else if (postal_code === 0) {
       toast.warning('Please enter postalCode')
-    } else {
+    } else if (dept_id === 0) {
+      toast.warning('Please select department from list')
+    } else if (staff_id === 0) {
+      toast.warning('Please select employee to update his/her address')
+    } else if (sessionStorage.getItem('role') == 'admin') {
       const body = {
+        staff_id,
+        country,
+        state,
+        district,
+        city,
+        area,
+        house_no,
+        postal_code,
+      }
+
+      // url to call the api
+      const url = `${URL}/admin/S_uaddress`
+
+      // http method: post
+      // body: contains the data to be sent to the API
+      let token = localStorage.getItem('token')
+        console.log(token);
+        const options = {
+            method: 'POST',
+            headers: { 'token': token },
+            data : body,
+            url,
+        };
+        axios(options).then((response) => {
+        // get the data from the response
+        const result = response.data
+        console.log(result)
+        if (result['status'] === 'success') {
+          toast.success('Successfully added  new user')
+
+          // navigate to the signin page
+          navigate('/adminhome')
+        } else {
+          toast.error(result['error'])
+        }
+      })
+    } else {
+      const body = {   
         staff_id : sessionStorage.getItem('staff_id'),
         country,
         state,
@@ -54,24 +100,20 @@ const AdministratorAddress = () => {
 
       // http method: post
       // body: contains the data to be sent to the API
-      axios.put(url, body).then((response) => {
+      let token = localStorage.getItem('token')
+        console.log(token);
+        const options = {
+            method: 'PUT',
+            headers: { 'token': token },
+            data : body,
+            url,
+        };
+        axios(options).then((response) => {
         // get the data from the response
         const result = response.data
         console.log(result)
         if (result['status'] === 'success') {
-          toast.success('Successfully signed up new user')
-
-          // get the data sent by server
-          const { country, state, district, city, area, house_no, postal_code } = body
-
-          // persist the logged in user's information for future use
-          sessionStorage['country'] = country
-          sessionStorage['state'] = state
-          sessionStorage['district'] = district
-          sessionStorage['city'] = city
-          sessionStorage['area'] = area
-          sessionStorage['house_no'] = house_no
-          sessionStorage['postal_code'] = postal_code
+          toast.success('Successfully added  new user')
 
           // navigate to the signin page
           navigate('/adminhome')
@@ -82,11 +124,57 @@ const AdministratorAddress = () => {
     }
   }
 
+  const loadstaffidlist =() =>{
+    const url = `${URL}/department/D_deptwisestaff/${dept_id}`
+    let token = localStorage.getItem('token')
+    console.log(token);
+    const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+    };
+    axios(options).then((response) => {
+      const result = response.data
+      if(result['status'] == 'success') {
+          console.log(result)
+          setDeptworkerlist(result['data'])
+      }
+      else
+      {
+          console.log(result)
+          toast.warning('error')
+      }
+    })
+  }
+
+  const loaddeptlist = () => {
+    const url = `${URL}/department/D_deptnamelist`
+
+    let token = localStorage.getItem('token')
+      console.log(token);
+      const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+      };
+      axios(options).then((Response) => {
+      const result = Response.data
+      if(result.status === 'success')
+      {
+          console.log(result.data)
+          toast.success('fetched')
+          setDeptlist(result.data)
+          loadstaffidlist()
+      }
+    })
+  }
+
   useEffect((e) => {
     if(sessionStorage.getItem('loginStatus') != 1)
     {
       navigate('/signin')
     }
+    loaddeptlist()
   },[])
 
   const handlechange = () => {
@@ -100,7 +188,56 @@ const AdministratorAddress = () => {
       <Row style={{color:'white'}}>
           <Col xs={12} style={{padding:'3%'}}>
               <div style={{border:'2px solid white',padding:'5%',margin:'2% 10% 2% 10%'}}>
-              <h1 id='fontcolorH1'>Admistrator Add Address</h1><br />
+              <h1 id='fontcolorH1'>Admistrator Add Address</h1>
+              <h5 style={{textAlign:'center'}}>( First select staff from apprpriate department )</h5><hr /><br />
+              { sessionStorage.getItem('role') == 'Admin' ?
+              <>
+                  <Row  className="mb-3">
+                    <Form.Group as={Col} xs={2}>
+                        <Form.Label >Dept_name</Form.Label>
+                    </Form.Group>
+                    <Form.Group as={Col} xs={4}>
+                        <Form.Select onChange={(e) => setdept_id(e.target.value)}>
+                            <option>...other</option>
+                            {deptlist.map((e) => {
+                                return(
+                                  <option value={e.dept_id}>{e.dept_name}</option>
+                                )
+                            })}
+                        </Form.Select>
+                    </Form.Group>
+
+                    <Form.Group as={Col} xs={4}>
+                        <Button onClick={() => loadstaffidlist()}>Click for staff_list</Button>
+                    </Form.Group>
+                  </Row>
+                  <Row>
+                  <Form.Group as={Col} xs={2}>
+                        <Form.Label >Staff_Name</Form.Label>
+                    </Form.Group>
+                    <Form.Group  as={Col} xs={4}>
+                        <Form.Select onChange={(e) => setStaff_id(e.target.value)}>
+                        <option>...other</option>
+                        {deptworkerlist.map((e) => {
+                            return(
+                                <option value={e.staff_id}>{`${e.first_name}${' '}${e.last_name}`}</option>
+                            )
+                        })}
+
+                        </Form.Select>
+                    </Form.Group>
+                  </Row>
+                </>
+                :
+                <>
+                <Row>
+                  <Form.Group as={Col} xs={4}>
+                  <Form.Label>Staff_id</Form.Label>
+                  <Form.Control type='text' value={sessionStorage.getItem('staff_id')}/>
+                  </Form.Group>
+                </Row>
+                </>
+                }
                   <Form.Group className="mb-3" controlId="formGridCountry">
                   <Row className="mb-3">
                       <Form.Group as={Col}>

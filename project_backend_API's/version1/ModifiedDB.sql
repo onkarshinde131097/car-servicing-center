@@ -1,6 +1,6 @@
-create database project_v2;
+create database dac_project_2022;
 
-use project_v2;
+use dac_project_2022;
 
 CREATE TABLE vehicle_details
 (
@@ -20,8 +20,8 @@ CREATE TABLE vehicle_inspection
 (
     vehicle_inspection_id integer primary key auto_increment,
     vehicle_id integer,
-    milage_in integer,
-    milage_out integer,
+    milage_in integer default 0,
+    milage_out integer default 0,
     cust_req varchar(1024),
     final_work_status varchar(50) default 'pending',
     cust_reqTimestamp timestamp default CURRENT_TIMESTAMP
@@ -31,7 +31,7 @@ CREATE TABLE inspection_details
 (
     inspection_details_id integer primary key auto_increment,
     vehicle_inspection_id integer,
-    dept_id integer, -- add dept_id instead staff_id
+    dept_id integer, 
     staff_id integer,
     dept_work_status varchar(50) default 'pending', 
     inspection_comment varchar(200) default 'wait for reply',
@@ -47,7 +47,7 @@ CREATE TABLE customer_details
     email varchar(100) unique,
     password varchar(1024),
     mobile_no varchar(20),
-    undertaken_status boolean default false,  -- modified
+    undertaken_status boolean default false,
     profile_photo varchar(512) default 'no_image',
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
@@ -112,9 +112,9 @@ CREATE TABLE pick_up_details
     vehicle_id integer,
     pick_up_add_id integer,
     drop_add_id integer,
-    pick_up_status varchar(50), -- modified
-    drop_status varchar(50) default 'pending', -- modified
-    pick_up_date date, -- modified
+    pick_up_status varchar(50) default 'pending',
+    drop_status varchar(50) default 'pending',
+    pick_up_date date, 
     createdOnTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
@@ -123,7 +123,7 @@ CREATE TABLE inquiry_details
     inquiry_id integer primary key auto_increment,
     customer_id integer,
     inquiry_data varchar(1024),
-    organisational_comment varchar(1024) default 'wait for reply', 
+    organisational_comment varchar(1024) default 'wait for reply our experts will talk to you soon.. have a nice day!!', 
     createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
 

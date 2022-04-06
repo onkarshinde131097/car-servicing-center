@@ -3,18 +3,21 @@ const db = require('../../../db')
 const utils = require('../../../util')
 const router = express.Router()
 const cryptojs = require('crypto-js')
+const jwt = require('jsonwebtoken')
+const config = require('../../../config')
 
 // P_done
 // ADMIN SIGNUP
 router.post('/S_signup',(request, response) => {
-  const { first_name, last_name, email, password,mobile_no,dept_id,salary } = request.body
+  const { first_name, last_name, email, password,mobile_no,dept_id,role,salary } = request.body
   const crypto_password = cryptojs.MD5(password)
 
-  const statement = `
+  const statement = 
+  `
   insert into
   administrator(first_name, last_name, email, password,mobile_no,role,dept_id,salary )
   values 
-  ('${first_name}', '${last_name}', '${email}', '${crypto_password}','${mobile_no}','${role}',${dept_id},${salary})
+  ('${first_name}','${last_name}','${email}','${crypto_password}','${mobile_no}','${role}',${dept_id},${salary})
   `
   
   const connection = db.openConnection()
@@ -40,15 +43,31 @@ router.post('/S_signin', (request, response) => {
   `
 
   const connection = db.openConnection()
-  connection.query(statement, (error, result) => {
+  connection.query(statement, (error, users) => {
     if (error) {
       response.send(utils.createResult(error))
-    } else if (result.length == 0) {
-      // there is no user matching the criteria
-      response.send(utils.createResult('user not found'))
+    } else if (users.length == 0) {
+      response.send(utils.createError('user does not exist'))
     } else {
-      const user = result[0]
-      response.send(utils.createResult(null, user))
+      const user = users[0]
+      const token = jwt.sign(
+        {
+          id: user.staff_id,
+          name: user.first_name + ' ' + user.last_name,
+          email: user.email,
+        },
+        config.secret,
+        {
+          expiresIn: "1h",
+        }
+      )
+
+      response.send(
+        utils.createSuccess({
+          token,
+          user
+        })
+      )
     }
   })
 })
@@ -60,17 +79,6 @@ router.get('/master/:customer_id/:vehicle_id', (request, response) => {
   const servicedetails = async () => {
   const connection = await db.openConnection2()
   const { customer_id, vehicle_id } = request.params
-  // ad.Staff_id,
-  // ad.First_name,
-  // ad.Last_name,
-  // dd.dept_id,
-  // dd.dept_name,
-  // Id.createdTimestamp,
-  // Id.dept_work_status,
-  // id.inspection_details_id,
-  // sd.service_id,
-  // sd.service_name,
-  // sd.service_cost
 
   const statement = 
   `
@@ -646,7 +654,7 @@ router.post('/A_uvehicleinspectiondept', (request, response) => {
   inspection_details
     (vehicle_inspection_id,dept_id)
   values
-    ((select vehicle_inspection_id from vehicle_inspection where vehicle_id = ${vehicle_id}),${dept_id})
+    ((select vehicle_inspection_id from vehicle_inspection where vehicle_id = ${vehicle_id} limit 1),${dept_id})
   `
 
   const connection = db.openConnection()
@@ -845,8 +853,8 @@ router.delete('/A_deleteservicehistoryofvehicle/:inspection_details_id/:service_
 // onkar
 // P_done
 // vehicle details assigned with worker details
-router.post('/A_vehicleworkermapping/:vehicle_inspection_id/:dept_name', (request, response) => {
-  const { vehicle_inspection_id,dept_name } = request.params
+router.post('/A_vehicleworkermapping/:vehicle_inspection_id/:dept_id', (request, response) => {
+  const { vehicle_inspection_id,dept_id } = request.params
   const connection = db.openConnection()
 
   const statement = 
@@ -854,7 +862,7 @@ router.post('/A_vehicleworkermapping/:vehicle_inspection_id/:dept_name', (reques
     insert into
     inspection_details(vehicle_inspection_id,dept_id)
     values
-    (${vehicle_inspection_id},(select dept_id from dept_details where dept_name = '${dept_name}'))
+    (${vehicle_inspection_id},${dept_id})
   `
 
   connection.query(statement, (error, result) => {
@@ -866,8 +874,8 @@ router.post('/A_vehicleworkermapping/:vehicle_inspection_id/:dept_name', (reques
 // onkar
 // P_done
 // assign worker for assigned dept
-router.put('/A_assignworkerforassigneddept/:vehicle_inspection_id/:dept_name/:staff_id',(request,response) => {
-  const { vehicle_inspection_id,dept_name,staff_id } = request.params
+router.put('/A_assignworkerforassigneddept/:vehicle_inspection_id/:dept_id/:staff_id',(request,response) => {
+  const { vehicle_inspection_id,dept_id,staff_id } = request.params
   const connection = db.openConnection()
 
   const statement =
@@ -879,7 +887,7 @@ router.put('/A_assignworkerforassigneddept/:vehicle_inspection_id/:dept_name/:st
   where
   vehicle_inspection_id = ${vehicle_inspection_id}
   and
-  dept_id = (select dept_id from dept_details where dept_name = '${dept_name}')
+  dept_id = ${dept_id}
   `
   connection.query(statement, (error, result) => {
     connection.end()

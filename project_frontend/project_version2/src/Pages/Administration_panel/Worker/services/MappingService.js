@@ -12,10 +12,18 @@ import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavb
 
 function MappingService({ service }) {
     function DeleteService(service){
+      let token = localStorage.getItem('token')
+      console.log(token);
+
       console.log(service)
 
       const url = `${URL}/admin/S_deleteservice/${service}`
-      axios.delete(url).then((response)=>{
+      const options = {
+        method: 'DELETE',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((response)=>{
         const result = response.data
         if(result.status === 'success')
         {
@@ -30,9 +38,7 @@ function MappingService({ service }) {
       })
   }
   return (
-   
-      <tr>
-          
+  <tr>      
     <Card sx={{ display: 'flex' }}>
       <Box sx={{ display: 'flex', flexDirection: 'column' }}>
       <CardActionArea>

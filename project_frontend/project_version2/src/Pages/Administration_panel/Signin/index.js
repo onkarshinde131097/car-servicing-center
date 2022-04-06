@@ -7,14 +7,19 @@ import { useNavigate } from 'react-router'
 import { URL } from '../../../config'
 import './index.css'
 import AdminNavbar from './../../../component/Navbar/AdminNavbar/AdminNavbar';
+import { WifiTetheringErrorRoundedTwoTone } from '@mui/icons-material'
+import { Form } from 'react-bootstrap'
+import { Users } from './../../../component/icons/users';
 
 const AdminSignin = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [token, setToken] = useState('')
 
   const navigate = useNavigate()
 
   const Staff_Signin = () => {
+
     if(email.length === 0) {
       toast.warning('please enter email')
     } else if (password.length === 0) {
@@ -24,20 +29,18 @@ const AdminSignin = () => {
         email,
         password,
       }
-// url to make signin api call
+  // url to make signin api call
       const url = `${URL}/admin/S_signin`
-
       // make api call using axios
       axios.post(url,body).then((response) => {
         // get the server result
         const result = response.data
         console.log(result)
         if (result['status'] == 'success') {
-          toast.success('Welcome to the application')
+          toast.success(result.data.user.first_name+' '+result.data.user.last_name+', Welcome to the MIS ')
 
           // get the data sent by server
-          const { staff_id,email,mobile_no,first_name,last_name,role,dept_id } = result['data']
-
+          const { staff_id, email, mobile_no, first_name, last_name, role, dept_id, } = result.data['user']
           // persist the logged in user's information for future use
           sessionStorage['staff_id'] = staff_id
           sessionStorage['email'] = email
@@ -47,6 +50,7 @@ const AdminSignin = () => {
           sessionStorage['role'] = role
           sessionStorage['dept_id'] = dept_id
           sessionStorage['loginStatus'] = 1
+          localStorage['token'] = result.data.token
 
           if(role == 'Admin')
           {

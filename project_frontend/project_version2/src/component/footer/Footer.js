@@ -7,7 +7,6 @@ import { red } from '@mui/material/colors';
 import { pink } from '@mui/material/colors';
 import { blue } from '@mui/material/colors';
 import {
-  Box,
   Row,
   Column,
   Container,

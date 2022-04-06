@@ -19,6 +19,9 @@ function PaymentDetails() {
   const [flag, setFlag] = useState(false)
   const [flag2, setFlag2] = useState(false)
   const navigate = useNavigate()
+  
+  let token = localStorage.getItem('token')
+  console.log(token);
 
   let sum = 0
   
@@ -42,7 +45,13 @@ function PaymentDetails() {
 
   const getPaymentDetails = () => {
     setFlag(true)
-    axios.get(`${URL}/admin/A_paymentdetails/${vehicle_inspection_id}`).then((response) => {
+    const url = `${URL}/admin/A_paymentdetails/${vehicle_inspection_id}`
+    const options = {
+      method: 'GET',
+      headers: { 'token': token },
+      url,
+    };
+    axios(options).then((response) => {
       const result = response.data
       if (result.status == 'success') 
       {
@@ -59,8 +68,13 @@ function PaymentDetails() {
   }
 
   const getcustomerlist = () => {
-
-    axios.get(`${URL}/admin/A_customeridlist`).then((response) => {
+    const url = `${URL}/admin/A_customeridlist`
+    const options = {
+      method: 'GET',
+      headers: { 'token': token },
+      url,
+    };
+    axios(options).then((response) => {
       const result = response.data
       if (result.status == 'success') 
       {
@@ -83,7 +97,12 @@ function PaymentDetails() {
     {
       const customer_id = sessionStorage.getItem('customer_id')
       const url = `${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`
-      axios.get(url).then((response) => {
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((response) => {
         const result = response.data
         if (result.status == 'success') 
         {
@@ -101,7 +120,12 @@ function PaymentDetails() {
     else
     {
       const url = `${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`
-      axios.get(url).then((response) => {
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((response) => {
         const result = response.data
         if (result.status == 'success') 
         {
@@ -120,7 +144,13 @@ function PaymentDetails() {
 
   const getvehicleinspectionlist = () => {
     setFlag2(true)
-    axios.get(`${URL}/vehicle/V_vehicleinspectionidlist/${vehicle_id}`).then((response) => {
+    const url = `${URL}/vehicle/V_vehicleinspectionidlist/${vehicle_id}`
+    const options = {
+      method: 'GET',
+      headers: { 'token': token },
+      url,
+    };
+    axios(options).then((response) => {
       const result = response.data
       if (result.status == 'success') 
       {

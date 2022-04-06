@@ -131,7 +131,7 @@ function WorkerProfileDetails() {
           </Typography>
         </AccordionDetails>
       </Accordion>
-      <br />
+      <br /> 
     </div>
     )
 }

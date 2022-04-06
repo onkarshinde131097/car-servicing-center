@@ -27,7 +27,14 @@ function AdminProfileDetails() {
     
     const loadCompletedprofileDetails = () => {
         const url = `${URL}/admin/A_profile/${sessionStorage.getItem('staff_id')}`
-        axios.get(url).then((Response) => {
+        let token = localStorage.getItem('token')
+        console.log(token);
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((Response) => {
             const result = Response.data
             console.log(result['data'])
             if (result['status'] == 'success') {
@@ -57,7 +64,15 @@ function AdminProfileDetails() {
         postalcode
     }  
     const url = `${URL}/admin/A_uprofile/${sessionStorage.getItem('staff_id')}` 
-    axios.put(url,body).then((response) => {
+    let token = localStorage.getItem('token')
+        console.log(token);
+        const options = {
+            method: 'POST',
+            headers: { 'token': token },
+            data : body,
+            url,
+        };
+        axios(options).then((response) => {
       const result = response.data
       if (result.status == 'success') 
       {

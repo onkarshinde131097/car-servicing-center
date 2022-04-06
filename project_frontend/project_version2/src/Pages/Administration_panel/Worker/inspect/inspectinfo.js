@@ -11,11 +11,19 @@ function Inspectinfo() {
     const [data, setData] = useState([])
     const navigate = useNavigate()
 
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     const loadinspectWorkDetails = () => {
     if(sessionStorage.getItem('customer_id'))
     {
         const url = `${URL}/worker/W_viewalldeptworklistbyid/${sessionStorage.getItem('customer_id')}`
-        axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             console.log(result)
             if (result['status'] == 'success') {
@@ -27,7 +35,12 @@ function Inspectinfo() {
     else
     {
         const url = `${URL}/worker/W_viewalldeptworklist`
-        axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             console.log(result)
             if (result['status'] == 'success') {

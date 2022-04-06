@@ -29,8 +29,15 @@ function Sessioncworkdatabox() {
     var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
     
     const loadcompletedworkCountes =() =>{
-      const url3 = `${URL}/admin/O_completedworkcounts`
-        axios.get(url3).then((response) => {
+      const url = `${URL}/admin/O_completedworkcounts`
+      let token = localStorage.getItem('token')
+      console.log(token);
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+        axios(options).then((response) => {
         const result = response.data
         if (result['status'] == 'success') {
           setCWorkData(result['data'])

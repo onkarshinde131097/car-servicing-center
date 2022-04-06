@@ -11,10 +11,17 @@ function CustomerProfile() {
     const [vehicles,setVehicles] = useState([])
     const customer_id = sessionStorage.getItem('customer_id')
     const navigate = useNavigate()
+    let token = localStorage.getItem('token')
 
     const loadProfiles =() =>{
         const url = `${URL}/customer/C_getalldetailsperticular/${customer_id}`
-          axios.get(url).then((response) => {
+        console.log(token);
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+          axios(options).then((response) => {
           const result = response.data
           if(result['status'] == 'success') {
                 setData(result['data'])
@@ -25,7 +32,13 @@ function CustomerProfile() {
 
     const loadProfilesAddress =() =>{
         const url = `${URL}/customer/C_viewcustomeralladresses/${customer_id}`
-          axios.get(url).then((response) => {
+        console.log(token);
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+          axios(options).then((response) => {
           const result = response.data
           if(result['status'] == 'success') {
             setAdd(result['data'])
@@ -36,7 +49,13 @@ function CustomerProfile() {
 
     const loadvehicledetails =() =>{
         const url = `${URL}/vehicle/V_cuvehicledetails/${customer_id}`
-          axios.get(url).then((response) => {
+        console.log(token);
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+          axios(options).then((response) => {
           const result = response.data
           if(result['status'] == 'success') {
             setVehicles(result['data'])
@@ -44,6 +63,7 @@ function CustomerProfile() {
             }
         })
     }
+    
     
     useEffect(() => {
         if(sessionStorage.getItem('loginStatus') != 1)

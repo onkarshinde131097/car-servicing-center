@@ -7,7 +7,7 @@ const openConnection = () => {
     host: 'localhost',
     user: 'root',
     password: 'sunbeam',
-    database: 'project_v2',
+    database: 'dac_project_2022',
   })
 
   connection.connect()
@@ -21,7 +21,7 @@ const openConnection2 = async () => {
     host: 'localhost',
     user: 'root',
     password: 'sunbeam',
-    database: 'project_v2',
+    database: 'dac_project_2022',
   })
 
   return connection

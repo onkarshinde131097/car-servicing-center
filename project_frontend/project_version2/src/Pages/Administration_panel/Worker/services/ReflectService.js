@@ -10,14 +10,23 @@ import { URL } from './../../../../config';
 
 const ShowServices = ()=>{
     const [services, setServices] = useState([])
-    
+
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     useEffect(() => {
         console.log(`Profile component got loaded`)
         getServices()
     }, [])
 
     const getServices = () => {
-        axios.get(`${URL}/W_servicedetails`).then((response) => {
+        const url = `${URL}/W_servicedetails`
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') {
                 console.log(result);

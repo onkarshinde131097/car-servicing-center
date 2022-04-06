@@ -15,6 +15,9 @@ function AddNewComplaint() {
 
     const navigate = useNavigate()
 
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     const addcomplaint = () => {
         const url = `${URL}/work/C_addnewcomplaint/${customer_id}`
         if(data.length === 0)
@@ -27,7 +30,13 @@ function AddNewComplaint() {
                 complaint_data : data,
                 dept_name,
             }
-            axios.post(url,body).then((Response) => {
+            const options = {
+                method: 'POST',
+                headers: { 'token': token },
+                data : body,
+                url,
+            };
+            axios(options).then((Response) => {
                 const result = Response.data
                 if(result.status === 'success')
                 {
@@ -45,7 +54,12 @@ function AddNewComplaint() {
     const loaddeptlist = () => {
         const url = `${URL}/department/D_deptnamelist`
 
-        axios.get(url).then((Response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((Response) => {
             const result = Response.data
             if(result.status === 'success')
             {

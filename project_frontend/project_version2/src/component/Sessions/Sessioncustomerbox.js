@@ -29,8 +29,16 @@ function Sessioncustomerbox() {
   var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
 
   const loadcustomerCountes =() =>{
-    const url4 = `${URL}/admin/O_customercounts`
-      axios.get(url4).then((response) => {
+    const url = `${URL}/admin/O_customercounts`
+    
+    let token = localStorage.getItem('token')
+    console.log(token);
+    const options = {
+      method: 'GET',
+      headers: { 'token': token },
+      url,
+    };
+      axios(options).then((response) => {
       const result = response.data
       if (result['status'] == 'success') {
         setCustomerData(result['data'])

@@ -12,6 +12,9 @@ function DeptWorkerListInfo() {
   const [data, setData] = useState([])
   const navigate = useNavigate()
 
+  let token = localStorage.getItem('token')
+  console.log(token);
+
   let deptid = sessionStorage.getItem('dept_id');
 
   const body = 
@@ -22,7 +25,13 @@ function DeptWorkerListInfo() {
   console.log({body});
   const loadProfiles = () =>{
     const url = `${URL}/worker/W_deptwiseworkerlist/${deptid}`
-      axios.get(url,body).then((response) => {
+    const options = {
+      method: 'GET',
+      headers: { 'token': token },
+      data : body,
+      url,
+    };
+    axios(options).then((response) => {
       const result = response.data
       if (result['status'] == 'success') {
         setData(result['data'])

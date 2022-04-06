@@ -10,15 +10,22 @@ function Inquiryinfo() {
     const [data, setData] = useState([])
     const [customerlist,setCustomerList] = useState([])
     const [customer_id,setCustomer_id] = useState(0)
-    const [flag,setFlag] = useState(false)
 
     const navigate = useNavigate()
+
+    let token = localStorage.getItem('token')
+    console.log(token);
 
     const loadinquiryDetails = () => {
       if(sessionStorage.getItem('customer_id'))
       {
         const url = `${URL}/inquiry/C_getallinquiries/${sessionStorage.getItem('customer_id')}`
-        axios.get(url).then((response) => {
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+        axios(options).then((response) => {
           const result = response.data
           console.log(result)
           if (result['status'] == 'success') {
@@ -31,7 +38,12 @@ function Inquiryinfo() {
 
     const loadcustominquirydetails = () => {
       const url = `${URL}/inquiry/C_getallinquiries/${customer_id}`
-      axios.get(url).then((response) => {
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((response) => {
         const result = response.data
         console.log(result)
         if (result['status'] == 'success') {
@@ -43,7 +55,12 @@ function Inquiryinfo() {
 
     const loadallinquirydetails = () => {
       const url = `${URL}/inquiry/A_allinquiries`
-      axios.get(url).then((response) => {
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((response) => {
         const result = response.data
         console.log(result)
         if (result['status'] == 'success') {
@@ -55,7 +72,12 @@ function Inquiryinfo() {
 
     const loadcustomeridlist = () => {
       const url = `${URL}/admin/A_customeridlist`
-      axios.get(url).then((response) => {
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((response) => {
         const result = response.data
         console.log(result)
         if (result['status'] == 'success') {

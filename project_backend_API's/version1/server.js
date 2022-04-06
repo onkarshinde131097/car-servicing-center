@@ -1,5 +1,18 @@
+/*
+ ===========================================================
+ Importing Express and CORS to
+ * Express itself is a module, as are the middleware and 
+ * database libraries that we use in our Express applications
+ ===========================================================
+*/
 const express = require('express')
 const cors = require('cors')
+
+/*
+ ===========================================================
+ Implimentation of or Importing different exported Routes 
+ ===========================================================
+*/
 
 const adminRouter=require('./routes/administartion_panel/admin/admin')
 const vehicleRouter = require('./routes/vehicle_services/vehicle')
@@ -14,13 +27,71 @@ const utils = require('./util')
 
 const app = express()
 
-// enable CORS (Cross Origin Resource Sharing)
-// needed for client to call the apis from different url
+/*
+ ======================================================================================================
+  * enable CORS (Cross Origin Resource Sharing) needed for client to call the apis from different url 
+ ======================================================================================================
+*/
+
 app.use(cors('*'))
 
-// add the json parser to parse the json data sent through
-// the request body
+/*
+ ==============================================================================
+  * add the json parser to parse the json data sent through the request body
+ ==============================================================================
+*/
+
 app.use(express.json())
+
+/*
+ ====================================================================
+  JsonWebToken / Autherization Bearer Token for Access Server API's
+ ====================================================================
+*/
+
+const morgan = require('morgan')
+const jwt = require('jsonwebtoken')
+const config = require('./config')
+app.use(morgan('combined'))
+app.use(express.urlencoded({ extended: true }))
+
+// adding middleware to extract the currently logged user
+app.use((request, response, next) => {
+  // check if we need any token for this request
+  if (
+    request.url == '/admin/S_signup' ||
+    request.url == '/admin/S_signin' ||
+    request.url == '/customer/C_sigin' || 
+    request.url.startsWith == ('/') 
+    // request.url.startsWith('/')
+  ) {
+    console.log(`token not needed`)
+    next()
+  } else {
+    const token = request.body.token || request.query.token || request.headers["x-access-token"] || request.headers['token']
+    console.log(token)
+    try {
+      // validating the token
+      const data = jwt.verify(token, config.secret)
+
+      // add the user details to the request so that every module can access the current user
+      request.userId = data.staff_id
+      request.userName = data.first_name
+      request.userEmail = data.email
+
+      // call the main route
+      next()
+    } catch (ex) {
+      response.send(utils.createError('invalid token'))
+    }
+  }
+})
+
+/*
+ =============================
+  * Static URI's or Initials 
+ =============================
+*/
 
 app.use('/admin',adminRouter)
 
@@ -38,16 +109,22 @@ app.use('/inquiry',inquiryRouter)
 
 app.use('/work',workRouter)
 
-app.use(express.static("./images/admin"))
-app.use(express.static("./images/worker"))
+/*
+ ========================================================================================
+ Multor Engine for different use and different diskstorage ( diff. directories )
+ =========================================================================================
+*/
+
+app.use(express.static("./images/administrator"))
+app.use(express.static("./images/customer"))
 app.use(express.static("./images/Services"))
 app.use(express.static("./images/vehicle"))
 
 const multer = require('multer')
 
-const adminstorage = multer.diskStorage({
+const administratorstorage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, './images/admin')
+    cb(null, './images/administrator')
   },
   filename: function (req, file, cb) {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
@@ -55,14 +132,14 @@ const adminstorage = multer.diskStorage({
   }
 })
 
-const workerstorage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        cb(null, './images/worker')
-    },
-    filename: function (req, file, cb) {
-        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
-        cb(null, file.fieldname + '-' + uniqueSuffix)
-    }
+const customerstorage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, './images/customer')
+  },
+  filename: function (req, file, cb) {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
+    cb(null, file.fieldname + '-' + uniqueSuffix)
+  }
 })
 
 const servicestorage = multer.diskStorage({
@@ -85,39 +162,60 @@ const vehiclestorage = multer.diskStorage({
   }
 })
 
-const adminupload = multer({ storage: adminstorage })
-const workerupload = multer({ storage: workerstorage })
+const administratorupload = multer({ storage: administratorstorage })
+const customerupload = multer({ storage: customerstorage })
 const serviceupload = multer({ storage: servicestorage })
 const vehicleupload = multer({ storage: vehiclestorage })
 
 // P_done
-// show profile photo of admin
-app.get('/A_profilephoto',(request, response) => {
-    const connection = db.openConnection()
-    const statement = 
-    `
-    select
-    profile_photo
-    from
-    administrator
-    where
-    staff_id = 1
-    and
-    role = 'admin'
-    `
+// show profile photo of customer
+app.get('/C_profilephoto/:customer_id',(request, response) => {
+  const connection = db.openConnection()
+  const { customer_id } = request.params
+  const statement = 
+  `
+  select
+  profile_photo
+  from
+  customer_details
+  where
+  customer_id = ${customer_id}
+  `
 
-    connection.query(statement, (error, result) => {
-        console.log(result);
-        connection.end()
-        response.send(utils.createResult(error, result))
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
   })
 })
 
 // P_done
-// show profile photo of worker
-app.get('/W_profilephoto',(request, response) => {
-    const { staff_id } = request.body
+// Upload Profile Photo of customer
+app.put('/C_updateprofileimage/:customer_id',administratorupload.single('image'),(request, response) => {
+  const { customer_id } = request.params
+  const filename = request.file.filename
+
+  const connection = db.openConnection()
+  const statement = 
+  `
+  update 
+  customer_details
+  set 
+  profile_photo = '${filename}'
+  where
+  customer_id = ${customer_id}
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+// show profile photo of admin
+app.get('/S_profilephoto/:staff_id',(request, response) => {
     const connection = db.openConnection()
+    const { staff_id } = request.params
     const statement = 
     `
     select
@@ -126,21 +224,18 @@ app.get('/W_profilephoto',(request, response) => {
     administrator
     where
     staff_id = ${staff_id}
-    and
-    role = 'worker'
     `
 
     connection.query(statement, (error, result) => {
-        console.log(result);
-        connection.end()
-        response.send(utils.createResult(error, result))
+      connection.end()
+      response.send(utils.createResult(error, result))
   })
 })
 
 // P_done
 // Upload Profile Photo of admin
-app.put('/A_updateprofileimage',adminupload.single('image'),(request, response) => {
-  const {  staff_id } = request.body
+app.put('/S_updateprofileimage/:staff_id',administratorupload.single('image'),(request, response) => {
+  const {  staff_id } = request.params
   const filename = request.file.filename
 
     const connection = db.openConnection()
@@ -150,6 +245,29 @@ app.put('/A_updateprofileimage',adminupload.single('image'),(request, response) 
     administrator
     set 
     profile_photo = '${filename}'
+    where
+    staff_id = ${staff_id}
+    `
+  
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
+
+// P_done
+// Upload document of admin
+app.put('/S_updatedocumentimage/:staff_id',administratorupload.single('image'),(request, response) => {
+  const {  staff_id } = request.params
+  const filename = request.file.filename
+
+    const connection = db.openConnection()
+    const statement = 
+    `
+    update 
+    administrator
+    set 
+    documents = '${filename}'
     where
     staff_id = ${staff_id}
     `
@@ -181,33 +299,28 @@ app.post('/V_updatevehicleprofileimage',vehicleupload.single('image'),(request, 
   })
 })
 
-// P_done
-// Upload Profile Photo of worker
-app.put('/W_updateprofileimage',workerupload.single('image'),(request, response) => {
-    const {  staff_id } = request.body
-    const filename = request.file.filename
-  
-    const connection = db.openConnection()
-    const statement = `
-      update 
-      administrator
-      set 
-      profile_photo = '${filename}'
-      where
-      staff_id = ${staff_id}
-      and
-      role = 'worker'
-    `
-    
-    connection.query(statement, (error, result) => {
-      connection.end()
-      response.send(utils.createResult(error, result))
-    })
+//P_done
+// Delete perticular service
+app.post('/S_addservice/:service_id', (request, response) => {
+  const { service_id } = request.params
+  const connection = db.openConnection()
+  const statement = 
+  `
+  delete from 
+  service_details
+  where
+  service_id = ${service_id}
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
 })
 
 // P_done
 // Upload Service Photo as per service details
-app.put('/A_updateserviceimage',serviceupload.single('image'),(request, response) => {
+app.put('/S_updateserviceimage',serviceupload.single('image'),(request, response) => {
     const { service_id } = request.body
     const filename = request.file.filename
   
@@ -246,8 +359,14 @@ app.get('/S_getservices',(request, response) => {
   })
 })
 
-app.listen(4000, () => {
-    console.log(`server started on port 4000`)
+/*
+ ========================================================================================
+  server started on port 4000 / Server Listening defined PORT 4000 
+ =========================================================================================
+*/
+
+app.listen(4000, '0.0.0.0', () => {
+  console.log(`server started on 4000`)
 })
 
 

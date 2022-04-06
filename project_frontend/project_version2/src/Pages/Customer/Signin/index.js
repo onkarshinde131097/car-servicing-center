@@ -28,12 +28,12 @@ const Signin = () => {
       const url = `${URL}/customer/C_signin`
 
       // make api call using axios
-      axios.post(url,body).then((response) => {
+        axios.post(url,body).then((response) => {
         // get the server result
         const result = response.data
         console.log(result)
         if (result['status'] === 'success') {
-          toast.success('Welcome to the application')
+          toast.success(result.data.user.first_name+' '+result.data.user.last_name+', Welcome to the Vehicle Service Center')
 
           // get the data sent by server
           const { customer_id,email,mobile_no,first_name,last_name } = result['data']
@@ -67,6 +67,7 @@ const Signin = () => {
           <h1>Signin</h1>
             <div className="mb-3">
               <label htmlFor="" className="label-control">
+                
                 Email address
               </label>
               <input

@@ -42,6 +42,7 @@ import VehicleServiceMapping from './Pages/Administration_panel/Worker/VehicleSe
 import FinalInspectionList from './Pages/Administration_panel/Worker/FinalInspectionList/FinalInspectionList';
 import DeleteMasterTable from './Pages/Administration_panel/Admin/MasterTableDetails/DeleteVehicleDetails';
 // import ServiceDetails from './component/Accordion/ServiceDetails/ServiceDetails';
+import ProfileImageUpdate from './Pages/ProfileSettings/ProfileImageUpdate';
 
 // worker imports
 import WorkerMaster from './Pages/Administration_panel/Worker/Master/customerInfo'
@@ -59,7 +60,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'
 // import Poster from '../public/images/car.jpg'
 // import Clip from '../public/videos/video-1.mp4'
-
+import ProfiledetailsAdministrtor from './Pages/ProfileSettings/ProfiledetailsAdministrtor';
 
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
@@ -72,9 +73,6 @@ function App() {
     <div className="container" style={{ 
       backgroundImage: `url("https://images.pexels.com/photos/7794433/pexels-photo-7794433.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1")`
     }}>
-      {/* <video autoPlay loop muted poster={Poster}>
-            <source src={Clip} type='video/mp4' /> 
-      </video> */}
       <BrowserRouter>
         <Routes>
           {/* ****************** OnkarShinde => admin ********************* */}
@@ -131,7 +129,8 @@ function App() {
           <Route path="/customerprofiledetails" element={<CustomerProfileDetails />} />
           <Route path="/workerprofiledetails" element={<WorkerProfileDetails />} />
           <Route path="/updateprofiledetails" element={<AdminProfileDetails />} />
-          
+          <Route path="/profileimageupdate" element={<ProfileImageUpdate />} />
+          <Route path="/profiledetailsadministrator" element={<ProfiledetailsAdministrtor />} />
 
           {/* service details */}
           <Route path="/updateservice" element={<Updateservice />} />

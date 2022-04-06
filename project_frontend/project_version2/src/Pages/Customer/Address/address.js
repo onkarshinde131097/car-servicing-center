@@ -23,6 +23,9 @@ const Address = () => {
   // used to navigate from one component to another
   const navigate = useNavigate()
 
+  let token = localStorage.getItem('token')
+  console.log(token);
+
   const AddressReg = () => {
     if (country.length === 0) {
       toast.warning('Please enter first name')
@@ -54,7 +57,13 @@ const Address = () => {
 
       // http method: post
       // body: contains the data to be sent to the API
-      axios.post(url, body).then((response) => {
+      const options = {
+        method: 'POST',
+        headers: { 'token': token },
+        data : body,
+        url,
+      };
+      axios(options).then((response) => {
         // get the data from the response
         const result = response.data
         console.log(result)

@@ -18,9 +18,17 @@ function VehicleServiceMapping() {
     const [servicecomment, setServicecomment] = useState('')
     const navigate = useNavigate()
 
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     const getvehiclelistaspercustomer = () => {
         const url = `${URL}/vehicle/V_vdetailsidlist`
-        axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') 
             {
@@ -39,7 +47,12 @@ function VehicleServiceMapping() {
 
     const getservicedetails = () => {
         const url = `${URL}/S_getservices`
-        axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') 
             {
@@ -57,7 +70,12 @@ function VehicleServiceMapping() {
     
     const getvehicleinspectioncomment = () => {
         const url = `${URL}/vehicle/V_inspectionComment/${sessionStorage.getItem('dept_id')}/${vehicle_inspection_id}`
-        axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') 
             {
@@ -95,7 +113,13 @@ function VehicleServiceMapping() {
             service,
         }
         const url = `${URL}/vehicle/V_addservicingdetails/${sessionStorage.getItem('dept_id')}/${vehicle_inspection_id}`
-        axios.post(url,body).then((response) => {
+        const options = {
+            method: 'POST',
+            headers: { 'token': token },
+            data : body,
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success')
             {
@@ -116,7 +140,13 @@ function VehicleServiceMapping() {
             servicecomment,
         }
         const url = `${URL}/vehicle/V_updateinspectionComment/${sessionStorage.getItem('dept_id')}/${vehicle_inspection_id}`
-        axios.put(url,body).then((response) => {
+        const options = {
+            method: 'PUT',
+            headers: { 'token': token },
+            data : body,
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success')
             {
@@ -134,7 +164,13 @@ function VehicleServiceMapping() {
     
     const getvehicleinspectionlist = () => {
         // setFlag2(true)
-        axios.get(`${URL}/vehicle/V_vehicleinspectionidlist/${vehicle_id}`).then((response) => {
+        const url = `${URL}/vehicle/V_vehicleinspectionidlist/${vehicle_id}`
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') 
             {

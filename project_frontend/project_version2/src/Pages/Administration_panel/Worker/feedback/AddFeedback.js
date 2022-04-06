@@ -16,6 +16,9 @@ function AddFeedback() {
     const [rating,setRating] = useState(0)
     const navigate = useNavigate()
 
+    let token = localStorage.getItem('token')
+    console.log(token);
+    
 //| feedback_id | customer_id | feedback_data | rating | dept_id | createdTimestamp |
     const addnewfeedback = () => {
         const url = `${URL}/work/C_addnewfeedback/${customer_id}`
@@ -34,7 +37,13 @@ function AddFeedback() {
                 rating,
                 dept_name,
             }
-            axios.post(url,body).then((Response) => {
+            const options = {
+                method: 'POST',
+                headers: { 'token': token },
+                data : body,
+                url,
+            };
+            axios(options).then((Response) => {
                 const result = Response.data
                 if(result.status === 'success')
                 {
@@ -48,7 +57,12 @@ function AddFeedback() {
     const loaddeptlist = () => {
         const url = `${URL}/department/D_deptnamelist`
 
-        axios.get(url).then((Response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((Response) => {
             const result = Response.data
             if(result.status === 'success')
             {

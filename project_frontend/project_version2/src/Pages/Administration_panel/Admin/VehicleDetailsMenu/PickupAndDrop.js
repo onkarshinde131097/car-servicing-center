@@ -12,11 +12,19 @@ function PickupAndDrop() {
   const [data, setData] = useState([])
   const navigate = useNavigate()
   
+  let token = localStorage.getItem('token')
+  console.log(token);
+
   const loadPickDropStatus =() =>{
     if(sessionStorage.getItem('customer_id'))
     {
       const url = `${URL}/vehicle/V_pickupdropstatusbyid/${sessionStorage.getItem('customer_id')}`
-        axios.get(url).then((response) => {
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((response) => {
         const result = response.data
         if (result['status'] == 'success') {
           setData(result['data'])
@@ -27,7 +35,12 @@ function PickupAndDrop() {
     else
     {
       const url = `${URL}/vehicle/V_pickupdropstatus`
-        axios.get(url).then((response) => {
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((response) => {
         const result = response.data
         if (result['status'] == 'success') {
           setData(result['data'])

@@ -41,9 +41,17 @@ function DeleteMasterTable() {
     const [customer_id, setCustomer_Id] = useState(0)
     const [vehicle_id, setVehicle_Id] = useState(0)
     const navigate = useNavigate()
+    let token = localStorage.getItem('token')
+    console.log(token);
 
     const getcustomerlist = () => {
-      axios.get(`${URL}/admin/A_customeridlist`).then((response) => {
+      const url = `${URL}/admin/A_customeridlist`
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((response) => {
         const result = response.data
         if (result.status == 'success') 
         {
@@ -65,7 +73,12 @@ function DeleteMasterTable() {
       {
         const customer_id = sessionStorage.getItem('customer_id')
         const url = `${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`
-        axios.get(url).then((response) => {
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+        axios(options).then((response) => {
           const result = response.data
           if (result.status == 'success') 
           {
@@ -83,7 +96,12 @@ function DeleteMasterTable() {
       else
       {
         const url = `${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`
-        axios.get(url).then((response) => {
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+        axios(options).then((response) => {
           const result = response.data
           if (result.status == 'success') 
           {
@@ -104,7 +122,12 @@ function DeleteMasterTable() {
       if(sessionStorage.getItem('customer_id'))
       {
         const url = `${URL}/admin/master/${sessionStorage.getItem('customer_id')}/${vehicle_id}`
-        axios.get(url).then((response) => {
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result['status'] == 'success') {
                 setData(result['data'])
@@ -119,7 +142,12 @@ function DeleteMasterTable() {
       else
       {
         const url = `${URL}/admin/master/${customer_id}/${vehicle_id}`
-        axios.get(url).then((response) => {
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result['status'] == 'success') {
                 setData(result['data'])
@@ -253,6 +281,8 @@ export default DeleteMasterTable
 
 function Details({data}) {
     const [open, setOpen] = useState(false);
+    let token = localStorage.getItem('token')
+    console.log(token);
     
     function DeleteVehicleService(data){
       console.log(data);
@@ -262,18 +292,23 @@ function Details({data}) {
       console.log(service_id);
 
       const url = `${URL}/admin/A_deleteservicehistoryofvehicle/${inspection_details_id}/${service_id}`
-      axios.delete(url).then((response) => {
-          const result = response.data
-          if (result['status'] == 'success') {
-            toast.success(`${data.service_id} is deleted for vehicle_id : ${data.vehicle_id} successfully...`)
-            console.log(result)
-            window.location.reload()
-          }
-          else
-          {
-            console.log(result)
-            toast.warning('Error occured, vehicle details are not deleted...')
-          }
+      const options = {
+        method: 'DELETE',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((response) => {
+        const result = response.data
+        if (result['status'] == 'success') {
+          toast.success(`${data.service_id} is deleted for vehicle_id : ${data.vehicle_id} successfully...`)
+          console.log(result)
+          window.location.reload()
+        }
+        else
+        {
+          console.log(result)
+          toast.warning('Error occured, vehicle details are not deleted...')
+        }
       })
     }
 

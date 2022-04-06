@@ -15,60 +15,83 @@ function MasterComplaint() {
 
     const navigate = useNavigate()
 
-    const loaddeptlist = () => {
-        const url = `${URL}/department/D_deptnamelist`
+    let token = localStorage.getItem('token')
+    console.log(token);
 
-        axios.get(url).then((Response) => {
-            const result = Response.data
-            if(result.status === 'success')
-            {
-                console.log(result.data)
-                toast.success('fetched')
-                setDeptlist(result.data)
-            }
-        })
+    const loaddeptlist = () => {
+      const url = `${URL}/department/D_deptnamelist`
+
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((Response) => {
+        const result = Response.data
+        if(result.status === 'success')
+        {
+          console.log(result.data)
+          toast.success('fetched')
+          setDeptlist(result.data)
+        }
+      })
     }
 
     const loadallcomplaintlist = () => {
         const url = `${URL}/work/A_viewcomplaints`
 
-        axios.get(url).then((Response) => {
-            const result = Response.data
-            if(result.status === 'success')
-            {
-                console.log(result.data)
-                toast.success('fetched')
-                setData(result.data)
-            }
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+        axios(options).then((Response) => {
+          const result = Response.data
+          if(result.status === 'success')
+          {
+              console.log(result.data)
+              toast.success('fetched')
+              setData(result.data)
+          }
         })
     }
 
     const loadcustomcomplaintlist = () => {
         const url = `${URL}/work/A_viewcustomcomplaints/${dept_name}`
 
-        axios.get(url).then((Response) => {
-            const result = Response.data
-            if(result.status === 'success')
-            {
-                console.log(result.data)
-                toast.success('fetched')
-                setData(result.data)
-            }
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+        axios(options).then((Response) => {
+          const result = Response.data
+          if(result.status === 'success')
+          {
+              console.log(result.data)
+              toast.success('fetched')
+              setData(result.data)
+          }
         })
     }
 
     const loadcustomercomplaintlist = () => {
-        const url = `${URL}/work/A_viewcustomercomplaints/${sessionStorage.getItem('customer_id')}`
+      const url = `${URL}/work/A_viewcustomercomplaints/${sessionStorage.getItem('customer_id')}`
 
-        axios.get(url).then((Response) => {
-            const result = Response.data
-            if(result.status === 'success')
-            {
-                console.log(result.data)
-                toast.success('fetched')
-                setData(result.data)
-            }
-        })
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((Response) => {
+        const result = Response.data
+        if(result.status === 'success')
+        {
+            console.log(result.data)
+            toast.success('fetched')
+            setData(result.data)
+        }
+      })
     }
 
     useEffect((e) => {

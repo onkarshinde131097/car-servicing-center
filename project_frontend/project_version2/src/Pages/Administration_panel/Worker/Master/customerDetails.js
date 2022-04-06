@@ -8,20 +8,28 @@ function Customerdetails({data}) {
   const [pickupdata,setPickupdata] = useState('')
   const [dropdata,setDropdata] = useState('')
 
+  let token = localStorage.getItem('token')
+  console.log(token);
+
   function updatePickUpdropStatus(data){
-      console.log(data);
-      const url = `${URL}/worker/W_uvehicledroppickupstatus/${data}/${pickupdata}/${dropdata}`
-      axios.put(url).then((response) => {
-          const result = response.data
+    console.log(data);
+    const url = `${URL}/worker/W_uvehicledroppickupstatus/${data}/${pickupdata}/${dropdata}`
+    const options = {
+      method: 'PUT',
+      headers: { 'token': token },
+      url,
+    };
+    axios(options).then((response) => {
+      const result = response.data
+      console.log(result)
+      if (result['status'] == 'success') {
           console.log(result)
-          if (result['status'] == 'success') {
-              console.log(result)
-              window.location.reload();
-          }else{
-            console.log(result)
-          }
-      })
-    }
+          window.location.reload();
+      }else{
+        console.log(result)
+      }
+    })
+  }
   return (
       <tr>
         <td>{data.customer_id}</td>

@@ -11,9 +11,18 @@ import { useNavigate } from 'react-router'
 function VehicleDetailsStatus() {
   const [data, setData] = useState([])
   const navigate= useNavigate()
+
+  let token = localStorage.getItem('token')
+  console.log(token);
+
   const loadPickDropStatus =() =>{
     const url = `${URL}/vehicle/V_pickupdropstatus`
-      axios.get(url).then((response) => {
+    const options = {
+      method: 'GET',
+      headers: { 'token': token },
+      url,
+    };
+    axios(options).then((response) => {
       const result = response.data
       if (result['status'] == 'success') {
         setData(result['data'])

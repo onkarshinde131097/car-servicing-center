@@ -9,7 +9,6 @@ import CustomerNavbar from './../../../component/Navbar/CustomerNavbar/CustomerN
 import { formatDate,formatDateAgo } from './../../../Utils';
 
 function EditComplaintData() {
-
     const [data, setData] = useState([])
     const [customerlist,setCustomerList] = useState([])
     const [complaintlist,setComplaintList] = useState([])
@@ -20,9 +19,17 @@ function EditComplaintData() {
 
     const navigate = useNavigate()
 
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     const loadcustomeridlist = () => {
         const url = `${URL}/admin/A_customeridlist`
-        axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             console.log(result)
             if (result['status'] == 'success') {
@@ -43,7 +50,13 @@ function EditComplaintData() {
                 complaint_data,
             }
             const url = `${URL}/work/A_updatecomplaints/${complaint_id}`
-            axios.put(url,body).then((response) => {
+            const options = {
+                method: 'PUT',
+                headers: { 'token': token },
+                data : body,
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 console.log(result)
                 if (result['status'] == 'success') {
@@ -65,7 +78,13 @@ function EditComplaintData() {
                 organizational_comment,
             }
             const url = `${URL}/work/A_commentcomplaints/${complaint_id}`
-            axios.put(url,body).then((response) => {
+            const options = {
+                method: 'PUT',
+                headers: { 'token': token },
+                data : body,
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 console.log(result)
                 if (result['status'] == 'success') {
@@ -79,7 +98,12 @@ function EditComplaintData() {
 
     const loadcustomcomplaintdetails = () => {
         const url = `${URL}/work/A_viewcomplaintsdata/${complaint_id}`
-        axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             console.log(result)
             if (result['status'] == 'success') {
@@ -93,7 +117,12 @@ function EditComplaintData() {
         if(sessionStorage.getItem('customer_id'))
         {
             const url = `${URL}/work/C_getallcomplaintidlist/${sessionStorage.getItem('customer_id')}`
-            axios.get(url).then((response) => {
+            const options = {
+                method: 'GET',
+                headers: { 'token': token },
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 console.log(result)
                 if (result['status'] == 'success') {
@@ -105,7 +134,12 @@ function EditComplaintData() {
         else
         {
             const url = `${URL}/work/C_getallcomplaintidlist/${customer_id}`
-            axios.get(url).then((response) => {
+            const options = {
+                method: 'GET',
+                headers: { 'token': token },
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 console.log(result)
                 if (result['status'] == 'success') {

@@ -9,7 +9,6 @@ import { formatDate,formatDateAgo } from './../../../Utils';
 import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar';
 import WorkerNavbar from '../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 
-
 function TakeAService() {
     const navigate = useNavigate()
     const [data,setData] = useState([])
@@ -19,12 +18,20 @@ function TakeAService() {
     const [milagestatus,setMilagestatus] = useState('')
     const [milagevalue,setMilagevalue] = useState(0)
 
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     const getvehiclelistaspercustomer = () => {
         if(sessionStorage.getItem('customer_id'))
         {
             const customer_id = sessionStorage.getItem('customer_id')
             const url = `${URL}/admin/A_vehicleidlistbycustomer/${customer_id}`
-            axios.get(url).then((response) => {
+            const options = {
+                method: 'GET',
+                headers: { 'token': token },
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 if (result.status == 'success') 
                 {
@@ -42,7 +49,12 @@ function TakeAService() {
         else
         {
             const url = `${URL}/vehicle/V_vdetailsidlist`
-            axios.get(url).then((response) => {
+            const options = {
+                method: 'GET',
+                headers: { 'token': token },
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 if (result.status == 'success') 
                 {
@@ -62,7 +74,12 @@ function TakeAService() {
 
     const updatepaymentdetails = () => {
         const url = `${URL}/admin/P_updatepayment/${vehicle_id}/${sessionStorage.getItem('customer_id')}`
-        axios.post(url).then((response) => {
+        const options = {
+            method: 'POST',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') 
             {
@@ -79,7 +96,12 @@ function TakeAService() {
 
     const getvehicledetailsofcustomer = () => {
         const url = `${URL}/vehicle/V_cuvehicledetailsbyVid/${vehicle_id}`
-        axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') 
             {
@@ -107,7 +129,13 @@ function TakeAService() {
                 cust_req,
             }
             const url = `${URL}/vehicle/V_cinsertinspectionrequirements/${vehicle_id}`
-            axios.post(url,body).then((response) => {
+            const options = {
+                method: 'POST',
+                headers: { 'token': token },
+                data : body,
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 if (result.status == 'success') 
                 {
@@ -142,7 +170,13 @@ function TakeAService() {
                 milagevalue,
             }
             const url = `${URL}/vehicle/V_waddinspectiondetails/${vehicle_id}`
-            axios.put(url,body).then((response) => {
+            const options = {
+                method: 'PUT',
+                headers: { 'token': token },
+                data : body,
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 if (result.status == 'success') 
                 {

@@ -14,7 +14,7 @@ const WorkerVehicleMapping = () => {
     const [sid, setSid] = useState([])
     const [dname, setDName] = useState([])
     const [inspdata, setInspData] = useState([])
-    const [deptname, setDeptName] = useState('')
+    const [dept_id, setDept_id] = useState('')
     const [vidata, setVIData] = useState([])
     const [videtails, setVIDetails] = useState([])
     const [vehicle_id, setVehicle_Id] = useState()
@@ -24,12 +24,20 @@ const WorkerVehicleMapping = () => {
     const [vehicle_inspection_id, setVehicle_Inspection_Id] = useState(0)
     const [staff_id, setStaff_Id] = useState(0)
     const navigate = useNavigate()
+
+    let token = localStorage.getItem('token')
+    console.log(token);
     
     const loadvehicledetails =() =>{
         const url = `${URL}/vehicle/V_cuvehicledetailsbyVid/${vehicle_id}`
-          axios.get(url).then((response) => {
-          const result = response.data
-          if(result['status'] == 'success') {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
+        const result = response.data
+        if(result['status'] == 'success') {
             setData(result['data'])
                 console.log(result)
                 toast.success('data fetched successfully...')
@@ -46,7 +54,12 @@ const WorkerVehicleMapping = () => {
 
     const loadvehicledetailsid =() =>{
         const url = `${URL}/vehicle/V_vdetailsidlist`
-            axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
                 console.log(result)
@@ -62,7 +75,12 @@ const WorkerVehicleMapping = () => {
 
     const loaddeptidlist=() =>{
         const url = `${URL}/department/D_deptnamelist`
-            axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
                 console.log(result)
@@ -78,7 +96,12 @@ const WorkerVehicleMapping = () => {
 
     const loadvehicleinspectionid =() =>{
         const url = `${URL}/vehicle/V_vinspectionidlist/${vehicle_id}`
-            axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
                 console.log(result)
@@ -94,7 +117,12 @@ const WorkerVehicleMapping = () => {
 
     const loadvehicleinspectiondetails =() =>{
         const url = `${URL}/admin/V_vehicleinspectionfinalworkstatus/${vehicle_inspection_id}`
-            axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
                 console.log(result)
@@ -114,7 +142,12 @@ const WorkerVehicleMapping = () => {
         if(sessionStorage.getItem('role') == 'worker')
         {
             const url = `${URL}/worker/W_vehicleinspectionhistory/${vehicle_inspection_id}`
-            axios.get(url).then((response) => {
+            const options = {
+                method: 'GET',
+                headers: { 'token': token },
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 if(result['status'] == 'success') {
                     console.log(result)
@@ -130,7 +163,12 @@ const WorkerVehicleMapping = () => {
         else
         {
             const url = `${URL}/worker/W_vehicleinspectionhistorybyid/${vehicle_inspection_id}/${sessionStorage.getItem('staff_id')}`
-            axios.get(url).then((response) => {
+            const options = {
+                method: 'GET',
+                headers: { 'token': token },
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 if(result['status'] == 'success') {
                     console.log(result)
@@ -147,8 +185,13 @@ const WorkerVehicleMapping = () => {
 
     const MappingVehicleWithdept =() =>{
         setFlag3(true)
-        const url = `${URL}/admin/A_vehicleworkermapping/${vehicle_inspection_id}/${deptname}`
-            axios.post(url).then((response) => {
+        const url = `${URL}/admin/A_vehicleworkermapping/${vehicle_inspection_id}/${dept_id}`
+        const options = {
+            method: 'POST',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
                 console.log(result)
@@ -164,8 +207,13 @@ const WorkerVehicleMapping = () => {
     }
 
     const loadstaffidlist =() =>{
-        const url = `${URL}/department/D_deptwisestaff/${deptname}`
-            axios.get(url).then((response) => {
+        const url = `${URL}/department/D_deptwisestaff/${dept_id}`
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
                 console.log(result)
@@ -180,8 +228,13 @@ const WorkerVehicleMapping = () => {
     }
 
     const assignworkerfromassigneddept =() =>{
-        const url = `${URL}/admin/A_assignworkerforassigneddept/${vehicle_inspection_id}/${deptname}/${staff_id}`
-            axios.put(url).then((response) => {
+        const url = `${URL}/admin/A_assignworkerforassigneddept/${vehicle_inspection_id}/${dept_id}/${staff_id}`
+        const options = {
+            method: 'PUT',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
                 console.log(result)
@@ -197,7 +250,12 @@ const WorkerVehicleMapping = () => {
 
     const deleteperticulardeptinspectiondetails =(data) =>{
         const url = `${URL}/admin/A_deleteperticulardeptinspectiondetails/${data}`
-            axios.delete(url).then((response) => {
+        const options = {
+            method: 'DELETE',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
                 console.log(result)
@@ -409,11 +467,11 @@ const WorkerVehicleMapping = () => {
                         <Row className="mb-3">
                             <Form.Group as={Col} xs={4}>
                             <Form.Label>Dept_Name</Form.Label>
-                                <Form.Select onChange={(e) => setDeptName(e.currentTarget.value)}>
+                                <Form.Select onChange={(e) => setDept_id(e.target.value)}>
                                 <option>...other</option>
                                 {dname.map((e) => {
                                     return(
-                                        <option>{e.dept_name}</option>
+                                        <option value={e.dept_id}>{e.dept_name}</option>
                                     )
                                 })}
                                 </Form.Select>

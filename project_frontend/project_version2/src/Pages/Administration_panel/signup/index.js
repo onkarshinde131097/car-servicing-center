@@ -1,26 +1,31 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import axios from 'axios'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { URL } from './../../../config';
 import { useNavigate } from 'react-router'
 import { toast } from 'react-toastify'
-import { Form, Col, Row, Button } from 'react-bootstrap'
+import { Form, Col, Row } from 'react-bootstrap'
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css'
 import AdminNavbar from '../../../component/Navbar/AdminNavbar/AdminNavbar';
 
 const AdministratorSignup = () => {
+  const [deptlist, setDeptlist] = useState([])
   const [first_name, setFirst_name] = useState('')
   const [last_name, setLast_name] = useState('')
   const [mobile_no, setMobile_no] = useState('')
+  const [role, setRole] = useState('')
   const [email, setEmail] = useState('')
   const [password] = useState('master')
   const [confirmPassword] = useState('master')
   const [dept_id, setDept_id] = useState(0)
   const [salary, setSalary] = useState(7000)
 
+  let token = localStorage.getItem('token')
+  console.log(token);
+  
   // used to navigate from one component to another
   const navigate = useNavigate()
 
@@ -43,6 +48,8 @@ const AdministratorSignup = () => {
       toast.warning('dept_no does not match') 
     } else if (salary < 7000) {
       toast.warning('Salary is below than Basic Salary') 
+    } else if (role.length == 0) {
+      toast.warning('Please select appropriate role from below list') 
     } else {
       const body = {
         first_name,
@@ -52,21 +59,28 @@ const AdministratorSignup = () => {
         password,
         dept_id,
         salary,
+        role,
       }
 
       // url to call the api
-      const url = `${URL}/admin/A_signup`
+      const url = `${URL}/admin/S_signup`
       // http method: post
       // body: contains the data to be sent to the API
-      axios.post(url, body).then((response) => {
+      const options = {
+        method: 'POST',
+        headers: { 'token': token },
+        data : body,
+        url,
+      };
+      axios(options).then((response) => {
         // get the data from the response
         const result = response.data
         console.log(result)
         if (result['status'] === 'success') {
-          toast.success('Successfully signed up New Worker')
+          toast.success(`Successfully signed up ${first_name}${' '}${last_name} by [ ${sessionStorage.getItem('first_name')} : (${'role'}) ]`)
 
           // navigate to the signin page
-          navigate('/address')
+          navigate('/administratoraddress')
         } else {
           toast.error(result['error'])
         }
@@ -78,10 +92,37 @@ const AdministratorSignup = () => {
     navigate('/adminhome')
   }
 
+  const loaddeptlist = () => {
+    const url = `${URL}/department/D_deptnamelist`
+
+    const options = {
+      method: 'GET',
+      headers: { 'token': token },
+      url,
+    };
+    axios(options).then((Response) => {
+      const result = Response.data
+      if(result.status === 'success')
+      {
+          console.log(result.data)
+          toast.success('fetched')
+          setDeptlist(result.data)
+      }
+    })
+}
+
+useEffect((e) => {
+    if(sessionStorage.getItem('loginStatus') != 1)
+    {
+        navigate('/administratorsignin')
+    }
+    loaddeptlist()
+},[])
+
   return (
   <div style={{color:'white'}}>
     <AdminNavbar />
-    <div id='wholepage' style={{backgroundImage:`url('https://cdn2.vectorstock.com/i/1000x1000/70/21/dark-abstract-background-with-yellow-shape-black-vector-32207021.jpg')`,opacity:'0.9',backgroundRepeat:'no-repeat',backgroundAttachment:'fixed',backgroundSize:'100% 100%'}}>
+    <div id='wholepage' style={{backgroundImage:`url('https://personalitymeasurement.com/wp-content/uploads/2016/06/StockSnap_XZHBQOR9GM.jpg')`,opacity:'0.9',backgroundRepeat:'no-repeat',backgroundAttachment:'fixed',backgroundSize:'100% 120%'}}>
       <div className="row">
         <div className="col" id='timeline'>
         </div>
@@ -142,19 +183,6 @@ const AdministratorSignup = () => {
 
             <div className="mb-3">
               <label htmlFor="" className="label-control">
-                Dept_No
-              </label>
-              <input
-                onChange={(e) => {
-                  setDept_id(e.target.value)
-                }}
-                type="number"
-                className="form-control"
-              />
-            </div>
-
-            <div className="mb-3">
-              <label htmlFor="" className="label-control">
                 Salary
               </label>
               <input
@@ -166,6 +194,37 @@ const AdministratorSignup = () => {
               />
             </div>
 
+            <Row  className="mb-3">
+            <Form.Group as={Col} xs={5}>
+                <Form.Label >Dept_name</Form.Label>
+            </Form.Group>
+            <Form.Group as={Col} xs={7}>
+                <Form.Select onChange={(e) => setDept_id(e.target.value)}>
+                    <option>...other</option>
+                    {deptlist.map((e) => {
+                        return(
+                          <option value={e.dept_id}>{e.dept_name}</option>
+                        )
+                    })}
+                </Form.Select>
+            </Form.Group>
+            </Row>
+
+            <Row>
+              <Form.Group as={Col} xs={5}>
+              <Form.Label>Organizational Role</Form.Label>
+              </Form.Group>
+
+              <Form.Group as={Col} xs={7}>
+                  <Form.Select onChange={(e) => setRole(e.target.value)}>
+                  <option>...select role</option>
+                  <option>admin</option>
+                  <option>worker</option>
+                  </Form.Select>
+              </Form.Group>
+            </Row>
+
+            <br />
             <div className="mb-3">
               <div>
                 <Link to="/adminsistratorsignin">Signin here</Link>

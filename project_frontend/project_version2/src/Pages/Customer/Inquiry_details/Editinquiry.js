@@ -19,9 +19,17 @@ function Editinquiry() {
 
     const navigate = useNavigate()
 
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     const loadcustomeridlist = () => {
         const url = `${URL}/admin/A_customeridlist`
-        axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+          };
+          axios(options).then((response) => {
             const result = response.data
             console.log(result)
             if (result['status'] == 'success') {
@@ -42,7 +50,13 @@ function Editinquiry() {
                 inquiry_data,
             }
             const url = `${URL}/inquiry/C_updateinquiry/${inquiry_id}`
-            axios.put(url,body).then((response) => {
+            const options = {
+                method: 'POST',
+                headers: { 'token': token },
+                data : body,
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 console.log(result)
                 if (result['status'] == 'success') {
@@ -65,7 +79,13 @@ function Editinquiry() {
                 organizational_comment,
             }
             const url = `${URL}/inquiry//A_comment/${inquiry_id}`
-            axios.put(url,body).then((response) => {
+            const options = {
+                method: 'POST',
+                headers: { 'token': token },
+                data : body,
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 console.log(result)
                 if (result['status'] == 'success') {
@@ -79,7 +99,12 @@ function Editinquiry() {
 
     const loadcustominquirydetails = () => {
         const url = `${URL}/inquiry/C_getallinquiriesbyid/${inquiry_id}`
-        axios.get(url).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             console.log(result)
             if (result['status'] == 'success') {
@@ -93,7 +118,12 @@ function Editinquiry() {
         if(sessionStorage.getItem('customer_id'))
         {
             const url = `${URL}/inquiry/I_allinquiriesids/${sessionStorage.getItem('customer_id')}`
-            axios.get(url).then((response) => {
+            const options = {
+                method: 'GET',
+                headers: { 'token': token },
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 console.log(result)
                 if (result['status'] == 'success') {
@@ -105,7 +135,12 @@ function Editinquiry() {
         else
         {
             const url = `${URL}/inquiry/I_allinquiriesids/${customer_id}`
-            axios.get(url).then((response) => {
+            const options = {
+                method: 'GET',
+                headers: { 'token': token },
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 console.log(result)
                 if (result['status'] == 'success') {

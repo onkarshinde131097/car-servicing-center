@@ -9,6 +9,9 @@ function Updateservice() {
     const [thumbnail, setThumbnail] = useState(undefined)
     const [service_id, setService_Id] = useState(undefined)
 
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     const AddImageToDB = () => {
       if (!thumbnail) {
         toast.warning('please select Image to upload..')
@@ -21,7 +24,13 @@ function Updateservice() {
         const url = `${URL}/A_updateserviceimage`
   
         // make api call using axios
-        axios.put(url,data).then((response) => {
+        const options = {
+          method: 'PUT',
+          headers: { 'token': token },
+          data,
+          url,
+        };
+        axios(options).then((response) => {
           // get the server result
           const result = response.data
           console.log(result)

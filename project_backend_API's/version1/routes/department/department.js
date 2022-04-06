@@ -77,6 +77,7 @@ router.get('/D_deptnamelist',(request,response) => {
     const statement =
     `
     select
+    dept_id,
     dept_name
     from
     dept_details
@@ -91,18 +92,20 @@ router.get('/D_deptnamelist',(request,response) => {
 // onkar
 // P_done
 //get list of staff_id by dept_name 
-router.get('/D_deptwisestaff/:dept_name',(request,response) => {
-    const { dept_name } = request.params
+router.get('/D_deptwisestaff/:dept_id',(request,response) => {
+    const { dept_id } = request.params
     const connection = db.openConnection()
 
     const statement = 
     `
     select
-    staff_id
+    staff_id,
+    first_name,
+    last_name
     from
     administrator
     where
-    dept_id = (select dept_id from dept_details where dept_name = "${dept_name}")
+    dept_id = ${dept_id}
     `
     connection.query(statement,(error,result) => {
         connection.end()

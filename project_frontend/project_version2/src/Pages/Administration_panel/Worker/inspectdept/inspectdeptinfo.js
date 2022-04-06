@@ -8,6 +8,8 @@ import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavb
 
 function Inspectdeptinfo() {
     const [data, setData] = useState([])
+    let token = localStorage.getItem('token')
+    console.log(token);
 
     const loadinspectDeptDetails = () => {
         
@@ -18,7 +20,13 @@ function Inspectdeptinfo() {
       
         console.log({body});
         const url = `${URL}/worker/W_viewalldeptwork/${deptid}`
-        axios.get(url,body).then((response) => {
+        const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            data : body,
+            url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             console.log(result)
             if (result['status'] == 'success') {

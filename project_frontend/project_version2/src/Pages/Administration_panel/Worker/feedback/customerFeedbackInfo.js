@@ -15,12 +15,20 @@ import { useNavigate } from 'react-router';
 function CustomerFeedbackInfo() {
     const [data, setData] = useState([])
     const navigate = useNavigate()
+    
+    let token = localStorage.getItem('token')
+    console.log(token);
 
     const loadCustomerFeedbackDetails = () => {
       if(sessionStorage.getItem('role') == 'admin' || sessionStorage.getItem('role') == 'worker')
       { 
         const url = `${URL}/worker/W_viewallratings`
-        axios.get(url).then((response) => {
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+        axios(options).then((response) => {
             const result = response.data
             console.log(result)
             if (result['status'] == 'success') {
@@ -33,7 +41,12 @@ function CustomerFeedbackInfo() {
       {
           const customer_id = sessionStorage.getItem('customer_id')
           const url = `${URL}/worker/W_viewallratingsofcustomerid/${customer_id}`
-          axios.get(url).then((response) => {
+          const options = {
+            method: 'GET',
+            headers: { 'token': token },
+            url,
+          };
+          axios(options).then((response) => {
               const result = response.data
               console.log(result)
               if (result['status'] == 'success') {

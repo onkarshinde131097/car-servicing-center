@@ -10,12 +10,19 @@ import { URL } from './../../../../config';
 function FinalInspectionList() {
     const [data, setData] = useState([])
     const navigate = useNavigate()
+    let token = localStorage.getItem('token')
+    console.log(token);
 
     const loadinspectWorkDetails = () => {
         if(sessionStorage.getItem('customer_id'))
         {
             const url = `${URL}/vehicle/V_masterfinalinspectionstatusbyid/${sessionStorage.getItem('customer_id')}`
-            axios.get(url).then((response) => {
+            const options = {
+                method: 'GET',
+                headers: { 'token': token },
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 console.log(result)
                 if (result['status'] == 'success') {
@@ -27,7 +34,12 @@ function FinalInspectionList() {
         else
         {
             const url = `${URL}/vehicle/V_masterfinalinspectionstatus`
-            axios.get(url).then((response) => {
+            const options = {
+                method: 'GET',
+                headers: { 'token': token },
+                url,
+            };
+            axios(options).then((response) => {
                 const result = response.data
                 console.log(result)
                 if (result['status'] == 'success') {

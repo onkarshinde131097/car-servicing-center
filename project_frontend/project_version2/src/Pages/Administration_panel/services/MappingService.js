@@ -10,11 +10,19 @@ import { URL } from './../../../config';
 import { toast } from 'react-toastify';
 
 function MappingService({ service }) {
+  let token = localStorage.getItem('token')
+  console.log(token);
+
     function DeleteService(service){
       console.log(service)
 
       const url = `${URL}/admin/S_deleteservice/${service}`
-      axios.delete(url).then((response)=>{
+      const options = {
+        method: 'DELETE',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((response)=>{
         const result = response.data
         if(result.status === 'success')
         {

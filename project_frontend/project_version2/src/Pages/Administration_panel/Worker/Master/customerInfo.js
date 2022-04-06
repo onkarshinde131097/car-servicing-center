@@ -7,23 +7,30 @@ import { Table, Form, FormControl, Button, Col } from 'react-bootstrap';
 import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 import { useLocation, useNavigate } from 'react-router';
 
-
 function CustomerInfo() {
     const [data, setData] = useState([])
     const { state } = useLocation()
     const { vehicle_id } = state
     const navigate = useNavigate()
-    
+
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     const loadCustomerDetails = () => {
-        const url = `${URL}/worker/W_customerpickupdropdetails/${vehicle_id}`
-        axios.get(url).then((response) => {
-            const result = response.data
+      const url = `${URL}/worker/W_customerpickupdropdetails/${vehicle_id}`
+      const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+      };
+      axios(options).then((response) => {
+        const result = response.data
+        console.log(result)
+        if (result['status'] == 'success') {
+            setData(result['data'])
             console.log(result)
-            if (result['status'] == 'success') {
-                setData(result['data'])
-                console.log(result)
-            }
-        })
+        }
+      })
     }
 
     useEffect(() => {

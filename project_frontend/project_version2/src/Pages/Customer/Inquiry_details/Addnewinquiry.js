@@ -12,6 +12,9 @@ function Addnewinquiry() {
     const [data,setData] = useState('')
     const navigate = useNavigate()
 
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     const addinquiry = () => {
         const url = `${URL}/inquiry/C_addnewinquiry/${customer_id}`
         if(data.length === 0)
@@ -23,7 +26,13 @@ function Addnewinquiry() {
             const body = {
                 inquiry_data : data,
             }
-            axios.post(url,body).then((Response) => {
+            const options = {
+                method: 'POST',
+                headers: { 'token': token },
+                data : body,
+                url,
+              };
+              axios(options).then((Response) => {
                 const result = Response.data
                 if(result.status === 'success')
                 {

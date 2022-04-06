@@ -1,4 +1,6 @@
-USE project_v2;
+-- create database dac_project_2022;
+
+use dac_project_2022;
 
 SHOW TABLES;
 
@@ -106,7 +108,7 @@ INSERT INTO administrator VALUES(default,20,default,"hetal","Kulkarni","hetal@gm
 INSERT INTO administrator VALUES(default,30,default,"Sandeep","Mahajan","sandeep@gmail.com","098f6bcd4621d373cade4e832627b4f6","9532875452","India","Maharashtra","Satara","Phaltan","Army Campus area, Gandhi chauk, Phaltan",841,400003,25460,default,"Worker",default);
 INSERT INTO administrator VALUES(default,40,default,"Mandar","sanglikar","mandar@gmail.com","098f6bcd4621d373cade4e832627b4f6","9715845454","India","Maharashtra","Satara","Phaltan","Ch. Shivaji Maharaj chauk, Satara",0023,400403,34800,default,"Worker",default);
 INSERT INTO administrator VALUES(default,50,default,"Manisha","Bhosale","manisha@gmail.com","098f6bcd4621d373cade4e832627b4f6","7844554542","India","Maharashtra","Satara","dhumal","Civil hospital road, Vrundavan Garden, dhumal",1478,400141,20540,default,"Worker",default);
-INSERT INTO administrator VALUES(default,60,default,"Manisha","Bhosale","manisha@gmail.com","098f6bcd4621d373cade4e832627b4f6","7844554542","India","Karnataka","Tamadlage","Tamadlage","Aryan hospital road, Rajani Garden,Tamadlage",14,419051,20670,default,"Worker",default);
+INSERT INTO administrator VALUES(default,60,default,"bharat","malgave","bharat@gmail.com","098f6bcd4621d373cade4e832627b4f6","9548124542","India","Karnataka","Tamadlage","Tamadlage","Aryan hospital road, Rajani Garden,Tamadlage",14,419051,20670,default,"Worker",default);
 
 SELECT * FROM administrator;
 
@@ -134,7 +136,6 @@ INSERT INTO dept_details VALUES(40,"Denting and Painting",default);
 INSERT INTO dept_details VALUES(50,"Washing",default);
 INSERT INTO dept_details VALUES(60,"Re-Furbishing",default);
 INSERT INTO dept_details VALUES(70,"Customer_Care",default);
-
 
 SELECT * FROM dept_details;
  

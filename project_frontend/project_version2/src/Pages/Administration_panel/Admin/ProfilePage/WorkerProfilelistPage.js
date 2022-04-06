@@ -11,10 +11,17 @@ import { useNavigate } from 'react-router'
 function WorkerProfilePage() {
   const [data, setData] = useState([])
   const navigate = useNavigate()
-
+  let token = localStorage.getItem('token')
+  console.log(token);
+  
   const loadProfiles =() =>{
-    const url = `${URL}/admin/A_getallworkers`
-      axios.get(url).then((response) => {
+  const url = `${URL}/admin/A_getallworkers`
+  const options = {
+    method: 'GET',
+    headers: { 'token': token },
+    url,
+  };
+  axios(options).then((response) => {
       const result = response.data
       if (result['status'] == 'success') {
         setData(result['data'])
@@ -36,11 +43,11 @@ function WorkerProfilePage() {
     <AdminNavbar />
     <h1 style={{border:'1px dotted black',padding:'20px',textAlign:'center'}}>Worker Profile List</h1>
     <Box sx={{ flexGrow: 1 }}>
-    <Row xs={1} md={3} className="g-4">
-    {data.map((data) => (
-      <ProfileCard data={data} />        
-    ))}
-    </Row>
+      <Row xs={1} md={3} className="g-4">
+        {data.map((data) => (
+          <ProfileCard data={data} />        
+        ))}
+      </Row>
     </Box>
     <br />
   </table>  

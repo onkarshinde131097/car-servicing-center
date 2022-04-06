@@ -30,7 +30,15 @@ function AdminHome() {
       const url = `${URL}/A_updateprofileimage`
 
       // make api call using axios
-      axios.put(url,data).then((response) => {
+      let token = localStorage.getItem('token')
+        console.log(token);
+        const options = {
+            method: 'POST',
+            headers: { 'token': token },
+            data,
+            url,
+        };
+        axios(options).then((response) => {
         // get the server result
         const result = response.data
         console.log(result)

@@ -29,8 +29,15 @@ function Sessionpworkdatabox() {
     var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   
     const loadpendingworkCountes =() =>{
-      const url2 = `${URL}/admin/O_pendingworkcounts`
-        axios.get(url2).then((response) => {
+      const url = `${URL}/admin/O_pendingworkcounts`
+      let token = localStorage.getItem('token')
+      console.log(token);
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+        axios(options).then((response) => {
         const result = response.data
         if (result['status'] == 'success') {
           setPWorkData(result['data'])

@@ -7,17 +7,24 @@ import { URL } from '../../../../config';
 
 
 function inquiry({data}) {
+  let token = localStorage.getItem('token')
+  console.log(token);
 
   const deleteinquiry = (data) => {
     const url = `${URL}/inquiry/C_deleteinquiry/${data}`
-    axios.delete(url).then((Response) => {
-        const result = Response.data
-        if(result.status === 'success')
-        {
-            toast.warning('deleted successfully')
-            console.log(result)
-            window.location.reload()
-        }
+    const options = {
+      method: 'DELETE',
+      headers: { 'token': token },
+      url,
+    };
+    axios(options).then((Response) => {
+      const result = Response.data
+      if(result.status === 'success')
+      {
+          toast.warning('deleted successfully')
+          console.log(result)
+          window.location.reload()
+      }
     })
 }
 
