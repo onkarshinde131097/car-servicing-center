@@ -6,7 +6,6 @@ import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify';
 import MappingService from './MappingService'
 import { URL } from './../../../config';
-import AdminNavbar from './../../../component/Navbar/AdminNavbar/AdminNavbar';
 
 const ShowServices = ()=>{
     const [services, setServices] = useState([])
@@ -46,7 +45,6 @@ const ShowServices = ()=>{
 
     return (
     <div className='container'>
-        <AdminNavbar />
       <h1 className="page-title">Products</h1>
 
         <Link to="/updateservice">

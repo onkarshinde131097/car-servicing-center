@@ -2,7 +2,6 @@ import React, { useEffect } from 'react'
 import axios from 'axios';
 import { useState } from 'react';
 import { Table,Form, Col, Row, Button } from 'react-bootstrap'
-import CustomerNavbar from './../../../../component/Navbar/CustomerNavbar/CustomerNavbar';
 import { toast } from 'react-toastify';
 import { URL } from './../../../../config';
 import { useLocation,useNavigate } from 'react-router';
@@ -75,7 +74,6 @@ function PaymentProcess() {
 
   return (
     <div>
-        <CustomerNavbar />
         <div style={{backgroundImage: `url('https://w0.peakpx.com/wallpaper/349/790/HD-wallpaper-black-floral-background-black-backgrounds-vintage-floral-pattern-black-vintage-background-floral-patterns-black-damask-pattern-gray-retro-backgrounds-floral-vintage-pattern-vintage-backgrounds.jpg')`,width:'100%'}}>
         <div style={{backgroundImage:`url('https://www.venkateshwarhospitals.com/images/online-pay-banner.jpg')`,width:'100%',padding:'1% 2% 1% 2%'}}>
             <h1 style={{padding:'7%',fontSize:'350%',color:'white',fontFamily:'sans',fontWeight:'bolder',border:'3px solid white'}}>PAYMENT GATEWAY</h1>

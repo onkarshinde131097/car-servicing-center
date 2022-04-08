@@ -6,7 +6,6 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import WorkerNavbar from './../../Navbar/WorkerNavbar/WorkerNavbar';
 import { formatDate, formatDateAgo } from '../../../Utils'
 
 function WorkerProfileDetails() {
@@ -28,7 +27,6 @@ function WorkerProfileDetails() {
 
   return(
     <div>
-      <WorkerNavbar />
       <br />
       <hr />
         <h1 id='top'><i>Profile Page </i></h1>{'   '}<h6>Staff_Id : {data.staff_id}</h6>
@@ -77,8 +75,7 @@ function WorkerProfileDetails() {
                         </tr>
                         <tr style={{width:'100%',border:'1px solid black',bordeCollapse: 'collapse'}}>
                             <td style={{width:'50%',border:'1px solid black',bordeCollapse: 'collapse',paddingLeft:'15%',padding:'20px'}}><b>Date_of_Joining<br /></b></td>
-                            <td style={{width:'50%',border:'1px solid black',bordeCollapse: 'collapse',paddingLeft:'10%'}}>on {formatDate(data.createdTimestamp)} (
-            {formatDateAgo(data.createdTimestamp)})</td>
+                            <td style={{width:'50%',border:'1px solid black',bordeCollapse: 'collapse',paddingLeft:'10%'}}>on {formatDate(data.createdTimestamp)} ({formatDateAgo(data.createdTimestamp)})</td>
                         </tr>
                     </table>
                 </td>

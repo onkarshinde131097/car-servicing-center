@@ -4,7 +4,6 @@ import CustomerFeedbackDetails from './customerFeedback'
 import axios from 'axios';
 import { URL } from '../../../../config';
 import { Form, FormControl, Button, Col, Row } from 'react-bootstrap';
-import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 import Sessionfeedbackbox from '../../../../component/Sessions/Sessionfeedbackbox';
 import Sessioncustomerbox from './../../../../component/Sessions/Sessioncustomerbox';
 import SessionPositiveFeedbackBox from './../../../../component/Sessions/SessionPositiveFeedbackBox';
@@ -71,7 +70,6 @@ function CustomerFeedbackInfo() {
 
     return (
         <div>
-          <WorkerNavbar />
             <br />
             <Row>
               <Col xs={3}><Sessioncustomerbox /></Col>

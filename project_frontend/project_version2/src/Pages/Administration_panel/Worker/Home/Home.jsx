@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import WorkerNavbar from '../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 import { Col, Row } from 'react-bootstrap';
 import Sessioncustomerbox from './../../../../component/Sessions/Sessioncustomerbox';
 import Sessioncworkdatabox from './../../../../component/Sessions/Sessioncworkbox';
@@ -18,7 +17,6 @@ function WorkerHome() {
   },[])
   return (
     <div>
-      <WorkerNavbar />
         <br />
         <Row>
           <Col xs={3}><Sessioncustomerbox /></Col>

@@ -8,8 +8,7 @@ import { URL } from './../../../config';
 import CustomizedTimeline from './../../../component/timeline/timelineMap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './address.css'
-import { Form, Col, Row, Button } from 'react-bootstrap'
-import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar'
+import { Form, Col, Row } from 'react-bootstrap'
 
 const Address = () => {
   const [country, setCountry] = useState('')
@@ -93,7 +92,6 @@ const Address = () => {
 
   return (
   <div  style={{color:'white'}}>
-    <CustomerNavbar />
     <div id='wholepage' style={{backgroundImage:`url('https://wallpaperaccess.com/full/5881879.jpg')`,backgroundRepeat:'no-repeat',backgroundAttachment:'fixed',backgroundSize:'100% 100%'}}>
       <div className="row">
         <div className="col" id='timeline' style={{padding:'6% 1% 5% 1%',margin:'1%'}}>

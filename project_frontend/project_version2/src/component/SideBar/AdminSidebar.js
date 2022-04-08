@@ -26,9 +26,9 @@ export default props => {
   }
   return (
 <Menu style={{width:'50%'}}>
-    <SideNav style={{marginLeft:'10px',background:'#0000005a'}} collapseOnSelect Collapse>
-        <SideNav.Toggle defaultSelected={{Selection:'true'}}/>
-        <SideNav.Nav defaultSelected="home">
+    <SideNav style={{marginLeft:'10px',background:'#0000005a'}}>
+        <SideNav.Toggle />
+        <SideNav.Nav>
 
             {/* item 1 : HOME */}
             <NavItem eventKey="home">

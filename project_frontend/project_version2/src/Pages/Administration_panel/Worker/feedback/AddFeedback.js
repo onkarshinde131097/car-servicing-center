@@ -6,7 +6,6 @@ import { Form, Button, Col, Row } from 'react-bootstrap';
 import { toast } from 'react-toastify';
 import Rating from '@mui/material/Rating';
 import { URL } from './../../../../config';
-import CustomerNavbar from './../../../../component/Navbar/CustomerNavbar/CustomerNavbar';
 
 function AddFeedback() {
     const customer_id = sessionStorage.getItem('customer_id')
@@ -83,7 +82,6 @@ function AddFeedback() {
 
   return (
     <div>
-        <CustomerNavbar />
         <br />
             <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 30% 2% 30%',background:'orange',color:'white'}}>Add New Feedback</h2>
         <br />

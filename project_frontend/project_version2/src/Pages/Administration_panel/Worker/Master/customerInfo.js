@@ -4,7 +4,6 @@ import CustomerDetails from './customerDetails'
 import axios from 'axios';
 import { URL } from './../../../../config';
 import { Table, Form, FormControl, Button, Col } from 'react-bootstrap';
-import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 import { useLocation, useNavigate } from 'react-router';
 
 function CustomerInfo() {
@@ -43,7 +42,6 @@ function CustomerInfo() {
 
     return (
         <div>
-          <WorkerNavbar />
           <br />
           { !sessionStorage.getItem('customer_id') ?
           <>

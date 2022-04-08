@@ -78,7 +78,6 @@ function CustomerProfile() {
 
   return (
     <div>
-        <CustomerNavbar />
         <hr />
             <h1 id='top'><i>Profile Page </i></h1>{'   '}<h6>Customer_id : {data.customer_id}</h6>
         <hr />

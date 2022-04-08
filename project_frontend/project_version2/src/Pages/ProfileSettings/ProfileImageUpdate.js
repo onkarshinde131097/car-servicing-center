@@ -4,26 +4,25 @@ import { useNavigate } from 'react-router'
 import axios from 'axios'
 import { URL } from '../../config';
 import { toast } from 'react-toastify';
-import CustomerNavbar from '../../component/Navbar/CustomerNavbar/CustomerNavbar';
-import AdminNavbar from '../../component/Navbar/AdminNavbar/AdminNavbar';
-import WorkerNavbar from '../../component/Navbar/WorkerNavbar/WorkerNavbar';
 import { Link } from 'react-router-dom';
 import MappingImage from './../Administration_panel/Admin/ImageReflect/MappingImage';
 import { Form, Col, Row } from 'react-bootstrap';
 
 function ProfileImageUpdate() {
-    const [thumbnail, setThumbnail] = useState(undefined)
+    const [thumbnail1, setThumbnail1] = useState(undefined)
+    const [thumbnail2, setThumbnail2] = useState(undefined)
     const staff_id = sessionStorage.getItem('staff_id')
     const customer_id = sessionStorage.getItem('customer_id')
     const [profile, setProfile] = useState([])
     const navigate = useNavigate()
   
-    const AddImageToDB = () => {
-      if (!thumbnail) {
+    const updateprofileimage = () => {
+      if (!thumbnail1) {
         toast.warning('please select Image to upload..')
-      } else if(sessionStorage.getItem('staff_id')) {
+      } 
+      else if(sessionStorage.getItem('staff_id')) {
         const data = new FormData()
-        data.append('image', thumbnail)
+        data.append('image', thumbnail1)
         data.append('staff_id',staff_id)
   
         // url to make signin api call
@@ -43,7 +42,7 @@ function ProfileImageUpdate() {
         })
       } else {
         const data = new FormData()
-        data.append('image', thumbnail)
+        data.append('image', thumbnail1)
         data.append('customer_id',customer_id)
   
         // url to make signin api call
@@ -57,6 +56,33 @@ function ProfileImageUpdate() {
           if (result['status'] == 'success') {
             toast.success('Picture Added...')
             navigate('/customerprofiledetails')
+          } else {
+            toast.error('Invalid selection of image...')
+          }
+        })
+      }
+    }
+    
+    const updateprofiledocument = () => {
+      if (!thumbnail2) {
+        toast.warning('please select Image to upload..')
+      } 
+      else if(sessionStorage.getItem('staff_id')) {
+        const data = new FormData()
+        data.append('image', thumbnail2)
+        data.append('staff_id',staff_id)
+  
+        // url to make signin api call
+        const url = `${URL}/S_updateprofileimage/${staff_id}`
+  
+        // make api call using axios
+        axios.put(url,data).then((response) => {
+          // get the server result
+          const result = response.data
+          console.log(result)
+          if (result['status'] == 'success') {
+            toast.success('Picture Added...')
+            navigate('/profiledetailsadministrator')
           } else {
             toast.error('Invalid selection of image...')
           }
@@ -107,7 +133,7 @@ function ProfileImageUpdate() {
     
   return (
     <div>
-        {sessionStorage.getItem('customer_id') ?
+        {/* {sessionStorage.getItem('customer_id') ?
         <CustomerNavbar />
         :
         <>
@@ -117,7 +143,7 @@ function ProfileImageUpdate() {
           <WorkerNavbar />
           }
         </>
-        }
+        } */}
         <Row style={{margin:'1%',padding:'2%'}}>
           <Col>
           {profile.map((profile) =>{
@@ -128,7 +154,7 @@ function ProfileImageUpdate() {
             <label htmlFor="">Thumbail</label>
             <input
                 onChange={(e) => {
-                    setThumbnail(e.target.files[0])
+                    setThumbnail1(e.target.files[0])
                 }}
                 accept="image/*"
                 type="file"
@@ -137,7 +163,7 @@ function ProfileImageUpdate() {
         </div>
         </Form.Group>
         <div className="mb-3">
-            <button onClick={() => AddImageToDB()} className="btn btn-success" style={{marginRight:'2%'}}>
+            <button onClick={() => updateprofileimage()} className="btn btn-success" style={{marginRight:'2%'}}>
                 Save Profile
             </button>
             <Link to="/adminhome">
@@ -154,7 +180,7 @@ function ProfileImageUpdate() {
             <label htmlFor="">Thumbail</label>
             <input
                 onChange={(e) => {
-                    setThumbnail(e.target.files[0])
+                    setThumbnail2(e.target.files[0])
                 }}
                 accept="image/*"
                 type="file"
@@ -163,7 +189,7 @@ function ProfileImageUpdate() {
         </div>
         </Form.Group>
         <div className="mb-3">
-            <button onClick={() => AddImageToDB()} className="btn btn-success" style={{marginRight:'2%'}}>
+            <button onClick={() => updateprofiledocument()} className="btn btn-success" style={{marginRight:'2%'}}>
                 Save Profile
             </button>
             <Link to="/adminhome">

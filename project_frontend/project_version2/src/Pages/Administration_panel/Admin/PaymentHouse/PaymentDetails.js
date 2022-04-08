@@ -4,7 +4,6 @@ import { URL } from '../../../../config';
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { Row, Form, Col, Button } from 'react-bootstrap';
-import AdminNavbar from '../../../../component/Navbar/AdminNavbar/AdminNavbar';
 import { formatDate,formatDateAgo } from './../../../../Utils';
 import { useNavigate } from 'react-router';
 
@@ -169,7 +168,6 @@ function PaymentDetails() {
 
   return (
     <div style={{backgroundImage:`url('https://wallpaperaccess.com/full/1177739.jpg')`,backgroundRepeat:'no-repeat',backgroundSize:'300% 100%',color:'white'}}>
-      <AdminNavbar />
       <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',background:'skyblue',color:'whitesmoke'}}>Payment Details</h2>
     <div style={{border:'2px solid gray',padding:'2%',margin:'1%'}}>
       <Row className="mb-3">

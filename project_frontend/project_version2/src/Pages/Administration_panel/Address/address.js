@@ -8,7 +8,6 @@ import { URL } from './../../../config';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './address.css'
-import AdminNavbar from '../../../component/Navbar/AdminNavbar/AdminNavbar'
 
 const AdministratorAddress = () => {
   const [country, setCountry] = useState('India')
@@ -183,7 +182,6 @@ const AdministratorAddress = () => {
 
   return (
     <div>
-    <AdminNavbar />
     <div id='wholepage' style={{backgroundImage:`url('https://images5.alphacoders.com/912/912044.jpg')`,opacity:'0.8',backgroundRepeat:'no-repeat',backgroundAttachment:'fixed',backgroundSize:'100% 100%'}}>
       <Row style={{color:'white'}}>
           <Col xs={12} style={{padding:'3%'}}>

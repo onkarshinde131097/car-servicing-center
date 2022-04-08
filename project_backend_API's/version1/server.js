@@ -61,9 +61,9 @@ app.use((request, response, next) => {
   if (
     request.url == '/admin/S_signup' ||
     request.url == '/admin/S_signin' ||
-    request.url == '/customer/C_sigin' || 
-    request.url.startsWith == ('/') 
-    // request.url.startsWith('/')
+    request.url == '/customer/C_signin' || 
+    request.url == '/customer/C_signup' ||
+    request.url.startsWith('/')
   ) {
     console.log(`token not needed`)
     next()
@@ -219,7 +219,8 @@ app.get('/S_profilephoto/:staff_id',(request, response) => {
     const statement = 
     `
     select
-    profile_photo
+    profile_photo,
+    documents
     from
     administrator
     where

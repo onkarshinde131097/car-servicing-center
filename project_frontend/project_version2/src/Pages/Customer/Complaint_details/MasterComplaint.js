@@ -5,7 +5,6 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 import { Form, Button, Col, Row, Table } from 'react-bootstrap';
 import Complaint from './Complaint';
-import WorkerNavbar from './../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 import { useNavigate } from 'react-router';
 
 function MasterComplaint() {
@@ -108,7 +107,6 @@ function MasterComplaint() {
 
   return (
     <div>
-        <WorkerNavbar />
             <br />
             <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 30% 3% 30%',background:'orange',color:'white'}}>Complaint Details</h2>
             <br />

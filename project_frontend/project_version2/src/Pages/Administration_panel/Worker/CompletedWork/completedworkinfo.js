@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react'
 import CompletedWork from './completedwork'
 import axios from 'axios';
 import { Table, Form, Button, Row, Col } from 'react-bootstrap';
-import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 import { URL } from './../../../../config';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router';
@@ -156,7 +155,6 @@ function Completedworkinfo() {
 
     return (
         <div>
-          <WorkerNavbar />
             <br />
             <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 20% 3% 20%',background:'green',color:'white'}}>completed work status</h2>
             { flag == false ?

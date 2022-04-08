@@ -1,7 +1,6 @@
 import React from 'react'
 import { useState, useEffect } from 'react';
 import { Form, Row, Col, Button } from 'react-bootstrap';
-import CustomerNavbar from '../../../../component/Navbar/CustomerNavbar/CustomerNavbar';
 import { useLocation, useNavigate } from 'react-router';
 import { URL } from './../../../../config';
 import { toast } from 'react-toastify';
@@ -57,7 +56,6 @@ function EditFeedbackPage() {
 
   return (
     <div>
-        <CustomerNavbar />
         <br />
         <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 20% 0 20%',background:'orange',color:'white'}}>Upadate Feedback Details</h2>
         <br />
@@ -100,13 +98,5 @@ function EditFeedbackPage() {
     </div>
   )
 }
-// createdTimestamp: "2022-03-03T21:35:29.000Z"
-// cust_fname: "Mahesh"
-// cust_lname: "kale"
-// customer_id: 2
-// dept_id: 10
-// dept_name: "Car Pick-up"
-// feedback_data: "Pick-up team is lazy, Worst experience with both pick-up & drop team"
-// feedback_id: 5
-// rating: 1
+
 export default EditFeedbackPage

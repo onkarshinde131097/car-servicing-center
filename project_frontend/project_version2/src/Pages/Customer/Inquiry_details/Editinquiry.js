@@ -1,7 +1,6 @@
 import React from 'react'
 import axios from 'axios';
 import { useState,useEffect } from 'react'; 
-import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar'
 import { Form, Row, Col, Button } from 'react-bootstrap';
 import { URL } from '../../../config';
 import { toast } from 'react-toastify';
@@ -51,7 +50,7 @@ function Editinquiry() {
             }
             const url = `${URL}/inquiry/C_updateinquiry/${inquiry_id}`
             const options = {
-                method: 'POST',
+                method: 'PUT',
                 headers: { 'token': token },
                 data : body,
                 url,
@@ -80,7 +79,7 @@ function Editinquiry() {
             }
             const url = `${URL}/inquiry//A_comment/${inquiry_id}`
             const options = {
-                method: 'POST',
+                method: 'PUT',
                 headers: { 'token': token },
                 data : body,
                 url,
@@ -165,7 +164,6 @@ function Editinquiry() {
 
     return (
         <div>
-            <CustomerNavbar />
             <br />
             <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 20% 3% 20%',background:'orange',color:'white'}}>Upadate Inquiry Details</h2>
             <br />

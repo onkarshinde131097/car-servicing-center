@@ -6,7 +6,6 @@ import axios from 'axios'
 import { useNavigate } from 'react-router'
 import { Form,Col,Row,Button,Table } from 'react-bootstrap'
 import { URL } from './../../../../config';
-import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
 import { formatDate, formatDateAgo } from './../../../../Utils';
 const WorkerVehicleMapping = () => {
     const [data, setData] = useState([])
@@ -138,8 +137,7 @@ const WorkerVehicleMapping = () => {
     }
 
     const loadvehicleinspectionhistory =() =>{
-        setFlag2(true)
-        if(sessionStorage.getItem('role') == 'worker')
+        if(sessionStorage.getItem('role') == 'worker' || sessionStorage.getItem('role') == 'admin')
         {
             const url = `${URL}/worker/W_vehicleinspectionhistory/${vehicle_inspection_id}`
             const options = {
@@ -283,11 +281,14 @@ const WorkerVehicleMapping = () => {
         loadvehicledetails()
         loadvehicleinspectionid()
         loaddeptidlist()
+        if(setInspData.length != 0)
+        {
+            loadvehicleinspectionhistory()
+        }
     }, []);
 
     return (
-        <div>
-        <AdminNavbar />
+        <div><br />
         {/* Vehicle Details By Vehicle_id */}
         <h1 style={{ marginTop:'20px',margin:'0 10% 0 10%',padding:' 1% 0 1% 29%',border:'1px solid black'}}>Vehicle Details</h1><br />
         <h6 style={{textAlign:'center'}}>(Please Enter Vehicle_id and click button to Fetch Data)</h6>
@@ -439,7 +440,8 @@ const WorkerVehicleMapping = () => {
                     <Form.Control type='text' value={videtails.final_work_status}/>
                     </Form.Group>
                 </Row>
-                { videtails.final_work_status == 'pending' ? <Button variant="primary" type="submit" >
+                { videtails.final_work_status == 'pending' ? 
+                <Button variant="primary" type="submit" onClick={() => setFlag2(true)}>
                     Assign Dept for work
                 </Button> 
                 : 
@@ -454,7 +456,7 @@ const WorkerVehicleMapping = () => {
     }
     <br />
     <br />
-    { flag2 != false ?
+    { inspdata.length != 0 && flag2 == true ?
         <>
             <h1 style={{ marginTop:'20px',padding:' 1% 0 1% 10%',border:'1px solid black'}}>Vehicle Departmental Mapping And Dept_Work_History</h1><br />
             <h6 style={{textAlign:'center'}}>(Please Select Dept_Name from list and Press button 'confirm' to Assign the Vehicle To selected Departent)</h6>
@@ -541,7 +543,11 @@ const WorkerVehicleMapping = () => {
                                 <th>Dept_Work_Status</th>
                                 <th>Inspection_Comment</th>
                                 <th>Inspection_Date</th>
-                                <th>Delete_Operation</th>
+                                { sessionStorage.getItem('role') == 'admin' ?
+                                    <th>Delete_Operation</th>
+                                    :
+                                    <></>
+                                }
                                 </tr>
                             </thead>
                             <tbody>

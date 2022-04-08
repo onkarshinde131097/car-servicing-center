@@ -8,7 +8,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import ScheduleIcon from '@mui/icons-material/Schedule';
 import CarRepairIcon from '@mui/icons-material/CarRepair';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
-import EngineeringIcon from '@mui/icons-material/Engineering';
+// import EngineeringIcon from '@mui/icons-material/Engineering';
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import FeedbackIcon from '@mui/icons-material/Feedback';
 import ReportIcon from '@mui/icons-material/Report';
@@ -26,9 +26,9 @@ export default props => {
   }
   return (
 <Menu style={{width:'50%'}}>
-    <SideNav style={{marginLeft:'10px',background:'#0000005a'}} collapseOnSelect Collapse>
-        <SideNav.Toggle defaultSelected={{Selection:'true'}}/>
-        <SideNav.Nav defaultSelected="home">
+    <SideNav style={{marginLeft:'10px',background:'#0000005a'}}>
+        <SideNav.Toggle />
+        <SideNav.Nav >
 
             {/* item 1 : HOME */}
             <NavItem eventKey="home">
@@ -117,7 +117,7 @@ export default props => {
                         </Link>
                         </NavText>
                     </NavItem>
-                    { sessionStorage.getItem('dept_id') == 20 ?
+                    { sessionStorage.getItem('dept_id') === 20 ?
                         <NavItem eventKey="Service_Details/Service_Details_List" id='Navitem2'>
                             <NavText>
                             <Link to="/showservices" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
@@ -211,7 +211,7 @@ export default props => {
                     <NavText>
                         <b>Payment_Details</b>
                     </NavText>
-                    { sessionStorage.getItem('dept_id') == 20 ?
+                    { sessionStorage.getItem('dept_id') === 20 ?
                     <>
                         <NavItem eventKey="Payment_Details/Completed_payment_status" id='Navitem2'>
                         <NavText>

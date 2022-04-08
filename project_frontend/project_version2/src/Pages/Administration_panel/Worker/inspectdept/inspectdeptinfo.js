@@ -4,7 +4,6 @@ import InspectionDept from './inspectdept'
 import axios from 'axios';
 import { URL } from '../../../../config';
 import { Table, Form, FormControl, Button} from 'react-bootstrap';
-import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 
 function Inspectdeptinfo() {
     const [data, setData] = useState([])
@@ -42,7 +41,6 @@ function Inspectdeptinfo() {
 
     return (
         <div>
-          <WorkerNavbar />
             <br />
             <Form className="d-flex">
               <FormControl

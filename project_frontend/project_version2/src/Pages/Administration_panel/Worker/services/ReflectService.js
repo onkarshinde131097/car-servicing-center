@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify';
 import MappingService from './MappingService'
-import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 import { URL } from './../../../../config';
 
 
@@ -41,7 +40,6 @@ const ShowServices = ()=>{
 
     return (
     <div className='container'>
-        <WorkerNavbar />
       <h1 className="page-title">Products</h1>
 
         <Link to="/updateservice">

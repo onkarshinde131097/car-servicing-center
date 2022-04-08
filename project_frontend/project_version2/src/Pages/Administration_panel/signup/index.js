@@ -9,7 +9,6 @@ import { Form, Col, Row } from 'react-bootstrap'
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css'
-import AdminNavbar from '../../../component/Navbar/AdminNavbar/AdminNavbar';
 
 const AdministratorSignup = () => {
   const [deptlist, setDeptlist] = useState([])
@@ -121,7 +120,6 @@ useEffect((e) => {
 
   return (
   <div style={{color:'white'}}>
-    <AdminNavbar />
     <div id='wholepage' style={{backgroundImage:`url('https://personalitymeasurement.com/wp-content/uploads/2016/06/StockSnap_XZHBQOR9GM.jpg')`,opacity:'0.9',backgroundRepeat:'no-repeat',backgroundAttachment:'fixed',backgroundSize:'100% 120%'}}>
       <div className="row">
         <div className="col" id='timeline'>

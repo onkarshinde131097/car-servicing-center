@@ -2,9 +2,6 @@ import React from 'react'
 import { useEffect } from 'react';
 import './index.css'
 import { useNavigate } from 'react-router';
-import WorkerNavbar from './../../../component/Navbar/WorkerNavbar/WorkerNavbar';
-import CustomerNavbar from './../../../component/Navbar/CustomerNavbar/CustomerNavbar';
-import AdminNavbar from './../../../component/Navbar/AdminNavbar/AdminNavbar';
 import ServiceCard from './../../../component/cards/ServiceCard';
 import SymbolMarquee from './../../../component/SymbolMarquee/SymbolMarquee';
 import Carousel from './../../../component/carousel/home/carousel';
@@ -21,7 +18,7 @@ function Home() {
   },[])
 
   return <div>
-    { sessionStorage.getItem('role') ?
+    {/* { sessionStorage.getItem('role') ?
       <>
         { sessionStorage.getItem('role') == 'admin' ?
           <AdminNavbar />
@@ -31,7 +28,7 @@ function Home() {
       </>
       :
       <CustomerNavbar />
-    }
+    } */}
     <Carousel />
       <h1>ABOUT COMPANY</h1>
     <Tabs />

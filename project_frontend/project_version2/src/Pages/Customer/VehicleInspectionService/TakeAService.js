@@ -6,8 +6,6 @@ import axios from 'axios';
 import { URL } from './../../../config';
 import { useState, useEffect } from 'react';
 import { formatDate,formatDateAgo } from './../../../Utils';
-import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar';
-import WorkerNavbar from '../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 
 function TakeAService() {
     const navigate = useNavigate()
@@ -205,7 +203,6 @@ function TakeAService() {
     <div>
         { sessionStorage.getItem('customer_id') ?
         <>
-        <CustomerNavbar />
         <br />
         <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px'}}>Service Requesation Form</h2>
         <br />
@@ -329,7 +326,6 @@ function TakeAService() {
         </>
         :
         <>
-        <WorkerNavbar />
         <br />
         <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px'}}>Service Requesation Form</h2>
         <br />
@@ -459,14 +455,5 @@ function TakeAService() {
     </div>
   )
 }
-// battery_no: "SKJDFG634536846"
-// chasis_no: "ASHDG1354SDF35F4G"
-// company_name: "Hyundai"
-// createdTimestamp: "2022-03-31T19:37:44.000Z"
-// customer_id: 14
-// engine_no: "3645CSD6F4S6DF54GDF4G"
-// model: "2015"
-// rto_reg_no: "MH-10-EB-6226"
-// vehicle_id: 26
-// vehicle_pic: "image-1648755464224-80964232"
+
 export default TakeAService

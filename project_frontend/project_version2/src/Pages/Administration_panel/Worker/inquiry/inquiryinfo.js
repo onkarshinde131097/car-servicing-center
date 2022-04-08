@@ -4,8 +4,7 @@ import Inquiry from './inquiry'
 import axios from 'axios';
 import { URL } from '../../../../config';
 import { Table, Form, Button, Col, Row } from 'react-bootstrap';
-import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
-import { Navigate, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 function Inquiryinfo() {
     const [data, setData] = useState([])
     const [customerlist,setCustomerList] = useState([])
@@ -108,7 +107,6 @@ function Inquiryinfo() {
 
     return (
         <div>
-          <WorkerNavbar />
             <br />
             <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 30% 3% 30%',background:'orange',color:'white'}}>Inquiry Details</h2>
             <br />

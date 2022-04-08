@@ -7,7 +7,6 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import CustomerNavbar from '../../Navbar/CustomerNavbar/CustomerNavbar';
 import { useNavigate } from 'react-router';
 
 function CustomerProfileDetails() {
@@ -92,7 +91,6 @@ function CustomerProfileDetails() {
 
   return (
     <div>
-        <CustomerNavbar />
         <br />
       <Accordion expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
         <AccordionSummary

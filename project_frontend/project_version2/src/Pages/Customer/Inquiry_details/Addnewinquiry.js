@@ -3,7 +3,6 @@ import axios from 'axios';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { Form, Button, Col, Row } from 'react-bootstrap';
-import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar';
 import { URL } from './../../../config';
 import { toast } from 'react-toastify';
 
@@ -52,7 +51,6 @@ function Addnewinquiry() {
 
   return (
     <div>
-        <CustomerNavbar />
         <br />
             <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 30% 2% 30%',background:'orange',color:'white'}}>Add New Inquiry</h2>
         <br />

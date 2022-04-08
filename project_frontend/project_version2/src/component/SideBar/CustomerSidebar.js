@@ -1,7 +1,7 @@
 import React from 'react';
 import SideNav, { NavItem, NavIcon, NavText } from '@trendmicro/react-sidenav';
 import { Link } from 'react-router-dom';
-// Be sure to include styles at some point, probably during your bootstraping
+// include styles, probably during bootstraping
 import '@trendmicro/react-sidenav/dist/react-sidenav.css';
 // import Box from '@mui/material/Box';
 import SvgIcon from '@mui/material/SvgIcon';
@@ -26,9 +26,9 @@ export default props => {
   }
   return (
     <Menu style={{width:'50%'}}>
-        <SideNav style={{marginLeft:'10px',background:'#0000005a'}} collapseOnSelect Collapse>
-        <SideNav.Toggle defaultSelected={{Selection:'true'}}/>
-            <SideNav.Nav defaultSelected="home">
+        <SideNav style={{marginLeft:'10px',background:'#0000005a'}} >
+        <SideNav.Toggle />
+            <SideNav.Nav >
 
                 {/* item 1 : HOME */}
                 <NavItem eventKey="home">

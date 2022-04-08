@@ -15,7 +15,6 @@ import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import axios from 'axios';
 import { useState, useEffect } from 'react'
 import { Form, FormControl, Button, Col, Row } from 'react-bootstrap';
-import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
 import { toast } from 'react-toastify';
 import { URL } from './../../../../config';
 import { formatDate, formatDateAgo } from './../../../../Utils';
@@ -247,7 +246,6 @@ function MasterTable() {
 
     return (
         <div>
-          <AdminNavbar />
             <br />
             ( Note : Click on checkbox to Unable Master Search )
             <table>

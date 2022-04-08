@@ -101,7 +101,6 @@ function AdminProfileDetails() {
 
     return (
         <div>
-        <AdminNavbar />
         <br />
         <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 20% 0 20%',background:'orange',color:'white'}}>Upadate Admin profile</h2>
         <br />

@@ -16,7 +16,6 @@ import axios from 'axios';
 import { useState, useEffect } from 'react'
 import { Form, FormControl, Button, Col, Row } from 'react-bootstrap';
 import { toast } from 'react-toastify';
-import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
 import { URL } from './../../../../config';
 import { formatDate, formatDateAgo } from './../../../../Utils';
 import { useNavigate } from 'react-router';
@@ -168,7 +167,6 @@ function DeleteMasterTable() {
 
     return (
         <div>
-          <AdminNavbar />
             <br />
             ( <b>Note</b> : If you want to delete whole vehicle details Use below <b>Method by entering correct chasis_no</b> OR you can <b>delete details by service with delete service button</b>... )
             <table>

@@ -4,7 +4,7 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { Table, Button } from 'react-bootstrap';
+import { Table } from 'react-bootstrap';
 
 function ServiceDetails() {
     return (

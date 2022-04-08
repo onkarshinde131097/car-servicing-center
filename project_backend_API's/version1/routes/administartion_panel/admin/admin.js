@@ -34,7 +34,16 @@ router.post('/S_signin', (request, response) => {
   const crypto_password = cryptojs.MD5(password)
 
   const statement = `
-  select staff_id,dept_id,first_name,last_name,email,mobile_no,role,salary from 
+  select 
+  staff_id,
+  dept_id,
+  first_name,
+  last_name,
+  email,
+  mobile_no,
+  role,
+  salary 
+  from 
   administrator
   where
   email = '${email}'
@@ -57,9 +66,6 @@ router.post('/S_signin', (request, response) => {
           email: user.email,
         },
         config.secret,
-        {
-          expiresIn: "1h",
-        }
       )
 
       response.send(
@@ -71,6 +77,9 @@ router.post('/S_signin', (request, response) => {
     }
   })
 })
+// {
+//   expiresIn: "1h",
+// }
 
 // P_done
 // SIMPLE MASTER SEARCH
@@ -1042,7 +1051,24 @@ router.get('/A_profile/:staff_id',(request,response) => {
   const statement = 
   `
   select 
-  *
+  staff_id,
+  dept_id,
+  profile_photo,
+  first_name,
+  last_name,
+  email,
+  mobile_no,
+  country,
+  state,
+  district,
+  city,
+  area,
+  house_no,
+  postal_code,
+  salary,
+  documents,
+  role,
+  createdTimestamp
   from 
   administrator
 	where
@@ -1154,6 +1180,41 @@ router.get('/P_paymentinvoiceidlist/:vehicle_id',(request,response) => {
   })
 })
 
+router.get('/P_masterpaymentstatus/:customer_id',(request,response) => {
+  const { customer_id } = request.params
+  const connection = db.openConnection()
+
+  const statement = 
+  `
+  select
+  cd.customer_id,
+  cd.first_name,
+  cd.last_name,
+  cd.mobile_no,
+  cd.email,
+  vd.rto_reg_no,
+  vi.vehicle_inspection_id,
+  vi.final_work_status,
+  pd.invoice_no,
+  pd.status
+  from 
+  payment_details pd
+  INNER JOIN vehicle_inspection vi
+  ON vi.vehicle_inspection_id = pd.vehicle_inspection_id
+  INNER JOIN customer_details cd
+  ON cd.customer_id = pd.customer_id
+  INNER JOIN vehicle_details vd
+  ON vd.vehicle_id = pd.vehicle_id
+  where
+  cd.customer_id = ${customer_id}
+  order by vi.vehicle_inspection_id 
+  `
+
+  connection.query(statement, (error, result) => {
+    connection.end()
+    response.send(utils.createResult(error, result))
+  })
+})
 
 module.exports=router
 

@@ -5,6 +5,10 @@ import { ToastContainer } from 'react-toastify'
 // component imports
 import Footer from './component/footer/Footer';
 import VehicleWarning from './Assets/ExtraPages/Vehic;leWarning';
+import CustomerNavbar from './component/Navbar/CustomerNavbar/CustomerNavbar';
+import AdminNavbar from './component/Navbar/AdminNavbar/AdminNavbar';
+import WorkerNavbar from './component/Navbar/WorkerNavbar/WorkerNavbar';
+
 // pages imports
 import Signin from './Pages/Customer/Signin';
 import Signup from './Pages/Customer/signup';
@@ -25,7 +29,7 @@ import VehicleRegistration from './Pages/Customer/RegistrationForm/VehicleRegist
 import CustomerProfile from './component/Profile/CustomerProfile';
 import CustomerProfileDetails from './component/Accordion/customerProfile/CustomerProfilePage';
 import WorkerProfileDetails from './component/Accordion/WorkerProfile/WorkerProfilePage';
-import WorkerRating from './Assets/Rating/WorkerRatings';
+// import WorkerRating from './Assets/Rating/WorkerRatings';
 import Addnewinquiry from './Pages/Customer/Inquiry_details/Addnewinquiry';
 import Editinquiry from './Pages/Customer/Inquiry_details/Editinquiry';
 import MasterComplaint from './Pages/Customer/Complaint_details/MasterComplaint';
@@ -61,6 +65,7 @@ import './App.css'
 // import Poster from '../public/images/car.jpg'
 // import Clip from '../public/videos/video-1.mp4'
 import ProfiledetailsAdministrtor from './Pages/ProfileSettings/ProfiledetailsAdministrtor';
+import MasterPaymentStatus from './Pages/Administration_panel/Admin/PaymentHouse/MasterPaymentStatus/MasterPaymentStatus';
 
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
@@ -74,10 +79,23 @@ function App() {
       backgroundImage: `url("https://images.pexels.com/photos/7794433/pexels-photo-7794433.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1")`
     }}>
       <BrowserRouter>
+      { sessionStorage.getItem('role') == 'admin' ?
+          <AdminNavbar />
+        :
+        <>
+          { sessionStorage.getItem('role') == 'worker' ?
+              <WorkerNavbar />
+            :
+            <>
+              <CustomerNavbar />
+            </>
+          }
+        </>
+      }
         <Routes>
           {/* ****************** OnkarShinde => admin ********************* */}
           <Route path="/" element={<Authorization />} />
-
+          
           {/* Signin Signup home */}
           <Route path="/signin" element={<Signin />} />
           <Route path="/signup" element={<Signup />} />
@@ -139,6 +157,8 @@ function App() {
           {/* payment details */}
           <Route path="/paymentdetails" element={<PaymentDetails />} />
           <Route path="/paymentprocess" element={<PaymentProcess />} />
+          <Route path="/masterpaymentstatus" element={<MasterPaymentStatus />} />
+          
 
           <Route path="/vehicleimagelist" element={<VehicleImageList />} />
           

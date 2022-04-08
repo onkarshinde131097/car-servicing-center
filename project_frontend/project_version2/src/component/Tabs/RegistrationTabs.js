@@ -5,7 +5,6 @@ import { Tab,Tabs,Form, Col, Row, Button } from 'react-bootstrap'
 import CustomizedTimeline from './../timeline/timelineMap';
 import { toast } from 'react-toastify';
 import { URL } from './../../config';
-import { Link } from 'react-router-dom';
 
 function RegistrationTabs({}) {
     const [country, setCountry] = useState('')
@@ -15,7 +14,6 @@ function RegistrationTabs({}) {
     const [area, setArea] = useState('')
     const [house_no, setHouse_no] = useState(0)
     const [postal_code, setPostal_code] = useState(0)
-
     const [company_name, setCompany_name] = useState('')
     const [status, setStatus] = useState('')
     const [model, setModel] = useState('')
@@ -25,6 +23,7 @@ function RegistrationTabs({}) {
     const [rto_reg_no, setRTO_reg_no] = useState('')
     const [thumbnail, setThumbnail] = useState(undefined)
     const customer_id = sessionStorage.getItem('customer_id')
+    
     const SavevehicleDetails= () =>{
         if (company_name.length === 0) {
             toast.warning('Please enter company_name')
@@ -139,12 +138,13 @@ function RegistrationTabs({}) {
 
   return (
     <div>
-        <Tabs defaultActiveKey="helpMap" id="uncontrolled-tab-example" className="mb-3">
+        <Tabs defaultActiveKey='helpMap' id="uncontrolled-tab-example" className="mb-3">
             {/* Help Timeline Map */}
             <Tab eventKey="helpMap" title="ProcessMap">
                 <div style={{border:'1px solid black',background:'black',padding:'50px 0 50px 0'}}>
                     <CustomizedTimeline />
                 </div>
+                <br />
             </Tab>
 
             {/* Vehicle Registration */}
@@ -215,7 +215,6 @@ function RegistrationTabs({}) {
                             <Button variant="primary" type="submit" onClick={(e) => { SavevehicleDetails()}}>
                                 Save Vehicle Details
                             </Button><br />
-                            <Link to='address'>go to address</Link>
                         </div>
                     </Col>
                 </Row>

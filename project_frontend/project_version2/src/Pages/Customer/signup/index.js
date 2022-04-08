@@ -67,7 +67,6 @@ const Signup = () => {
 
   return (
     <div id='wholepage' style={{backgroundImage:`url('https://www.capco.com/-/media/CapcoMedia/Capco-2/V2-Hero-Banners/Personal-Finance-Management-PFM-A-Race-For-Primary-Customer-Relation-Ownership.ashx')`,backgroundRepeat:'no-repeat',backgroundAttachment:'fixed',backgroundSize:'100% 100%'}}>
-      <CustomerNavbar />
       <div className="row">
         <div className="col" id='timeline'  style={{padding:'10% 1% 10% 1%',margin:'1%'}}>
           <CustomizedTimeline Signup = {{ fontSize : '1000' }}/>

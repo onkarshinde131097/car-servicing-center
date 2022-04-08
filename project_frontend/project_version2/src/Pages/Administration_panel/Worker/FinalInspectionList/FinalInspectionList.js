@@ -2,7 +2,6 @@ import React from 'react'
 import axios from 'axios';
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router';
-import WorkerNavbar from '../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
 import { Button, Form, Table, FormControl, Row, Col } from 'react-bootstrap';
 import FinalInspectionDetails from './FinalInspectionDetails';
 import { URL } from './../../../../config';
@@ -60,7 +59,6 @@ function FinalInspectionList() {
 
   return (
     <div>
-          <WorkerNavbar />
             <br />
             <Form className="d-flex">
               <FormControl

@@ -2,6 +2,8 @@ const express = require('express')
 const db = require('../../db')
 const utils = require('../../util')
 const cryptojs = require('crypto-js')
+const jwt = require('jsonwebtoken')
+const config = require('../../config')
 
 const router = express.Router()
 
@@ -33,7 +35,7 @@ router.post('/C_signin',(request, response) => {
     const statement = 
     `
     select 
-    customer_id, first_name, last_name, email, password, mobile_no 
+    customer_id, first_name, last_name, email, mobile_no 
     from customer_details 
     where 
     email = '${email}' 
@@ -42,16 +44,31 @@ router.post('/C_signin',(request, response) => {
     `
 
     connection.query(statement, (error, users) => {
-        connection.end()
-        if (error) {
-          response.send(utils.createResult(error))
-        } else if (users.length == 0) {
-          // there is no user matching the criteria
-          response.send(utils.createResult('user not found'))
-        } else {
-          const user = users[0]
-          response.send(utils.createResult(null, user))
-        }
+      if (error) {
+        response.send(utils.createResult(error))
+      } else if (users.length == 0) {
+        response.send(utils.createError('user does not exist'))
+      } else {
+        const user = users[0]
+        const token = jwt.sign(
+          {
+            id: user.customer_id,
+            name: user.first_name + ' ' + user.last_name,
+            email: user.email,
+          },
+          config.secret,
+          {
+            expiresIn: "1h",
+          }
+        )
+  
+        response.send(
+          utils.createSuccess({
+            token,
+            user
+          })
+        )
+      }
     })
 })
 

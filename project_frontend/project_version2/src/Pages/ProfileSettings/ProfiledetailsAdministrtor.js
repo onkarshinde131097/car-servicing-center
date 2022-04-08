@@ -7,7 +7,6 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { formatDate, formatDateAgo } from '../../Utils'
-import AdminNavbar from '../../component/Navbar/AdminNavbar/AdminNavbar'
 import axios from 'axios';
 import { URL } from './../../config';
 
@@ -16,14 +15,21 @@ function ProfiledetailsAdministrtor() {
     const [expanded, setExpanded] = useState(false)
 
     const navigate = useNavigate()
-    
+    let token = localStorage.getItem('token')
+    console.log(token);
+
     const handleChange = (panel) => (event, isExpanded) => {
         setExpanded(isExpanded ? panel : false);
       };
 
     const loadCompletedprofileDetails = () => {
       const url = `${URL}/admin/A_profile/${sessionStorage.getItem('staff_id')}`
-      axios.get(url).then((Response) => {
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+      axios(options).then((Response) => {
           const result = Response.data
           console.log(result['data'])
           if (result['status'] == 'success') {
@@ -43,7 +49,6 @@ function ProfiledetailsAdministrtor() {
 
     return (
     <div>
-    <AdminNavbar />
       <br />
       <hr />
         <h1 id='top'><i>Profile Page </i></h1>{'   '}<h6>Staff_Id : {master.staff_id}</h6>

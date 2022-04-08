@@ -4,7 +4,6 @@ import { useState,useEffect } from 'react'
 import Box from '@mui/material/Box'
 import { Row } from 'react-bootstrap'
 import VehicleCard from './../../../../component/cards/VehicleCards';
-import AdminNavbar from './../../../../component/Navbar/AdminNavbar/AdminNavbar';
 import { URL } from './../../../../config';
 import { useNavigate } from 'react-router'
 
@@ -61,7 +60,6 @@ function PickupAndDrop() {
 
   return (
   <table>
-    <AdminNavbar />
     <h1 style={{border:'1px solid black',padding:'20px',textAlign:'center'}}>Vehicle Pick-up & Drop Status</h1>
     <Box sx={{ flexGrow: 1 }}>
       <Row xs={1} md={2} className="g-4">

@@ -36,13 +36,5 @@ function inspectdetails({data}) {
       </tr> 
   )
 }
-/*ad.dept_id,
-  dd.dept_name,
-  id.dept_work_status,
-  id.inspection_comment,
-  vi.vehicle_id,
-  vd.chasis_no,
-  vd.model,
-  cd.first_name cust_fname,
-  cd.last_name cust_lname */
+
 export default inspectdetails;

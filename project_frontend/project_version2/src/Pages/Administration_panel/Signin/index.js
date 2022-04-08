@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify'
@@ -6,15 +6,10 @@ import axios from 'axios'
 import { useNavigate } from 'react-router'
 import { URL } from '../../../config'
 import './index.css'
-import AdminNavbar from './../../../component/Navbar/AdminNavbar/AdminNavbar';
-import { WifiTetheringErrorRoundedTwoTone } from '@mui/icons-material'
-import { Form } from 'react-bootstrap'
-import { Users } from './../../../component/icons/users';
 
 const AdminSignin = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [token, setToken] = useState('')
 
   const navigate = useNavigate()
 
@@ -51,7 +46,7 @@ const AdminSignin = () => {
           sessionStorage['dept_id'] = dept_id
           sessionStorage['loginStatus'] = 1
           localStorage['token'] = result.data.token
-
+          window.location.reload()
           if(role == 'Admin')
           {
             // navigate to home component
@@ -69,10 +64,23 @@ const AdminSignin = () => {
     }
       
   }
+
+  useEffect((e) => {
+    if(sessionStorage.getItem('loginStatus') == 1)
+    {
+      if(sessionStorage.getItem('role') == 'admin')
+      {
+        navigate('/adminhome')
+      }
+      else
+      {
+        navigate('/workerhome')
+      }
+    }
+  },[])
   
   return (
   <div style={{color:'white'}}>
-    <AdminNavbar />
     <div id='wholepage' style={{backgroundImage:`url('https://wallpaperboat.com/wp-content/uploads/2019/10/gentleman-09.jpg')`,opacity:'0.8',backgroundRepeat:'no-repeat',backgroundAttachment:'fixed',backgroundSize:'100% 100%'}}>
       <div className="row">
         <div className="col"></div>

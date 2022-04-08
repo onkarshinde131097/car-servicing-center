@@ -1,5 +1,5 @@
 import React from 'react';
-// import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { useState } from 'react'
 import Box from '@mui/material/Box';
 import Avatar from '@mui/material/Avatar';
@@ -16,8 +16,8 @@ import Logout from '@mui/icons-material/Logout';
 function  AccountMenu() {
   const [anchorEl, setAnchorEl] = useState(null);
   // const [data, setData] = useState();
+  const navigate = useNavigate()
   
-  // const navigate = useNavigate()
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -36,11 +36,16 @@ function  AccountMenu() {
     sessionStorage.removeItem('email')
     sessionStorage.removeItem('dept_id')
     sessionStorage.removeItem('staff_id')
-    sessionStorage.removeItem('role')
     localStorage.removeItem('token')
-
-    // navigate to sign in component
     window.location.reload()
+    if(sessionStorage.getItem('role'))
+    {
+      sessionStorage.removeItem('role')
+      // navigate to sign in component
+      navigate('/administratorsignin')
+    }
+    else
+      navigate('/signin')
   }
 
   return (

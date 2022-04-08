@@ -5,7 +5,6 @@ import { URL } from '../../../config';
 import { Form, Button, Col, Row, Table } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
-import CustomerNavbar from './../../../component/Navbar/CustomerNavbar/CustomerNavbar';
 import { formatDate,formatDateAgo } from './../../../Utils';
 
 function EditComplaintData() {
@@ -165,7 +164,6 @@ function EditComplaintData() {
 
   return (
     <div>
-        <CustomerNavbar />
             <br />
             <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 20% 3% 20%',background:'orange',color:'white'}}>Upadate Inquiry Details</h2>
             <br />

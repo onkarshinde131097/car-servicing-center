@@ -1,11 +1,10 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import axios from 'axios'
 import { useNavigate } from 'react-router'
 import { URL } from './../../../config';
-import CustomerNavbar from '../../../component/Navbar/CustomerNavbar/CustomerNavbar'
 
 const Signin = () => {
   const [email, setEmail] = useState('')
@@ -36,7 +35,7 @@ const Signin = () => {
           toast.success(result.data.user.first_name+' '+result.data.user.last_name+', Welcome to the Vehicle Service Center')
 
           // get the data sent by server
-          const { customer_id,email,mobile_no,first_name,last_name } = result['data']
+          const { customer_id,email,mobile_no,first_name,last_name } = result.data['user']
 
           // persist the logged in user's information for future use
           sessionStorage['customer_id'] = customer_id
@@ -45,8 +44,9 @@ const Signin = () => {
           sessionStorage['first_name'] = first_name
           sessionStorage['last_name'] = last_name
           sessionStorage['loginStatus'] = 1
-
+          localStorage['token'] = result.data['token']
           // navigate to home component
+          window.location.reload()
           navigate('/address')
         } else {
           toast.error('Invalid user name or password')
@@ -55,9 +55,15 @@ const Signin = () => {
     }
   }
 
+  useEffect((e) => {
+    if(sessionStorage.getItem('loginStatus') == 1)
+    {
+      navigate('/home')
+    }
+  },[])
+
   return (
     <div id='wholepage'>
-      <CustomerNavbar />
       <div style={{backgroundImage:`url('https://media.istockphoto.com/photos/concept-of-engineer-picture-id1092965168?k=20&m=1092965168&s=612x612&w=0&h=_HDMUU_l3oFMqAEVo-oSrpS7DcUOuxZpFMy0XMxdZ3w=')`,opacity:'0.8',backgroundRepeat:'no-repeat',backgroundAttachment:'scroll',backgroundSize:'100% 100%',backgroundOrigin:'content-box'}}>
       <div className="row">
         <div className="col"></div>
