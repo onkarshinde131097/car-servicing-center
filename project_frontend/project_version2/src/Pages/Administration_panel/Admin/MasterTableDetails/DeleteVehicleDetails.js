@@ -19,17 +19,39 @@ import { toast } from 'react-toastify';
 import { URL } from './../../../../config';
 import { formatDate, formatDateAgo } from './../../../../Utils';
 import { useNavigate } from 'react-router';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import { CardActionArea } from '@mui/material';
 
 const styles = {
-  
-    heading1 : {
-        fontFamily: 'Dancing Script',
-      fontSize : '2em',
-    },
-  
-    heading2 : {
-      fontFamily: 'Tourney',
-    },
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
 }
 
 function DeleteMasterTable() {
@@ -167,6 +189,18 @@ function DeleteMasterTable() {
 
     return (
         <div>
+          <br />
+              <Card sx={{ display: 'flex' }}>
+                  <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                      <CardContent>
+                        <Typography component="div" variant="h5">
+                        <h1 style={styles.heading2}>Delete from Master Details</h1>
+                        </Typography>
+                      </CardContent>
+                    </Box>
+                  </CardActionArea>
+              </Card>
             <br />
             ( <b>Note</b> : If you want to delete whole vehicle details Use below <b>Method by entering correct chasis_no</b> OR you can <b>delete details by service with delete service button</b>... )
             <table>
@@ -335,7 +369,7 @@ function Details({data}) {
         <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={9}>
           <Collapse in={open} timeout="auto" unmountOnExit>
             <Box sx={{ margin: 1 }}>
-              <Typography variant="h6" gutterBottom component="div" style={styles.heading1}>
+              <Typography variant="h6" gutterBottom component="div" style={styles.heading2}>
                Service History
               </Typography>
               <Table>

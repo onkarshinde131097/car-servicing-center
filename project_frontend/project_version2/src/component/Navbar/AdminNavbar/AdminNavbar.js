@@ -9,6 +9,7 @@ import ThumbDownAltSharpIcon from '@mui/icons-material/ThumbDownAltSharp';
 import FormatQuoteSharpIcon from '@mui/icons-material/FormatQuoteSharp';
 import { pink, blue, green, red } from '@mui/material/colors';
 import { useNavigate } from 'react-router';
+import Logo from '../../../Assets/images/pngwing.com (3).png'
 
 const styles = {
   
@@ -78,7 +79,7 @@ function AdminNavbar() {
   <Navbar expand='lg' bg="dark" variant="dark">
     <Container>
     <Navbar.Brand href="/adminhome" style={styles.heading1}>
-      Vehicle Servicing Center
+      <img src={Logo} height='60' style={{padding:'1%'}}/>{'  '}Vehicle Servicing Center
     </Navbar.Brand>
     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
     <Navbar.Collapse>
@@ -86,16 +87,14 @@ function AdminNavbar() {
         <NavDropdown title="ADMINISTRATOR" id="collasible-nav-dropdown">
             <NavDropdown.Item href="/home">APPLICATION HOME</NavDropdown.Item>
             <NavDropdown.Item href="/administratorsignin">ADMIN LOGIN</NavDropdown.Item>
-            <NavDropdown.Item href="/workerhome">ADMIN HOME</NavDropdown.Item>
+            <NavDropdown.Item href="/adminhome">ADMIN HOME</NavDropdown.Item>
             <NavDropdown.Item href="/workerhome">OTHER STAFF HOME</NavDropdown.Item>
             <NavDropdown.Divider />
             <NavDropdown.Item onClick={() => logoutUser()}>LOGOUT</NavDropdown.Item>
         </NavDropdown>
         <NavDropdown title="WORK DETAILS" id="collasible-nav-dropdown">
-            <NavDropdown.Item href="#action/3.1">WORKER AND VEHICLE MAPPING</NavDropdown.Item>
-            <NavDropdown.Item href="#action/3.2">VEHICLE DETAILS LIST</NavDropdown.Item>
-            <NavDropdown.Divider />
-            <NavDropdown.Item href="#action/3.4"></NavDropdown.Item>
+            <NavDropdown.Item href="/workervehiclemapping">WORKER AND VEHICLE MAPPING</NavDropdown.Item>
+            <NavDropdown.Item href="/mastertable">VEHICLE DETAILS LIST</NavDropdown.Item>
         </NavDropdown>
       </Nav>
       </Navbar.Collapse>

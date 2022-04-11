@@ -6,6 +6,41 @@ import { Row } from 'react-bootstrap'
 import VehicleCard from './../../../../component/cards/VehicleCards';
 import { URL } from './../../../../config';
 import { useNavigate } from 'react-router'
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
 
 function PickupAndDrop() {
   const [data, setData] = useState([])
@@ -60,7 +95,19 @@ function PickupAndDrop() {
 
   return (
   <table>
-    <h1 style={{border:'1px solid black',padding:'20px',textAlign:'center'}}>Vehicle Pick-up & Drop Status</h1>
+    <br />
+      <Card sx={{ display: 'flex' }}>
+          <CardActionArea>
+            <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+              <CardContent>
+                <Typography component="div" variant="h5">
+                <h1 style={styles.heading2}>Vehicle Pick-up & Drop Status</h1>
+                </Typography>
+              </CardContent>
+            </Box>
+          </CardActionArea>
+      </Card>
+    <br />
     <Box sx={{ flexGrow: 1 }}>
       <Row xs={1} md={2} className="g-4">
         {data.map((data) => (

@@ -46,15 +46,16 @@ const AdminSignin = () => {
           sessionStorage['dept_id'] = dept_id
           sessionStorage['loginStatus'] = 1
           localStorage['token'] = result.data.token
-          window.location.reload()
-          if(role == 'Admin')
+          if(role == 'admin')
           {
             // navigate to home component
+            window.location.reload()
             navigate('/adminhome')
           }
           else
           {
             // navigate to home component
+            window.location.reload()
             navigate('/workerhome')
           }
         } else {

@@ -223,8 +223,8 @@ router.get('/W_viewalldeptworklist', (request, response) => {
   INNER JOIN dept_details dd
   on id.dept_id = dd.dept_id
   order by 
-  vd.vehicle_id,
-  dd.dept_id 
+  id.dept_work_status,
+  vd.vehicle_id 
   `
   const connection = db.openConnection()
     connection.query(statement, (error, result) => {
@@ -307,30 +307,6 @@ router.get('/W_viewallfeedbacks', (request, response) => {
   })
 })
 
-// router.get('/W_viewallratings', (request, response) => {
-//   const connection = db.openConnection()
-
-//   const statement = `
-//   select 
-//   dd.dept_id,
-//   dd.dept_name,
-//   fd.rating,
-//   cd.first_name as cust_fname,
-//   cd.last_name as cust_lname 
-//   from feedback_details fd 
-//   INNER JOIN dept_details dd 
-//   ON fd.dept_id = dd.dept_id 
-//   INNER JOIN customer_details cd 
-//   ON fd.customer_id = cd.customer_id 
-//   order by fd.dept_id
-//   `
-
-//   connection.query(statement, (error, result) => {
-//     connection.end()
-//     response.send(utils.createResult(error, result))
-//   })
-// })
-
 // P_done
 // onkar
 // Customer List
@@ -349,7 +325,7 @@ router.get('/W_customerpickupdropdetails/:vehicle_id', (request, response) => {
   vd.vehicle_pic,
   pud.pick_up_status,
   pud.drop_status,
-  pud.vehicle_id
+  pud.vehicle_id,
   from 
   vehicle_details vd 
   INNER JOIN customer_details cd 
@@ -563,7 +539,7 @@ router.get('/W_viewalldeptworklistbyid/:customer_id', (request, response) => {
 
 module.exports = router
 
-// already done by mansi
+// already done
 // // Update Inspection status, Inspection comment
 // router.put('/W_uInspectionStatus&Comment/:id', (request, response) => {
 //   const{id} = request.params
@@ -588,3 +564,27 @@ module.exports = router
 // })
 //
 //})
+
+// router.get('/W_viewallratings', (request, response) => {
+//   const connection = db.openConnection()
+
+//   const statement = `
+//   select 
+//   dd.dept_id,
+//   dd.dept_name,
+//   fd.rating,
+//   cd.first_name as cust_fname,
+//   cd.last_name as cust_lname 
+//   from feedback_details fd 
+//   INNER JOIN dept_details dd 
+//   ON fd.dept_id = dd.dept_id 
+//   INNER JOIN customer_details cd 
+//   ON fd.customer_id = cd.customer_id 
+//   order by fd.dept_id
+//   `
+
+//   connection.query(statement, (error, result) => {
+//     connection.end()
+//     response.send(utils.createResult(error, result))
+//   })
+// })

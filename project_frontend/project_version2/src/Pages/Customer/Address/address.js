@@ -52,7 +52,7 @@ const Address = () => {
       }
 
       // url to call the api
-      const url = `${URL}/customer/C_addcustomerprofileaddress/${sessionStorage.getItem('customer_id')}`
+      const url = `${URL}/customer/C_addcustomerprofileupdateaddress/${sessionStorage.getItem('customer_id')}`
 
       // http method: post
       // body: contains the data to be sent to the API

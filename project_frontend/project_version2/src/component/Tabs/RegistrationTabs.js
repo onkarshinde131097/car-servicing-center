@@ -5,6 +5,42 @@ import { Tab,Tabs,Form, Col, Row, Button } from 'react-bootstrap'
 import CustomizedTimeline from './../timeline/timelineMap';
 import { toast } from 'react-toastify';
 import { URL } from './../../config';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+    heading1 : {
+        fontFamily: 'Dancing Script',
+        fontSize: '3em',
+        Display: 'flex',
+        fontWidth: '100%',
+        fontWeight:'bolder',
+        textShadow: '5px 10px 10px black',
+        color:'white',
+    },
+    heading2 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 5px 10px gray',
+      color:'black',
+    },
+    heading3 : {
+      fontFamily: 'Dancing Script',
+      textAlign: 'center',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 5px 10px gray',
+      color:'black',
+    },
+}
 
 function RegistrationTabs({}) {
     const [country, setCountry] = useState('')
@@ -126,7 +162,7 @@ function RegistrationTabs({}) {
             console.log(result)
             if (result['status'] === 'success') 
             {
-                toast.success('Successfully signed up new user')
+                toast.success('Successfully signed')
                 console.log(result)
             } else {
                 console.log(result)
@@ -149,7 +185,19 @@ function RegistrationTabs({}) {
 
             {/* Vehicle Registration */}
             <Tab eventKey="vehicle" title="Add Vehicle">
-                <h1 style={{ marginTop:'20px',marginLeft:'14%',paddingRight:'10%',paddingLeft:'15%',marginRight:'14%',border:'1px solid black'}}>Add / Update Vehicle Details</h1><br />
+            <br />
+                <Card sx={{ display: 'flex' }}>
+                    <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                        <CardContent>
+                        <Typography component="div" variant="h5">
+                            <h1 style={styles.heading2}>Vehicle Registration</h1>
+                        </Typography>
+                        </CardContent>
+                    </Box>
+                    </CardActionArea>
+                </Card>
+            <br />
                 <Row className="mb-3">
                     <Col xs={12} style={{padding:'3%'}}>
                         <div style={{border:'2px solid black',padding:'20px'}}>
@@ -213,7 +261,7 @@ function RegistrationTabs({}) {
                             </Row>
                             <br />
                             <Button variant="primary" type="submit" onClick={(e) => { SavevehicleDetails()}}>
-                                Save Vehicle Details
+                                REGISTER VEHICLE DETAILS
                             </Button><br />
                         </div>
                     </Col>
@@ -222,7 +270,19 @@ function RegistrationTabs({}) {
 
             {/* Add Address */}
             <Tab eventKey="Address" title="Add Address" id='address'>
-            <h1 style={{ marginTop:'20px',marginLeft:'20%',paddingRight:'10%',paddingLeft:'15%',marginRight:'20%',border:'1px solid black'}}>Add / Update Address</h1><br />
+            <br />
+                <Card sx={{ display: 'flex' }}>
+                    <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                        <CardContent>
+                        <Typography component="div" variant="h5">
+                        <h1 style={styles.heading2}>Vehicle Address Registration</h1>
+                        </Typography>
+                        </CardContent>
+                    </Box>
+                    </CardActionArea>
+                </Card>
+            <br />
                 <Row>
                     <Col xs={12} style={{padding:'3%'}}>
                         <div style={{border:'2px solid black',padding:'20px'}}>

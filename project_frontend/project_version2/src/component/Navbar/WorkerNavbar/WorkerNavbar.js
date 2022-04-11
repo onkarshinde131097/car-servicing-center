@@ -9,6 +9,7 @@ import ThumbUpAltSharpIcon from '@mui/icons-material/ThumbUpAltSharp';
 import ThumbDownAltSharpIcon from '@mui/icons-material/ThumbDownAltSharp';
 import FormatQuoteSharpIcon from '@mui/icons-material/FormatQuoteSharp';
 import { pink, blue, green, red } from '@mui/material/colors';
+import Logo from '../../../Assets/images/pngwing.com (3).png'
 
 const styles = {
   
@@ -76,24 +77,25 @@ function WorkerNavbar() {
   <Navbar expand='lg' bg="dark" variant="dark">
     <Container>
     <Navbar.Brand href="/workerhome" style={styles.heading1}>
-    Vehicle Servicing
+    <img src={Logo} height='60' style={{padding:'1%'}}/>{'  '}Vehicle Servicing
     </Navbar.Brand>
     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
     <Navbar.Collapse>
         <Nav className="me">
-        <NavDropdown title="Administration" id="collasible-nav-dropdown">
+        <NavDropdown title="ADMINISTRATION" id="collasible-nav-dropdown">
             <NavDropdown.Item href="/home">Application Home</NavDropdown.Item>
             <NavDropdown.Item href="/administratorsignin">Staff login</NavDropdown.Item>
             <NavDropdown.Item href="/workerhome">Staff Home</NavDropdown.Item>
             <NavDropdown.Divider />
             <NavDropdown.Item onClick={() => logoutUser()}>logout</NavDropdown.Item>
         </NavDropdown>
-        <NavDropdown title="Services" id="collasible-nav-dropdown">
-            <NavDropdown.Item href="#action/3.1">Car services</NavDropdown.Item>
-            <NavDropdown.Item href="#action/3.2">Feedback for services</NavDropdown.Item>
-            <NavDropdown.Item href="#action/3.3">Complaint Box</NavDropdown.Item>
+        <NavDropdown title="SERVICES" id="collasible-nav-dropdown">
+            <NavDropdown.Item href="/showservices">Car services</NavDropdown.Item>
+            <NavDropdown.Item href="/vehicleservicemapping">Vehicle and Service Mapping</NavDropdown.Item>
+            <NavDropdown.Item href="/departmentalfeedback">Feedback for services</NavDropdown.Item>
+            <NavDropdown.Item href="/mastercomplaint">Complaint Box</NavDropdown.Item>
             <NavDropdown.Divider />
-            <NavDropdown.Item href="#action/3.4">Customers reviews</NavDropdown.Item>
+            <NavDropdown.Item href="/departmentalfeedback">Customers reviews</NavDropdown.Item>
         </NavDropdown>
         </Nav>
         </Navbar.Collapse>

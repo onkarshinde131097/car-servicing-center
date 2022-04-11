@@ -4,22 +4,6 @@ use dac_project_2022;
 
 SHOW TABLES;
 
-SELECT * FROM customer_address ORDER BY add_id;
-SELECT * FROM administrator;
-SELECT * FROM customer_details;
-SELECT * FROM dept_details;
-SELECT * FROM service_details;
-SELECT * FROM vehicle_details;
-SELECT * FROM vehicle_inspection;
-SELECT * FROM inspection_details; 
-SELECT * FROM complaint_details;
-SELECT * FROM inquiry_details;
-SELECT * FROM pick_up_details ORDER BY vehicle_id;
-SELECT * FROM Servicing_Job_Details ORDER BY inspection_details_id;
-SELECT * FROM feedback_details;
-SELECT * FROM star_dept;
-SELECT * FROM payment_details;
-
 DESC customer_address;
 DESC administrator;
 DESC customer_details;
@@ -35,6 +19,22 @@ DESC Servicing_Job_Details;
 DESC feedback_details;
 DESC star_dept;
 DESC payment_details;
+
+SELECT * FROM customer_address ORDER BY add_id;
+SELECT * FROM administrator;
+SELECT * FROM customer_details;
+SELECT * FROM dept_details;
+SELECT * FROM service_details;
+SELECT * FROM vehicle_details;
+SELECT * FROM vehicle_inspection;
+SELECT * FROM inspection_details; 
+SELECT * FROM complaint_details;
+SELECT * FROM inquiry_details;
+SELECT * FROM pick_up_details ORDER BY vehicle_id;
+SELECT * FROM Servicing_Job_Details ORDER BY inspection_details_id;
+SELECT * FROM feedback_details;
+SELECT * FROM star_dept;
+SELECT * FROM payment_details;
 
 -- *************** customer_address  Table ****************** done 
 

@@ -5,7 +5,6 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 import { URL } from '../../../../config';
 
-
 function inquiry({data}) {
   let token = localStorage.getItem('token')
   console.log(token);
@@ -26,7 +25,7 @@ function inquiry({data}) {
           window.location.reload()
       }
     })
-}
+  }
 
   return (
       <tr>

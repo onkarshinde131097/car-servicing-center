@@ -6,6 +6,37 @@ import { toast } from 'react-toastify';
 import { URL } from './../../../../config';
 import { useLocation,useNavigate } from 'react-router';
 
+const styles = {
+    heading1 : {
+        fontFamily: 'Dancing Script',
+        fontSize: '3em',
+        Display: 'flex',
+        fontWidth: '100%',
+        fontWeight:'bolder',
+        textShadow: '5px 10px 10px black',
+        color:'white',
+    },
+    heading2 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '5em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 5px 10px black',
+      color:'white',
+    },
+    heading3 : {
+      fontFamily: 'Dancing Script',
+      textAlign: 'center',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 5px 10px gray',
+      color:'black',
+    },
+  }
+
 function PaymentProcess() {
     const [gateway,setGateway] = useState('')
     const [bank,setBank] = useState('')
@@ -75,8 +106,8 @@ function PaymentProcess() {
   return (
     <div>
         <div style={{backgroundImage: `url('https://w0.peakpx.com/wallpaper/349/790/HD-wallpaper-black-floral-background-black-backgrounds-vintage-floral-pattern-black-vintage-background-floral-patterns-black-damask-pattern-gray-retro-backgrounds-floral-vintage-pattern-vintage-backgrounds.jpg')`,width:'100%'}}>
-        <div style={{backgroundImage:`url('https://www.venkateshwarhospitals.com/images/online-pay-banner.jpg')`,width:'100%',padding:'1% 2% 1% 2%'}}>
-            <h1 style={{padding:'7%',fontSize:'350%',color:'white',fontFamily:'sans',fontWeight:'bolder',border:'3px solid white'}}>PAYMENT GATEWAY</h1>
+        <div style={{backgroundImage:`url('https://www.venkateshwarhospitals.com/images/online-pay-banner.jpg')`,width:'100%',padding:'10% 2% 10% 2%'}}>
+            <h1 style={styles.heading2}>Payment Process Screen</h1>
         </div>
         <Table width={100}>
             <Row>

@@ -9,6 +9,42 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { formatDate, formatDateAgo } from '../../Utils'
 import axios from 'axios';
 import { URL } from './../../config';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import { CardActionArea } from '@mui/material';
+import { Button } from 'react-bootstrap';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
 
 function ProfiledetailsAdministrtor() {
     const [master, setMaster] = useState([])
@@ -50,9 +86,19 @@ function ProfiledetailsAdministrtor() {
     return (
     <div>
       <br />
-      <hr />
-        <h1 id='top'><i>Profile Page </i></h1>{'   '}<h6>Staff_Id : {master.staff_id}</h6>
-      <hr />
+          <Card sx={{ display: 'flex' }}>
+              <CardActionArea>
+                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                  <CardContent>
+                    <Typography component="div" variant="h5">
+                    <h1 style={styles.heading2}>Administration Profile Page</h1>
+                    <h4>Staff_Id : {master.staff_id}</h4>
+                    </Typography>
+                  </CardContent>
+                </Box>
+              </CardActionArea>
+          </Card>
+      <Button style={{margin:'2%'}} className='btn btn-success' onClick={() => navigate('/updatestaffprofiledetails',{ state : { data : master }})}>Edit_Profile_Details</Button>
       <Accordion expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
@@ -97,13 +143,12 @@ function ProfiledetailsAdministrtor() {
                         </tr>
                         <tr style={{width:'100%',border:'1px solid black',bordeCollapse: 'collapse'}}>
                             <td style={{width:'50%',border:'1px solid black',bordeCollapse: 'collapse',paddingLeft:'15%',padding:'20px'}}><b>Date_of_Joining<br /></b></td>
-                            <td style={{width:'50%',border:'1px solid black',bordeCollapse: 'collapse',paddingLeft:'10%'}}>on {formatDate(master.createdTimestamp)} (
-            {formatDateAgo(master.createdTimestamp)})</td>
+                            <td style={{width:'50%',border:'1px solid black',bordeCollapse: 'collapse',paddingLeft:'10%'}}>on {formatDate(master.createdTimestamp)} ({formatDateAgo(master.createdTimestamp)})</td>
                         </tr>
                     </table>
                 </td>
-                <td style={{width:'25%',border:'2px solid black',bordeCollapse: 'collapse',padding:'0 5% 0 5%'}}>
-                    <img src={'http://localhost:4000/' + master.profile_photo} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={280} />
+                <td style={{border:'2px solid black',bordeCollapse: 'collapse',padding:'0 5% 0 5%'}}>
+                    <img src={'http://localhost:4000/' + master.profile_photo} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={300} />
                 </td>
               </tr>
             </table>

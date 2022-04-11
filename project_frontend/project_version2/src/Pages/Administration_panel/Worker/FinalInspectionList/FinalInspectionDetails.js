@@ -1,4 +1,4 @@
-import { Button } from 'bootstrap';
+import { Button } from 'react-bootstrap';
 import React from 'react';
 
 function FinalInspectionDetails({data}) {
@@ -15,11 +15,11 @@ function FinalInspectionDetails({data}) {
       <td>{data.rto_reg_no}</td>
       <td>
       { data.final_work_status == 'pending' ?
-        <span class="badge rounded-pill bg-danger" style={{padding:'5%'}}>
+        <span class="badge rounded-pill bg-danger" style={{padding:'10%'}}>
           {data.final_work_status}
         </span>
         :
-        <span class="badge rounded-pill bg-success" style={{padding:'5%'}}>
+        <span class="badge rounded-pill bg-success" style={{padding:'10%'}}>
           {data.final_work_status}
         </span>
       }
@@ -27,7 +27,7 @@ function FinalInspectionDetails({data}) {
       { sessionStorage.getItem('role') == 'worker' ?
         <>
             <td>
-              <Button>delete Comment</Button>
+              <Button variant='outline-danger'>delete_Comment</Button>
             </td>
         </>
         :

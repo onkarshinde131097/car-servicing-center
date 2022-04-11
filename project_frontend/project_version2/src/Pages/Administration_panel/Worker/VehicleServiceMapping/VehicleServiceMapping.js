@@ -5,9 +5,46 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 import { URL } from './../../../../config';
 import { useNavigate } from 'react-router';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
 
 function VehicleServiceMapping() {
     const [data,setData] = useState('')
+    console.log(data);
     const [vehiclelist,setVehiclelist] = useState([])
     const [vehicleinspectionlist,setVehicleInspectionlist] = useState([])
     const [servicelist,setServicelist] = useState([])
@@ -45,7 +82,7 @@ function VehicleServiceMapping() {
     }
 
     const getservicedetails = () => {
-        const url = `${URL}/S_getservices`
+        const url = `${URL}/admin/S_getservices`
         const options = {
             method: 'GET',
             headers: { 'token': token },
@@ -101,7 +138,6 @@ function VehicleServiceMapping() {
         }
         else
         {
-            updatevehicleservicedetails()
             updatevehicleinspectioncomment()
         }
     }
@@ -151,6 +187,7 @@ function VehicleServiceMapping() {
             {
                 console.log(result);
                 toast.success('datafetched successfully...')
+                updatevehicleservicedetails()
             } 
             else
             {
@@ -196,9 +233,19 @@ function VehicleServiceMapping() {
 
   return (
     <div>
-        <br />
-            <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 20% 3% 20%',background:'orange',color:'white'}}>Service Inspection Mapping</h2>
-        <br />
+<br />
+    <Card sx={{ display: 'flex' }}>
+        <CardActionArea>
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            <CardContent>
+              <Typography component="div" variant="h5">
+              <h1 style={styles.heading2}>Service Inspection Mapping</h1>
+              </Typography>
+            </CardContent>
+          </Box>
+        </CardActionArea>
+    </Card>
+ <br />
         <div style={{margin:'0 12% 1% 8%'}}>
         <div style={{padding:'1% 1% 1% 20%',border:'2px solid black'}}>
         <Row  className="mb-3">
@@ -266,11 +313,21 @@ function VehicleServiceMapping() {
             </Form.Group>
       </Row>
       <Row>
+          { data != undefined ?
             <Form.Group as={Col} xs={10}> 
                 <Form.Label><b>Add Inspection Details</b></Form.Label><br />
                 <Form.Label>( Please add Inspection details at next line as per service added...)</Form.Label>
                 <Form.Control as="textarea" rows={5} defaultValue={data.inspection_comment} onChange={(e) => setServicecomment(e.target.value)}/>
             </Form.Group>
+            :
+            <>
+            <Form.Group as={Col} xs={10}> 
+                <Form.Label><b>Add Inspection Details</b></Form.Label><br />
+                <Form.Label>( Please add Inspection details at next line as per service added...)</Form.Label>
+                <Form.Control as="textarea" rows={5} onChange={(e) => setServicecomment(e.target.value)}/>
+            </Form.Group>
+            </>
+            }
       </Row>
       <br />
       <Row>

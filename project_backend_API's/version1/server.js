@@ -5,6 +5,7 @@
  * database libraries that we use in our Express applications
  ===========================================================
 */
+
 const express = require('express')
 const cors = require('cors')
 
@@ -62,8 +63,7 @@ app.use((request, response, next) => {
     request.url == '/admin/S_signup' ||
     request.url == '/admin/S_signin' ||
     request.url == '/customer/C_signin' || 
-    request.url == '/customer/C_signup' ||
-    request.url.startsWith('/')
+    request.url == '/customer/C_signup' 
   ) {
     console.log(`token not needed`)
     next()
@@ -190,7 +190,7 @@ app.get('/C_profilephoto/:customer_id',(request, response) => {
 
 // P_done
 // Upload Profile Photo of customer
-app.put('/C_updateprofileimage/:customer_id',administratorupload.single('image'),(request, response) => {
+app.put('/C_updateprofileimage/:customer_id',customerupload.single('image'),(request, response) => {
   const { customer_id } = request.params
   const filename = request.file.filename
 
@@ -236,7 +236,7 @@ app.get('/S_profilephoto/:staff_id',(request, response) => {
 // P_done
 // Upload Profile Photo of admin
 app.put('/S_updateprofileimage/:staff_id',administratorupload.single('image'),(request, response) => {
-  const {  staff_id } = request.params
+  const { staff_id } = request.params
   const filename = request.file.filename
 
     const connection = db.openConnection()
@@ -249,7 +249,7 @@ app.put('/S_updateprofileimage/:staff_id',administratorupload.single('image'),(r
     where
     staff_id = ${staff_id}
     `
-  
+  console.log(statement);
   connection.query(statement, (error, result) => {
     connection.end()
     response.send(utils.createResult(error, result))
@@ -259,7 +259,7 @@ app.put('/S_updateprofileimage/:staff_id',administratorupload.single('image'),(r
 // P_done
 // Upload document of admin
 app.put('/S_updatedocumentimage/:staff_id',administratorupload.single('image'),(request, response) => {
-  const {  staff_id } = request.params
+  const { staff_id } = request.params
   const filename = request.file.filename
 
     const connection = db.openConnection()
@@ -302,15 +302,16 @@ app.post('/V_updatevehicleprofileimage',vehicleupload.single('image'),(request, 
 
 //P_done
 // Delete perticular service
-app.post('/S_addservice/:service_id', (request, response) => {
-  const { service_id } = request.params
+app.post('/S_addservice',serviceupload.single('image'), (request, response) => {
   const connection = db.openConnection()
+  const { service_name, service_description, service_cost } = request.body
+  const filename = request.file.filename
   const statement = 
   `
-  delete from 
+  insert into 
   service_details
-  where
-  service_id = ${service_id}
+  values
+  (default,'${service_name}','${service_description}','${filename}',${service_cost})
   `
 
   connection.query(statement, (error, result) => {
@@ -342,23 +343,6 @@ app.put('/S_updateserviceimage',serviceupload.single('image'),(request, response
     })
 })
 
-// P_done
-// show profile photo of worker
-app.get('/S_getservices',(request, response) => {
-    const connection = db.openConnection()
-    const statement = 
-    `
-    select
-    *
-    from
-    service_details
-    `
-
-    connection.query(statement, (error, result) => {
-        connection.end()
-        response.send(utils.createResult(error, result))
-  })
-})
 
 /*
  ========================================================================================

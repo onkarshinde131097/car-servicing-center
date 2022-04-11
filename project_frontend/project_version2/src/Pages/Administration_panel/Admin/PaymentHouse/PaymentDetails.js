@@ -6,6 +6,43 @@ import { toast } from 'react-toastify';
 import { Row, Form, Col, Button } from 'react-bootstrap';
 import { formatDate,formatDateAgo } from './../../../../Utils';
 import { useNavigate } from 'react-router';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
+
 
 function PaymentDetails() {
   const [data, setData] = useState([])
@@ -168,7 +205,19 @@ function PaymentDetails() {
 
   return (
     <div style={{backgroundImage:`url('https://wallpaperaccess.com/full/1177739.jpg')`,backgroundRepeat:'no-repeat',backgroundSize:'300% 100%',color:'white'}}>
-      <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',background:'skyblue',color:'whitesmoke'}}>Payment Details</h2>
+    <br />
+        <Card sx={{ display: 'flex' }}>
+            <CardActionArea>
+              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                <CardContent>
+                  <Typography component="div" variant="h5">
+                  <h1 style={styles.heading2}>Payment Details</h1>
+                  </Typography>
+                </CardContent>
+              </Box>
+            </CardActionArea>
+        </Card>
+    <br /> 
     <div style={{border:'2px solid gray',padding:'2%',margin:'1%'}}>
       <Row className="mb-3">
         <Form.Group>
@@ -432,13 +481,19 @@ function PaymentDetails() {
         <>
           <Form.Group as={Col} xs={3}>
           </Form.Group>
-
+           { data.final_work_status == 'pending' ?
+           <>
+           <Form.Group as={Col} xs={6}>
+            <Form.Control type="text" value={` Final work status is ${data.final_work_status} now, payment accepted after complition of work`} style={{fontFamily:'sans-serif',background:'green',color:'whitesmoke',padding:'2%'}}/>
+            </Form.Group> 
+           </>
+           :
           <Form.Group as={Col} xs={6}>
             <Button variant="success" type="submit" size='lg' as={Col} style={{padding:'1% 35% 1% 35%'}} onClick={() => navigate('/paymentprocess',{state : { data : data,sum : sum}})}>
               Start Payment
             </Button><br />    
           </Form.Group>
-
+          }
           <Form.Group as={Col} xs={3}>
           </Form.Group>
         </>

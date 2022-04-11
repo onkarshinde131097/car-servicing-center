@@ -2,8 +2,43 @@ import React from 'react'
 import axios from 'axios';
 import { useEffect,useState } from 'react';
 import { URL } from './../../config';
-import CustomerNavbar from './../Navbar/CustomerNavbar/CustomerNavbar';
 import { useNavigate } from 'react-router';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+    heading1 : {
+        fontFamily: 'Dancing Script',
+        fontSize: '3em',
+        Display: 'flex',
+        fontWidth: '100%',
+        fontWeight:'bolder',
+        textShadow: '5px 10px 10px black',
+        color:'white',
+    },
+    heading2 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 5px 10px gray',
+      color:'black',
+    },
+    heading3 : {
+      fontFamily: 'Dancing Script',
+      textAlign: 'center',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 5px 10px gray',
+      color:'black',
+    },
+  }
 
 function CustomerProfile() {
     const [data,setData] = useState([])
@@ -79,7 +114,20 @@ function CustomerProfile() {
   return (
     <div>
         <hr />
-            <h1 id='top'><i>Profile Page </i></h1>{'   '}<h6>Customer_id : {data.customer_id}</h6>
+        <br />
+            <Card sx={{ display: 'flex' }}>
+                <CardActionArea>
+                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                    <CardContent>
+                    <Typography component="div" variant="h5">
+                        <h1 style={styles.heading2}>Profile Details Page</h1><br />
+                        <h6>Customer_id : {data.customer_id}</h6>
+                    </Typography>
+                    </CardContent>
+                </Box>
+                </CardActionArea>
+            </Card>
+        <br />
         <hr />
         <table style={{width:'100%',border:'2px solid black'}}>
             <tr>

@@ -6,18 +6,79 @@ import axios from 'axios';
 import { URL } from './../../../config';
 import { useState, useEffect } from 'react';
 import { formatDate,formatDateAgo } from './../../../Utils';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
 
 function TakeAService() {
     const navigate = useNavigate()
     const [data,setData] = useState([])
     const [vehiclelist,setVehiclelist] = useState([])
+    const [vehicleinspectionlist,setVehicleinspectionlist] = useState([])
     const [vehicle_id, setVehicle_id] = useState(0)
+    const [vehicle_inspection_id, setVehicle_inspection_id] = useState(0)
     const [cust_req,setCust_req] = useState('')
     const [milagestatus,setMilagestatus] = useState('')
     const [milagevalue,setMilagevalue] = useState(0)
 
     let token = localStorage.getItem('token')
     console.log(token);
+
+    const getvehicleinspectionlist = () => {
+        const url = `${URL}/vehicle/V_vehicleinspectionidlist/${vehicle_id}`
+        const options = {
+          method: 'GET',
+          headers: { 'token': token },
+          url,
+        };
+        axios(options).then((response) => {
+          const result = response.data
+          if (result.status == 'success') 
+          {
+            console.log(result);
+            toast.success('datafetched successfully...')
+            setVehicleinspectionlist(result.data)
+          } 
+          else
+          {
+            console.log(result);
+            toast.warning('Error while fetching data')
+          }
+        })
+    }
 
     const getvehiclelistaspercustomer = () => {
         if(sessionStorage.getItem('customer_id'))
@@ -106,6 +167,7 @@ function TakeAService() {
                 console.log(result);
                 toast.success('datafetched successfully...')
                 setData(result.data)
+                getvehicleinspectionlist()
             } 
             else
             {
@@ -126,7 +188,7 @@ function TakeAService() {
             {
                 cust_req,
             }
-            const url = `${URL}/vehicle/V_cinsertinspectionrequirements/${vehicle_id}`
+            const url = `${URL}/vehicle/V_cinsertinspectionrequirements/${vehicle_id}/${sessionStorage.getItem('customer_id')}`
             const options = {
                 method: 'POST',
                 headers: { 'token': token },
@@ -160,6 +222,10 @@ function TakeAService() {
         {
             toast.warning('please enter Milage readings for suitable record')
         }
+        else if(vehicle_inspection_id == 0)
+        {
+            toast.warning('please select vehicle_inspection_id for suitable record')
+        }
         else
         {
             const body =
@@ -167,7 +233,7 @@ function TakeAService() {
                 milagestatus,
                 milagevalue,
             }
-            const url = `${URL}/vehicle/V_waddinspectiondetails/${vehicle_id}`
+            const url = `${URL}/vehicle/V_waddinspectiondetails/${vehicle_id}/${vehicle_inspection_id}`
             const options = {
                 method: 'PUT',
                 headers: { 'token': token },
@@ -180,7 +246,7 @@ function TakeAService() {
                 {
                     console.log(result);
                     toast.success('Service requested successfully...')
-                    navigate('/paymentdetails')
+                    navigate('/mastertable')
                 } 
                 else
                 {
@@ -203,9 +269,19 @@ function TakeAService() {
     <div>
         { sessionStorage.getItem('customer_id') ?
         <>
-        <br />
-        <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px'}}>Service Requesation Form</h2>
-        <br />
+            <br />
+                <Card sx={{ display: 'flex' }}>
+                    <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                        <CardContent>
+                        <Typography component="div" variant="h5">
+                        <h1 style={styles.heading2}>Customer Service Requisition Form</h1>
+                        </Typography>
+                        </CardContent>
+                    </Box>
+                    </CardActionArea>
+                </Card>
+            <br />
         <div >
         <Row>
             <Form.Group as={Col} xs={4}>
@@ -215,7 +291,7 @@ function TakeAService() {
 
             <Form.Group as={Col} xs={4}>
             <Form.Label><b>Vehicle ID</b></Form.Label>
-                <Form.Select onChange={(e) => setVehicle_id(e.currentTarget.value)}>
+                <Form.Select onChange={(e) => setVehicle_id(e.target.value)}>
                 <option>...other</option>
                 {vehiclelist.map((e) => {
                     return(
@@ -327,7 +403,17 @@ function TakeAService() {
         :
         <>
         <br />
-        <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px'}}>Service Requesation Form</h2>
+            <Card sx={{ display: 'flex' }}>
+                <CardActionArea>
+                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                    <CardContent>
+                    <Typography component="div" variant="h5">
+                    <h1 style={styles.heading2}>Vehicle Milage Registration</h1>
+                    </Typography>
+                    </CardContent>
+                </Box>
+                </CardActionArea>
+            </Card>
         <br />
         <div >
         <Row>
@@ -420,9 +506,22 @@ function TakeAService() {
             </Row>
             <br />
             <div style={{border:'1px solid black',margin:'5%',padding:'1%'}}>
-            <Row >
+                <Row>
                 <Form.Group as={Col} xs={4}>
                 <Form.Label><b>Vehicle ID</b></Form.Label>
+                    <Form.Select onChange={(e) => setVehicle_inspection_id(e.target.value)}>
+                    <option>...other</option>
+                    {vehicleinspectionlist.map((e) => {
+                        return(
+                            <option>{e.vehicle_inspection_id}</option>
+                        )
+                    })}
+                    </Form.Select>
+                </Form.Group>
+            </Row>
+            <Row >
+                <Form.Group as={Col} xs={4}>
+                <Form.Label><b>Milage_Status</b></Form.Label>
                     <Form.Select onChange={(e) => setMilagestatus(e.target.value)}>
                         <option>...select</option>
                         <option>milage_in</option>

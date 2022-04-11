@@ -20,7 +20,6 @@ import AdminHome from './Pages/Administration_panel/Admin/Home/adminHomePage';
 import AdminSignin from './Pages/Administration_panel/Signin/index';
 import AdministratorSignup from './Pages/Administration_panel/signup/index';
 import ProfileShow from './Pages/Administration_panel/Admin/ImageReflect/Profilemap';
-import Updateservice from './Pages/Administration_panel/services/Updateservice';
 import ShowServices from './Pages/Administration_panel/services/ReflectService';
 import WorkerProfilePage from './Pages/Administration_panel/Admin/ProfilePage/WorkerProfilelistPage';
 import MasterTable from './Pages/Administration_panel/Admin/MasterTableDetails/VehicleDetails';
@@ -40,7 +39,6 @@ import AddFeedback from './Pages/Administration_panel/Worker/feedback/AddFeedbac
 import VehicleImageList from './component/ImageList/ImageListOfVehicle';
 import PaymentDetails from './Pages/Administration_panel/Admin/PaymentHouse/PaymentDetails';
 import PaymentProcess from './Pages/Administration_panel/Admin/PaymentHouse/PaymentPeocess';
-import AdminProfileDetails from './component/Profile/Updateprofile';
 import TakeAService from './Pages/Customer/VehicleInspectionService/TakeAService';
 import VehicleServiceMapping from './Pages/Administration_panel/Worker/VehicleServiceMapping/VehicleServiceMapping';
 import FinalInspectionList from './Pages/Administration_panel/Worker/FinalInspectionList/FinalInspectionList';
@@ -49,23 +47,28 @@ import DeleteMasterTable from './Pages/Administration_panel/Admin/MasterTableDet
 import ProfileImageUpdate from './Pages/ProfileSettings/ProfileImageUpdate';
 
 // worker imports
-import WorkerMaster from './Pages/Administration_panel/Worker/Master/customerInfo'
+import WorkerMaster from './Pages/Administration_panel/Worker/PickupDropStatus/customerInfo'
 import WorkerFeedback from './Pages/Administration_panel/Worker/feedback/customerFeedbackInfo'
 import WorkerComplete from './Pages/Administration_panel/Worker/CompletedWork/completedworkinfo'
 import Workerpending from './Pages/Administration_panel/Worker/PendingWork/pendingworkinfo'
 import InquiryDetails from './Pages/Administration_panel/Worker/inquiry/inquiryinfo'
 import VehicleDetailsStatus from './Pages/Administration_panel/Worker/VehicleDetailsMenu/VehicleDetailsStatus';
-import DeptWorkerListInfo from './Pages/Administration_panel/Worker/DeptworkerList/DeptWorkerListInfo';
 import Inspectinfo from './Pages/Administration_panel/Worker/inspect/inspectinfo';
 import WorkerVehicleMapping from './Pages/Administration_panel/Admin/WorkerVehicleMapping/WorkerVehicleMapping';
 // CSS CDN imports 
 import 'react-toastify/dist/ReactToastify.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import "video-react/dist/video-react.css";
 import './App.css'
 // import Poster from '../public/images/car.jpg'
 // import Clip from '../public/videos/video-1.mp4'
 import ProfiledetailsAdministrtor from './Pages/ProfileSettings/ProfiledetailsAdministrtor';
 import MasterPaymentStatus from './Pages/Administration_panel/Admin/PaymentHouse/MasterPaymentStatus/MasterPaymentStatus';
+import AboutUs from './Pages/AboutUs';
+import AddService from './Pages/Administration_panel/services/AddService';
+import Updateservice from './Pages/Administration_panel/services/Updateservice';
+import UpdatestaffProfileDetails from './component/Profile/AdminUpdateProfile';
+import UpdateCustomerProfileDetails from './component/Profile/UpdateCustomerProfileDetails';
 
 const Authorization = () => {
   const loginStatus = sessionStorage['loginStatus']
@@ -95,14 +98,35 @@ function App() {
         <Routes>
           {/* ****************** OnkarShinde => admin ********************* */}
           <Route path="/" element={<Authorization />} />
+          <Route path="/aboutus" element={<AboutUs />} />
           
           {/* Signin Signup home */}
           <Route path="/signin" element={<Signin />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/home" element={<Home />} />
+
+          {/* administrator routes */}
           <Route path="/administratorsignin" element={<AdminSignin />} />
           <Route path="/administratorsignup" element={<AdministratorSignup />} />
-          <Route path="/home" element={<Home />} />
           <Route path="/adminhome" element={<AdminHome />} />
+
+          {/* worker-Home */}
+          <Route path="/workerhome" element={<WorkerHome />} />
+
+          {/* profile details */}
+          <Route path="/profileshowadmin" element={<ProfileShow />} />
+          <Route path="/workerprofilepage" element={<WorkerProfilePage />} />
+          <Route path="/customerprofile" element={<CustomerProfile />} />
+          <Route path="/customerprofiledetails" element={<CustomerProfileDetails />} />
+          <Route path="/workerprofiledetails" element={<WorkerProfileDetails />} />
+          <Route path="/updatecustomerprofiledetails" element={<UpdateCustomerProfileDetails />} />
+          <Route path="/profileimageupdate" element={<ProfileImageUpdate />} />
+          <Route path="/profiledetailsadministrator" element={<ProfiledetailsAdministrtor />} />
+          <Route path="/updatestaffprofiledetails" element={<UpdatestaffProfileDetails />} />
+          
+          {/* address details */}
+          <Route path="/address" element={<Address />} />
+          <Route path="/administratoraddress" element={<AdministratorAddress />} />
           
           {/* Inquiry details */}
           <Route path="/inquirydetails" element={<InquiryDetails />} />
@@ -130,53 +154,27 @@ function App() {
           <Route path="/vehicleservicemapping" element={<VehicleServiceMapping />} />
           <Route path="/finalinspectionlist" element={<FinalInspectionList />} />
           
-          {/* <Route path="/servicedetails" element={<ServiceDetails />} /> */}
-          {/* <Route path="/finalinspectiondetails" element={<FinalInspectionDetails />} /> */}
-          
-          {/* address details */}
-          <Route path="/address" element={<Address />} />
-          <Route path="/administratoraddress" element={<AdministratorAddress />} />
-
-          {/* worker-Home */}
-          <Route path="/workerhome" element={<WorkerHome />} />
-
-          {/* profile details */}
-          <Route path="/profileshowadmin" element={<ProfileShow />} />
-          <Route path="/workerprofilepage" element={<WorkerProfilePage />} />
-          <Route path="/customerprofile" element={<CustomerProfile />} />
-          <Route path="/customerprofiledetails" element={<CustomerProfileDetails />} />
-          <Route path="/workerprofiledetails" element={<WorkerProfileDetails />} />
-          <Route path="/updateprofiledetails" element={<AdminProfileDetails />} />
-          <Route path="/profileimageupdate" element={<ProfileImageUpdate />} />
-          <Route path="/profiledetailsadministrator" element={<ProfiledetailsAdministrtor />} />
-
           {/* service details */}
           <Route path="/updateservice" element={<Updateservice />} />
           <Route path="/showservices" element={<ShowServices />} />
+          <Route path="/addservice" element={<AddService />} />
 
           {/* payment details */}
           <Route path="/paymentdetails" element={<PaymentDetails />} />
           <Route path="/paymentprocess" element={<PaymentProcess />} />
           <Route path="/masterpaymentstatus" element={<MasterPaymentStatus />} />
           
-
+          {/* ImageList for vehicles */}
           <Route path="/vehicleimagelist" element={<VehicleImageList />} />
           
-          {/* ************ Karan => Worker ***************** */}
-          {/* <Route path="/workerhome" element={<WorkerHome />} /> */}
-          {/* worker update pick up drop status */}
+          {/* work records */}
           <Route path="/wokerpickupdropstatus" element={<WorkerMaster />} />
           <Route path="/vehicledetailsstatus" element={<VehicleDetailsStatus />} />
-
-          {/* done */}
           <Route path="/completedworkstatus" element={<WorkerComplete />} />
           <Route path="/pendingworkstatus" element={<Workerpending />} />
           <Route path="/masterinspectinfo" element={<Inspectinfo />} />
           
-          {/* not done */}
-          <Route path="/deptworkerlistinfo" element={<DeptWorkerListInfo />} />
-          {/* <Route path="/inspectdeptinfo" element={<Inspectdeptinfo />} /> */}
-          {/* <Route path="/workerrating" element={<WorkerRating />} /> */}
+
         </Routes>
         <Footer />
       </BrowserRouter>
@@ -187,3 +185,9 @@ function App() {
 
 export default App
 
+          {/* not done */}
+          {/* <Route path="/inspectdeptinfo" element={<Inspectdeptinfo />} /> */}
+          {/* <Route path="/workerrating" element={<WorkerRating />} /> */}
+          {/* <Route path="/servicedetails" element={<ServiceDetails />} /> */}
+          {/* <Route path="/workerhome" element={<WorkerHome />} /> */}
+          {/* worker update pick up drop status */}

@@ -6,6 +6,42 @@ import { URL } from '../../../../config';
 import { Table, Form, Button, Col, Row } from 'react-bootstrap';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
 
 function Pendingworkinfo() {
   const [data, setData] = useState([])
@@ -156,7 +192,18 @@ useEffect(() => {
   return (
       <div>
           <br />
-          <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 20% 3% 20%',background:'red',color:'white'}}>pending work status</h2>
+              <Card sx={{ display: 'flex' }}>
+                  <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                      <CardContent>
+                        <Typography component="div" variant="h5">
+                        <h1 style={styles.heading2}>Pending Departmental Work Status</h1>
+                        </Typography>
+                      </CardContent>
+                    </Box>
+                  </CardActionArea>
+              </Card>
+          <br />
           { flag == false ?
           <>
           <Row className="mb-3">

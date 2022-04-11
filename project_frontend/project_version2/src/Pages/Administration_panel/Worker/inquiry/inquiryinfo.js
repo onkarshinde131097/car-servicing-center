@@ -5,6 +5,43 @@ import axios from 'axios';
 import { URL } from '../../../../config';
 import { Table, Form, Button, Col, Row } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
+
 function Inquiryinfo() {
     const [data, setData] = useState([])
     const [customerlist,setCustomerList] = useState([])
@@ -107,12 +144,21 @@ function Inquiryinfo() {
 
     return (
         <div>
-            <br />
-            <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 30% 3% 30%',background:'orange',color:'white'}}>Inquiry Details</h2>
-            <br />
+          <br />
+              <Card sx={{ display: 'flex' }}>
+                  <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                      <CardContent>
+                        <Typography component="div" variant="h5">
+                          <h1 style={styles.heading2}>Customer Inquiry Details</h1>
+                        </Typography>
+                      </CardContent>
+                    </Box>
+                  </CardActionArea>
+              </Card>
+          <br />
 
              {/* customer list */}
-
              { !sessionStorage.getItem('customer_id') ?
               <Row className="mb-3">
                 <Form.Group as={Col} xs={2}>

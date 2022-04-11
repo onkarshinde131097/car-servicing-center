@@ -7,6 +7,43 @@ import { useNavigate } from 'react-router'
 import { Form,Col,Row,Button,Table } from 'react-bootstrap'
 import { URL } from './../../../../config';
 import { formatDate, formatDateAgo } from './../../../../Utils';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
+
 const WorkerVehicleMapping = () => {
     const [data, setData] = useState([])
     const [vid, setvid] = useState([])
@@ -288,10 +325,22 @@ const WorkerVehicleMapping = () => {
     }, []);
 
     return (
-        <div><br />
+        <div>
+            <br />
+                <Card sx={{ display: 'flex' }}>
+                    <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                        <CardContent>
+                        <Typography component="div" variant="h5">
+                        <h1 style={styles.heading2}>Vehicle Details</h1>
+                        <h4>(Please Enter Vehicle_id and click button to Fetch Data)</h4>
+                        </Typography>
+                        </CardContent>
+                    </Box>
+                    </CardActionArea>
+                </Card>
+            <br />
         {/* Vehicle Details By Vehicle_id */}
-        <h1 style={{ marginTop:'20px',margin:'0 10% 0 10%',padding:' 1% 0 1% 29%',border:'1px solid black'}}>Vehicle Details</h1><br />
-        <h6 style={{textAlign:'center'}}>(Please Enter Vehicle_id and click button to Fetch Data)</h6>
         <Row className="mb-3">
             <Button onClick={handlechange} style={{width:'20%',margin:'0 0 0 5%'}} className='btn btn-warning'>Reset form cleck me</Button>
         <Col xs={12} style={{padding:'3%'}}>
@@ -456,7 +505,7 @@ const WorkerVehicleMapping = () => {
     }
     <br />
     <br />
-    { inspdata.length != 0 && flag2 == true ?
+    { flag2 == true ?
         <>
             <h1 style={{ marginTop:'20px',padding:' 1% 0 1% 10%',border:'1px solid black'}}>Vehicle Departmental Mapping And Dept_Work_History</h1><br />
             <h6 style={{textAlign:'center'}}>(Please Select Dept_Name from list and Press button 'confirm' to Assign the Vehicle To selected Departent)</h6>

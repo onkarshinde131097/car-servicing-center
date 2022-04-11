@@ -158,32 +158,51 @@ router.get("/V_vdetailsidlist",(request, response) => {
 
 //P_done
 // mansi
-// insert customer_requirements and vehicle_id in vehicle inspection  
-router.post("/V_cinsertinspectionrequirements/:vehicle_id",(request,response) => {
-    const { vehicle_id } = request.params
-    const { cust_req } = request.body
-    const connection = db.openConnection()
-    
-    const statement = 
-    `
-    insert into
-    vehicle_inspection(vehicle_id,cust_req)
-    values
-    (${vehicle_id},'${cust_req}')
-    `
-    
-    connection.query(statement,(error,result) => {
+// insert customer_requirements and vehicle_id in vehicle inspection also generate pick_up_details  
+router.post("/V_cinsertinspectionrequirements/:vehicle_id/:customer_id",(request,response) => {
+    // async function is needed to use await inside it
+    const inspectandpickup = async () => {
+        const { vehicle_id, customer_id } = request.params
+        const { cust_req } = request.body
+        const connection = await db.openConnection2()
+
+        const statement = 
+        `
+        insert into
+        vehicle_inspection(vehicle_id,cust_req)
+        values
+        (${vehicle_id},'${cust_req}')
+        `
+
+        const [custreq] = await connection.query(statement)
+        
+            const [pickupanddrop] = await connection.query(
+            `
+            insert into 
+            pick_up_details(vehicle_id,pick_up_add_id,drop_add_id) 
+            values
+            (
+                ${vehicle_id},
+                (select add_id from customer_address where customer_id = ${customer_id} and status = 'pick_up'),
+                (select add_id from customer_address where customer_id = ${customer_id} and status = 'drop')
+            )
+            `
+        )
+                
+        custreq['pickupanddrop'] = pickupanddrop
+
         connection.end()
-        response.send(utils.createResult(error,result))
-    })
+        response.send(utils.createResult(null,custreq))
+    }
+    inspectandpickup()
 })
 
 // P_done
 // mansi
 // VEHICLE INSPECTION BY WORKER
-router.put('/V_waddinspectiondetails/:vehicle_id', (request, response) => {
-    const { vehicle_id } = request.params
-    const { milagestatus,milagevalue } = request.body
+router.put('/V_waddinspectiondetails/:vehicle_id/:vehicle_inspection_id', (request, response) => {
+    const { vehicle_id, vehicle_inspection_id } = request.params
+    const { milagestatus, milagevalue } = request.body
 
     const statement = 
     `
@@ -193,6 +212,8 @@ router.put('/V_waddinspectiondetails/:vehicle_id', (request, response) => {
     ${milagestatus} = '${milagevalue}'
     where
     vehicle_id = ${vehicle_id}
+    and 
+    vehicle_inspection_id = ${vehicle_inspection_id}
     `
 
     const connection = db.openConnection()
@@ -626,7 +647,8 @@ router.put('/V_updateinspectionComment/:dept_id/:vehicle_inspection_id',(request
     update
     inspection_details
     set
-    inspection_comment = '${servicecomment}'
+    inspection_comment = '${servicecomment}',
+    dept_work_status = 'completed'
     where
     vehicle_inspection_id = ${vehicle_inspection_id}
     and

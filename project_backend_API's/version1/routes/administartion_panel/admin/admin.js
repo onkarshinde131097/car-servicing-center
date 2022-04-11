@@ -66,6 +66,9 @@ router.post('/S_signin', (request, response) => {
           email: user.email,
         },
         config.secret,
+        {
+          expiresIn: "3h",
+        }
       )
 
       response.send(
@@ -77,9 +80,7 @@ router.post('/S_signin', (request, response) => {
     }
   })
 })
-// {
-//   expiresIn: "1h",
-// }
+
 
 // P_done
 // SIMPLE MASTER SEARCH
@@ -101,6 +102,7 @@ router.get('/master/:customer_id/:vehicle_id', (request, response) => {
   vd.rto_reg_no,
   vd.vehicle_id,
   vd.createdTimestamp,
+  vi.vehicle_inspection_id,
   vi.final_work_status
   FROM vehicle_inspection vi 
   INNER JOIN vehicle_details vd
@@ -148,6 +150,8 @@ router.get('/master/:customer_id/:vehicle_id', (request, response) => {
     on cd.customer_id = vd.customer_id
     where
     vd.vehicle_id = ${vehicle_id}
+    and
+    vi.vehicle_inspection_id = ${vehicle.vehicle_inspection_id}
     order by service_id
     `
     )
@@ -949,6 +953,7 @@ router.get('/A_paymentdetails/:vehicle_inspection_id',(request,response) => {
     vd.battery_no,
     vd.rto_reg_no,
     vi.cust_reqTimestamp,
+    vi.final_work_status,
     ca.*,
     pd.status payment_status
     from payment_details pd
@@ -1085,7 +1090,7 @@ router.get('/A_profile/:staff_id',(request,response) => {
 router.put('/A_uprofile/:staff_id',(request,response) =>{
   const connection = db.openConnection()
   const { staff_id } = request.params
-  const {firstname,lastname,state,country,mobileno,email,profileImage,city,area,houseno,district,postalcode} = request.body
+  const {firstname,lastname,State,country,mobileno,email,profileImage,city,area,houseno,district,postalcode} = request.body
   console.log(request.body);
   const statement = 
   `
@@ -1098,7 +1103,7 @@ router.put('/A_uprofile/:staff_id',(request,response) =>{
   mobile_no ='${mobileno}',
   profile_photo = '${profileImage}',
   city = '${city}',
-  state= '${state}',
+  state= '${State}',
   area ='${area}',
   house_no ='${houseno}',
   country = '${country}',
@@ -1107,6 +1112,7 @@ router.put('/A_uprofile/:staff_id',(request,response) =>{
   where
   staff_id= '${staff_id}'
   `
+
   connection.query(statement,(error,result)=>{
     connection.end()
     const data = result[0]
@@ -1214,6 +1220,24 @@ router.get('/P_masterpaymentstatus/:customer_id',(request,response) => {
     connection.end()
     response.send(utils.createResult(error, result))
   })
+})
+
+// P_done
+// show services
+router.get('/S_getservices',(request, response) => {
+  const connection = db.openConnection()
+  const statement = 
+  `
+  select
+  *
+  from
+  service_details
+  `
+
+  connection.query(statement, (error, result) => {
+      connection.end()
+      response.send(utils.createResult(error, result))
+})
 })
 
 module.exports=router

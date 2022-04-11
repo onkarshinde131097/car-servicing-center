@@ -1,10 +1,46 @@
 import React from 'react';
 import { useState, useEffect } from 'react'
-import CustomerDetails from './customerDetails'
 import axios from 'axios';
 import { URL } from './../../../../config';
 import { Table, Form, FormControl, Button, Col } from 'react-bootstrap';
 import { useLocation, useNavigate } from 'react-router';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+import Customerdetails from './customerDetails';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
 
 function CustomerInfo() {
     const [data, setData] = useState([])
@@ -45,9 +81,20 @@ function CustomerInfo() {
           <br />
           { !sessionStorage.getItem('customer_id') ?
           <>
-          <h1 style={{ marginTop:'20px',margin:'0 10% 0 10%',padding:' 1% 0 1% 19%',border:'1px solid black'}}>Update Pick_up and Drop Status</h1><br />
-          <h6 style={{textAlign:'center'}}>(You can <b>Update the status for pick_up and drop</b> here...)</h6>
-            <br />
+          <br />
+              <Card sx={{ display: 'flex' }}>
+                  <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                      <CardContent>
+                        <Typography component="div" variant="h5">
+                        <h1 style={styles.heading2}>Update Pick_up and Drop Status</h1>
+                        <h4>(You can <b>Update the status for pick_up and drop</b> here...)</h4>
+                        </Typography>
+                      </CardContent>
+                    </Box>
+                  </CardActionArea>
+              </Card>
+          <br />
             <Form className="d-flex">
               <FormControl
                 type="search"
@@ -77,7 +124,7 @@ function CustomerInfo() {
                 </thead>
                 <tbody style={{textAlign:'center'}}>
                 {data.map((data) => {
-                    return <CustomerDetails data={data} />
+                    return <Customerdetails data={data} />
                 })} 
                 </tbody>        
             </Table>
@@ -87,8 +134,21 @@ function CustomerInfo() {
           <>
           </>
           }
-          <h1 style={{ marginTop:'20px',margin:'0 10% 0 10%',padding:' 1% 0 1% 19%',border:'1px solid black'}}>Vehicle Pick_up and Drop Status</h1><br />
-          <h6 style={{textAlign:'center'}}>(You can <b>check the status for pick_up and drop</b> here...)</h6>
+          <h1 style={{ marginTop:'20px',margin:'0 10% 0 10%',padding:' 1% 0 1% 19%',border:'1px solid black'}}></h1><br />
+          <br />
+              <Card sx={{ display: 'flex' }}>
+                  <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                      <CardContent>
+                        <Typography component="div" variant="h5">
+                        <h1 style={styles.heading2}>Vehicle Pick_up and Drop Status</h1>
+                        <h4>(You can <b>check the status for pick_up and drop</b> here...)</h4>
+                        </Typography>
+                      </CardContent>
+                    </Box>
+                  </CardActionArea>
+              </Card>
+          <br />
             <Table responsive striped bordered hover size="xl" style={{background:'white'}}>
                 <thead>
                     <tr>

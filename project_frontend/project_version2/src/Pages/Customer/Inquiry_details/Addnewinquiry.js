@@ -5,6 +5,42 @@ import { useNavigate } from 'react-router';
 import { Form, Button, Col, Row } from 'react-bootstrap';
 import { URL } from './../../../config';
 import { toast } from 'react-toastify';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
 
 function Addnewinquiry() {
     const customer_id = sessionStorage.getItem('customer_id')
@@ -52,7 +88,17 @@ function Addnewinquiry() {
   return (
     <div>
         <br />
-            <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 30% 2% 30%',background:'orange',color:'white'}}>Add New Inquiry</h2>
+            <Card sx={{ display: 'flex' }}>
+                <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                        <CardContent>
+                            <Typography component="div" variant="h5">
+                                <h1 style={styles.heading2}>Inquiry Here !</h1>
+                            </Typography>
+                        </CardContent>
+                    </Box>
+                </CardActionArea>
+            </Card>
         <br />
         <div style={{border:'2px solid black',margin:'0 10% 1% 10%',padding:'1% 1% 1% 1%'}}>
         <Row className="mb-3">

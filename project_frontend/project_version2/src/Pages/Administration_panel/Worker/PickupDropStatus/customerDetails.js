@@ -52,6 +52,7 @@ function Customerdetails({data}) {
               </Form.Select>
           </Form.Group>
         </td>
+        
         <td>
           <Form.Group as={Col} xs={16}>
               <Form.Select onChange={(e) => setDropdata(e.currentTarget.value)}>

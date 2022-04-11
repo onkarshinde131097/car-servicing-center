@@ -1,5 +1,5 @@
 import React from "react"
-import defaultProfileImage from "../../../../Assets/images/admindefaultprofile.jpg"
+import Image from "../../../../Assets/images/admindefaultprofile.jpg"
 
 const MappingImage = ({profile}) => {
     return (
@@ -7,32 +7,20 @@ const MappingImage = ({profile}) => {
             <td>
                 { profile.profile_photo == 'no_image' ?
                     <img
-                        src={defaultProfileImage}
+                        src={Image}
                         alt="onkar shinde"
                         className=""
-                        height={500}
-                        width={480}
+                        height={400}
+                        width={380}
                     />
                 :
-                <>
-                    { profile.documents == 'no_documents' ?
-                        <img
-                            src='https://pngimg.com/uploads/cv/cv_PNG41.png'
-                            alt="onkar shinde"
-                            className=""
-                            height={500}
-                            width={480}
-                        />
-                        :
-                        <img
-                            src={'http://localhost:4000/' + profile.profile_photo}
-                            alt="onkar shinde"
-                            className=""
-                            height={500}
-                            width={480}
-                        />
-                    }
-                </>
+                    <img
+                        src={'http://localhost:4000/' + profile.profile_photo}
+                        alt='no-onkar'
+                        className=""
+                        height={400}
+                        width={380}
+                    />
                 }
             </td>
         </tr>

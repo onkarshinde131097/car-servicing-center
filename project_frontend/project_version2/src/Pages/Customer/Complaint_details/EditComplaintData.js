@@ -6,6 +6,42 @@ import { Form, Button, Col, Row, Table } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
 import { formatDate,formatDateAgo } from './../../../Utils';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
 
 function EditComplaintData() {
     const [data, setData] = useState([])
@@ -165,7 +201,17 @@ function EditComplaintData() {
   return (
     <div>
             <br />
-            <h2 style={{fontFamily:'serif',textAlign:'center',fontSize:'400%',border:'2px solid black',borderRadius:'5px',margin:'0 20% 3% 20%',background:'orange',color:'white'}}>Upadate Inquiry Details</h2>
+                <Card sx={{ display: 'flex' }}>
+                    <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                        <CardContent>
+                        <Typography component="div" variant="h5">
+                        <h1 style={styles.heading2}>Update Complaint Details</h1>
+                        </Typography>
+                        </CardContent>
+                    </Box>
+                    </CardActionArea>
+                </Card>
             <br />
             <div style={{border:'2px solid black',margin:'1% 5% 1% 5%'}}>
             <div style={{margin:'1% 0 1% 25%'}}>

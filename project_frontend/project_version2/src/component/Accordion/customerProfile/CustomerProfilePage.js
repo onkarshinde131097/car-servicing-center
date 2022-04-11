@@ -8,10 +8,47 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useNavigate } from 'react-router';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import { CardActionArea } from '@mui/material';
+import { Button } from 'react-bootstrap';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+    },
+    heading2 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 5px 10px gray',
+      color:'black',
+    },
+    heading3 : {
+      fontFamily: 'Dancing Script',
+      textAlign: 'center',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 5px 10px gray',
+      color:'black',
+    },
+  }
 
 function CustomerProfileDetails() {
     const [data,setData] = useState([])
     const [add,setAdd] = useState([])
+    const [profileadd,setProfileAdd] = useState([])
     const [vehicles,setVehicles] = useState([])
     const [expanded, setExpanded] = useState(false)
     var today = new Date();
@@ -38,7 +75,7 @@ function CustomerProfileDetails() {
         })
     }
 
-    const loadProfilesAddress =() =>{
+    const loadcustomersallAddress =() =>{
         const url = `${URL}/customer/C_viewcustomeralladresses/${customer_id}`
 
         console.log(token);
@@ -55,6 +92,24 @@ function CustomerProfileDetails() {
             }
         })
     }
+
+    const loadProfileAddress =() =>{
+      const url = `${URL}/customer/C_viewcustomerprofileadresse/${customer_id}`
+
+      console.log(token);
+      const options = {
+        method: 'GET',
+        headers: { 'token': token },
+        url,
+      };
+        axios(options).then((response) => {
+        const result = response.data
+        if(result['status'] == 'success') {
+          setProfileAdd(result['data'])
+              console.log(result)
+          }
+      })
+  }
 
     const loadvehicledetails =() =>{
         const url = `${URL}/vehicle/V_cuvehicledetails/${customer_id}`
@@ -80,7 +135,8 @@ function CustomerProfileDetails() {
         navigate('/signin')
       }
       loadProfiles()
-      loadProfilesAddress()
+      loadcustomersallAddress()
+      loadProfileAddress()
       loadvehicledetails()
     }, []);
 
@@ -91,7 +147,20 @@ function CustomerProfileDetails() {
 
   return (
     <div>
-        <br />
+      <br />
+        <Card sx={{ display: 'flex' }}>
+            <CardActionArea>
+              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                <CardContent>
+                  <Typography component="div" variant="h5">
+                  <h1 style={styles.heading2}>Customer Profile Details</h1>
+                  </Typography>
+                </CardContent>
+              </Box>
+            </CardActionArea>
+        </Card>
+      <br />
+      <Button style={{margin:'2%'}} className='btn btn-success' onClick={() => navigate('/updatecustomerprofiledetails',{ state : { data : data , address : profileadd }})}>Edit_Profile_Details</Button>
       <Accordion expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
@@ -135,8 +204,8 @@ function CustomerProfileDetails() {
                         </tr>
                     </table>
                 </td>
-                <td style={{width:'25%',border:'2px solid black',bordeCollapse: 'collapse',padding:'0 5% 0 5%'}}>
-                    <img src={'http://localhost:4000/' + data.profile_photo} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={280} />
+                <td style={{width:'25%',border:'2px solid black',bordeCollapse: 'collapse',padding:'2%'}}>
+                    <img src={'http://localhost:4000/' + data.profile_photo} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={300} />
                 </td>
             </tr>
             </table>

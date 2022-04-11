@@ -101,10 +101,10 @@ CREATE TABLE dept_details
 CREATE TABLE service_details
 (
     service_id integer primary key auto_increment,
-    service_name varchar(512),
+    service_name varchar(512) UNIQUE,
     service_description varchar(1024) default 'description',
     service_image varchar(512) default 'no-image',
-    service_cost float(10,2) 
+    service_cost float(10,2)
 );
 
 CREATE TABLE pick_up_details
@@ -124,7 +124,7 @@ CREATE TABLE inquiry_details
     customer_id integer,
     inquiry_data varchar(1024),
     organisational_comment varchar(1024) default 'wait for reply our experts will talk to you soon.. have a nice day!!', 
-    createdTimestamp timestamp default CURRENT_TIMESTAMP
+    createdTimestamp timestamp default CURRENT_TIMESTAMP,
 );
 
 CREATE TABLE feedback_details

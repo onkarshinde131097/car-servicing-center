@@ -10,6 +10,7 @@ import ThumbDownAltSharpIcon from '@mui/icons-material/ThumbDownAltSharp';
 import FormatQuoteSharpIcon from '@mui/icons-material/FormatQuoteSharp';
 import { pink, blue, green, red } from '@mui/material/colors';
 import { useNavigate } from 'react-router'
+import Logo from '../../../Assets/images/pngwing.com (3).png'
 
 const styles = {
   
@@ -78,7 +79,7 @@ const styles = {
   <Navbar expand='lg' bg="dark" variant="dark">
     <Container>
     <Navbar.Brand href="/home" style={styles.heading1}>
-    Vehicle Servicing
+    <img src={Logo} height='60' style={{padding:'1%'}}/>{'  '}Vehicle Servicing
     </Navbar.Brand>
     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
       { !sessionStorage.getItem('loginStatus') ?
@@ -96,9 +97,9 @@ const styles = {
         <Navbar.Collapse>
         <Nav>
         <NavDropdown title="INQUIRY" id="collasible-nav-dropdown">
-            <NavDropdown.Item href="#action/3.1">NEW INQUIRY</NavDropdown.Item>
-            <NavDropdown.Item href="#action/3.2">INQUIRY STATUS</NavDropdown.Item>
-            <NavDropdown.Item href="#action/3.3">EDIT INQUIRY</NavDropdown.Item>
+            <NavDropdown.Item href="/addnewinquiry">NEW INQUIRY</NavDropdown.Item>
+            <NavDropdown.Item href="/inquirydetails">INQUIRY STATUS</NavDropdown.Item>
+            <NavDropdown.Item href="/editinquiry">EDIT INQUIRY</NavDropdown.Item>
             <NavDropdown.Divider />
             <NavDropdown.Item onClick={() => logoutUser()}>LOGOUT</NavDropdown.Item>
         </NavDropdown>
@@ -106,8 +107,6 @@ const styles = {
             <NavDropdown.Item href="/showservices">AVAILABLE SERVICES</NavDropdown.Item>
             <NavDropdown.Item href="/takeaservice">TAKE A SERVICE</NavDropdown.Item>
             <NavDropdown.Item href="/mastertable">VEHICLE SERVICE DETAILS</NavDropdown.Item>
-            <NavDropdown.Divider />
-            <NavDropdown.Item href="#action/3.4">YOUR REVIEWS</NavDropdown.Item>
         </NavDropdown>
         <NavDropdown title="INSPECTION AND REGISTRATION" id="collasible-nav-dropdown">
             <NavDropdown.Item href="/vehicleregistration">VEHICLE REGISTRATION</NavDropdown.Item>
@@ -140,7 +139,7 @@ const styles = {
         </>
         :
         <>
-        <Navbar.Collapse style={{padding:'0 0 0 10%'}}>
+        <Navbar.Collapse>
           <AccountMenu />
           <Form className="d-flex">
           <FormControl

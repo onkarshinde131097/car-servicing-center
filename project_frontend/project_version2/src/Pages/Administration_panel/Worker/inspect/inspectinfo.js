@@ -3,9 +3,44 @@ import { useState, useEffect } from 'react'
 import InspectionWork from './inspectdetails'
 import axios from 'axios';
 import { URL } from '../../../../config';
-import { Table, Form, FormControl, Button} from 'react-bootstrap';
-import WorkerNavbar from './../../../../component/Navbar/WorkerNavbar/WorkerNavbar';
+import { Table, Form, FormControl, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
 
 function Inspectinfo() {
     const [data, setData] = useState([])
@@ -52,7 +87,7 @@ function Inspectinfo() {
     }
 
     useEffect(() => {
-        if(sessionStorage.getItem('loginStatus') != 1)
+        if(sessionStorage.getItem('loginStatus') != 1 )
         {
             navigate('/signin')
         }
@@ -61,7 +96,18 @@ function Inspectinfo() {
 
     return (
         <div>
-          <WorkerNavbar />
+            <br />
+                <Card sx={{ display: 'flex' }}>
+                    <CardActionArea>
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                        <CardContent>
+                        <Typography component="div" variant="h5">
+                        <h1 style={styles.heading2}> Master Departmental Work Status </h1>
+                        </Typography>
+                        </CardContent>
+                    </Box>
+                    </CardActionArea>
+                </Card>
             <br />
             <Form className="d-flex">
               <FormControl
@@ -72,14 +118,13 @@ function Inspectinfo() {
               />
               <Button variant="outline-success" >Search</Button>
             </Form>
+            <br />
             { sessionStorage.getItem('role') == 'worker' ?
-            <>
-                <Button>Edit Comment</Button>
-            </>
+                <Button >Edit Comment</Button>
             :
             <></>
             }
-            <br />
+            <br /><br />
             <Table responsive striped bordered hover size="xl" style={{background:'white'}}>
                 <thead>
                     <tr>

@@ -8,8 +8,11 @@ import Typography from '@mui/material/Typography';
 import { Button, CardActionArea, CardActions } from '@mui/material';
 import { URL } from './../../../config';
 import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router';
 
 function MappingService({ service }) {
+  const navigate = useNavigate()
+
   let token = localStorage.getItem('token')
   console.log(token);
 
@@ -53,12 +56,32 @@ function MappingService({ service }) {
         </CardContent>
       </CardActionArea>
         <CardActions>
-           <Button size="small" color="primary" >
-             Edit Service
+           <Button size="large" color="primary" >
+             Service_Cost : {service.service_cost}
            </Button>
-           <Button variant="outlined" color="error" onClick={()=>DeleteService(service.service_id)}>
-            Delete
+           {sessionStorage.getItem('role') == 'admin' ?
+           <>
+           <Button variant="outlined" color="success" onClick={()=> navigate('/updateservice',{ state : { data : service }})}>
+            EDIT
           </Button>
+          <Button variant="outlined" color="error" onClick={()=> DeleteService(service.service_id)}>
+            DELETE
+          </Button>
+          </>
+          :
+          <>
+            { sessionStorage.getItem('customer_id') ?
+            <>
+              <Button variant="outlined" color="error" onClick={()=> navigate('/takeaservice')}>
+                TAKE A SERVICE
+              </Button>
+            </>
+            :
+            <>
+            </>
+            }
+          </>
+          }
         </CardActions>
       </Box>
       <CardMedia
@@ -66,7 +89,7 @@ function MappingService({ service }) {
         sx={{ width: 580, height: 350 }}
         image={'http://localhost:4000/' + service.service_image}
         alt="oil change"
-      />
+        />
     </Card>
     <br />
     </tr>

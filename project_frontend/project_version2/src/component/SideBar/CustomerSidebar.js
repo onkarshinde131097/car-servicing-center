@@ -50,7 +50,7 @@ export default props => {
                     </NavText>
                     <NavItem eventKey="Profile_Settings/View_Complaint_List" id='Navitem2'>
                         <NavText>
-                        <Link to="/updateprofiledetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/customerprofiledetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Update_Profile_Details
                         </Link>
                         </NavText>
@@ -64,18 +64,18 @@ export default props => {
                     </NavItem>
                     <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
                         <NavText>
-                        <Link to="/updateprofiledetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
+                        <Link to="/profileimageupdate" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Change_Profile_Picture
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
+                    {/* <NavItem eventKey="Profile_Settings/Delete_Complaint" id='Navitem2'>
                         <NavText>
                         <Link to="/updateprofiledetails" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Remove_Profile_Picture
                         </Link>
                         </NavText>
-                    </NavItem>
+                    </NavItem> */}
                 </NavItem>
 
                 {/* item 3 : Inquiry_Details */}        

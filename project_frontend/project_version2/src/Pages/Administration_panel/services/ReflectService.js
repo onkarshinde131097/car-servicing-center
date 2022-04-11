@@ -6,6 +6,42 @@ import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify';
 import MappingService from './MappingService'
 import { URL } from './../../../config';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
 
 const ShowServices = ()=>{
     const [services, setServices] = useState([])
@@ -24,7 +60,7 @@ const ShowServices = ()=>{
     }, [])
 
     const getServices = () => {
-        const url = `${URL}/S_getservices`
+        const url = `${URL}/admin/S_getservices`
         const options = {
             method: 'GET',
             headers: { 'token': token },
@@ -45,16 +81,34 @@ const ShowServices = ()=>{
 
     return (
     <div className='container'>
-      <h1 className="page-title">Products</h1>
-
-        <Link to="/updateservice">
-            <a className="btn btn-success">Add Service</a>
+        <br />
+            <Card sx={{ display: 'flex' }}>
+                <CardActionArea>
+                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                    <CardContent>
+                    <Typography component="div" variant="h5">
+                    <h1 style={styles.heading2}>Product Detailing</h1>
+                    </Typography>
+                    </CardContent>
+                </Box>
+                </CardActionArea>
+            </Card>
+        <br />
+        <div>
+        { sessionStorage.getItem('role') == 'admin' ?
+        <Link to="/updateservice" className='btn btn-success' style={{margin:'2%'}}>
+            Add Service
         </Link>
-
+        :
+        <>
+        </>
+        }
+        </div>
+        <div>
         {services.map((service) =>{
         return <MappingService service={service} />
         })}
-
+        </div>
         <Link to="/profileshowadmin">
             <a className="btn btn-warning">Back</a>
         </Link>

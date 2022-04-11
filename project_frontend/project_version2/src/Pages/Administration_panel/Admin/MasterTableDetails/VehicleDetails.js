@@ -19,17 +19,39 @@ import { toast } from 'react-toastify';
 import { URL } from './../../../../config';
 import { formatDate, formatDateAgo } from './../../../../Utils';
 import { useNavigate } from 'react-router';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import { CardActionArea } from '@mui/material';
 
 const styles = {
-  
-    heading1 : {
-        fontFamily: 'Dancing Script',
-      fontSize : '2em',
-    },
-  
-    heading2 : {
-      fontFamily: 'Tourney',
-    },
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
 }
 
 function MasterTable() {
@@ -246,7 +268,19 @@ function MasterTable() {
 
     return (
         <div>
-            <br />
+        <br />
+            <Card sx={{ display: 'flex' }}>
+                <CardActionArea>
+                  <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                    <CardContent>
+                      <Typography component="div" variant="h5">
+                      <h1 style={styles.heading2}>Master Vehicle Details</h1>
+                      </Typography>
+                    </CardContent>
+                  </Box>
+                </CardActionArea>
+            </Card>
+          <br />
             ( Note : Click on checkbox to Unable Master Search )
             <table>
               <tr>
@@ -406,13 +440,15 @@ function MasterTable() {
           <TableRow>
             <TableCell />
             <TableCell align="center">Customer_Id</TableCell>
+            <TableCell align="center">Vehicle_Id</TableCell>
+            <TableCell align="center">Vehicle_Inspection_Id</TableCell>
             <TableCell align="center">Customer_Name</TableCell>
             <TableCell align="center">Company_Name</TableCell>
             <TableCell align="center">Model</TableCell>
             <TableCell align="center">Chasis_No.</TableCell>
             <TableCell align="center">RTO_Reg_No.</TableCell>
             <TableCell align="center">Final_Work_Details</TableCell>
-            <TableCell align="center">Vehicle Registered On</TableCell>
+            <TableCell align="center">Vehicle_Registered_On</TableCell>
             <TableCell />
           </TableRow>
         </TableHead>
@@ -446,6 +482,8 @@ function Details({data}) {
           </IconButton>
         </TableCell>
         <TableCell align="center">{data.customer_id}</TableCell>
+        <TableCell align="center">{data.vehicle_id}</TableCell>
+        <TableCell align="center">{data.vehicle_inspection_id}</TableCell>
         <TableCell align="center">{`${data.first_name}${' '}${data.last_name}`}</TableCell>
         <TableCell align="center">{data.company_name}</TableCell>
         <TableCell align="center">{data.model}</TableCell>
@@ -458,7 +496,7 @@ function Details({data}) {
         <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={9}>
           <Collapse in={open} timeout="auto" unmountOnExit>
             <Box sx={{ margin: 1 }}>
-              <Typography variant="h6" gutterBottom component="div" style={styles.heading1}>
+              <Typography variant="h6" gutterBottom component="div" style={styles.heading2}>
                Service Detailing
               </Typography>
               <Table>

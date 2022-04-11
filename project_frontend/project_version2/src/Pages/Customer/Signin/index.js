@@ -6,6 +6,36 @@ import axios from 'axios'
 import { useNavigate } from 'react-router'
 import { URL } from './../../../config';
 
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontSize: '1.5em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 10px 10px black',
+    color:'white',
+},
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
+
 const Signin = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -33,7 +63,7 @@ const Signin = () => {
         console.log(result)
         if (result['status'] === 'success') {
           toast.success(result.data.user.first_name+' '+result.data.user.last_name+', Welcome to the Vehicle Service Center')
-
+          console.log(result);
           // get the data sent by server
           const { customer_id,email,mobile_no,first_name,last_name } = result.data['user']
 
@@ -46,8 +76,15 @@ const Signin = () => {
           sessionStorage['loginStatus'] = 1
           localStorage['token'] = result.data['token']
           // navigate to home component
-          window.location.reload()
-          navigate('/address')
+
+          if(result.data.user.add_id)
+          {
+            navigate('/home')
+          }
+          else
+          {
+            navigate('/address')
+          }
         } else {
           toast.error('Invalid user name or password')
         }
@@ -64,16 +101,15 @@ const Signin = () => {
 
   return (
     <div id='wholepage'>
-      <div style={{backgroundImage:`url('https://media.istockphoto.com/photos/concept-of-engineer-picture-id1092965168?k=20&m=1092965168&s=612x612&w=0&h=_HDMUU_l3oFMqAEVo-oSrpS7DcUOuxZpFMy0XMxdZ3w=')`,opacity:'0.8',backgroundRepeat:'no-repeat',backgroundAttachment:'scroll',backgroundSize:'100% 100%',backgroundOrigin:'content-box'}}>
+      <div style={{backgroundImage:`url('https://helpx.adobe.com/content/dam/help/en/dimension/using/cgi-3d-lighting-tips-techniques/jcr_content/main-pars/image/image11.gif')`,backgroundRepeat:'no-repeat',backgroundAttachment:'scroll',backgroundSize:'100% 100%',backgroundOrigin:'content-box'}}>
       <div className="row">
         <div className="col"></div>
         {/* <div className="col"></div> */}
-        <div className="col" style={{border:'2px solid black',backgroundColor:'white',color:'ThreeDDarkShadow',opacity:'5',padding:'1% 5% 1% 5%',margin:'15% 5% 15% 20%'}}>
+        <div className="col" style={{border:'3px solid white',borderLeft:'none',borderRight:'none',borderRadius:'20px',color:'ThreeDDarkShadow',opacity:'5',padding:'1% 5% 1% 5%',margin:'15% 5% 15% 20%'}}>
           <div className="form">
-          <h1>Signin</h1>
+          <h1 style={styles.heading1}>Signin</h1>
             <div className="mb-3">
-              <label htmlFor="" className="label-control">
-                
+              <label htmlFor="" className="label-control" style={styles.heading2}>
                 Email address
               </label>
               <input
@@ -86,7 +122,7 @@ const Signin = () => {
             </div>
 
             <div className="mb-3">
-              <label htmlFor="" className="label-control">
+              <label htmlFor="" className="label-control" style={styles.heading2}>
                 Password
               </label>
               <input

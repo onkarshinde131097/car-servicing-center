@@ -37,15 +37,17 @@ function  AccountMenu() {
     sessionStorage.removeItem('dept_id')
     sessionStorage.removeItem('staff_id')
     localStorage.removeItem('token')
-    window.location.reload()
+   
     if(sessionStorage.getItem('role'))
     {
       sessionStorage.removeItem('role')
       // navigate to sign in component
       navigate('/administratorsignin')
+      window.location.reload()
     }
     else
       navigate('/signin')
+      window.location.reload()
   }
 
   return (

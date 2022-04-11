@@ -6,11 +6,11 @@ function carousel() {
   return <div id='Home'>
       <Container>
       <Carousel>
-        <Carousel.Item interval={2000}>
+        <Carousel.Item interval={5000}>
             <img
             className="d-block w-100"
             // congratulations
-            src="https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+            src="https://i.pinimg.com/originals/0b/b2/6d/0bb26db41ba4bfd75be474e185a17846.gif"
             alt="First slide"
             />
             <Carousel.Caption>
@@ -19,11 +19,11 @@ function carousel() {
             <Button href='/signin'>Signin</Button><Button href='/signup' className='btn btn-warning'>Signup</Button>
             </Carousel.Caption>
         </Carousel.Item>
-        <Carousel.Item interval={2000}>
+        <Carousel.Item interval={8000}>
             <img
             className="d-block w-100"
             // Pickup
-            src="https://images.pexels.com/photos/8985456/pexels-photo-8985456.jpeg?auto=compress&cs=tinysrgb&dpr=3&h=750&w=1260"
+            src="https://static.wixstatic.com/media/7198b8_da4520a8f09540b7941bd0fd5208e354~mv2.gif"
             alt="Second slide"
             />
             <Carousel.Caption>

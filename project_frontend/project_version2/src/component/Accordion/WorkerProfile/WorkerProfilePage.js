@@ -7,6 +7,41 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { formatDate, formatDateAgo } from '../../../Utils'
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import { CardActionArea } from '@mui/material';
+
+const styles = {
+  heading1 : {
+      fontFamily: 'Dancing Script',
+      fontSize: '3em',
+      Display: 'flex',
+      fontWidth: '100%',
+      fontWeight:'bolder',
+      textShadow: '5px 10px 10px black',
+      color:'white',
+  },
+  heading2 : {
+    fontFamily: 'Dancing Script',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+  heading3 : {
+    fontFamily: 'Dancing Script',
+    textAlign: 'center',
+    fontSize: '3em',
+    Display: 'flex',
+    fontWidth: '100%',
+    fontWeight:'bolder',
+    textShadow: '5px 5px 10px gray',
+    color:'black',
+  },
+}
 
 function WorkerProfileDetails() {
     const [expanded, setExpanded] = useState(false)
@@ -29,7 +64,20 @@ function WorkerProfileDetails() {
     <div>
       <br />
       <hr />
-        <h1 id='top'><i>Profile Page </i></h1>{'   '}<h6>Staff_Id : {data.staff_id}</h6>
+      <br />
+        <Card sx={{ display: 'flex' }}>
+            <CardActionArea>
+              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                <CardContent>
+                  <Typography component="div" variant="h5">
+                  <h1 style={styles.heading2}>Staff Profile Details</h1><br />
+                  <h6>Staff_Id : {data.staff_id}</h6>
+                  </Typography>
+                </CardContent>
+              </Box>
+            </CardActionArea>
+        </Card>
+      <br />
       <hr />
       <Accordion expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
         <AccordionSummary
