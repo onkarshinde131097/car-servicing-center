@@ -95,7 +95,7 @@ SELECT * FROM customer_address ORDER BY add_id;
 
 -- ******************* Administrator **************************** done
 
-INSERT INTO administrator VALUES(default,70,default,"Onkar","Shinde","onkar@gmail.com","098f6bcd4621d373cade4e832627b4f6","9579493957","India","goa","goa","panaji","old town church, st. peters, Panaji",408,414013,150000,default,"Admin",default);
+INSERT INTO administrator VALUES(default,70,default,"Onkar","Shinde","onkar131097@gmail.com","4d9885c21e63d90fbe7c18d9aa3ee031","9579493957","India","Sangli","Sangli","Sangli","Pattanshetti Honda, Hotel patil wada, Kalabagr, Golden Park, Sangli",1,416416,150000,default,"Admin",default);
 INSERT INTO administrator VALUES(default,10,default,"Swaraj","Sanglikar","swaraj@gmail.com","098f6bcd4621d373cade4e832627b4f6","9875554542","India","Maharashtra","Sangli","Jat","Chandani Chauk, Yallamma devi sthanak, Jat",7,416427,20780,default,"Worker",default);
 INSERT INTO administrator VALUES(default,20,default,"Karan","Mohitakar","karan@gmail.com","098f6bcd4621d373cade4e832627b4f6","9498551214","India","goa","goa","vasco","near SBI bank, backside of vasco police station, Vasco",109,414018,32000,default,"Worker",default);
 INSERT INTO administrator VALUES(default,30,default,"Nilesh","Pansare","nilesh@gmail.com","098f6bcd4621d373cade4e832627b4f6","9794215234","India","Maharashtra","Mumbai","Navi Mumbai","Chatrapati Shivaji Maharaj chauk, Mumbai",002,400407,37800,default,"Worker",default);

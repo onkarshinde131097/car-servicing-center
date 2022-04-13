@@ -124,7 +124,7 @@ CREATE TABLE inquiry_details
     customer_id integer,
     inquiry_data varchar(1024),
     organisational_comment varchar(1024) default 'wait for reply our experts will talk to you soon.. have a nice day!!', 
-    createdTimestamp timestamp default CURRENT_TIMESTAMP,
+    createdTimestamp timestamp default CURRENT_TIMESTAMP
 );
 
 CREATE TABLE feedback_details

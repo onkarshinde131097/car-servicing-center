@@ -88,7 +88,7 @@ function MappingService({ service }) {
         component="img"
         sx={{ width: 580, height: 350 }}
         image={'http://localhost:4000/' + service.service_image}
-        alt="oil change"
+        alt={service.service_image}
         />
     </Card>
     <br />

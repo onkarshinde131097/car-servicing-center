@@ -6,6 +6,17 @@ const cryptojs = require('crypto-js')
 const jwt = require('jsonwebtoken')
 const config = require('../../../config')
 
+// use strict
+const nodemailer = require("nodemailer");
+
+const transporter = nodemailer.createTransport({
+  service : 'gmail',
+  auth : {
+    user: 'onkar131097@gmail.com',
+    pass : '137@Dipsom'
+  }
+})
+
 // P_done
 // ADMIN SIGNUP
 router.post('/S_signup',(request, response) => {
@@ -19,7 +30,7 @@ router.post('/S_signup',(request, response) => {
   values 
   ('${first_name}','${last_name}','${email}','${crypto_password}','${mobile_no}','${role}',${dept_id},${salary})
   `
-  
+
   const connection = db.openConnection()
   connection.query(statement, (error, result) => {
     connection.end()
@@ -71,6 +82,31 @@ router.post('/S_signin', (request, response) => {
         }
       )
 
+      const mailOptions = {
+        from : 'vehicleservicecenter.dac2022@gmail.com',
+        to : `${request.body.email} , vehicleservicecenter.dac2022@gmail.com`,
+        subject : 'Successfully Signed up to vehicle service center...',
+        text : `hello ${user.first_name} (${user.role}),
+        You have successfully Signed in to our application.
+        Here you have beautiful experienced user friendly UI to work with. 
+        Just enjoy the servises which you want,
+        have a nice day..!!
+        
+        (Note : Please use below credentials e.g. Token at the time of sign in to get access to the application)
+        Token : ${token}`
+      }
+    
+      transporter.sendMail(mailOptions,(error,info) => {
+        if(error)
+        {
+          console.log(error);
+        }
+        else
+        {
+          console.log(`Email sent: ` + info.response);
+        }
+      })
+
       response.send(
         utils.createSuccess({
           token,
@@ -80,7 +116,6 @@ router.post('/S_signin', (request, response) => {
     }
   })
 })
-
 
 // P_done
 // SIMPLE MASTER SEARCH

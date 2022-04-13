@@ -46,6 +46,7 @@ const styles = {
 function UpdateCustomerProfileDetails() {
     const { state } = useLocation()
     const { data } = state
+    console.log(data);
     const { address } = state
     console.log(address);
     const [firstname,setFirstname] = useState(data.first_name)
@@ -129,9 +130,9 @@ function UpdateCustomerProfileDetails() {
         })
     }
 
-  const handlechange = () => {
-    navigate()
-  }
+//   const handlechange = () => {
+//     navigate()
+//   }
 
   useEffect(() => {
     if(sessionStorage.getItem('loginStatus') != 1)
@@ -219,6 +220,8 @@ function UpdateCustomerProfileDetails() {
             </Form.Group>
         </Row>
         <hr />
+        { address ?
+        <>
         <Row className="mb-3">
             <Form.Group as={Col} xs={4}> 
                 <Form.Label><b>Country</b></Form.Label>
@@ -277,6 +280,11 @@ function UpdateCustomerProfileDetails() {
             </Form.Group>
         </Row>
         <hr />
+        </>
+        :
+        <>
+        </>
+        }
         </div>
     </div>
     )

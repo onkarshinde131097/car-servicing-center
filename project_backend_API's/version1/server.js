@@ -63,7 +63,8 @@ app.use((request, response, next) => {
     request.url == '/admin/S_signup' ||
     request.url == '/admin/S_signin' ||
     request.url == '/customer/C_signin' || 
-    request.url == '/customer/C_signup' 
+    request.url == '/customer/C_signup' ||
+    request.url.startsWith('/')
   ) {
     console.log(`token not needed`)
     next()

@@ -5,6 +5,17 @@ const cryptojs = require('crypto-js')
 const jwt = require('jsonwebtoken')
 const config = require('../../config')
 
+// use strict
+const nodemailer = require("nodemailer");
+
+const transporter = nodemailer.createTransport({
+  service : 'gmail',
+  auth : {
+    user: 'vehicleservicecenter.dac2022@gmail.com',
+    pass : 'vsc@dac2022'
+  }
+})
+
 const router = express.Router()
 
 // customer sign_up with validation
@@ -19,6 +30,29 @@ router.post('/C_signup',(request, response) => {
     VALUES
     ('${first_name}', '${last_name}', '${email}', '${crypto_password}', '${mobile_no}')
     `
+
+    const mailOptions = {
+      from : 'onkar131097@gmail.com',
+      to : request.body.email,
+      subject : 'Successfully Signed up to vehicle service center...',
+      text : `hello ${first_name},
+      You have successfully Signed uyp to our application.
+      Here you have beautiful experienced user friendly UI to work with. 
+      Just enjoy the servises which you want,
+      have a nice day..!!`
+    }
+
+    transporter.sendMail(mailOptions,(error,info) => {
+      if(error)
+      {
+        console.log(error);
+      }
+      else
+      {
+        console.log(`Email sent: ` + info.response);
+      }
+    })
+
     const connection = db.openConnection()
       connection.query(statement, (error, result) => {
         connection.end()
@@ -28,53 +62,78 @@ router.post('/C_signup',(request, response) => {
 
 // customer sign_in with validation
 router.post('/C_signin',(request, response) => {
-    const { email, password } = request.body
-    const crypto_password = cryptojs.MD5(password)
-    const connection = db.openConnection()
+  const { email, password } = request.body
+  const crypto_password = cryptojs.MD5(password)
+  const connection = db.openConnection()
 
-    const statement = 
-    `
-    select 
-    customer_id, 
-    first_name, 
-    last_name, 
-    email, 
-    mobile_no,
-    (select add_id from customer_address where customer_id = (select customer_id from customer_details where email = '${email}') and status = 'profile') add_id
-    from customer_details 
-    where 
-    email = '${email}' 
-    and 
-    password = '${crypto_password}'
-    `
+  const statement = 
+  `
+  select 
+  customer_id, 
+  first_name, 
+  last_name, 
+  email, 
+  mobile_no,
+  (select add_id from customer_address where customer_id = (select customer_id from customer_details where email = '${email}') and status = 'profile') add_id
+  from customer_details 
+  where 
+  email = '${email}' 
+  and 
+  password = '${crypto_password}'
+  `
 
-    connection.query(statement, (error, users) => {
-      if (error) {
-        response.send(utils.createResult(error))
-      } else if (users.length == 0) {
-        response.send(utils.createError('user does not exist'))
-      } else {
-        const user = users[0]
-        const token = jwt.sign(
-          {
-            id: user.customer_id,
-            name: user.first_name + ' ' + user.last_name,
-            email: user.email,
-          },
-          config.secret,
-          {
-            expiresIn: "1h",
-          }
-        )
-  
-        response.send(
-          utils.createSuccess({
-            token,
-            user
-          })
-        )
+  connection.query(statement, (error, users) => {
+    if (error) {
+      response.send(utils.createResult(error))
+    } else if (users.length == 0) {
+      response.send(utils.createError('user does not exist'))
+    } else {
+      const user = users[0]
+      const token = jwt.sign(
+        {
+          id: user.customer_id,
+          name: user.first_name + ' ' + user.last_name,
+          email: user.email,
+        },
+        config.secret,
+        {
+          expiresIn: "1h",
+        }
+      )
+
+      const mailOptions = {
+        from : 'vehicleservicecenter.dac2022@gmail.com',
+        to : `${request.body.email} , vehicleservicecenter.dac2022@gmail.com`,
+        subject : 'Successfully Signed up to vehicle service center...',
+        text : `hello ${user.first_name},
+        You have successfully Signed in to our application.
+        Here you have beautiful experienced user friendly UI to work with. 
+        Just enjoy the servises which you want,
+        have a nice day..!!
+        
+        (Note : Please use below credentials e.g. Token at the time of sign in to get access to the application)
+        Token : ${token}`
       }
-    })
+    
+      transporter.sendMail(mailOptions,(error,info) => {
+        if(error)
+        {
+          console.log(error);
+        }
+        else
+        {
+          console.log(`Email sent: ` + info.response);
+        }
+      })
+
+      response.send(
+        utils.createSuccess({
+          token,
+          user
+        })
+      )
+    }
+  })
 })
 
 // onkar > modified
@@ -183,7 +242,7 @@ router.get('/C_getalldetailsperticular/:customer_id', (request, response) => {
 
   const statement = `
     select 
-    first_name, last_name, email, mobile_no, profile_photo, customer_id
+    first_name, last_name, email, mobile_no, profile_photo, customer_id, createdTimestamp
     from 
     customer_details
     where 
@@ -673,7 +732,6 @@ router.put('/C_paymentprocess/:invoice_no',(request,response) => {
     response.send(utils.createResult(error,result))
   })
 })
-
 
 module.exports=router
 
