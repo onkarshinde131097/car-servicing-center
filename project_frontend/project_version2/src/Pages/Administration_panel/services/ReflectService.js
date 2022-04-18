@@ -48,14 +48,12 @@ const ShowServices = ()=>{
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     useEffect((e) => {
         if(sessionStorage.getItem('loginStatus') != 1)
         {
             navigate('/signin')
         }
-        console.log(`Profile component got loaded`)
         getServices()
     }, [])
 
@@ -69,11 +67,9 @@ const ShowServices = ()=>{
         axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') {
-                console.log(result);
                 toast.success('datafetched successfully...')
                 setServices(result.data)
             } else {
-                console.log(result);
                 toast.warning('kuch to gadbad hain daya...')
             }
         })
@@ -96,7 +92,7 @@ const ShowServices = ()=>{
         <br />
         <div>
         { sessionStorage.getItem('role') == 'admin' ?
-        <Link to="/updateservice" className='btn btn-success' style={{margin:'2%'}}>
+        <Link to="/addservice" className='btn btn-success' style={{margin:'2%'}}>
             Add Service
         </Link>
         :

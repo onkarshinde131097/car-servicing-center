@@ -1,5 +1,6 @@
 import React from "react"
 import Image from "../../../../Assets/images/admindefaultprofile.jpg"
+import { URL } from './../../../../config';
 
 const MappingImage = ({profile}) => {
     return (
@@ -15,7 +16,7 @@ const MappingImage = ({profile}) => {
                     />
                 :
                     <img
-                        src={'http://localhost:4000/' + profile.profile_photo}
+                        src={`${URL}/` + profile.profile_photo}
                         alt='no-onkar'
                         className=""
                         height={400}

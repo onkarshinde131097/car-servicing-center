@@ -10,14 +10,12 @@ function VehicleInfo() {
     const [data, setData] = useState([])
 
     useEffect(() => {
-      console.log(`loadVehicleDetails component got loaded`)
       loadVehicleDetails()
     }, []);
 
     const loadVehicleDetails = () => {
         const url = `${URL}/admin/master`
         let token = localStorage.getItem('token')
-      console.log(token);
       const options = {
         method: 'GET',
         headers: { 'token': token },
@@ -27,13 +25,11 @@ function VehicleInfo() {
             const result = response.data
             if (result['status'] == 'success') {
               toast.success('VehicleDetails are loaded')
-              console.log(result)
               setData(result['data'])
             }
             else
             {
               toast.warning('error occured')
-              console.log(result)
             }
         })
     }

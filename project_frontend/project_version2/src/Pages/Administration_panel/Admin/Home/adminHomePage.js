@@ -66,7 +66,6 @@ function AdminHome() {
 
   //     // make api call using axios
   //     let token = localStorage.getItem('token')
-  //       console.log(token);
   //       const options = {
   //           method: 'POST',
   //           headers: { 'token': token },
@@ -76,7 +75,6 @@ function AdminHome() {
   //       axios(options).then((response) => {
   //       // get the server result
   //       const result = response.data
-  //       console.log(result)
   //       if (result['status'] == 'success') {
   //         toast.success('Picture Added...')
   //         navigate('/profileshowadmin')

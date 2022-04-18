@@ -52,7 +52,6 @@ function AddService() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const Addservicedetails = () => {
       if (!thumbnail) {
@@ -85,10 +84,11 @@ function AddService() {
         axios(options).then((response) => {
           // get the server result
           const result = response.data
-          console.log(result)
           if (result['status'] == 'success') {
+            console.log(result);
             toast.success('Picture Added...')
           } else {
+            console.log(result);
             toast.error('Invalid selection of image...')
           }
         })

@@ -55,7 +55,6 @@ function Editinquiry() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const loadcustomeridlist = () => {
         const url = `${URL}/admin/A_customeridlist`
@@ -66,10 +65,8 @@ function Editinquiry() {
           };
           axios(options).then((response) => {
             const result = response.data
-            console.log(result)
             if (result['status'] == 'success') {
               setCustomerList(result['data'])
-                console.log(result)
             }
         })
     }
@@ -93,10 +90,8 @@ function Editinquiry() {
             };
             axios(options).then((response) => {
                 const result = response.data
-                console.log(result)
                 if (result['status'] == 'success') {
                     setData(result['data'])
-                    console.log(result)
                     navigate('/inquirydetails')
                 }
             })
@@ -122,10 +117,8 @@ function Editinquiry() {
             };
             axios(options).then((response) => {
                 const result = response.data
-                console.log(result)
                 if (result['status'] == 'success') {
                     toast.success('Replied successfully...')
-                    console.log(result);
                     navigate('/inquirydetails')
                 }
             })
@@ -141,10 +134,8 @@ function Editinquiry() {
         };
         axios(options).then((response) => {
             const result = response.data
-            console.log(result)
             if (result['status'] == 'success') {
                 setData(result['data'])
-                console.log(result)
             }
         })
     }
@@ -160,10 +151,8 @@ function Editinquiry() {
             };
             axios(options).then((response) => {
                 const result = response.data
-                console.log(result)
                 if (result['status'] == 'success') {
                     setInquiryList(result['data'])
-                    console.log(result)
                 }
             })
         }
@@ -177,10 +166,8 @@ function Editinquiry() {
             };
             axios(options).then((response) => {
                 const result = response.data
-                console.log(result)
                 if (result['status'] == 'success') {
                     setInquiryList(result['data'])
-                    console.log(result)
                 }
             })
         }

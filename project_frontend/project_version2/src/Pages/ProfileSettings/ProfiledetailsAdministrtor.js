@@ -52,7 +52,6 @@ function ProfiledetailsAdministrtor() {
 
     const navigate = useNavigate()
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const handleChange = (panel) => (event, isExpanded) => {
         setExpanded(isExpanded ? panel : false);
@@ -67,10 +66,8 @@ function ProfiledetailsAdministrtor() {
       };
       axios(options).then((Response) => {
           const result = Response.data
-          console.log(result['data'])
           if (result['status'] == 'success') {
             setMaster(result.data)
-            console.log(result)
           }
           else
           {
@@ -148,7 +145,7 @@ function ProfiledetailsAdministrtor() {
                     </table>
                 </td>
                 <td style={{border:'2px solid black',bordeCollapse: 'collapse',padding:'0 5% 0 5%'}}>
-                    <img src={'http://localhost:4000/' + master.profile_photo} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={300} />
+                    <img src={`${URL}/` + master.profile_photo} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={300} />
                 </td>
               </tr>
             </table>
@@ -189,7 +186,7 @@ function ProfiledetailsAdministrtor() {
                         </address>
                 </td>
                 <td style={{width:'25%',border:'2px solid black',bordeCollapse: 'collapse',padding:'0 5% 0 5%'}}>
-                    <img src={'http://localhost:4000/' + master.documents} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={280} />
+                    <img src={`${URL}/` + master.documents} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={280} />
                 </td>
             </tr>
         </table>

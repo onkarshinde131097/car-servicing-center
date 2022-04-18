@@ -1,18 +1,25 @@
 /*
- ===========================================================
+ ========================================================================================  
  Importing Express and CORS to
  * Express itself is a module, as are the middleware and 
  * database libraries that we use in our Express applications
- ===========================================================
+ ========================================================================================  
 */
 
 const express = require('express')
 const cors = require('cors')
+const db = require('./db')
+const utils = require('./util')
+const app = express()
+const morgan = require('morgan')
+const jwt = require('jsonwebtoken')
+const config = require('./config')
+const multer = require('multer')
 
 /*
- ===========================================================
+ ========================================================================================  
  Implimentation of or Importing different exported Routes 
- ===========================================================
+ ========================================================================================  
 */
 
 const adminRouter=require('./routes/administartion_panel/admin/admin')
@@ -23,10 +30,6 @@ const workerRouter = require('./routes/administartion_panel/worker/worker')
 const departmentRouter = require('./routes/department/department')
 const inquiryRouter = require('./routes/Inquiry_Details/inquiry')
 const workRouter = require('./routes/administartion_panel/work_details/work')
-const db = require('./db')
-const utils = require('./util')
-
-const app = express()
 
 /*
  ======================================================================================================
@@ -37,22 +40,19 @@ const app = express()
 app.use(cors('*'))
 
 /*
- ==============================================================================
-  * add the json parser to parse the json data sent through the request body
- ==============================================================================
+ ========================================================================================  
+ * add the json parser to parse the json data sent through the request body
+ ========================================================================================
 */
 
 app.use(express.json())
 
 /*
- ====================================================================
-  JsonWebToken / Autherization Bearer Token for Access Server API's
- ====================================================================
+ ========================================================================================  
+ * JsonWebToken / Autherization Bearer Token for Access Server API's
+ ========================================================================================
 */
 
-const morgan = require('morgan')
-const jwt = require('jsonwebtoken')
-const config = require('./config')
 app.use(morgan('combined'))
 app.use(express.urlencoded({ extended: true }))
 
@@ -89,10 +89,9 @@ app.use((request, response, next) => {
 })
 
 /*
- =============================
-  * Static URI's or Initials 
- =============================
-*/
+ ========================================================================================
+ * Static URI's or Initials 
+ ========================================================================================*/
 
 app.use('/admin',adminRouter)
 
@@ -113,15 +112,15 @@ app.use('/work',workRouter)
 /*
  ========================================================================================
  Multor Engine for different use and different diskstorage ( diff. directories )
- =========================================================================================
+ ========================================================================================
 */
 
 app.use(express.static("./images/administrator"))
 app.use(express.static("./images/customer"))
-app.use(express.static("./images/Services"))
+app.use(express.static("./images/services"))
 app.use(express.static("./images/vehicle"))
 
-const multer = require('multer')
+
 
 const administratorstorage = multer.diskStorage({
   destination: function (req, file, cb) {
@@ -145,7 +144,7 @@ const customerstorage = multer.diskStorage({
 
 const servicestorage = multer.diskStorage({
     destination: function (req, file, cb) {
-        cb(null, './images/Services')
+        cb(null, './images/services')
     },
     filename: function (req, file, cb) {
         const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
@@ -323,10 +322,10 @@ app.post('/S_addservice',serviceupload.single('image'), (request, response) => {
 
 // P_done
 // Upload Service Photo as per service details
-app.put('/S_updateserviceimage',serviceupload.single('image'),(request, response) => {
-    const { service_id } = request.body
+app.put('/S_updateserviceimage/:service_id',serviceupload.single('image'),(request, response) => {
+    const { service_id } = request.params
     const filename = request.file.filename
-  
+    console.log(filename);
       const connection = db.openConnection()
       const statement = 
       `
@@ -355,4 +354,8 @@ app.listen(4000, '0.0.0.0', () => {
   console.log(`server started on 4000`)
 })
 
-
+/*
+========================================================================================  
+END OF SERVER.JS 
+========================================================================================  
+*/

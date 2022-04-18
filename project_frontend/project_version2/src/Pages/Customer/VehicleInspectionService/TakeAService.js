@@ -55,7 +55,6 @@ function TakeAService() {
     const [milagevalue,setMilagevalue] = useState(0)
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const getvehicleinspectionlist = () => {
         const url = `${URL}/vehicle/V_vehicleinspectionidlist/${vehicle_id}`
@@ -68,13 +67,11 @@ function TakeAService() {
           const result = response.data
           if (result.status == 'success') 
           {
-            console.log(result);
             toast.success('datafetched successfully...')
             setVehicleinspectionlist(result.data)
           } 
           else
           {
-            console.log(result);
             toast.warning('Error while fetching data')
           }
         })
@@ -94,13 +91,11 @@ function TakeAService() {
                 const result = response.data
                 if (result.status == 'success') 
                 {
-                    console.log(result);
                     toast.success('datafetched successfully...')
                     setVehiclelist(result.data)
                 } 
                 else
                 {
-                    console.log(result);
                     toast.warning('Error while fetching data')
                 }
             })
@@ -117,13 +112,11 @@ function TakeAService() {
                 const result = response.data
                 if (result.status == 'success') 
                 {
-                    console.log(result);
                     toast.success('datafetched successfully...')
                     setVehiclelist(result.data)
                 } 
                 else
                 {
-                    console.log(result);
                     toast.warning('Error while fetching data')
                 }
             })
@@ -142,12 +135,10 @@ function TakeAService() {
             const result = response.data
             if (result.status == 'success') 
             {
-                console.log(result);
                 toast.success('Payment Invoice Generated...')
             } 
             else
             {
-                console.log(result);
                 toast.warning('Error')
             }
         })
@@ -164,14 +155,12 @@ function TakeAService() {
             const result = response.data
             if (result.status == 'success') 
             {
-                console.log(result);
                 toast.success('datafetched successfully...')
                 setData(result.data)
                 getvehicleinspectionlist()
             } 
             else
             {
-                console.log(result);
                 toast.warning('Error while fetching data')
             }
         })
@@ -199,14 +188,12 @@ function TakeAService() {
                 const result = response.data
                 if (result.status == 'success') 
                 {
-                    console.log(result);
                     toast.success('Service requested successfully...')
                     updatepaymentdetails()
                     navigate('/paymentdetails')
                 } 
                 else
                 {
-                    console.log(result);
                     toast.warning('Error while updating data')
                 }
             })
@@ -244,13 +231,11 @@ function TakeAService() {
                 const result = response.data
                 if (result.status == 'success') 
                 {
-                    console.log(result);
                     toast.success('Service requested successfully...')
                     navigate('/mastertable')
                 } 
                 else
                 {
-                    console.log(result);
                     toast.warning('Error while updating data')
                 }
             })
@@ -362,7 +347,7 @@ function TakeAService() {
                 <Col as={Col} xs={6}>
                     <br />
                     <Row>
-                        <img src={'http://localhost:4000/' + data.vehicle_pic} width='100%'/>
+                        <img src={`${URL}/` + data.vehicle_pic} width='100%'/>
                     </Row>
                     <Row>
                         <Form.Group as={Col}>
@@ -490,7 +475,7 @@ function TakeAService() {
                 <Col as={Col} xs={6}>
                     <br />
                     <Row>
-                        <img src={'http://localhost:4000/' + data.vehicle_pic} width='100%'/>
+                        <img src={`${URL}/` + data.vehicle_pic} width='100%'/>
                     </Row>
                     <Row>
                         <Form.Group as={Col}>

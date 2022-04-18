@@ -6,14 +6,21 @@ const cryptojs = require('crypto-js')
 const jwt = require('jsonwebtoken')
 const config = require('../../../config')
 
+// OTP generator
+function between(min, max) {  
+  return Math.floor(
+    Math.random() * (max - min) + min
+  )
+}
+
 // use strict
 const nodemailer = require("nodemailer");
 
 const transporter = nodemailer.createTransport({
   service : 'gmail',
   auth : {
-    user: 'onkar131097@gmail.com',
-    pass : '137@Dipsom'
+    user: 'vehicleservicecenter.dac2022@gmail.com',
+    pass : 'vsc@dac2022'
   }
 })
 
@@ -78,10 +85,12 @@ router.post('/S_signin', (request, response) => {
         },
         config.secret,
         {
-          expiresIn: "3h",
+          expiresIn: "1h",
         }
       )
 
+      const number = between(1000,9999)
+      
       const mailOptions = {
         from : 'vehicleservicecenter.dac2022@gmail.com',
         to : `${request.body.email} , vehicleservicecenter.dac2022@gmail.com`,
@@ -92,8 +101,8 @@ router.post('/S_signin', (request, response) => {
         Just enjoy the servises which you want,
         have a nice day..!!
         
-        (Note : Please use below credentials e.g. Token at the time of sign in to get access to the application)
-        Token : ${token}`
+        (Note : Please use below credentials e.g. OTP at the time of sign in to get access to the application)
+        OTP : ${number}`
       }
     
       transporter.sendMail(mailOptions,(error,info) => {
@@ -110,7 +119,8 @@ router.post('/S_signin', (request, response) => {
       response.send(
         utils.createSuccess({
           token,
-          user
+          user,
+          number
         })
       )
     }

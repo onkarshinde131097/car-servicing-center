@@ -2,6 +2,7 @@ import React from 'react'
 import { Card,Col } from 'react-bootstrap'
 import { CardActionArea } from '@mui/material';
 import { useNavigate } from 'react-router';
+import { URL } from './../../config';
 
 function VehicleCard({data}) {
   const navigate = useNavigate()
@@ -17,7 +18,7 @@ function VehicleCard({data}) {
         <Card.Body>
             <Card.Title>{data.vehicle_id} : {data.cust_fname}{' '}{data.cust_lname}</Card.Title>
         </Card.Body>
-          <Card.Img variant="top" src={'http://localhost:4000/' + data.vehicle_pic}/>
+          <Card.Img variant="top" src={`${URL}/` + data.vehicle_pic}/>
           <Card.Body>
             <hr />
             <Card.Text>customer_id : <b>{data.customer_id}</b></Card.Text>

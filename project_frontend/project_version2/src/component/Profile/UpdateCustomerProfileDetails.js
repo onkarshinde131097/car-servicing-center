@@ -46,26 +46,22 @@ const styles = {
 function UpdateCustomerProfileDetails() {
     const { state } = useLocation()
     const { data } = state
-    console.log(data);
     const { address } = state
-    console.log(address);
     const [firstname,setFirstname] = useState(data.first_name)
     const [lastname,setLastname] = useState(data.last_name)
     const [email,setEmail] = useState(data.email)
     const [mobileno,setMobileno]= useState(data.mobile_no)
-    const [country,setCountry]= useState(address.country)
-    const [State,setState]= useState(address.state)
-    const [district,setDistrict]= useState(address.district)
-    const [city,setCity]= useState(address.city)
-    const [area,setArea]= useState(address.area)
-    const [houseNo,setHouseno]= useState(address.house_no)
-    const [postalCode,setPostalcode]= useState(address.postal_code)
-
+    // const [country,setCountry]= useState(address.country)
+    // const [State,setState]= useState(address.state)
+    // const [district,setDistrict]= useState(address.district)
+    // const [city,setCity]= useState(address.city)
+    // const [area,setArea]= useState(address.area)
+    // const [houseNo,setHouseno]= useState(address.house_no)
+    // const [postalCode,setPostalcode]= useState(address.postal_code )
 
     const navigate = useNavigate()
     
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const updateprofile = () => {
         const body = {
@@ -86,49 +82,45 @@ function UpdateCustomerProfileDetails() {
         const result = response.data
             if (result.status == 'success') 
             {
-                console.log(result);
                 toast.success('data fetched successfully...')
             } 
             else
             {
-                console.log(result);
                 toast.warning('Error while fetching data')
             }
         })
     }
 
-    const updatcustomereprofileaddress = () => {
-        const body = {
-            country,
-            State,
-            district,
-            city,
-            area,
-            houseNo,
-            postalCode
-        }  
-        const url = `${URL}/customer/C_addcustomerprofileupdateaddress/${sessionStorage.getItem('customer_id')}` 
+    // const updatcustomereprofileaddress = () => {
+    //     const body = {
+    //         country,
+    //         State,
+    //         district,
+    //         city,
+    //         area,
+    //         houseNo,
+    //         postalCode
+    //     }  
+    //     const url = `${URL}/customer/C_addcustomerprofileupdateaddress/${sessionStorage.getItem('customer_id')}` 
 
-        const options = {
-            method: 'POST',
-            headers: { 'token': token },
-            data : body,
-            url,
-        };
-        axios(options).then((response) => {
-        const result = response.data
-            if (result.status == 'success') 
-            {
-                console.log(result);
-                toast.success('data fetched successfully...')
-            } 
-            else
-            {
-                console.log(result);
-                toast.warning('Error while fetching data')
-            }
-        })
-    }
+    //     const options = {
+    //         method: 'POST',
+    //         headers: { 'token': token },
+    //         data : body,
+    //         url,
+    //     };
+    //     axios(options).then((response) => {
+    //     const result = response.data
+    //         if (result.status == 'success') 
+    //         {
+    //             toast.success('data fetched successfully...')
+    //         } 
+    //         else
+    //         {
+    //             toast.warning('Error while fetching data')
+    //         }
+    //     })
+    // }
 
 //   const handlechange = () => {
 //     navigate()
@@ -163,7 +155,7 @@ function UpdateCustomerProfileDetails() {
                 { data.profile_photo != 'no_image' ?
                 <>
                     <CardActionArea onClick={() => navigate('/profileimageupdate')}>
-                        <img src={'http://localhost:4000/' + data.profile_photo} height='250' className="img-responsive" alt={data.profile_photo} />
+                        <img src={`${URL}/` + data.profile_photo} height='250' className="img-responsive" alt={data.profile_photo} />
                     </CardActionArea>
                 </>
                 :
@@ -179,7 +171,7 @@ function UpdateCustomerProfileDetails() {
         <hr />
         <Row className="mb-3">
             <Form.Group as={Col} xs={1}> 
-                <button className='btn btn-danger'>Cancle_Updating</button> 
+                <button className='btn btn-danger' onClick={() => navigate('/customerprofiledetails')}>Cancle_Updating</button> 
             </Form.Group>
         </Row><hr />
         <Form.Label><b>Profile Details</b></Form.Label><hr />
@@ -222,7 +214,7 @@ function UpdateCustomerProfileDetails() {
         <hr />
         { address ?
         <>
-        <Row className="mb-3">
+        {/* <Row className="mb-3">
             <Form.Group as={Col} xs={4}> 
                 <Form.Label><b>Country</b></Form.Label>
                 <Form.Control type="text"  defaultValue={address.country} 
@@ -278,7 +270,8 @@ function UpdateCustomerProfileDetails() {
             <Form.Group as={Col} xs={2}> 
                 <Button onClick={() => updatcustomereprofileaddress()}>Update_{address.status}_Address</Button>
             </Form.Group>
-        </Row>
+        </Row> */}
+            <Address address={address}/>
         <hr />
         </>
         :
@@ -292,3 +285,108 @@ function UpdateCustomerProfileDetails() {
 }
 
 export default UpdateCustomerProfileDetails
+
+function Address({address}){
+    const [country,setCountry]= useState(address.country)
+    const [State,setState]= useState(address.state)
+    const [district,setDistrict]= useState(address.district)
+    const [city,setCity]= useState(address.city)
+    const [area,setArea]= useState(address.area)
+    const [houseNo,setHouseno]= useState(address.house_no)
+    const [postalCode,setPostalcode]= useState(address.postal_code)
+    
+    let token = localStorage.getItem('token')
+
+    const updatcustomereprofileaddress = () => {
+        const body = {
+            country,
+            State,
+            district,
+            city,
+            area,
+            houseNo,
+            postalCode
+        }  
+        const url = `${URL}/customer/C_addcustomerprofileupdateaddress/${sessionStorage.getItem('customer_id')}` 
+
+        const options = {
+            method: 'POST',
+            headers: { 'token': token },
+            data : body,
+            url,
+        };
+        axios(options).then((response) => {
+        const result = response.data
+            if (result.status == 'success') 
+            {
+                toast.success('data fetched successfully...')
+            } 
+            else
+            {
+                toast.warning('Error while fetching data')
+            }
+        })
+    }
+
+    return(
+        <div>
+            <Row className="mb-3">
+                <Form.Group as={Col} xs={4}> 
+                    <Form.Label><b>Country</b></Form.Label>
+                    <Form.Control type="text"  defaultValue={address.country} 
+                    onChange={(e) => setCountry(e.target.value)}
+                    />
+                </Form.Group>
+
+                <Form.Group as={Col} xs={4}> 
+                    <Form.Label><b>State</b></Form.Label>
+                    <Form.Control type="text"  defaultValue={address.state} 
+                    onChange={(e) => setState(e.target.value)}
+                    />
+                </Form.Group>
+
+                <Form.Group as={Col} xs={4}> 
+                    <Form.Label><b>District</b></Form.Label>
+                    <Form.Control type="text"  defaultValue={address.district} 
+                    onChange={(e) => setDistrict(address.district)}
+                    />
+                </Form.Group>
+            </Row>
+            <Row className="mb-3">
+                <Form.Group as={Col} xs={12}> 
+                    <Form.Label><b>Area</b></Form.Label>
+                    <Form.Control type="text"  defaultValue={address.area} 
+                    onChange={(e) => setArea(e.target.value)}
+                    />
+                </Form.Group>
+            </Row>
+            <Row className="mb-3">
+                <Form.Group as={Col} xs={4}> 
+                    <Form.Label><b>City</b></Form.Label>
+                    <Form.Control type="text"  defaultValue={address.city} 
+                    onChange={(e) => setCity(e.target.value)}
+                    />
+                </Form.Group>
+
+                <Form.Group as={Col} xs={4}> 
+                    <Form.Label><b>House No</b></Form.Label>
+                    <Form.Control type="text"  defaultValue={address.house_no} 
+                    onChange={(e) => setHouseno(e.target.value)}
+                    />
+                </Form.Group>
+
+                <Form.Group as={Col} xs={4}> 
+                    <Form.Label><b>Postal Code</b></Form.Label>
+                    <Form.Control type="text"  defaultValue={address.postal_code} 
+                    onChange={(e) => setPostalcode(e.target.value)}
+                    /> 
+                </Form.Group>
+            </Row>
+            <Row>
+                <Form.Group as={Col} xs={2}> 
+                    <Button onClick={() => updatcustomereprofileaddress()}>Update_{address.status}_Address</Button>
+                </Form.Group>
+            </Row>
+        </div>
+    )
+}

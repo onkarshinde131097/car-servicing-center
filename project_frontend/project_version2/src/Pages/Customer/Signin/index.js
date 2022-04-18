@@ -42,7 +42,7 @@ const Signin = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [flag, setFlag] = useState(false)
-  const [token, setToken] = useState('')
+  const [OTP, setOTP] = useState(0)
 
   const navigate = useNavigate()
 
@@ -64,11 +64,9 @@ const Signin = () => {
         axios.post(url,body).then((response) => {
         // get the server result
         const result = response.data
-        console.log(result)
         if (result['status'] === 'success') {
           toast.success(result.data.user.first_name+' '+result.data.user.last_name+', Welcome to the application')
           toast.info('Please check your Signed mail and paste token here..')
-          console.log(result);
           setFlag(true)
           setData(response.data)
         } else {
@@ -79,10 +77,7 @@ const Signin = () => {
   }
 
   const Authentication = () => {
-    console.log('token : ');
-    console.log(data.data.token);
-    console.log();
-    if(data.data.token === token)
+    if(data.data.number == OTP)
     {
       toast.success('Welcome to the Vehicle Service Center')
 
@@ -103,8 +98,7 @@ const Signin = () => {
     }
     else
     {
-      console.log('....');
-      toast.error('token is inavlid, Please try again')
+      toast.error('OTP is inavlid, Please try again')
       setFlag(false)
     }
   }
@@ -181,8 +175,8 @@ const Signin = () => {
               </label>
             </div>
             <Form.Group as={Col}> 
-              <Form.Label><b>Enter New Reply</b></Form.Label>
-              <Form.Control as="textarea" rows={5} onChange={(e) => setToken(e.target.value)}/>
+              <Form.Label><b>Enter OTP here</b></Form.Label>
+              <Form.Control type='number' onChange={(e) => setOTP(e.target.value)}/>
             </Form.Group>
 
             <div className="mb-3">
@@ -190,7 +184,7 @@ const Signin = () => {
                 No account yet? <Link to="/signup" className='btn btn-link'>Signup here</Link>
               </div>
               <button onClick={() => Authentication()} className="btn btn-primary">
-                Validate_Token
+                Validate_OTP
               </button>
             </div>
           </div>

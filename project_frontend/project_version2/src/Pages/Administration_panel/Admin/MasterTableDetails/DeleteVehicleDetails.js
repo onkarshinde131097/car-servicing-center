@@ -63,7 +63,6 @@ function DeleteMasterTable() {
     const [vehicle_id, setVehicle_Id] = useState(0)
     const navigate = useNavigate()
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const getcustomerlist = () => {
       const url = `${URL}/admin/A_customeridlist`
@@ -76,13 +75,11 @@ function DeleteMasterTable() {
         const result = response.data
         if (result.status == 'success') 
         {
-          console.log(result);
           toast.success('datafetched successfully...')
           setCustomerlist(result.data)
         } 
         else
         {
-          console.log(result);
           toast.warning('Error while fetching data')
         }
       })
@@ -103,13 +100,11 @@ function DeleteMasterTable() {
           const result = response.data
           if (result.status == 'success') 
           {
-            console.log(result);
             toast.success('datafetched successfully...')
             setVehiclelist(result.data)
           } 
           else
           {
-            console.log(result);
             toast.warning('Error while fetching data')
           }
         })
@@ -126,13 +121,11 @@ function DeleteMasterTable() {
           const result = response.data
           if (result.status == 'success') 
           {
-            console.log(result);
             toast.success('datafetched successfully...')
             setVehiclelist(result.data)
           } 
           else
           {
-            console.log(result);
             toast.warning('Error while fetching data')
           }
         })
@@ -152,7 +145,6 @@ function DeleteMasterTable() {
             const result = response.data
             if (result['status'] == 'success') {
                 setData(result['data'])
-                console.log(result)
             }
             else
             {
@@ -172,7 +164,6 @@ function DeleteMasterTable() {
             const result = response.data
             if (result['status'] == 'success') {
                 setData(result['data'])
-                console.log(result)
             }
         })
       }
@@ -314,14 +305,10 @@ export default DeleteMasterTable
 function Details({data}) {
     const [open, setOpen] = useState(false);
     let token = localStorage.getItem('token')
-    console.log(token);
     
     function DeleteVehicleService(data){
-      console.log(data);
       const inspection_details_id = data.inspection_details_id
       const service_id = data.service_id
-      console.log(inspection_details_id);
-      console.log(service_id);
 
       const url = `${URL}/admin/A_deleteservicehistoryofvehicle/${inspection_details_id}/${service_id}`
       const options = {
@@ -333,12 +320,10 @@ function Details({data}) {
         const result = response.data
         if (result['status'] == 'success') {
           toast.success(`${data.service_id} is deleted for vehicle_id : ${data.vehicle_id} successfully...`)
-          console.log(result)
           window.location.reload()
         }
         else
         {
-          console.log(result)
           toast.warning('Error occured, vehicle details are not deleted...')
         }
       })

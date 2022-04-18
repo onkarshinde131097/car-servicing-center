@@ -124,13 +124,13 @@ export default props => {
                         </Link>
                         </NavText>
                     </NavItem>
-                    <NavItem eventKey="Service_Details/Update_Services" id='Navitem2'>
+                    {/* <NavItem eventKey="Service_Details/Update_Services" id='Navitem2'>
                         <NavText>
                         <Link to="/updateservice" style={{color:'black',padding:'4px',paddingLeft:'10px',paddingBottom:'3px',textDecoration:'none'}}>
                             {' '}Update_Services
                         </Link>
                         </NavText>
-                    </NavItem>
+                    </NavItem> */}
                 </NavItem>
 
                 {/* item 3 : Customer_Details */}

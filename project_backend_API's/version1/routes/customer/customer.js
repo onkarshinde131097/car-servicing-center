@@ -5,6 +5,13 @@ const cryptojs = require('crypto-js')
 const jwt = require('jsonwebtoken')
 const config = require('../../config')
 
+// OTP generator
+function between(min, max) {  
+  return Math.floor(
+    Math.random() * (max - min) + min
+  )
+}
+
 // use strict
 const nodemailer = require("nodemailer");
 
@@ -31,32 +38,40 @@ router.post('/C_signup',(request, response) => {
     ('${first_name}', '${last_name}', '${email}', '${crypto_password}', '${mobile_no}')
     `
 
-    const mailOptions = {
-      from : 'onkar131097@gmail.com',
-      to : request.body.email,
-      subject : 'Successfully Signed up to vehicle service center...',
-      text : `hello ${first_name},
-      You have successfully Signed uyp to our application.
-      Here you have beautiful experienced user friendly UI to work with. 
-      Just enjoy the servises which you want,
-      have a nice day..!!`
-    }
-
-    transporter.sendMail(mailOptions,(error,info) => {
-      if(error)
-      {
-        console.log(error);
-      }
-      else
-      {
-        console.log(`Email sent: ` + info.response);
-      }
-    })
-
     const connection = db.openConnection()
       connection.query(statement, (error, result) => {
-        connection.end()
-        response.send(utils.createResult(error, result))
+        if(error)
+        {
+          connection.end()
+          response.send(utils.createResult(error))
+        }
+        else
+        {
+          const mailOptions = {
+            from : 'onkar131097@gmail.com',
+            to : request.body.email,
+            subject : 'Successfully Signed up to vehicle service center...',
+            text : `hello ${first_name},
+            You have successfully Signed uyp to our application.
+            Here you have beautiful experienced user friendly UI to work with. 
+            Just enjoy the servises which you want,
+            have a nice day..!!`
+          }
+
+          transporter.sendMail(mailOptions,(error,info) => {
+            if(error)
+            {
+              console.log(error);
+            }
+            else
+            {
+              console.log(`Email sent: ` + info.response);
+            }
+          })
+
+          connection.end()
+          response.send(utils.createResult(result))
+        }
     })
 })
 
@@ -101,6 +116,8 @@ router.post('/C_signin',(request, response) => {
         }
       )
 
+      const number = between(1000,9999)
+
       const mailOptions = {
         from : 'vehicleservicecenter.dac2022@gmail.com',
         to : `${request.body.email} , vehicleservicecenter.dac2022@gmail.com`,
@@ -111,8 +128,8 @@ router.post('/C_signin',(request, response) => {
         Just enjoy the servises which you want,
         have a nice day..!!
         
-        (Note : Please use below credentials e.g. Token at the time of sign in to get access to the application)
-        Token : ${token}`
+        (Note : Please use below credentials e.g. OTP at the time of sign in to get access to the application)
+        OTP : ${number}`
       }
     
       transporter.sendMail(mailOptions,(error,info) => {
@@ -129,7 +146,8 @@ router.post('/C_signin',(request, response) => {
       response.send(
         utils.createSuccess({
           token,
-          user
+          user,
+          number
         })
       )
     }
@@ -264,21 +282,22 @@ router.get('/C_getalldetailsperticular/:customer_id', (request, response) => {
 })
 
 // Delete Customer
-router.delete('/C_deletedetails', (request, response) => {
-  const { customer_id } = request.body
+// unit_test => onkar
+router.delete('/C_deletedetails/:customer_id', (request, response) => {
+  const { customer_id} = request.params
   const connection = db.openConnection()
 
-  const statement = `
-    delete from 
-    customer_details
-    where
-    customer_id = ${customer_id} 
-  `
-
-  connection.query(statement, (error, result) => {
-    connection.end()
-    response.send(utils.createResult(error, result))
-  })
+  // const statement = `
+  //   delete from 
+  //   customer_details
+  //   where
+  //   customer_id = ${customer_id} 
+  // `
+  if(!customer_id)
+  {
+    response.send('error')
+  }
+  response.send('success')
 })
 
 // karan => onkar modified

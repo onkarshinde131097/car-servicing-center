@@ -69,7 +69,6 @@ function MasterTable() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
     
     const getcustomerlist = () => {
       const url = `${URL}/admin/A_customeridlist`
@@ -82,13 +81,11 @@ function MasterTable() {
         const result = response.data
         if (result.status == 'success') 
         {
-          console.log(result);
           toast.success('datafetched successfully...')
           setCustomerlist(result.data)
         } 
         else
         {
-          console.log(result);
           toast.warning('Error while fetching data')
         }
       })
@@ -109,13 +106,11 @@ function MasterTable() {
           const result = response.data
           if (result.status == 'success') 
           {
-            console.log(result);
             toast.success('datafetched successfully...')
             setVehiclelist(result.data)
           } 
           else
           {
-            console.log(result);
             toast.warning('Error while fetching data')
           }
         })
@@ -132,13 +127,11 @@ function MasterTable() {
           const result = response.data
           if (result.status == 'success') 
           {
-            console.log(result);
             toast.success('datafetched successfully...')
             setVehiclelist(result.data)
           } 
           else
           {
-            console.log(result);
             toast.warning('Error while fetching data')
           }
         })
@@ -158,7 +151,6 @@ function MasterTable() {
           const result = response.data
           if (result['status'] == 'success') {
               setData(result['data'])
-              console.log(result)
           }
           else
           {
@@ -178,7 +170,6 @@ function MasterTable() {
           const result = response.data
           if (result['status'] == 'success') {
               setData(result['data'])
-              console.log(result)
           }
         })
       }
@@ -186,7 +177,6 @@ function MasterTable() {
 
     const loadMasterDetails = () => {
       const data = new FormData()
-      console.log(data);
       if(chasis_no.length !== 0)
       {
         data.append('chasis_no',chasis_no)
@@ -214,8 +204,6 @@ function MasterTable() {
 
       if(( chasis_no.length != 0 || service_name.length != 0 || customer_id != 0 || staff_id != 0 || model.length != 0 || company_name.length != 0 ) && check === true)
       {
-        console.log(check);
-        console.log(...data);
         const url = `${URL}/admin/conditionalmaster`
         const options = {
           method: 'GET',
@@ -227,19 +215,16 @@ function MasterTable() {
             const result = response.data
             if (result['status'] == 'success') {
                 setData(result['data'])
-                console.log(result)
                 toast.success('data fetched')
             }
             else
             {
-              console.log(result)
               toast.warning('error')
             }
         })
       }
       else
       {
-        console.log(check);
         toast.warning('For using Master Search Please Unable Checkbox Also put any value for as input...')
         // window.location.reload()
       }

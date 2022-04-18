@@ -51,7 +51,6 @@ function MasterComplaint() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const loaddeptlist = () => {
       const url = `${URL}/department/D_deptnamelist`
@@ -65,7 +64,6 @@ function MasterComplaint() {
         const result = Response.data
         if(result.status === 'success')
         {
-          console.log(result.data)
           toast.success('fetched')
           setDeptlist(result.data)
         }
@@ -84,7 +82,6 @@ function MasterComplaint() {
           const result = Response.data
           if(result.status === 'success')
           {
-              console.log(result.data)
               toast.success('fetched')
               setData(result.data)
           }
@@ -103,7 +100,6 @@ function MasterComplaint() {
           const result = Response.data
           if(result.status === 'success')
           {
-              console.log(result.data)
               toast.success('fetched')
               setData(result.data)
           }
@@ -122,7 +118,6 @@ function MasterComplaint() {
         const result = Response.data
         if(result.status === 'success')
         {
-            console.log(result.data)
             toast.success('fetched')
             setData(result.data)
         }

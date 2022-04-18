@@ -11,6 +11,7 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import { CardActionArea } from '@mui/material';
+import { URL } from './../../../config';
 
 const styles = {
   heading1 : {
@@ -128,7 +129,7 @@ function WorkerProfileDetails() {
                     </table>
                 </td>
                 <td style={{width:'25%',border:'2px solid black',bordeCollapse: 'collapse',padding:'0 5% 0 5%'}}>
-                    <img src={'http://localhost:4000/' + data.profile_photo} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={280} />
+                    <img src={`${URL}/` + data.profile_photo} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={280} />
                 </td>
               </tr>
             </table>
@@ -169,7 +170,7 @@ function WorkerProfileDetails() {
                         </address>
                 </td>
                 <td style={{width:'25%',border:'2px solid black',bordeCollapse: 'collapse',padding:'0 5% 0 5%'}}>
-                    <img src={'http://localhost:4000/' + data.documents} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={280} />
+                    <img src={`${URL}/` + data.documents} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={280} />
                 </td>
             </tr>
         </table>

@@ -52,7 +52,6 @@ function AddFeedback() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
     
 //| feedback_id | customer_id | feedback_data | rating | dept_id | createdTimestamp |
     const addnewfeedback = () => {
@@ -101,7 +100,6 @@ function AddFeedback() {
             const result = Response.data
             if(result.status === 'success')
             {
-                console.log(result.data)
                 toast.success('fetched')
                 setDeptlist(result.data)
             }

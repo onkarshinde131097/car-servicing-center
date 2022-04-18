@@ -46,7 +46,6 @@ function WorkerProfilePage() {
   const [data, setData] = useState([])
   const navigate = useNavigate()
   let token = localStorage.getItem('token')
-  console.log(token);
   
   const loadProfiles =() =>{
   const url = `${URL}/admin/A_getallworkers`
@@ -59,7 +58,6 @@ function WorkerProfilePage() {
       const result = response.data
       if (result['status'] == 'success') {
         setData(result['data'])
-        console.log(result)
       }
     })
   }

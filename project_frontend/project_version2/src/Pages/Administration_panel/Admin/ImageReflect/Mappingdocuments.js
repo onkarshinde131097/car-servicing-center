@@ -1,4 +1,5 @@
 import React from "react"
+import { URL } from './../../../../config';
 
 const Mappingdocuments = ({profile}) => {
     return (
@@ -14,7 +15,7 @@ const Mappingdocuments = ({profile}) => {
                     />
                     :
                     <img
-                        src={'http://localhost:4000/' + profile.documents}
+                        src={`${URL}/` + profile.documents}
                         alt="onkar shinde"
                         className=""
                         height={400}

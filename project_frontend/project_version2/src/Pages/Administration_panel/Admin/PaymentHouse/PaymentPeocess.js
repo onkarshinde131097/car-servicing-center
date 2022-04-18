@@ -49,7 +49,6 @@ function PaymentProcess() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
   
     const PaymentSuccessDetails = () => {
         if(gateway.length == 0)
@@ -88,7 +87,6 @@ function PaymentProcess() {
                 const result = Response.data
                 if(result.status === 'success')
                 {
-                    console.log(result);
                     toast.success('payment succeeded')
                     navigate('/home')
                 }

@@ -9,10 +9,8 @@ function Customerdetails({data}) {
   const [dropdata,setDropdata] = useState('')
 
   let token = localStorage.getItem('token')
-  console.log(token);
 
   function updatePickUpdropStatus(data){
-    console.log(data);
     const url = `${URL}/worker/W_uvehicledroppickupstatus/${data}/${pickupdata}/${dropdata}`
     const options = {
       method: 'PUT',
@@ -21,12 +19,9 @@ function Customerdetails({data}) {
     };
     axios(options).then((response) => {
       const result = response.data
-      console.log(result)
       if (result['status'] == 'success') {
-          console.log(result)
           window.location.reload();
       }else{
-        console.log(result)
       }
     })
   }
@@ -64,7 +59,7 @@ function Customerdetails({data}) {
         </td>
         <td>
           <Form.Group as={Col}>
-            <img src={'http://localhost:4000/' + data.vehicle_pic} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse',alignItems:'center'}} height={350} width={600} />
+            <img src={`${URL}/` + data.vehicle_pic} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse',alignItems:'center'}} height={350} width={600} />
           </Form.Group>
         </td>
       </tr> 

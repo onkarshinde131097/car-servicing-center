@@ -32,7 +32,6 @@ function ChildModal() {
   }
 
   function Rendering(){
-      console.log(open);
       navigate('/deletemastertable')
   }
 

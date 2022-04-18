@@ -14,10 +14,8 @@ function MappingService({ service }) {
   const navigate = useNavigate()
 
   let token = localStorage.getItem('token')
-  console.log(token);
 
     function DeleteService(service){
-      console.log(service)
 
       const url = `${URL}/admin/S_deleteservice/${service}`
       const options = {
@@ -29,12 +27,11 @@ function MappingService({ service }) {
         const result = response.data
         if(result.status === 'success')
         {
-            console.log(result);
             toast.success(`Service deleted successfully by + ${sessionStorage.first_name}`)
+            window.location.reload()
         }
         else if(result.status === 'error')
         {
-          console.log(result);
           toast.warning('Something is wrong...')
         }
       })
@@ -87,7 +84,7 @@ function MappingService({ service }) {
       <CardMedia
         component="img"
         sx={{ width: 580, height: 350 }}
-        image={'http://localhost:4000/' + service.service_image}
+        image={`${URL}/` + service.service_image}
         alt={service.service_image}
         />
     </Card>

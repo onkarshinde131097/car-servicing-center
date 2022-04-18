@@ -46,7 +46,6 @@ const styles = {
 function Updateservice() {
     const { state } = useLocation()
     const { data } = state
-    console.log(data);
     const [thumbnail, setThumbnail] = useState('')
     const [service_id, setService_Id] = useState(0)
     const [service_name, setService_name] = useState('')
@@ -57,18 +56,16 @@ function Updateservice() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
     
-    const AddImageToDB = () => {
+    const AddImageToDB = (service_id) => {
       if (!thumbnail) {
         toast.warning('please select Image to upload..')
       } else {
         const data = new FormData()
         data.append('image', thumbnail)
-        data.append('service_id',service_id)
   
         // url to make signin api call
-        const url = `${URL}/S_updateserviceimage`
+        const url = `${URL}/S_updateserviceimage/${service_id}`
   
         // make api call using axios
         const options = {
@@ -80,11 +77,13 @@ function Updateservice() {
         axios(options).then((response) => {
           // get the server result
           const result = response.data
-          console.log(result)
           if (result['status'] == 'success') {
             toast.success('Picture Added...')
+            console.log(result);
+            navigate('/showservices')
           } else {
             toast.error('Invalid selection of image...')
+            console.log(result);
           }
         })
       }
@@ -121,7 +120,6 @@ function Updateservice() {
         axios(options).then((response) => {
           // get the server result
           const result = response.data
-          console.log(result)
           if (result['status'] == 'success') {
             toast.success('Picture Added...')
           } else {
@@ -141,11 +139,9 @@ function Updateservice() {
     //   axios(options).then((response) => {
     //       const result = response.data
     //       if (result.status == 'success') {
-    //           console.log(result);
     //           toast.success('datafetched successfully...')
     //           setServices(result.data)
     //       } else {
-    //           console.log(result);
     //           toast.warning('kuch to gadbad hain daya...')
     //       }
     //   })
@@ -202,7 +198,7 @@ function Updateservice() {
             className="form-control"
           />
           </div>
-          <img src={'http://localhost:4000/' + data.service_image} alt={data.service_image} height={600} width={1000} style={{padding:'2%',border:'1px solid black'}}/>
+          <img src={`${URL}/` + data.service_image} alt={data.service_image} height={600} width={1000} style={{padding:'2%',border:'1px solid black'}}/>
           <Row className="mb-3">
             <Form.Group as={Col} xs={6}> 
                 <Form.Label style={{fontSize:'150%'}}><b>Service Name</b></Form.Label>
@@ -239,7 +235,7 @@ function Updateservice() {
             :
             <>
               <Form.Group as={Col} xs={3}> 
-                <button onClick={() => AddImageToDB()} className="btn btn-success">
+                <button onClick={() => AddImageToDB(data.service_id)} className="btn btn-success">
                   Update_Service_Details
                 </button>
               </Form.Group>

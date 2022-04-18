@@ -63,7 +63,6 @@ function UpdatestaffProfileDetails() {
     const navigate = useNavigate()
     
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const updateprofile = () => {
         const body = {
@@ -92,12 +91,10 @@ function UpdatestaffProfileDetails() {
         const result = response.data
             if (result.status == 'success') 
             {
-                console.log(result);
                 toast.success('data fetched successfully...')
             } 
             else
             {
-                console.log(result);
                 toast.warning('Error while fetching data')
             }
         })
@@ -136,7 +133,7 @@ function UpdatestaffProfileDetails() {
                 { data.profile_photo != 'no_image' ?
                 <>
                     <CardActionArea onClick={() => navigate('/profileimageupdate')}>
-                        <img src={'http://localhost:4000/' + data.profile_photo} height='250' className="img-responsive" alt={data.profile_photo} />
+                        <img src={`${URL}/` + data.profile_photo} height='250' className="img-responsive" alt={data.profile_photo} />
                     </CardActionArea>
                 </>
                 :
@@ -250,7 +247,7 @@ function UpdatestaffProfileDetails() {
                 { data.documents != 'no_documents' ?
                 <>
                     <CardActionArea onClick={() => navigate('/profileimageupdate')} style={{margin:'2% 10% 2% 10%'}}>
-                        <img src={'http://localhost:4000/' + data.documents} height='900' width='870' className="img-responsive" alt={data.documents} />
+                        <img src={`${URL}/` + data.documents} height='900' width='870' className="img-responsive" alt={data.documents} />
                     </CardActionArea>
                 </>
                 :

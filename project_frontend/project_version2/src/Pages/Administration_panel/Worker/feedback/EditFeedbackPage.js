@@ -49,7 +49,6 @@ function EditFeedbackPage() {
     const { data } = state
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const updatefeedbackdata = () => {
         const url = `${URL}/work/C_updatefeedback/${data.feedback_id}`

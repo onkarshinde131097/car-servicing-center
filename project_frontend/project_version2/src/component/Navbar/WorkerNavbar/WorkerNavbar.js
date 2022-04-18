@@ -28,7 +28,6 @@ function WorkerNavbar() {
   const navigate = useNavigate()
 
   let token = localStorage.getItem('token')
-  console.log(token);
 
   const loadfeedbackdetails = () => {
     const url = `${URL}/worker/W_viewallratings`
@@ -39,10 +38,8 @@ function WorkerNavbar() {
     };
     axios(options).then((response) => {
         const result = response.data
-        console.log(result)
         if (result['status'] == 'success') {
             setData(result['data'])
-            console.log(result)
         }
     })
   }

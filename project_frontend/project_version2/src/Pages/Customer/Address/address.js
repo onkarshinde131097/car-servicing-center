@@ -23,7 +23,6 @@ const Address = () => {
   const navigate = useNavigate()
 
   let token = localStorage.getItem('token')
-  console.log(token);
 
   const AddressReg = () => {
     if (country.length === 0) {
@@ -65,7 +64,6 @@ const Address = () => {
       axios(options).then((response) => {
         // get the data from the response
         const result = response.data
-        console.log(result)
         if (result['status'] === 'success') 
         {
           toast.success('Successfully signed up new user')

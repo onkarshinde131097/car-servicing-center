@@ -53,7 +53,6 @@ function ProfileImageUpdate() {
     const [profile, setProfile] = useState([])
     const navigate = useNavigate()
     let token = localStorage.getItem('token')
-    console.log(token)
 
     const updateprofileimage = () => {
       if (thumbnail1 == 'no_image') {
@@ -76,7 +75,6 @@ function ProfileImageUpdate() {
             axios(options).then((response) => {
           // get the server result
           const result = response.data
-          console.log(result)
           if (result['status'] == 'success') {
             toast.success('Picture Added...')
             navigate('/profiledetailsadministrator')
@@ -101,7 +99,6 @@ function ProfileImageUpdate() {
           axios(options).then((response) => {
           // get the server result
           const result = response.data
-          console.log(result)
           if (result['status'] == 'success') {
             toast.success('Picture Added...')
             navigate('/customerprofiledetails')
@@ -133,7 +130,6 @@ function ProfileImageUpdate() {
           axios(options).then((response) => {
           // get the server result
           const result = response.data
-          console.log(result)
           if (result['status'] == 'success') {
             toast.success('Picture Added...')
             navigate('/profiledetailsadministrator')
@@ -149,7 +145,6 @@ function ProfileImageUpdate() {
       {
           navigate('/signin')
       }
-      console.log(`Profile component got loaded`)
       getProfile()
     }, [])
 
@@ -166,11 +161,9 @@ function ProfileImageUpdate() {
             axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') {
-                console.log(result);
                 toast.success('datafetched successfully...')
                 setProfile(result.data)
             } else {
-                console.log(result);
                 toast.warning('kuch to gadbad hain daya...')
             }
         })
@@ -187,11 +180,9 @@ function ProfileImageUpdate() {
             axios(options).then((response) => {
           const result = response.data
           if (result.status == 'success') {
-              console.log(result);
               toast.success('datafetched successfully...')
               setProfile(result.data)
           } else {
-              console.log(result);
               toast.warning('kuch to gadbad hain daya...')
           }
         })

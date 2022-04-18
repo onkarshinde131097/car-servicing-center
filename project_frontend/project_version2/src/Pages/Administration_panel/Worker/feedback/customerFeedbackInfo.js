@@ -52,7 +52,6 @@ function CustomerFeedbackInfo() {
     const navigate = useNavigate()
     
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const loadCustomerFeedbackDetails = () => {
       if(sessionStorage.getItem('role') == 'admin' || sessionStorage.getItem('role') == 'worker')
@@ -65,10 +64,8 @@ function CustomerFeedbackInfo() {
         };
         axios(options).then((response) => {
             const result = response.data
-            console.log(result)
             if (result['status'] == 'success') {
                 setData(result['data'])
-                console.log(result)
             }
         })
       }
@@ -83,10 +80,8 @@ function CustomerFeedbackInfo() {
           };
           axios(options).then((response) => {
               const result = response.data
-              console.log(result)
               if (result['status'] == 'success') {
                   setData(result['data'])
-                  console.log(result)
               }
           })
       }

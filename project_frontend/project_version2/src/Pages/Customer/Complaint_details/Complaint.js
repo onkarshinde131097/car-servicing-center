@@ -7,7 +7,6 @@ import { toast } from 'react-toastify';
 
 function Complaint({data}) {
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const deletecomplaint = (data) => {
         const url = `${URL}/work/C_deletecomplaint/${data}`
@@ -21,7 +20,6 @@ function Complaint({data}) {
             if(result.status === 'success')
             {
                 toast.warning('deleted successfully')
-                console.log(result)
                 window.location.reload()
             }
         })

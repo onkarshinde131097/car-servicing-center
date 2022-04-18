@@ -48,7 +48,6 @@ function Addnewinquiry() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const addinquiry = () => {
         const url = `${URL}/inquiry/C_addnewinquiry/${customer_id}`

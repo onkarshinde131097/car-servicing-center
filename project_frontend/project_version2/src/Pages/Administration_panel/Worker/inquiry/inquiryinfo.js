@@ -50,7 +50,6 @@ function Inquiryinfo() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const loadinquiryDetails = () => {
       if(sessionStorage.getItem('customer_id'))
@@ -63,10 +62,8 @@ function Inquiryinfo() {
         };
         axios(options).then((response) => {
           const result = response.data
-          console.log(result)
           if (result['status'] == 'success') {
             setData(result['data'])
-            console.log(result)
           }
         })
       }
@@ -81,10 +78,8 @@ function Inquiryinfo() {
       };
       axios(options).then((response) => {
         const result = response.data
-        console.log(result)
         if (result['status'] == 'success') {
           setData(result['data'])
-          console.log(result)
         }
       })
     }
@@ -98,10 +93,8 @@ function Inquiryinfo() {
       };
       axios(options).then((response) => {
         const result = response.data
-        console.log(result)
         if (result['status'] == 'success') {
           setData(result['data'])
-          console.log(result)
         }
       })
     }
@@ -115,10 +108,8 @@ function Inquiryinfo() {
       };
       axios(options).then((response) => {
         const result = response.data
-        console.log(result)
         if (result['status'] == 'success') {
           setCustomerList(result['data'])
-          console.log(result)
         }
       })
     }

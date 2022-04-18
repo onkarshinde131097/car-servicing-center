@@ -31,7 +31,6 @@ function Sessionvehiclebox() {
     const loadvehicleCountes =() =>{
       const url = `${URL}/admin/O_vehiclecounts`
       let token = localStorage.getItem('token')
-      console.log(token);
       const options = {
         method: 'GET',
         headers: { 'token': token },
@@ -41,7 +40,6 @@ function Sessionvehiclebox() {
         const result = response.data
         if (result['status'] == 'success') {
           setVehicleData(result['data'])
-          console.log(result)
         }
       })
     }

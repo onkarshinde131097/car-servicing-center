@@ -16,7 +16,6 @@ function VehicleImageList() {
 
       // make api call using axios
       let token = localStorage.getItem('token')
-      console.log(token);
       const options = {
         method: 'GET',
         headers: { 'token': token },
@@ -26,7 +25,6 @@ function VehicleImageList() {
       axios(options).then((response) => {
         // get the server result
         const result = response.data
-        console.log(result)
         if (result['status'] === 'success') {
           setData(result.data)
           toast.success('Welcome to the application')
@@ -48,7 +46,7 @@ function VehicleImageList() {
       {data.map((item) => (
         <ImageListItem>
           <img
-            src={'http://localhost:4000/' + item.vehicle_pictures}
+            src={`${URL}/` + item.vehicle_pictures}
             alt="onkar shinde"
           />
         </ImageListItem>

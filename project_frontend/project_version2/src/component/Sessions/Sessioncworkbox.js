@@ -31,7 +31,6 @@ function Sessioncworkdatabox() {
     const loadcompletedworkCountes =() =>{
       const url = `${URL}/admin/O_completedworkcounts`
       let token = localStorage.getItem('token')
-      console.log(token);
       const options = {
         method: 'GET',
         headers: { 'token': token },
@@ -41,7 +40,6 @@ function Sessioncworkdatabox() {
         const result = response.data
         if (result['status'] == 'success') {
           setCWorkData(result['data'])
-          console.log(result)
         }
       })
     }

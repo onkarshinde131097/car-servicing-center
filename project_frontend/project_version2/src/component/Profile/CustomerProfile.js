@@ -50,7 +50,6 @@ function CustomerProfile() {
 
     const loadProfiles =() =>{
         const url = `${URL}/customer/C_getalldetailsperticular/${customer_id}`
-        console.log(token);
         const options = {
           method: 'GET',
           headers: { 'token': token },
@@ -60,14 +59,12 @@ function CustomerProfile() {
           const result = response.data
           if(result['status'] == 'success') {
                 setData(result['data'])
-                console.log(result)
             }
         })
     }
 
     const loadProfilesAddress =() =>{
         const url = `${URL}/customer/C_viewcustomeralladresses/${customer_id}`
-        console.log(token);
         const options = {
           method: 'GET',
           headers: { 'token': token },
@@ -77,14 +74,12 @@ function CustomerProfile() {
           const result = response.data
           if(result['status'] == 'success') {
             setAdd(result['data'])
-                console.log(result)
             }
         })
     }
 
     const loadvehicledetails =() =>{
         const url = `${URL}/vehicle/V_cuvehicledetails/${customer_id}`
-        console.log(token);
         const options = {
           method: 'GET',
           headers: { 'token': token },
@@ -94,7 +89,6 @@ function CustomerProfile() {
           const result = response.data
           if(result['status'] == 'success') {
             setVehicles(result['data'])
-                console.log(result)
             }
         })
     }
@@ -160,7 +154,7 @@ function CustomerProfile() {
                     </table>
                 </td>
                 <td style={{width:'25%',border:'2px solid black',bordeCollapse: 'collapse',padding:'0 5% 0 5%'}}>
-                    <img src={'http://localhost:4000/' + data.profile_photo} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={280} />
+                    <img src={`${URL}/` + data.profile_photo} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={280} />
                 </td>
             </tr>
             </table>
@@ -233,7 +227,7 @@ function CustomerProfile() {
                     </table>
                 </td>
                 <td style={{width:'25%',border:'2px solid black',bordeCollapse: 'collapse'}}>
-                    <img src={'http://localhost:4000/' + vehicle.vehicle_pic} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={500} />
+                    <img src={`${URL}/` + vehicle.vehicle_pic} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={500} />
                 </td>
                 </tr>
                     )

@@ -47,7 +47,6 @@ function VehicleDetailsStatus() {
   const navigate= useNavigate()
 
   let token = localStorage.getItem('token')
-  console.log(token);
 
   const loadPickDropStatus =() =>{
     const url = `${URL}/vehicle/V_pickupdropstatus`
@@ -60,7 +59,6 @@ function VehicleDetailsStatus() {
       const result = response.data
       if (result['status'] == 'success') {
         setData(result['data'])
-        console.log(result)
       }
     })
   }

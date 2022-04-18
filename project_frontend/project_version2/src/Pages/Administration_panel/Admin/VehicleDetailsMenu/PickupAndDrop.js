@@ -47,7 +47,6 @@ function PickupAndDrop() {
   const navigate = useNavigate()
   
   let token = localStorage.getItem('token')
-  console.log(token);
 
   const loadPickDropStatus =() =>{
     if(sessionStorage.getItem('customer_id'))
@@ -62,7 +61,6 @@ function PickupAndDrop() {
         const result = response.data
         if (result['status'] == 'success') {
           setData(result['data'])
-          console.log(result)
         }
       })
     }
@@ -78,7 +76,6 @@ function PickupAndDrop() {
         const result = response.data
         if (result['status'] == 'success') {
           setData(result['data'])
-          console.log(result)
         }
       })
     }

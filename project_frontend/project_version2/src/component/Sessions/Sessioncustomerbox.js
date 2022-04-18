@@ -32,7 +32,6 @@ function Sessioncustomerbox() {
     const url = `${URL}/admin/O_customercounts`
     
     let token = localStorage.getItem('token')
-    console.log(token);
     const options = {
       method: 'GET',
       headers: { 'token': token },
@@ -42,7 +41,6 @@ function Sessioncustomerbox() {
       const result = response.data
       if (result['status'] == 'success') {
         setCustomerData(result['data'])
-        console.log(result)
       }
     })
   }

@@ -16,14 +16,12 @@ const ProfileShow = ()=>{
         {
             navigate('/signin')
         }
-        console.log(`Profile component got loaded`)
         getProfile()
     }, [])
 
     const getProfile = () => {
         const url = `${URL}/S_profilephoto/${sessionStorage.getItem('staff_id')}`
         let token = localStorage.getItem('token')
-        console.log(token);
         const options = {
             method: 'GET',
             headers: { 'token': token },
@@ -32,11 +30,9 @@ const ProfileShow = ()=>{
         axios(options).then((response) => {
             const result = response.data
             if (result.status == 'success') {
-                console.log(result);
                 toast.success('datafetched successfully...')
                 setProfile(result.data)
             } else {
-                console.log(result);
                 toast.warning('kuch to gadbad hain daya...')
             }
         })

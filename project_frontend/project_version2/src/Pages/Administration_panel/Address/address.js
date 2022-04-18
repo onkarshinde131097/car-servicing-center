@@ -62,7 +62,6 @@ const AdministratorAddress = () => {
       // http method: post
       // body: contains the data to be sent to the API
       let token = localStorage.getItem('token')
-        console.log(token);
         const options = {
             method: 'POST',
             headers: { 'token': token },
@@ -72,7 +71,6 @@ const AdministratorAddress = () => {
         axios(options).then((response) => {
         // get the data from the response
         const result = response.data
-        console.log(result)
         if (result['status'] === 'success') {
           toast.success('Successfully added  new user')
 
@@ -100,7 +98,6 @@ const AdministratorAddress = () => {
       // http method: post
       // body: contains the data to be sent to the API
       let token = localStorage.getItem('token')
-        console.log(token);
         const options = {
             method: 'PUT',
             headers: { 'token': token },
@@ -110,7 +107,6 @@ const AdministratorAddress = () => {
         axios(options).then((response) => {
         // get the data from the response
         const result = response.data
-        console.log(result)
         if (result['status'] === 'success') {
           toast.success('Successfully added  new user')
 
@@ -126,7 +122,6 @@ const AdministratorAddress = () => {
   const loadstaffidlist =() =>{
     const url = `${URL}/department/D_deptwisestaff/${dept_id}`
     let token = localStorage.getItem('token')
-    console.log(token);
     const options = {
         method: 'GET',
         headers: { 'token': token },
@@ -135,12 +130,10 @@ const AdministratorAddress = () => {
     axios(options).then((response) => {
       const result = response.data
       if(result['status'] == 'success') {
-          console.log(result)
           setDeptworkerlist(result['data'])
       }
       else
       {
-          console.log(result)
           toast.warning('error')
       }
     })
@@ -150,7 +143,6 @@ const AdministratorAddress = () => {
     const url = `${URL}/department/D_deptnamelist`
 
     let token = localStorage.getItem('token')
-      console.log(token);
       const options = {
           method: 'GET',
           headers: { 'token': token },
@@ -160,7 +152,6 @@ const AdministratorAddress = () => {
       const result = Response.data
       if(result.status === 'success')
       {
-          console.log(result.data)
           toast.success('fetched')
           setDeptlist(result.data)
           loadstaffidlist()

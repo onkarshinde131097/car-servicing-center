@@ -44,7 +44,6 @@ const styles = {
 function Inspectdeptinfo() {
     const [data, setData] = useState([])
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const loadinspectDeptDetails = () => {
         
@@ -53,7 +52,6 @@ function Inspectdeptinfo() {
          dept_id : deptid,
         }
       
-        console.log({body});
         const url = `${URL}/worker/W_viewalldeptwork/${deptid}`
         const options = {
             method: 'GET',
@@ -63,10 +61,8 @@ function Inspectdeptinfo() {
         };
         axios(options).then((response) => {
             const result = response.data
-            console.log(result)
             if (result['status'] == 'success') {
                 setData(result['data'])
-                console.log(result)
             }
         })
     }

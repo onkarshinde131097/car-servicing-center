@@ -48,7 +48,6 @@ function MasterPaymentStatus() {
     const [customer_id, setCustomerid] = useState(0)
     const navigate = useNavigate()
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const getcustomerlist = () => {
         const url = `${URL}/admin/A_customeridlist`
@@ -61,13 +60,11 @@ function MasterPaymentStatus() {
           const result = response.data
           if (result.status == 'success') 
           {
-            console.log(result);
             toast.success('datafetched successfully...')
             setCustomeridlist(result.data)
           } 
           else
           {
-            console.log(result);
             toast.warning('Error while fetching data')
           }
         })
@@ -84,10 +81,8 @@ function MasterPaymentStatus() {
             };
             axios(options).then((response) => {
                 const result = response.data
-                console.log(result)
                 if (result['status'] == 'success') {
                     setData(result['data'])
-                    console.log(result)
                 }
             })
         }
@@ -101,10 +96,8 @@ function MasterPaymentStatus() {
             };
             axios(options).then((response) => {
                 const result = response.data
-                console.log(result)
                 if (result['status'] == 'success') {
                     setData(result['data'])
-                    console.log(result)
                 }
             })
         }

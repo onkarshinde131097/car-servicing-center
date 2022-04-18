@@ -44,7 +44,6 @@ const styles = {
 
 function VehicleServiceMapping() {
     const [data,setData] = useState('')
-    console.log(data);
     const [vehiclelist,setVehiclelist] = useState([])
     const [vehicleinspectionlist,setVehicleInspectionlist] = useState([])
     const [servicelist,setServicelist] = useState([])
@@ -55,7 +54,6 @@ function VehicleServiceMapping() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const getvehiclelistaspercustomer = () => {
         const url = `${URL}/vehicle/V_vdetailsidlist`
@@ -68,13 +66,11 @@ function VehicleServiceMapping() {
             const result = response.data
             if (result.status == 'success') 
             {
-                console.log(result);
                 toast.success('datafetched successfully...')
                 setVehiclelist(result.data)
             } 
             else
             {
-                console.log(result);
                 toast.warning('Error while fetching data')
             }
         })
@@ -92,13 +88,11 @@ function VehicleServiceMapping() {
             const result = response.data
             if (result.status == 'success') 
             {
-                console.log(result.data);
                 toast.success('datafetched successfully...')
                 setServicelist(result.data)
             } 
             else
             {
-                console.log(result);
                 toast.warning('Error while fetching data')
             }
         })
@@ -115,13 +109,11 @@ function VehicleServiceMapping() {
             const result = response.data
             if (result.status == 'success') 
             {
-                console.log(result);
                 toast.success('datafetched successfully...')
                 setData(result.data)
             } 
             else
             {
-                console.log(result);
                 toast.warning('Error while fetching data')
             }
         })
@@ -158,12 +150,10 @@ function VehicleServiceMapping() {
             const result = response.data
             if (result.status == 'success')
             {
-                console.log(result);
                 toast.success('datafetched successfully...')
             } 
             else
             {
-                console.log(result);
                 toast.warning('Error while fetching data')
             }
         })
@@ -185,13 +175,11 @@ function VehicleServiceMapping() {
             const result = response.data
             if (result.status == 'success')
             {
-                console.log(result);
                 toast.success('datafetched successfully...')
                 updatevehicleservicedetails()
             } 
             else
             {
-                console.log(result);
                 toast.warning('Error while fetching data')
             }
         })
@@ -210,13 +198,11 @@ function VehicleServiceMapping() {
             const result = response.data
             if (result.status == 'success') 
             {
-                console.log(result);
                 toast.success('datafetched successfully...')
                 setVehicleInspectionlist(result.data)
             } 
             else
             {
-                console.log(result);
                 toast.warning('Error while fetching data')
             }
         })

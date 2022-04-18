@@ -365,96 +365,96 @@ SELECT * FROM feedback_details;
 -- ****************************** service_job_details ********************************** done
 
 
-INSERT INTO Servicing_Job_Details VALUES(1,23);
-INSERT INTO Servicing_Job_Details VALUES(1,2);
-INSERT INTO Servicing_Job_Details VALUES(1,3);
-INSERT INTO Servicing_Job_Details VALUES(2,10);
-INSERT INTO Servicing_Job_Details VALUES(2,14);
-INSERT INTO Servicing_Job_Details VALUES(2,15);
-INSERT INTO Servicing_Job_Details VALUES(3,18);
-INSERT INTO Servicing_Job_Details VALUES(3,24);
-INSERT INTO Servicing_Job_Details VALUES(4,5);
-INSERT INTO Servicing_Job_Details VALUES(4,7);
-INSERT INTO Servicing_Job_Details VALUES(5,8);
-INSERT INTO Servicing_Job_Details VALUES(5,12);
-INSERT INTO Servicing_Job_Details VALUES(6,3);
+INSERT INTO servicing_job_details VALUES(1,23);
+INSERT INTO servicing_job_details VALUES(1,2);
+INSERT INTO servicing_job_details VALUES(1,3);
+INSERT INTO servicing_job_details VALUES(2,10);
+INSERT INTO servicing_job_details VALUES(2,14);
+INSERT INTO servicing_job_details VALUES(2,15);
+INSERT INTO servicing_job_details VALUES(3,18);
+INSERT INTO servicing_job_details VALUES(3,24);
+INSERT INTO servicing_job_details VALUES(4,5);
+INSERT INTO servicing_job_details VALUES(4,7);
+INSERT INTO servicing_job_details VALUES(5,8);
+INSERT INTO servicing_job_details VALUES(5,12);
+INSERT INTO servicing_job_details VALUES(6,3);
 
-INSERT INTO Servicing_Job_Details VALUES(7,12);
-INSERT INTO Servicing_Job_Details VALUES(7,24);
-INSERT INTO Servicing_Job_Details VALUES(7,20);
-INSERT INTO Servicing_Job_Details VALUES(8,17);
-INSERT INTO Servicing_Job_Details VALUES(8,15);
-INSERT INTO Servicing_Job_Details VALUES(9,12);
-INSERT INTO Servicing_Job_Details VALUES(10,10);
-INSERT INTO Servicing_Job_Details VALUES(11,5);
-INSERT INTO Servicing_Job_Details VALUES(11,22);
+INSERT INTO servicing_job_details VALUES(7,12);
+INSERT INTO servicing_job_details VALUES(7,24);
+INSERT INTO servicing_job_details VALUES(7,20);
+INSERT INTO servicing_job_details VALUES(8,17);
+INSERT INTO servicing_job_details VALUES(8,15);
+INSERT INTO servicing_job_details VALUES(9,12);
+INSERT INTO servicing_job_details VALUES(10,10);
+INSERT INTO servicing_job_details VALUES(11,5);
+INSERT INTO servicing_job_details VALUES(11,22);
 
-INSERT INTO Servicing_Job_Details VALUES(12,1);
-INSERT INTO Servicing_Job_Details VALUES(12,7);
-INSERT INTO Servicing_Job_Details VALUES(13,3);
-INSERT INTO Servicing_Job_Details VALUES(14,9);
-INSERT INTO Servicing_Job_Details VALUES(14,10);
-INSERT INTO Servicing_Job_Details VALUES(14,12);
-INSERT INTO Servicing_Job_Details VALUES(15,18);
-INSERT INTO Servicing_Job_Details VALUES(15,19);
-INSERT INTO Servicing_Job_Details VALUES(16,24);
+INSERT INTO servicing_job_details VALUES(12,1);
+INSERT INTO servicing_job_details VALUES(12,7);
+INSERT INTO servicing_job_details VALUES(13,3);
+INSERT INTO servicing_job_details VALUES(14,9);
+INSERT INTO servicing_job_details VALUES(14,10);
+INSERT INTO servicing_job_details VALUES(14,12);
+INSERT INTO servicing_job_details VALUES(15,18);
+INSERT INTO servicing_job_details VALUES(15,19);
+INSERT INTO servicing_job_details VALUES(16,24);
 
-INSERT INTO Servicing_Job_Details VALUES(17,1);
-INSERT INTO Servicing_Job_Details VALUES(17,1);
-INSERT INTO Servicing_Job_Details VALUES(18,3);
-INSERT INTO Servicing_Job_Details VALUES(18,3);
-INSERT INTO Servicing_Job_Details VALUES(19,8);
-INSERT INTO Servicing_Job_Details VALUES(19,8);
-INSERT INTO Servicing_Job_Details VALUES(19,8);
-INSERT INTO Servicing_Job_Details VALUES(19,8);
-INSERT INTO Servicing_Job_Details VALUES(20,16);
-INSERT INTO Servicing_Job_Details VALUES(20,16);
-INSERT INTO Servicing_Job_Details VALUES(21,18);
+INSERT INTO servicing_job_details VALUES(17,1);
+INSERT INTO servicing_job_details VALUES(17,1);
+INSERT INTO servicing_job_details VALUES(18,3);
+INSERT INTO servicing_job_details VALUES(18,3);
+INSERT INTO servicing_job_details VALUES(19,8);
+INSERT INTO servicing_job_details VALUES(19,8);
+INSERT INTO servicing_job_details VALUES(19,8);
+INSERT INTO servicing_job_details VALUES(19,8);
+INSERT INTO servicing_job_details VALUES(20,16);
+INSERT INTO servicing_job_details VALUES(20,16);
+INSERT INTO servicing_job_details VALUES(21,18);
 
-INSERT INTO Servicing_Job_Details VALUES(22,3);
-INSERT INTO Servicing_Job_Details VALUES(22,5);
-INSERT INTO Servicing_Job_Details VALUES(22,8);
-INSERT INTO Servicing_Job_Details VALUES(23,11);
-INSERT INTO Servicing_Job_Details VALUES(23,17);
-INSERT INTO Servicing_Job_Details VALUES(24,15);
+INSERT INTO servicing_job_details VALUES(22,3);
+INSERT INTO servicing_job_details VALUES(22,5);
+INSERT INTO servicing_job_details VALUES(22,8);
+INSERT INTO servicing_job_details VALUES(23,11);
+INSERT INTO servicing_job_details VALUES(23,17);
+INSERT INTO servicing_job_details VALUES(24,15);
 
-INSERT INTO Servicing_Job_Details VALUES(25,16);
-INSERT INTO Servicing_Job_Details VALUES(26,12);
-INSERT INTO Servicing_Job_Details VALUES(27,22);
-INSERT INTO Servicing_Job_Details VALUES(28,21);
-INSERT INTO Servicing_Job_Details VALUES(29,20);
-INSERT INTO Servicing_Job_Details VALUES(29,15);
-INSERT INTO Servicing_Job_Details VALUES(29,14);
+INSERT INTO servicing_job_details VALUES(25,16);
+INSERT INTO servicing_job_details VALUES(26,12);
+INSERT INTO servicing_job_details VALUES(27,22);
+INSERT INTO servicing_job_details VALUES(28,21);
+INSERT INTO servicing_job_details VALUES(29,20);
+INSERT INTO servicing_job_details VALUES(29,15);
+INSERT INTO servicing_job_details VALUES(29,14);
 
-INSERT INTO Servicing_Job_Details VALUES(30,16);
-INSERT INTO Servicing_Job_Details VALUES(30,12);
-INSERT INTO Servicing_Job_Details VALUES(31,12);
-INSERT INTO Servicing_Job_Details VALUES(31,1);
-INSERT INTO Servicing_Job_Details VALUES(32,9);
-INSERT INTO Servicing_Job_Details VALUES(32,5);
-INSERT INTO Servicing_Job_Details VALUES(32,24);
+INSERT INTO servicing_job_details VALUES(30,16);
+INSERT INTO servicing_job_details VALUES(30,12);
+INSERT INTO servicing_job_details VALUES(31,12);
+INSERT INTO servicing_job_details VALUES(31,1);
+INSERT INTO servicing_job_details VALUES(32,9);
+INSERT INTO servicing_job_details VALUES(32,5);
+INSERT INTO servicing_job_details VALUES(32,24);
 
-INSERT INTO Servicing_Job_Details VALUES(33,20);
-INSERT INTO Servicing_Job_Details VALUES(33,15);
-INSERT INTO Servicing_Job_Details VALUES(33,19);
-INSERT INTO Servicing_Job_Details VALUES(34,2);
-INSERT INTO Servicing_Job_Details VALUES(34,1);
-INSERT INTO Servicing_Job_Details VALUES(35,16);
-INSERT INTO Servicing_Job_Details VALUES(35,23);
+INSERT INTO servicing_job_details VALUES(33,20);
+INSERT INTO servicing_job_details VALUES(33,15);
+INSERT INTO servicing_job_details VALUES(33,19);
+INSERT INTO servicing_job_details VALUES(34,2);
+INSERT INTO servicing_job_details VALUES(34,1);
+INSERT INTO servicing_job_details VALUES(35,16);
+INSERT INTO servicing_job_details VALUES(35,23);
 
-INSERT INTO Servicing_Job_Details VALUES(36,23);
-INSERT INTO Servicing_Job_Details VALUES(36,24);
-INSERT INTO Servicing_Job_Details VALUES(36,15);
+INSERT INTO servicing_job_details VALUES(36,23);
+INSERT INTO servicing_job_details VALUES(36,24);
+INSERT INTO servicing_job_details VALUES(36,15);
 
-INSERT INTO Servicing_Job_Details VALUES(37,18);
-INSERT INTO Servicing_Job_Details VALUES(37,14);
-INSERT INTO Servicing_Job_Details VALUES(37,11);
-INSERT INTO Servicing_Job_Details VALUES(37,10);
-INSERT INTO Servicing_Job_Details VALUES(37,9);
-INSERT INTO Servicing_Job_Details VALUES(37,15);
+INSERT INTO servicing_job_details VALUES(37,18);
+INSERT INTO servicing_job_details VALUES(37,14);
+INSERT INTO servicing_job_details VALUES(37,11);
+INSERT INTO servicing_job_details VALUES(37,10);
+INSERT INTO servicing_job_details VALUES(37,9);
+INSERT INTO servicing_job_details VALUES(37,15);
 
 
-SELECT * FROM Servicing_Job_Details ORDER BY inspection_details_id;
+SELECT * FROM servicing_job_details ORDER BY inspection_details_id;
 
 -- ********************************* vehicle_pictures ***************************************
 
@@ -481,6 +481,7 @@ insert into payment_details values(default,7,7,7,default);
 insert into payment_details values(default,8,8,8,default);
 insert into payment_details values(default,9,9,9,default);
 insert into payment_details values(default,10,10,10,default);
+
 insert into payment_details values(default,12,1,12,default);
 insert into payment_details values(default,13,1,13,default);
 insert into payment_details values(default,1,1,14,default);

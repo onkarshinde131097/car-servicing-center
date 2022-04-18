@@ -55,7 +55,6 @@ function Completedworkinfo() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const loadCompletedWorkDetails = () => {
         const url = `${URL}/worker/W_vinspectionstatuscompperticular/${vehicle_inspection_id}`
@@ -66,10 +65,8 @@ function Completedworkinfo() {
         };
         axios(options).then((response) => {
           const result = response.data
-          console.log(result)
           if (result['status'] == 'success') {
             setData(result['data'])
-            console.log(result)
             handlechange()
           }
         })
@@ -84,10 +81,8 @@ function Completedworkinfo() {
       };
       axios(options).then((response) => {
         const result = response.data
-        console.log(result)
         if (result['status'] == 'success') {
           setCustomerList(result['data'])
-            console.log(result)
         }
       })
     }
@@ -107,14 +102,12 @@ function Completedworkinfo() {
         const result = response.data
         if (result.status == 'success') 
         {
-          console.log(result);
           toast.success('datafetched successfully...')
           setVehiclelist(result.data)
           getvehicleinspectionlist()
         } 
         else
         {
-          console.log(result);
           toast.warning('Error while fetching data')
         }
       })
@@ -131,13 +124,11 @@ function Completedworkinfo() {
         const result = response.data
         if (result.status == 'success') 
         {
-          console.log(result);
           toast.success('datafetched successfully...')
           setVehiclelist(result.data)
         } 
         else
         {
-          console.log(result);
           toast.warning('Error while fetching data')
         }
       })
@@ -155,13 +146,11 @@ function Completedworkinfo() {
       const result = response.data
       if (result.status == 'success') 
       {
-        console.log(result);
         toast.success('datafetched successfully...')
         setVehicleInspectionlist(result.data)
       } 
       else
       {
-        console.log(result);
         toast.warning('Error while fetching data')
       }
     })

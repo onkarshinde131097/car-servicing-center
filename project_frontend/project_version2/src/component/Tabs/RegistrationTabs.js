@@ -92,7 +92,6 @@ function RegistrationTabs({}) {
             // http method: post
             // body: contains the data to be sent to the API
             let token = localStorage.getItem('token')
-            console.log(token);
             const options = {
                 method: 'POST',
                 headers: { 'token': token },
@@ -102,12 +101,9 @@ function RegistrationTabs({}) {
             axios(options).then((response) => {
             // get the data from the response
                 const result = response.data
-                console.log(result)
                 if (result['status'] === 'success') {
                     toast.success(`Vehicle with ${rto_reg_no} this number registered successfully..`)
-                    console.log(result)
                 } else {
-                    console.log(result)
                     toast.error(result['error'])
                 }
             })
@@ -149,7 +145,6 @@ function RegistrationTabs({}) {
         // http method: post
         // body: contains the data to be sent to the API
         let token = localStorage.getItem('token')
-        console.log(token);
         const options = {
             method: 'POST',
             headers: { 'token': token },
@@ -159,13 +154,10 @@ function RegistrationTabs({}) {
         axios(options).then((response) => {
             // get the data from the response
             const result = response.data
-            console.log(result)
             if (result['status'] === 'success') 
             {
                 toast.success('Successfully signed')
-                console.log(result)
             } else {
-                console.log(result)
                 toast.error(result['error'])
             }
         })

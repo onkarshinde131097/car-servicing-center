@@ -51,7 +51,6 @@ function AddNewComplaint() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const addcomplaint = () => {
         const url = `${URL}/work/C_addnewcomplaint/${customer_id}`
@@ -98,7 +97,6 @@ function AddNewComplaint() {
             const result = Response.data
             if(result.status === 'success')
             {
-                console.log(result.data)
                 toast.success('fetched')
                 setDeptlist(result.data)
             }

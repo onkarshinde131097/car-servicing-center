@@ -62,7 +62,6 @@ const WorkerVehicleMapping = () => {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
     
     const loadvehicledetails =() =>{
         const url = `${URL}/vehicle/V_cuvehicledetailsbyVid/${vehicle_id}`
@@ -75,14 +74,12 @@ const WorkerVehicleMapping = () => {
         const result = response.data
         if(result['status'] == 'success') {
             setData(result['data'])
-                console.log(result)
                 toast.success('data fetched successfully...')
                 setFlag(true)
                 loadvehicleinspectionid()
             }
             else
             {
-                console.log(result)
                 toast.warning('error')
             }
         })
@@ -98,12 +95,10 @@ const WorkerVehicleMapping = () => {
         axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
-                console.log(result)
                 setvid(result['data'])
             }
             else
             {
-                console.log(result)
                 toast.warning('error')
             }
         })
@@ -119,12 +114,10 @@ const WorkerVehicleMapping = () => {
         axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
-                console.log(result)
                 setDName(result['data'])
             }
             else
             {
-                console.log(result)
                 toast.warning('error')
             }
         })
@@ -140,12 +133,10 @@ const WorkerVehicleMapping = () => {
         axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
-                console.log(result)
                 setVIData(result['data'])
             }
             else
             {
-                console.log(result)
                 toast.warning('error')
             }
         })
@@ -161,13 +152,11 @@ const WorkerVehicleMapping = () => {
         axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
-                console.log(result)
                 setVIDetails(result['data'])
                 loadvehicleinspectionhistory()
             }
             else
             {
-                console.log(result)
                 toast.warning('error')
             }
         })
@@ -185,12 +174,10 @@ const WorkerVehicleMapping = () => {
             axios(options).then((response) => {
                 const result = response.data
                 if(result['status'] == 'success') {
-                    console.log(result)
                     setInspData(result['data'])
                 }
                 else
                 {
-                    console.log(result)
                     toast.warning('error')
                 }
             })
@@ -206,12 +193,10 @@ const WorkerVehicleMapping = () => {
             axios(options).then((response) => {
                 const result = response.data
                 if(result['status'] == 'success') {
-                    console.log(result)
                     setInspData(result['data'])
                 }
                 else
                 {
-                    console.log(result)
                     toast.warning('error')
                 }
             })
@@ -229,13 +214,11 @@ const WorkerVehicleMapping = () => {
         axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
-                console.log(result)
                 loadvehicleinspectionhistory()
                 loadstaffidlist()
             }
             else
             {
-                console.log(result)
                 toast.warning('error')
             }
         })
@@ -251,12 +234,10 @@ const WorkerVehicleMapping = () => {
         axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
-                console.log(result)
                 setSid(result['data'])
             }
             else
             {
-                console.log(result)
                 toast.warning('error')
             }
         })
@@ -272,12 +253,10 @@ const WorkerVehicleMapping = () => {
         axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
-                console.log(result)
                 loadvehicleinspectionhistory()
             }
             else
             {
-                console.log(result)
                 toast.warning('error')
             }
         })
@@ -293,12 +272,10 @@ const WorkerVehicleMapping = () => {
         axios(options).then((response) => {
             const result = response.data
             if(result['status'] == 'success') {
-                console.log(result)
                 loadvehicleinspectionhistory()
             }
             else
             {
-                console.log(result)
                 toast.warning('error')
             }
         })
@@ -405,7 +382,7 @@ const WorkerVehicleMapping = () => {
                 <br />
                 <Row>
                 <Form.Group as={Col}>
-                    <img src={'http://localhost:4000/' + data.vehicle_pic} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={600} />
+                    <img src={`${URL}/` + data.vehicle_pic} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse'}} height={350} width={600} />
                 </Form.Group>
                 </Row>
                 <br />

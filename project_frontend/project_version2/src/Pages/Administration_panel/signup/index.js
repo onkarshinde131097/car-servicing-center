@@ -23,7 +23,6 @@ const AdministratorSignup = () => {
   const [salary, setSalary] = useState(7000)
 
   let token = localStorage.getItem('token')
-  console.log(token);
   
   // used to navigate from one component to another
   const navigate = useNavigate()
@@ -74,7 +73,6 @@ const AdministratorSignup = () => {
       axios(options).then((response) => {
         // get the data from the response
         const result = response.data
-        console.log(result)
         if (result['status'] === 'success') {
           toast.success(`Successfully signed up ${first_name}${' '}${last_name} by [ ${sessionStorage.getItem('first_name')} : (${'role'}) ]`)
 
@@ -103,7 +101,6 @@ const AdministratorSignup = () => {
       const result = Response.data
       if(result.status === 'success')
       {
-          console.log(result.data)
           toast.success('fetched')
           setDeptlist(result.data)
       }

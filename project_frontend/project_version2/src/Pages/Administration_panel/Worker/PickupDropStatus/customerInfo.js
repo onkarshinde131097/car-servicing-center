@@ -49,7 +49,6 @@ function CustomerInfo() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const loadCustomerDetails = () => {
       const url = `${URL}/worker/W_customerpickupdropdetails/${vehicle_id}`
@@ -60,10 +59,8 @@ function CustomerInfo() {
       };
       axios(options).then((response) => {
         const result = response.data
-        console.log(result)
         if (result['status'] == 'success') {
             setData(result['data'])
-            console.log(result)
         }
       })
     }
@@ -181,7 +178,7 @@ function CustomerInfo() {
                         <td>{data.drop_status}</td>
                         <td>
                           <Form.Group as={Col}>
-                            <img src={'http://localhost:4000/' + data.vehicle_pic} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse',alignItems:'center'}} height={350} width={600} />
+                            <img src={`${URL}/` + data.vehicle_pic} alt="onkar shinde" style={{border:'2px solid black',bordeCollapse: 'collapse',alignItems:'center'}} height={350} width={600} />
                           </Form.Group>
                         </td>
                       </tr>

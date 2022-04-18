@@ -31,7 +31,6 @@ function Sessionpworkdatabox() {
     const loadpendingworkCountes =() =>{
       const url = `${URL}/admin/O_pendingworkcounts`
       let token = localStorage.getItem('token')
-      console.log(token);
       const options = {
         method: 'GET',
         headers: { 'token': token },
@@ -41,7 +40,6 @@ function Sessionpworkdatabox() {
         const result = response.data
         if (result['status'] == 'success') {
           setPWorkData(result['data'])
-          console.log(result)
         }
       })
     }

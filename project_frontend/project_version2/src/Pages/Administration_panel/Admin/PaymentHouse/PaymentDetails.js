@@ -57,7 +57,6 @@ function PaymentDetails() {
   const navigate = useNavigate()
   
   let token = localStorage.getItem('token')
-  console.log(token);
 
   let sum = 0
   
@@ -67,7 +66,6 @@ function PaymentDetails() {
         navigate('/signin')
     }
 
-    console.log(`customer list component got loaded`)
     
     if(sessionStorage.getItem('customer_id'))
     {
@@ -91,13 +89,11 @@ function PaymentDetails() {
       const result = response.data
       if (result.status == 'success') 
       {
-        console.log(result);
         toast.success('datafetched successfully...')
         setData(result.data)
       } 
       else
       {
-        console.log(result);
         toast.warning('Error while fetching data')
       }
     })
@@ -114,14 +110,12 @@ function PaymentDetails() {
       const result = response.data
       if (result.status == 'success') 
       {
-        console.log(result);
         toast.success('datafetched successfully...')
         setCustomerlist(result.data)
         getvehiclelistaspercustomer()
       } 
       else
       {
-        console.log(result);
         toast.warning('Error while fetching data')
       }
     })
@@ -142,13 +136,11 @@ function PaymentDetails() {
         const result = response.data
         if (result.status == 'success') 
         {
-          console.log(result);
           toast.success('datafetched successfully...')
           setVehiclelist(result.data)
         } 
         else
         {
-          console.log(result);
           toast.warning('Error while fetching data')
         }
       })
@@ -165,13 +157,11 @@ function PaymentDetails() {
         const result = response.data
         if (result.status == 'success') 
         {
-          console.log(result);
           toast.success('datafetched successfully...')
           setVehiclelist(result.data)
         } 
         else
         {
-          console.log(result);
           toast.warning('Error while fetching data')
         }
       })
@@ -190,14 +180,12 @@ function PaymentDetails() {
       const result = response.data
       if (result.status == 'success') 
       {
-        console.log(result);
         toast.success('datafetched successfully...')
         setVehicleInspectionlist(result.data)
         getvehiclelistaspercustomer()
       } 
       else
       {
-        console.log(result);
         toast.warning('Error while fetching data')
       }
     })

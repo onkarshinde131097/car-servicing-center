@@ -47,7 +47,6 @@ function Inspectinfo() {
     const navigate = useNavigate()
 
     let token = localStorage.getItem('token')
-    console.log(token);
 
     const loadinspectWorkDetails = () => {
     if(sessionStorage.getItem('customer_id'))
@@ -60,10 +59,8 @@ function Inspectinfo() {
         };
         axios(options).then((response) => {
             const result = response.data
-            console.log(result)
             if (result['status'] == 'success') {
                 setData(result['data'])
-                console.log(result)
             }
         })
     }
@@ -77,10 +74,8 @@ function Inspectinfo() {
         };
         axios(options).then((response) => {
             const result = response.data
-            console.log(result)
             if (result['status'] == 'success') {
                 setData(result['data'])
-                console.log(result)
             }
         })
     }

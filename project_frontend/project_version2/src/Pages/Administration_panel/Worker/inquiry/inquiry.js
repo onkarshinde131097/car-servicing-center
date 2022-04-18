@@ -7,7 +7,6 @@ import { URL } from '../../../../config';
 
 function inquiry({data}) {
   let token = localStorage.getItem('token')
-  console.log(token);
 
   const deleteinquiry = (data) => {
     const url = `${URL}/inquiry/C_deleteinquiry/${data}`
@@ -21,7 +20,6 @@ function inquiry({data}) {
       if(result.status === 'success')
       {
           toast.warning('deleted successfully')
-          console.log(result)
           window.location.reload()
       }
     })

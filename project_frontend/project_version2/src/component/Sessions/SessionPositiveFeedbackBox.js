@@ -31,7 +31,6 @@ function SessionPositiveFeedbackBox() {
     const loadfeedbackCountes =() =>{
       const url = `${URL}/customer/C_positivefeedbackcountes`
       let token = localStorage.getItem('token')
-      console.log(token);
       const options = {
           method: 'GET',
           headers: { 'token': token },
@@ -41,7 +40,6 @@ function SessionPositiveFeedbackBox() {
         const result = response.data
         if (result['status'] == 'success') {
           setFeedbackData(result['data'])
-          console.log(result)
         }
       })
     }
